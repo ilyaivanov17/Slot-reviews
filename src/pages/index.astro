@@ -1,44 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const topics = [
-  { n: '01', title: 'Casino reviews', desc: 'The details behind the welcome offer: terms, payments, support and the small print.', href: '/casinos/' },
-  { n: '02', title: 'Bonus intelligence', desc: 'Understand wagering, max cashout, eligible games and real bonus value.', href: '/methodology/' },
-  { n: '03', title: 'Player guides', desc: 'Clear explainers for safer, more informed decisions at every step.', href: '/methodology/' }
-];
 ---
 <BaseLayout>
-  <div class="announcement"><span class="pulse"></span> INDEPENDENT RESEARCH. CLEARER CHOICES. <span class="announcement-right">EDITORIAL STANDARD · EST. 2026</span></div>
+  <div class="announcement">Independent thinking. Clearer choices. <span>Our review standards →</span></div>
   <header class="site-header wrap">
-    <a class="brand" href="/" aria-label="Slot Reviews home"><span class="brand-mark">S<span>R</span></span><span class="brand-name">SLOT<span>REVIEWS</span></span></a>
-    <nav><a href="/casinos/">Casino directory</a><a href="/methodology/">How we review</a><a href="#journal">The journal</a></nav>
-    <a class="header-cta" href="/casinos/">Explore ratings <span>↗</span></a>
+    <a class="brand" href="/" aria-label="Slot Reviews home"><span class="brand-mark">S</span><span>slot<span class="brand-light">reviews</span><small>INDEPENDENT CASINO INTELLIGENCE</small></span></a>
+    <nav><a href="/casinos/">Casino reviews</a><a href="/methodology/">How we review</a><a href="/privacy/">Our policies</a></nav>
+    <a class="header-link" href="/methodology/">Our standards <span>↗</span></a>
   </header>
   <main>
     <section class="hero wrap">
       <div class="hero-copy">
-        <div class="eyebrow"><span>THE PLAYER'S RESEARCH DESK</span><i>—</i> ISSUE Nº 001</div>
-        <h1>Know the<br/>game <em>behind</em><br/>the game.</h1>
-        <p class="hero-lede">Casino reviews with the fine print brought into focus. Independent research, practical comparisons and no mystery scoring.</p>
-        <div class="hero-actions"><a class="button button-light" href="/casinos/">Explore the directory <span>↗</span></a><a class="text-link" href="/methodology/">Our review process <span>→</span></a></div>
-        <div class="hero-foot"><span>BUILT FOR INFORMED PLAY</span><span>01 / 04</span></div>
+        <p class="eyebrow"><i></i> THE DETAILS MATTER</p>
+        <h1>Know the game<br/>behind <em>the game.</em></h1>
+        <p class="hero-lede">Casino reviews should do more than repeat the welcome bonus. We look at the terms, the experience and the details that shape the decision.</p>
+        <div class="hero-actions"><a class="button button-dark" href="/casinos/">Explore casino research <span>↗</span></a><a class="text-link" href="/methodology/">How our reviews work <span>→</span></a></div>
+        <div class="hero-note"><span class="note-icon">✳</span><span>Evidence first. Clear methodology.<br/><b>No invented ratings or testimonials.</b></span></div>
       </div>
       <div class="hero-art" aria-label="Abstract editorial illustration">
-        <div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="art-disc"><span class="disc-small">THE<br/>DETAILS<br/>MATTER</span><span class="disc-star">✳</span></div>
-        <div class="art-label label-top">RESEARCH<br/>OVER HYPE</div><div class="art-label label-bottom">READ BETWEEN<br/>THE SPINS <b>↗</b></div>
-        <div class="art-index">SR—001</div>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-core"><span>SR</span></div>
+        <div class="art-label label-top">LOOK CLOSER / 01</div><div class="art-label label-bottom">INDEPENDENT BY DESIGN</div>
+        <div class="art-stamp">THE<br/>WHOLE<br/><b>PICTURE</b></div>
       </div>
+      <div class="hero-index">01 <span>—</span> RESEARCH WITH PURPOSE</div>
     </section>
-    <section class="ticker"><div>LESS HYPE <b>✳</b> MORE CONTEXT <b>✳</b> TERMS THAT MAKE SENSE <b>✳</b> RESEARCH FIRST <b>✳</b> LESS HYPE <b>✳</b> MORE CONTEXT <b>✳</b></div></section>
+    <section class="ticker"><div>BEYOND THE BONUS <b>✳</b> TERMS THAT MATTER <b>✳</b> PLAYER-FIRST RESEARCH <b>✳</b> NO SHORTCUTS <b>✳</b> BEYOND THE BONUS <b>✳</b></div></section>
     <section class="intro wrap">
-      <div class="section-kicker">01 / WHAT WE DO</div>
-      <div><h2>Good decisions<br/>start with <em>good information.</em></h2><p class="intro-text">A polished bonus can hide complicated terms. A big rating can leave important questions unanswered. We make the details easier to compare — and explain what we know, what we don't, and why it matters.</p></div>
+      <div><p class="eyebrow">A BETTER WAY TO REVIEW</p><h2>Useful insight.<br/><em>Without the noise.</em></h2></div>
+      <p class="intro-text">The online casino landscape is crowded with claims. Our job is to separate what can be verified from what deserves a closer look — and make the important details easier to understand.</p>
     </section>
-    <section class="topic-grid wrap">
-      {topics.map((t) => <a class="topic-card" href={t.href}><span class="topic-number">{t.n} / FIELD NOTES</span><span class="topic-arrow">↗</span><h3>{t.title}</h3><p>{t.desc}</p><span class="card-link">DISCOVER <b>→</b></span></a>)}
+    <section class="feature-grid wrap">
+      <a class="feature-card feature-dark" href="/casinos/"><span class="card-number">01 / DIRECTORY</span><div class="card-symbol">↗</div><h3>Casino<br/>research</h3><p>Structured profiles built around ownership, licensing, payments and the player experience.</p><span class="card-link">Explore the directory <b>→</b></span></a>
+      <a class="feature-card feature-sage" href="/methodology/"><span class="card-number">02 / METHODOLOGY</span><div class="card-symbol">◎</div><h3>How we<br/>evaluate</h3><p>See the criteria, evidence standards and commercial disclosures behind our work.</p><span class="card-link">Read our approach <b>→</b></span></a>
+      <a class="feature-card feature-paper" href="/casinos/"><span class="card-number">03 / PLAYER GUIDES</span><div class="card-symbol">✳</div><h3>Know before<br/>you play</h3><p>Plain-language explainers for bonuses, withdrawals, terms and safer play.</p><span class="card-link">Browse research <b>→</b></span></a>
     </section>
-    <section class="feature" id="journal"><div class="wrap feature-inner"><div class="section-kicker">02 / OUR PROMISE</div><div><div class="feature-tag">A BETTER WAY TO REVIEW</div><h2>Not just a score.<br/><em>A reason behind it.</em></h2><p>We assess the things that shape the actual player experience: licensing information, bonus conditions, banking options, usability, customer support and responsible-play tools. Our methodology is public. Commercial relationships never buy an editorial verdict.</p><a class="button button-outline" href="/methodology/">Read our standards <span>↗</span></a></div><div class="feature-stamp"><span>INDEPENDENT<br/>BY DESIGN</span><b>✳</b><small>SR / EDITORIAL</small></div></div></section>
-    <section class="directory-tease wrap"><div class="section-kicker">03 / START EXPLORING</div><div class="directory-row"><div><h2>The directory<br/><em>is taking shape.</em></h2><p>Our research framework is in place. Casino profiles will be published as each review is independently researched and verified.</p></div><a class="button button-dark" href="/casinos/">Visit casino directory <span>↗</span></a></div></section>
+    <section class="manifesto"><div class="wrap manifesto-inner"><p class="eyebrow">OUR PROMISE</p><h2>Clarity is not a<br/><em>marketing angle.</em></h2><p>It is the standard every review should meet. We explain what we know, show how we know it, and say when we don't know enough.</p><a class="button button-light" href="/methodology/">Read our methodology <span>↗</span></a></div><div class="manifesto-mark">SR<span>®</span></div></section>
+    <section class="disclosure wrap"><span class="disclosure-icon">i</span><p><b>How we work:</b> Some pages may contain affiliate links in the future. Commercial relationships will never determine our editorial conclusions, and will be clearly disclosed. We do not publish fabricated ratings, reviews or player experiences.</p></section>
   </main>
-  <footer class="footer"><div class="wrap footer-top"><a class="brand brand-footer" href="/"><span class="brand-mark">S<span>R</span></span><span class="brand-name">SLOT<span>REVIEWS</span></span></a><p>Clarity over claims.<br/>Research over noise.</p><div class="footer-links"><a href="/casinos/">Casino directory</a><a href="/methodology/">Review methodology</a><a href="/privacy/">Privacy</a></div></div><div class="wrap footer-bottom"><span>© 2026 SLOT REVIEWS</span><span>18+ · PLAY RESPONSIBLY · GAMBLING INVOLVES RISK</span><span>INDEPENDENT EDITORIAL PROJECT</span></div><div class="wrap footer-disclaimer">Slot Reviews is an informational publication, not a gambling operator. We do not accept wagers. Any future commercial links will be clearly identified. Availability and legality of gambling services vary by jurisdiction. Only engage where legal and set limits you can afford.</div></footer>
+  <footer class="site-footer"><div class="wrap footer-top"><a class="brand brand-footer" href="/"><span class="brand-mark">S</span><span>slot<span class="brand-light">reviews</span><small>INDEPENDENT CASINO INTELLIGENCE</small></span></a><p>Better questions lead to better decisions.</p><div class="footer-nav"><a href="/casinos/">Casino research</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a></div></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Slot Reviews</span><span>Research-led. Reader-first.</span><span>18+ · Play responsibly</span></div></footer>
 </BaseLayout>

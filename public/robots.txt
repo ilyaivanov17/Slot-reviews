@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://slot-reviews.com/sitemap-index.xml
+
+Sitemap: https://slot-reviews.com/sitemap.xml
