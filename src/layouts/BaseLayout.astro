@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-interface Props { title?: string; description?: string; }
-const { title = 'Slot Reviews — Independent Casino Intelligence', description = 'Independent casino reviews, transparent ratings and practical guides for informed players.' } = Astro.props;
+const { title = 'Slot Reviews — Independent Casino Intelligence', description = 'Independent research, transparent methodology and practical guides to online casinos.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://slot-reviews.com').toString();
 ---
 <!doctype html>
@@ -9,23 +8,17 @@ const canonical = new URL(Astro.url.pathname, 'https://slot-reviews.com').toStri
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101714" />
+    <meta name="theme-color" content="#101b18" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Slot Reviews" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'Slot Reviews',
-      url: 'https://slot-reviews.com',
-      description: 'Independent casino research and editorial reviews.'
-    })} />
+    <meta property="og:site_name" content="Slot Reviews" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context':'https://schema.org', '@type':'Organization', name:'Slot Reviews', url:'https://slot-reviews.com', description })} />
   </head>
   <body>
     <slot />
