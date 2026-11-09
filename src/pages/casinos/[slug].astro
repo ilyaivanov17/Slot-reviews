@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { casinos, registrySource, registryUpdated } from '../../data/casinos';
+
+export function getStaticPaths() {
+  return casinos.map((profile) => ({
+    params: { slug: profile.slug },
+    props: { profile }
+  }));
+}
+
+const { profile } = Astro.props;
+---
+<BaseLayout
+  title={`${profile.name} Casino Profile | Slot Reviews`}
+  description={`Regulatory register profile for ${profile.name} in Germany. See the verified GGL entry and what still needs independent review.`}
+  noindex={true}
+>
+  <div id="top"></div>
+  <SiteHeader active="casinos" />
+  <main class="inner-page profile-page">
+    <section class="inner-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> GERMANY / OPERATOR PROFILE</p>
+        <h1>{profile.name}<br/><em>the facts so far.</em></h1>
+        <p class="inner-lede">{profile.summary}</p>
+        <div class="inner-hero-meta">
+          <span><i></i> GGL REGISTER ENTRY FOUND</span>
+          <span>FULL REVIEW NOT YET PUBLISHED</span>
+        </div>
+      </div>
+    </section>
+    <section class="profile-body section-light">
+      <div class="wrap">
+        <div class="profile-notice">
+          <strong>Not an endorsement or a completed review</strong>
+          <p>This page reports a regulator-register entry only. We have not published a rating, tested deposits or withdrawals, verified current promotions, or completed hands-on product testing. No recommendation should be inferred from the register entry.</p>
+        </div>
+        <div class="profile-grid">
+          <article class="profile-facts">
+            <p class="eyebrow light-eyebrow">01 / REGULATORY RECORD</p>
+            <h2>What the public<br/><em>register confirms.</em></h2>
+            <dl class="facts-list">
+              <div><dt>Brand / listed domain</dt><dd>{profile.name} · {profile.domain}</dd></div>
+              <div><dt>Listed legal entity</dt><dd>{profile.operator}</dd></div>
+              <div><dt>Game category</dt><dd>{profile.category}</dd></div>
+              <div><dt>Territory shown</dt><dd>{profile.territory}</dd></div>
+              <div><dt>Responsible regulator</dt><dd>{profile.regulator}</dd></div>
+              <div><dt>Initial permission date</dt><dd>{profile.permissionDate}</dd></div>
+              <div><dt>Register snapshot</dt><dd>{registryUpdated}</dd></div>
+            </dl>
+            <a class="button button-dark" href={registrySource} target="_blank" rel="noopener noreferrer">Check the official GGL whitelist ↗</a>
+          </article>
+          <aside class="profile-review-status">
+            <p class="eyebrow light-eyebrow">02 / EDITORIAL REVIEW</p>
+            <div class="review-state">NOT YET RATED</div>
+            <h3>What remains to be checked?</h3>
+            <ul>
+              <li>Current registration and identity-verification process</li>
+              <li>Deposit and withdrawal methods, limits, fees and timing</li>
+              <li>Bonus availability and complete offer terms</li>
+              <li>Game catalogue and software providers</li>
+              <li>Customer-support response and mobile usability</li>
+              <li>Player protection tools and complaint routes</li>
+            </ul>
+            <p class="review-state-note">A score will only appear after the relevant tests and evidence are recorded.</p>
+          </aside>
+        </div>
+        <section class="profile-explainer">
+          <p class="eyebrow light-eyebrow">03 / IMPORTANT DISTINCTION</p>
+          <h2>A slots permission is not<br/><em>a blanket casino licence.</em></h2>
+          <p>The entry shown here concerns virtual slot games. Germany keeps the category “Online-Casinospiele” separate in the official whitelist. A listing for virtual slots must not be presented as permission for every table game, live casino product or game category.</p>
+          <p>Regulatory status can change. Always check the live register and the exact domain and game category before relying on an older review.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
