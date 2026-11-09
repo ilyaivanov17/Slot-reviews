@@ -7,11 +7,11 @@ International editorial casino research portal. Built with Astro 7, TypeScript a
 - GSAP 3.15.1 + ScrollTrigger for restrained motion
 - Static HTML generation
 - Cloudflare Workers Static Assets
-- Node.js 22.22.0+
+- Node.js 22.23.4 or newer
 
 ## Development
 ```sh
-npm ci
+npm install
 npm run dev
 npm run check
 npm run build
@@ -21,7 +21,8 @@ npm run preview
 ## Deployment
 Cloudflare Workers Builds:
 - Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
+- Production deploy command: `npx wrangler deploy`
+- Preview command for non-production branches: `npx wrangler preview`
 - Root directory: `/`
 
 The primary domain is configured as `https://slot-reviews.com`. Do not attach or switch the production custom domain until the redesigned preview is reviewed and approved.
