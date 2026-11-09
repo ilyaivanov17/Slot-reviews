@@ -17,7 +17,7 @@ import { casinos } from '../../data/casinos';
     <section class="review-directory-body section-light"><div class="wrap">
       <div class="review-directory-intro"><div><p class="eyebrow light-eyebrow">THE DATABASE</p><h2>Know the website<br/><em>before the headline.</em></h2></div><p>Profiles are organised around the casino brand and website, not around a single country. However, the company, licence, terms and availability can change by visitor location. That information is shown inside each profile.</p></div>
       <div class="review-card-grid review-card-grid-directory">
-        {casinos.map((casino,index) => <article class="review-casino-card">
+        {casinos.map((casino,index) => <article class="review-casino-card" data-suit={["♠", "♥", "♦", "♣"][index % 4]}>
           <div class="review-card-top"><span>INTERNATIONAL BRAND PROFILE</span><span>0{index+1}</span></div>
           <h3>{casino.name}</h3><p>{casino.shortDescription}</p>
           <dl class="directory-facts"><div><dt>Operator</dt><dd>{casino.operator}</dd></div><div><dt>Review status</dt><dd>Desk research · hands-on testing pending</dd></div></dl>
