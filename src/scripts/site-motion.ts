@@ -107,6 +107,8 @@ if (!reduceMotion && !saveData) {
             const y = (event.clientY - rect.top) / rect.height - 0.5;
             card.style.setProperty('--experience-x', `${(x + 0.5) * 100}%`);
             card.style.setProperty('--experience-y', `${(y + 0.5) * 100}%`);
+            card.style.setProperty('--image-shift-x', `${x * -12}px`);
+            card.style.setProperty('--image-shift-y', `${y * -10}px`);
             gsap.to(card, {
               '--experience-tilt-x': `${-y * 2.2}deg`,
               '--experience-tilt-y': `${x * 2.8}deg`,
@@ -272,3 +274,117 @@ if (!reduceMotion && !saveData) {
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
 }, { once: true });
+
+
+/* Pointer-driven 3D stage: layered parallax with a calm return to rest */
+if (!reduceMotion && !saveData && finePointer) {
+  const stage = document.querySelector<HTMLElement>('.review-casino-stage');
+  const wheel = stage?.querySelector<HTMLElement>('.roulette-wheel-shell');
+  const cards = stage?.querySelectorAll<HTMLElement>('.casino-playing-card');
+  if (stage && wheel) {
+    stage.addEventListener('pointermove', (event: PointerEvent) => {
+      const rect = stage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      gsap.to(wheel, {rotateX:-y*8,rotateY:x*10,x:x*9,y:y*7,duration:.5,ease:'power3.out',transformPerspective:1100,overwrite:'auto'});
+      cards?.forEach((card,index) => gsap.to(card, {
+        rotateY:x*(index-1)*8,rotateX:-y*5,x:x*(index-1)*8,
+        duration:.65,ease:'power3.out',overwrite:'auto'
+      }));
+    });
+    stage.addEventListener('pointerleave', () => {
+      gsap.to(wheel,{rotateX:0,rotateY:0,x:0,y:0,duration:1,ease:'elastic.out(1,.55)',overwrite:'auto'});
+      cards?.forEach(card=>gsap.to(card,{rotateX:0,rotateY:0,x:0,duration:.9,ease:'elastic.out(1,.6)',overwrite:'auto'}));
+    });
+  }
+}
+
+
+/* Subtle depth reveal for editorial interior sections */
+if (!reduceMotion && !saveData) {
+  const interiorCards = document.querySelectorAll<HTMLElement>(
+    '.casino-profile-snapshot > article, .review-guide-grid > a, .method-block, .method-callout, .review-status-card'
+  );
+  if (interiorCards.length) {
+    gsap.fromTo(interiorCards,
+      { y: 22, opacity: 0, rotateX: 3, transformPerspective: 1000 },
+      {
+        y: 0, opacity: 1, rotateX: 0,
+        duration: 0.75, stagger: 0.08, ease: 'power3.out',
+        scrollTrigger: { trigger: interiorCards[0].parentElement, start: 'top 82%', once: true }
+      }
+    );
+  }
+}
+
+
+/* Homepage camera choreography: scroll-scrubbed depth across every scene */
+if (!reduceMotion && !saveData) {
+  const portal = document.querySelector<HTMLElement>('.review-portal');
+  if (portal) {
+    const sceneSections = gsap.utils.toArray<HTMLElement>(
+      '.review-experience, .review-featured, .review-compare, .review-guides, .review-global'
+    );
+    sceneSections.forEach((section, index) => {
+      const surface = section.querySelector<HTMLElement>('.wrap');
+      if (surface) {
+        gsap.fromTo(surface,
+          { y: 58, rotateX: 1.8, scale: 0.985, transformPerspective: 1500, transformOrigin: '50% 50%' },
+          {
+            y: -24, rotateX: -0.8, scale: 1, ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.1 }
+          }
+        );
+      }
+      gsap.fromTo(section,
+        { '--scene-drift': '70px' },
+        {
+          '--scene-drift': '-90px', ease: 'none',
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.25 }
+        }
+      );
+      const heading = section.querySelector<HTMLElement>('.experience-heading, .review-section-heading, .review-compare-layout > div:first-child, .review-global-layout > div:first-child');
+      if (heading) {
+        gsap.fromTo(heading,
+          { y: 34, rotateY: index % 2 === 0 ? -2.5 : 2.5, transformPerspective: 1200 },
+          {
+            y: -18, rotateY: 0, ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'center center', scrub: 1 }
+          }
+        );
+      }
+    });
+
+    const heroStage = portal.querySelector<HTMLElement>('.review-casino-stage');
+    if (heroStage) {
+      gsap.to(heroStage, {
+        yPercent: -13, rotateY: -3, scale: 0.94, ease: 'none',
+        scrollTrigger: { trigger: '.review-hero', start: 'top top', end: 'bottom top', scrub: 1.15 }
+      });
+    }
+    const heroCopy = portal.querySelector<HTMLElement>('.review-hero-copy');
+    if (heroCopy) {
+      gsap.to(heroCopy, {
+        yPercent: 9, z: -24, opacity: 0.35, ease: 'none',
+        scrollTrigger: { trigger: '.review-hero', start: 'top top', end: 'bottom top', scrub: 1.1 }
+      });
+    }
+
+    const marquee = portal.querySelector<HTMLElement>('.review-marquee-track');
+    if (marquee) {
+      gsap.fromTo(marquee, { xPercent: 0 }, {
+        xPercent: -7, ease: 'none',
+        scrollTrigger: { trigger: '.review-marquee', start: 'top bottom', end: 'bottom top', scrub: 1 }
+      });
+    }
+
+    const pointerGlow = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      const x = String((event.clientX / window.innerWidth) * 100) + '%';
+      const y = String((event.clientY / window.innerHeight) * 100) + '%';
+      portal.style.setProperty('--scene-pointer-x', x);
+      portal.style.setProperty('--scene-pointer-y', y);
+    };
+    if (finePointer) window.addEventListener('pointermove', pointerGlow, { passive: true });
+  }
+}
