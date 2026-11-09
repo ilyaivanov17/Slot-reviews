@@ -2371,3 +2371,188 @@ body{background:var(--night)}
   .review-directory-page .review-casino-card,.guides-page .review-guide-grid>a,
   .footer-column>a,.review-sources a{transition:none!important}
 }
+
+
+/* Individual photographic brand scenes and navigable review dossiers */
+.casino-profile-art{isolation:isolate}
+.casino-profile-art:before{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,#080d0aeF 0%,#080d0acc 30%,#080d0a36 62%,#080d0a0a 100%),
+    linear-gradient(0deg,#080d0ae8 0%,transparent 35%,#080d0a38 100%),
+    radial-gradient(ellipse at 76% 48%,transparent 4%,#070b0a55 76%);
+}
+.casino-art-scene{z-index:3}
+.casino-profile-photo{
+  position:absolute;z-index:0;inset:0;width:100%;height:100%;
+  display:block;object-fit:cover;object-position:center;
+  opacity:.38;filter:brightness(.68) saturate(.84) contrast(1.13);
+  transform:scale(1.035);
+}
+.casino-profile-hero--888casino .casino-profile-photo{object-position:54% 54%;opacity:.34;filter:brightness(.62) saturate(.8) contrast(1.18)}
+.casino-profile-hero--stake .casino-profile-photo{object-position:50% 52%;opacity:.28;filter:brightness(.56) saturate(.55) contrast(1.2)}
+.casino-profile-hero--betway .casino-profile-photo{object-position:51% 47%;opacity:.32;filter:brightness(.56) saturate(.92) contrast(1.17)}
+.casino-art-scene>*:not(.casino-profile-photo){z-index:3}
+.casino-art-scene--stake:after,.casino-art-scene--betway:after{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 74% 48%,transparent 8%,#080b0a55 76%);
+}
+.casino-art-caption{z-index:4}
+
+/* Snapshot strip: four factual signals, never promotional ratings */
+.casino-profile-snapshot{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+  margin:19px 0 0;
+}
+.casino-profile-snapshot article{
+  position:relative;overflow:hidden;min-height:105px;padding:15px 16px 13px;
+  border:1px solid #d4c6a6;background:linear-gradient(145deg,#faf8f0,#ebe6d9);
+  box-shadow:0 9px 24px #1822190a;
+}
+.casino-profile-snapshot article:before{
+  content:"";position:absolute;right:-20px;top:-35px;width:92px;height:92px;
+  border:1px solid #c7aa6a30;border-radius:50%;
+  box-shadow:0 0 0 10px #c7aa6a08,0 0 0 20px #c7aa6a05;
+}
+.casino-profile-snapshot article>span{
+  position:relative;z-index:1;display:block;margin-bottom:13px;
+  color:#8b7958;font:7px var(--mono);letter-spacing:.12em;
+}
+.casino-profile-snapshot article>strong{
+  position:relative;z-index:1;display:block;overflow-wrap:anywhere;
+  color:#1c3022;font:600 clamp(12px,1.25vw,16px)/1.15 var(--display);letter-spacing:-.02em;
+}
+.casino-profile-snapshot article>small{
+  position:relative;z-index:1;display:block;margin-top:7px;color:#778075;font-size:8px;line-height:1.5;
+}
+.casino-profile-snapshot article:last-child{background:linear-gradient(145deg,#1e3526,#102016);border-color:#b89a61}
+.casino-profile-snapshot article:last-child>span{color:#d2c096}
+.casino-profile-snapshot article:last-child>strong{color:#ebcb83}
+.casino-profile-snapshot article:last-child>small{color:#c5cbbd}
+
+/* Reading guide and sticky contents navigation */
+.profile-reading-guide{
+  display:flex;align-items:center;gap:20px;margin:0 0 12px;padding:15px 18px;
+  border:1px solid #d7c9aa;background:linear-gradient(110deg,#eee7d7,#f8f6ee);
+}
+.profile-reading-guide>span{
+  flex:none;color:#967849;font:7px var(--mono);letter-spacing:.14em;
+}
+.profile-reading-guide p{margin:0;color:#677167;font-size:9px;line-height:1.7}
+.profile-contents{
+  position:sticky;top:112px;z-index:4;display:flex;flex-direction:column;
+  max-height:calc(100vh - 132px);overflow:auto;padding:19px 19px 16px;
+  border:1px solid #b99a5e;background:
+    radial-gradient(ellipse at 100% 0%,#34573d 0%,transparent 58%),
+    linear-gradient(145deg,#1a3021,#0b1710);
+  box-shadow:0 17px 40px #11201626,inset 0 0 0 5px #d9b97808;
+  scrollbar-width:thin;scrollbar-color:#9b7b49 #102017;
+}
+.profile-contents>span{
+  padding-bottom:13px;margin-bottom:8px;border-bottom:1px solid #d9b97838;
+  color:#d2bd8e;font:7px var(--mono);letter-spacing:.14em;
+}
+.profile-contents a{
+  display:grid;grid-template-columns:24px 1fr;align-items:center;gap:8px;
+  padding:8px 0;border-bottom:1px solid #d9b97818;
+  color:#d9dfd3;font-size:9px;transition:color .2s,padding-left .2s,background .2s;
+}
+.profile-contents a:last-child{border-bottom:0}
+.profile-contents a i{color:#b99a5e;font:7px var(--mono);font-style:normal}
+.profile-contents a:hover,.profile-contents a:focus-visible{
+  padding-left:5px;color:#f3d58f;background:linear-gradient(90deg,#d9b97815,transparent);
+}
+.review-warning a{
+  display:inline-block;margin-top:8px;padding-bottom:4px;border-bottom:1px solid #b69a66;
+  color:#816638;font-size:9px;font-weight:700;
+}
+.review-warning a:hover{color:#a06f31}
+.review-sources-heading{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:8px;
+}
+.review-sources-heading>div>span{color:#9b8051;font:7px var(--mono);letter-spacing:.13em}
+.review-sources-heading h3{margin:5px 0 0}
+.review-sources-heading>b{
+  display:grid;place-items:center;width:32px;height:32px;border:1px solid #c9b482;border-radius:50%;
+  color:#967849;font:9px var(--mono);
+}
+.review-sources .review-source-link{
+  display:grid;grid-template-columns:24px minmax(0,1fr) 15px;align-items:center;gap:9px;
+  padding:12px 0;border-top:1px solid #e0d9ca;color:#293d2c;transition:padding .2s,color .2s;
+}
+.review-source-link>i{color:#9b8255;font:7px var(--mono);font-style:normal}
+.review-source-link>span{min-width:0}
+.review-source-link>span>b{display:block;color:#344737;font-size:9px;line-height:1.5;font-weight:700}
+.review-source-link>span>small{display:block;margin-top:4px;color:#9a8c6e;font:6px var(--mono);letter-spacing:.08em}
+.review-source-link>em{color:#967849;font:normal 15px var(--sans)}
+.review-sources .review-source-link:hover{padding-left:4px;color:#9b7139}
+.source-caution{
+  margin:14px 0 0;padding:12px;border:1px solid #ddd3bd;background:#f0ede4;
+  color:#758074;font-size:8px;line-height:1.8;
+}
+.casino-review-main .review-info-block[id]{scroll-margin-top:112px}
+.casino-review-main .review-info-block:target{
+  margin-inline:-12px;padding-inline:12px;
+  background:linear-gradient(90deg,#e8dfc9,#f8f6ee 65%);
+  box-shadow:inset 2px 0 #b58c4a;
+}
+.casino-review-main .review-info-block ul{padding-left:18px}
+.casino-review-main .review-info-block li{padding:3px 0}
+.casino-review-main .review-info-block li::marker{color:#ae8b4e}
+.profile-next-links{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;
+  border-top:1px solid #d6c7a7;
+}
+.profile-next-links a{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  min-width:190px;padding:12px 13px;border:1px solid #d0bd92;
+  background:#f6f1e4;color:#536348;font-size:9px;font-weight:700;
+  transition:transform .2s,border-color .2s,color .2s;
+}
+.profile-next-links a span{color:#9c7b47;font-size:14px}
+.profile-next-links a:hover{transform:translateY(-3px);border-color:#a88750;color:#243b29}
+.casino-review-bottom>.eyebrow{color:#947849;font-size:7px;letter-spacing:.14em}
+.casino-review-bottom h2 em{color:#957446;font:italic 400 1.08em var(--serif)}
+
+/* Brand-specific lighting, keeping text and dossier structure legible */
+.casino-profile-hero--888casino .casino-profile-art:before{
+  background:linear-gradient(90deg,#10090bf2 0%,#160c0dbd 34%,#190d0c45 70%,#190d0c10 100%),
+  linear-gradient(0deg,#11090de8 0%,transparent 42%,#11090d45 100%);
+}
+.casino-profile-hero--stake .casino-profile-art:before{
+  background:linear-gradient(90deg,#060c0df2 0%,#081315d9 34%,#09131350 72%,#09131318 100%),
+  linear-gradient(0deg,#070d0ee8 0%,transparent 45%,#070d0e48 100%);
+}
+.casino-profile-hero--betway .casino-profile-art:before{
+  background:linear-gradient(90deg,#0e080af2 0%,#1a0a0dd4 34%,#240e134b 72%,#240e1310 100%),
+  linear-gradient(0deg,#10080be8 0%,transparent 45%,#10080b45 100%);
+}
+@media(max-width:900px){
+  .casino-profile-snapshot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .casino-profile-snapshot article{min-height:96px}
+  .profile-contents{position:relative;top:auto;max-height:none}
+  .casino-profile-photo{opacity:.22}
+}
+@media(max-width:700px){
+  .casino-profile-snapshot{gap:8px;margin-top:15px}
+  .casino-profile-snapshot article{min-height:91px;padding:12px}
+  .casino-profile-snapshot article>span{font-size:6px;margin-bottom:10px}
+  .casino-profile-snapshot article>strong{font-size:13px}
+  .casino-profile-snapshot article>small{font-size:7px}
+  .profile-reading-guide{align-items:flex-start;flex-direction:column;gap:6px;padding:12px}
+  .profile-contents{padding:14px}
+  .profile-contents a{padding:10px 0;font-size:10px}
+  .casino-review-main .review-info-block:target{margin-inline:-8px;padding-inline:8px}
+  .review-sources{min-width:0}
+  .profile-next-links{display:grid;grid-template-columns:1fr}
+  .profile-next-links a{min-width:0}
+  .casino-profile-photo{opacity:.2;object-position:center}
+  .casino-profile-hero--betway .casino-profile-photo{object-position:center 40%}
+}
+@media(max-width:430px){
+  .casino-profile-snapshot article>strong{font-size:11px}
+  .casino-profile-snapshot article>small{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .profile-contents a,.profile-next-links a,.review-source-link{transition:none!important}
+}
