@@ -314,3 +314,108 @@ if (!reduceMotion && !saveData) {
     );
   }
 }
+
+
+/* Homepage camera choreography: scroll-scrubbed depth across every scene */
+if (!reduceMotion && !saveData) {
+  const portal = document.querySelector<HTMLElement>('.review-portal');
+  if (portal) {
+    const sceneSections = gsap.utils.toArray<HTMLElement>(
+      '.review-experience, .review-featured, .review-compare, .review-guides, .review-global'
+    );
+    sceneSections.forEach((section, index) => {
+      const surface = section.querySelector<HTMLElement>('.wrap');
+      if (surface) {
+        gsap.fromTo(surface,
+          { y: 58, rotateX: 1.8, scale: 0.985, transformPerspective: 1500, transformOrigin: '50% 50%' },
+          {
+            y: -24, rotateX: -0.8, scale: 1, ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.1 }
+          }
+        );
+      }
+      gsap.fromTo(section,
+        { '--scene-drift': '70px' },
+        {
+          '--scene-drift': '-90px', ease: 'none',
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.25 }
+        }
+      );
+      const heading = section.querySelector<HTMLElement>('.experience-heading, .review-section-heading, .review-compare-layout > div:first-child, .review-global-layout > div:first-child');
+      if (heading) {
+        gsap.fromTo(heading,
+          { y: 34, rotateY: index % 2 === 0 ? -2.5 : 2.5, transformPerspective: 1200 },
+          {
+            y: -18, rotateY: 0, ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'center center', scrub: 1 }
+          }
+        );
+      }
+    });
+
+    const heroStage = portal.querySelector<HTMLElement>('.review-casino-stage');
+    if (heroStage) {
+      gsap.to(heroStage, {
+        yPercent: -13, rotateY: -3, scale: 0.94, ease: 'none',
+        scrollTrigger: { trigger: '.review-hero', start: 'top top', end: 'bottom top', scrub: 1.15 }
+      });
+    }
+    const heroCopy = portal.querySelector<HTMLElement>('.review-hero-copy');
+    if (heroCopy) {
+      gsap.to(heroCopy, {
+        yPercent: 9, z: -24, opacity: 0.35, ease: 'none',
+        scrollTrigger: { trigger: '.review-hero', start: 'top top', end: 'bottom top', scrub: 1.1 }
+      });
+    }
+
+    const marquee = portal.querySelector<HTMLElement>('.review-marquee-track');
+    if (marquee) {
+      gsap.fromTo(marquee, { xPercent: 0 }, {
+        xPercent: -7, ease: 'none',
+        scrollTrigger: { trigger: '.review-marquee', start: 'top bottom', end: 'bottom top', scrub: 1 }
+      });
+    }
+
+    const compareRows = gsap.utils.toArray<HTMLElement>('.review-compare-line');
+    compareRows.forEach((row, index) => {
+      gsap.fromTo(row,
+        { x: index % 2 === 0 ? 42 : -42, rotateY: index % 2 === 0 ? -5 : 5, z: -20, autoAlpha: 0.35 },
+        {
+          x: 0, rotateY: 0, z: 12, autoAlpha: 1, ease: 'none',
+          scrollTrigger: { trigger: row, start: 'top 96%', end: 'top 58%', scrub: 0.8 }
+        }
+      );
+    });
+
+    const guideCards = gsap.utils.toArray<HTMLElement>('.review-guide-grid > a');
+    guideCards.forEach((card, index) => {
+      gsap.fromTo(card,
+        { y: 64, rotateY: index === 1 ? 0 : (index === 0 ? 5 : -5), rotateX: 5, z: -35, autoAlpha: 0.35 },
+        {
+          y: -8, rotateY: 0, rotateX: 0, z: 18, autoAlpha: 1, ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top 100%', end: 'top 52%', scrub: 0.85 }
+        }
+      );
+    });
+
+    const profileCards = gsap.utils.toArray<HTMLElement>('.review-casino-card');
+    profileCards.forEach((card, index) => {
+      gsap.fromTo(card,
+        { y: 74, rotateY: index === 1 ? 0 : (index === 0 ? 7 : -7), rotateX: 7, z: -45, autoAlpha: 0.4 },
+        {
+          y: -4, rotateY: 0, rotateX: 0, z: 20, autoAlpha: 1, ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top 100%', end: 'top 50%', scrub: 0.9 }
+        }
+      );
+    });
+
+    const pointerGlow = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      const x = String((event.clientX / window.innerWidth) * 100) + '%';
+      const y = String((event.clientY / window.innerHeight) * 100) + '%';
+      portal.style.setProperty('--scene-pointer-x', x);
+      portal.style.setProperty('--scene-pointer-y', y);
+    };
+    if (finePointer) window.addEventListener('pointermove', pointerGlow, { passive: true });
+  }
+}
