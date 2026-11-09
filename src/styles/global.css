@@ -797,3 +797,26 @@ body{background:var(--night)}
 @media(prefers-reduced-motion:reduce){
   .roulette-wheel,.roulette-wheel-shell:after{animation:none!important}
 }
+
+
+/* Carry the casino identity through every editorial landing page */
+.inner-hero{
+  background:
+    radial-gradient(ellipse at 84% 18%,#19432e 0%,transparent 43%),
+    radial-gradient(ellipse at 8% 95%,#2a2418 0%,transparent 38%),
+    linear-gradient(125deg,#080e0a 0%,#0d1911 58%,#080e0a 100%);
+  border-bottom:1px solid #d9b97828;
+}
+.inner-hero:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:330px;height:330px;border:1px solid #d9b97826;border-radius:50%;
+  right:16%;top:-230px;box-shadow:0 0 0 22px #d9b97808,0 0 0 47px #78a88b07;
+}
+.inner-hero h1 em{color:#e0bd7b}
+.inner-lede{color:#c0c8bc}
+.inner-hero-meta{color:#b2ad98}
+.inner-hero-meta i,.inner-hero-meta span i{background:#d9b978;box-shadow:0 0 10px #d9b97855}
+@media(max-width:700px){
+  .inner-hero{padding:62px 0 50px}
+  .inner-hero:before{width:230px;height:230px;right:-70px;top:-150px}
+}
