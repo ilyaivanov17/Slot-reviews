@@ -392,10 +392,7 @@ if (!reduceMotion && !saveData) {
 
 /* Cinematic homepage choreography: layered entrances, depth and gentle idle motion */
 if (!reduceMotion && !saveData && document.querySelector('.review-hero')) {
-  const featured = document.querySelector<HTMLElement>('.review-featured');
   const compare = document.querySelector<HTMLElement>('.review-compare');
-  const guides = document.querySelector<HTMLElement>('.review-guides');
-  const global = document.querySelector<HTMLElement>('.review-global');
 
   const revealScene = (section: HTMLElement | null, selector: string, start = 'top 80%') => {
     if (!section) return;
