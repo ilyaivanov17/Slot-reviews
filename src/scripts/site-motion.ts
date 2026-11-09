@@ -76,10 +76,20 @@ if (!reduceMotion && !saveData) {
         y: -47, duration: 0.58, repeat: -1, repeatDelay: 2.7, stagger: 0.16,
         ease: 'power2.inOut', delay: 1.1
       });
-      gsap.to('.banana-mascot', {
-        y: -17, rotation: '+=8', duration: 1.9, repeat: -1, yoyo: true,
-        ease: 'sine.inOut', delay: 0.35
-      });
+      gsap.fromTo('.banana-mascot',
+        { x: -60, y: 36, rotation: -45, scale: 0.62, autoAlpha: 0 },
+        {
+          x: 0, y: 0, rotation: -17, scale: 1, autoAlpha: 1,
+          duration: 1.2, ease: 'back.out(1.7)',
+          scrollTrigger: { trigger: '.experience-slots', start: 'top 78%', once: true },
+          onComplete: () => {
+            gsap.to('.banana-mascot', {
+              y: -16, rotation: -8, duration: 1.75, repeat: -1, yoyo: true,
+              ease: 'sine.inOut'
+            });
+          }
+        }
+      );
       gsap.to('.banana-sparkle', {
         scale: 1.35, rotation: 24, opacity: 0.55, duration: 1.15,
         repeat: -1, yoyo: true, stagger: 0.4, ease: 'sine.inOut'
