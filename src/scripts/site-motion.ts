@@ -376,39 +376,6 @@ if (!reduceMotion && !saveData) {
       });
     }
 
-    const compareRows = gsap.utils.toArray<HTMLElement>('.review-compare-line');
-    compareRows.forEach((row, index) => {
-      gsap.fromTo(row,
-        { x: index % 2 === 0 ? 42 : -42, rotateY: index % 2 === 0 ? -5 : 5, z: -20, autoAlpha: 0.35 },
-        {
-          x: 0, rotateY: 0, z: 12, autoAlpha: 1, ease: 'none',
-          scrollTrigger: { trigger: row, start: 'top 96%', end: 'top 58%', scrub: 0.8 }
-        }
-      );
-    });
-
-    const guideCards = gsap.utils.toArray<HTMLElement>('.review-guide-grid > a');
-    guideCards.forEach((card, index) => {
-      gsap.fromTo(card,
-        { y: 64, rotateY: index === 1 ? 0 : (index === 0 ? 5 : -5), rotateX: 5, z: -35, autoAlpha: 0.35 },
-        {
-          y: -8, rotateY: 0, rotateX: 0, z: 18, autoAlpha: 1, ease: 'none',
-          scrollTrigger: { trigger: card, start: 'top 100%', end: 'top 52%', scrub: 0.85 }
-        }
-      );
-    });
-
-    const profileCards = gsap.utils.toArray<HTMLElement>('.review-casino-card');
-    profileCards.forEach((card, index) => {
-      gsap.fromTo(card,
-        { y: 74, rotateY: index === 1 ? 0 : (index === 0 ? 7 : -7), rotateX: 7, z: -45, autoAlpha: 0.4 },
-        {
-          y: -4, rotateY: 0, rotateX: 0, z: 20, autoAlpha: 1, ease: 'none',
-          scrollTrigger: { trigger: card, start: 'top 100%', end: 'top 50%', scrub: 0.9 }
-        }
-      );
-    });
-
     const pointerGlow = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
       const x = String((event.clientX / window.innerWidth) * 100) + '%';
