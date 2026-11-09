@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+const whitelist = 'https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist';
+const gglFaq = 'https://www.gluecksspiel-behoerde.de/de/fuer-spielende/informationen-fuer-spielende-faqs/faq-was-sind-legale-online-casinos-in-deutschland';
+const adRules = 'https://www.gluecksspiel-behoerde.de/de/fuer-spielende/informationen-fuer-spielende-faqs/faq-gluecksspielwerbung';
+---
+<BaseLayout title="How to Check an Online Casino Licence in Germany | Slot Reviews" description="A practical guide to the German GGL whitelist and the difference between virtual slots and online casino games.">
+  <div id="top"></div>
+  <SiteHeader active="guides" />
+  <main class="inner-page guide-article-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> GERMANY / REGULATION GUIDE</p><h1>Check the register.<br/><em>Then check the category.</em></h1><p class="inner-lede">A logo, a Maltese licence number or a claim on a homepage is not enough to establish that a specific online gambling product is permitted in Germany.</p><div class="inner-hero-meta"><span><i></i> AUTHORITY-LED EXPLAINER</span><span>REGISTER SNAPSHOT: 2 NOVEMBER 2026</span></div></div></section>
+    <section class="guide-article-body section-light"><div class="wrap guide-article-content">
+      <p class="article-intro">Germany's official whitelist is the starting point for checking whether an operator or intermediary has a German permission or concession. The list is published by the Gemeinsame Glücksspielbehörde der Länder (GGL) and includes several game categories and more than one responsible authority.</p>
+      <h2>1. Search the exact domain</h2><p>Open the <a href={whitelist} target="_blank" rel="noopener noreferrer">official GGL whitelist</a> and search for the exact internet domain, not just the brand name. A group can operate several brands and domains; a listing for one address should not be assumed to cover every other address.</p>
+      <h2>2. Check the game category</h2><p>The whitelist separates “Virtuelle Automatenspiele” (virtual slot games) from “Online-Casinospiele” (online casino games), online poker and sports betting. These are distinct categories. A permission for virtual slots must not be described as a blanket permission for live casino, roulette, blackjack or every game on a brand's international website.</p>
+      <h2>3. Check the operator and territory</h2><p>Record the legal entity, regulator, territory and permission date shown in the register. Some entries are supervised by the GGL; others fall under a state gambling authority. A territory marked “länderübergreifend” is not the same as a state-specific concession. Read the scope attached to the exact entry.</p>
+      <h2>4. Treat the record as a legal-status check, not a quality rating</h2><p>The whitelist does not tell you whether withdrawals are fast, customer support is helpful, a bonus is good value or a mobile site works well. Those are separate review questions that need current terms, direct testing and dated evidence.</p>
+      <h2>5. Be careful with advertising and affiliate links</h2><p>The GGL says it monitors online gambling advertising, including affiliate collaborations. The German State Treaty on Gambling also contains specific restrictions on advertising remuneration. A review publisher should not assume that a standard cost-per-acquisition deal is suitable for Germany without a specialist legal review of the exact agreement and implementation.</p>
+      <div class="article-callout"><strong>Our editorial rule</strong><p>We show the precise category and source of every regulatory claim. We do not convert a register entry into a star rating, recommendation or claim that every product offered by a brand is permitted.</p></div>
+      <h2>Primary sources</h2><ul><li><a href={whitelist} target="_blank" rel="noopener noreferrer">GGL official whitelist</a></li><li><a href={gglFaq} target="_blank" rel="noopener noreferrer">GGL: What are legal online casinos in Germany?</a></li><li><a href={adRules} target="_blank" rel="noopener noreferrer">GGL: Advertising for online gambling</a></li><li><a href="https://www.gesetze-bayern.de/Content/Document/StVGlueStV2021-5" target="_blank" rel="noopener noreferrer">GlüStV 2021, § 5 — Advertising</a></li></ul>
+      <p class="article-updated">Reviewed against the GGL whitelist dated 2 November 2026. This is general information, not legal advice.</p>
+    </div></section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
