@@ -107,6 +107,8 @@ if (!reduceMotion && !saveData) {
             const y = (event.clientY - rect.top) / rect.height - 0.5;
             card.style.setProperty('--experience-x', `${(x + 0.5) * 100}%`);
             card.style.setProperty('--experience-y', `${(y + 0.5) * 100}%`);
+            card.style.setProperty('--image-shift-x', `${x * -12}px`);
+            card.style.setProperty('--image-shift-y', `${y * -10}px`);
             gsap.to(card, {
               '--experience-tilt-x': `${-y * 2.2}deg`,
               '--experience-tilt-y': `${x * 2.8}deg`,
