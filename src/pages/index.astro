@@ -3,6 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { casinos } from '../data/casinos';
+
+const rouletteNumbers = ["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"];
+const rouletteReds = new Set(["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"]);
+const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
+  const colour = number === "0" ? "#08713d" : rouletteReds.has(number) ? "#b52d2b" : "#111713";
+  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
+}).join(", ")})`;
 ---
 <BaseLayout
   title="Online Casino Reviews & Comparisons | Slot Reviews"
@@ -24,14 +31,14 @@ import { casinos } from '../data/casinos';
           </div>
           <div class="review-hero-meta"><span>GLOBAL EDITORIAL COVERAGE</span><i></i><span>MARKET-SPECIFIC FACT CHECKS</span><i></i><span>NO INVENTED RATINGS</span></div>
         </div>
-        <div class="review-casino-stage" aria-label="Decorative roulette-inspired editorial illustration">
+        <div class="review-casino-stage" aria-label="Three-dimensional European roulette wheel with numbered red, black and green pockets">
           <img class="review-hero-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
           <div class="roulette-wheel-shell" aria-hidden="true">
-            <div class="roulette-wheel">
+            <div class="roulette-wheel" style={`--roulette-pocket-surface:${roulettePocketGradient}`}>
               <div class="roulette-number-ring">
-                {["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"].map((number, index) => <span style={`--pocket-index:${index}`}>{number}</span>)}
+                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "pocket-green" : rouletteReds.has(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
               </div>
-              <div class="roulette-hub"><span>SR</span><small>THE REVIEW<br/>DESK</small></div>
+              <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
             </div>
             <span class="roulette-ball"></span>
           </div>
@@ -47,8 +54,8 @@ import { casinos } from '../data/casinos';
           </div>
           <div class="casino-chip-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><b>SR</b></div>
           <div class="casino-dice" aria-hidden="true">
-            <div class="casino-die"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="casino-die die-red"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="casino-die face-five"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="casino-die die-red face-three"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </div>
           <div class="casino-floating-suits" aria-hidden="true"><span>♠</span><span>♦</span><span>♣</span><span>♥</span></div>
           <div class="review-casino-chip chip-gold" aria-hidden="true"><b>18+</b><small>PLAY RESPONSIBLY</small></div>
@@ -93,21 +100,34 @@ import { casinos } from '../data/casinos';
             <div class="experience-art slot-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/3021120/pexels-photo-3021120.jpeg?cs=srgb&dl=pexels-myatezhny39-3021120.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
               <div class="banana-mascot">
-                <svg viewBox="0 0 170 190" role="presentation">
-                  <defs><linearGradient id="bananaGold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff18b"/><stop offset=".46" stop-color="#ffd447"/><stop offset="1" stop-color="#e99a20"/></linearGradient></defs>
-                  <path d="M29 19 C37 68 69 111 112 119 C130 122 145 112 154 96 C149 131 124 153 92 153 C49 153 17 111 12 57 C10 35 17 21 29 19Z" fill="url(#bananaGold)" stroke="#87511c" stroke-width="5" stroke-linejoin="round"/>
-                  <path d="M28 20 L35 10 L44 12 L42 27" fill="#6f451f" stroke="#533016" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="M134 112 L154 96 L160 103 L151 119" fill="#8d5621" stroke="#643914" stroke-width="3" stroke-linejoin="round"/>
-                  <path d="M43 54 Q65 104 111 111" fill="none" stroke="#fff5b8" stroke-width="7" stroke-linecap="round" opacity=".65"/>
-                  <ellipse cx="70" cy="79" rx="4.5" ry="7" fill="#302414"/><ellipse cx="91" cy="84" rx="4.5" ry="7" fill="#302414"/>
-                  <path d="M72 96 Q82 105 94 96" fill="none" stroke="#633c1e" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M49 104 L30 119 M112 121 L127 137" stroke="#633c1e" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M54 148 L49 166 M105 148 L112 165" stroke="#633c1e" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M39 166 L51 166 M108 166 L121 168" stroke="#633c1e" stroke-width="6" stroke-linecap="round"/>
-                </svg>
+                <svg viewBox="0 0 220 210" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="bananaPeel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4a6"/><stop offset=".22" stop-color="#f7dc58"/><stop offset=".58" stop-color="#e9b92f"/><stop offset=".84" stop-color="#c98220"/><stop offset="1" stop-color="#75451c"/></linearGradient>
+    <linearGradient id="bananaFlesh" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff9d7"/><stop offset=".35" stop-color="#fff0b1"/><stop offset=".72" stop-color="#e7c875"/><stop offset="1" stop-color="#a87937"/></linearGradient>
+    <linearGradient id="bananaPeelBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d94d"/><stop offset=".5" stop-color="#d99a27"/><stop offset="1" stop-color="#80501d"/></linearGradient>
+    <filter id="bananaTexture" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="8" result="noise"/><feColorMatrix in="noise" type="saturate" values="0" result="mono"/><feComponentTransfer><feFuncA type="table" tableValues="0 .13"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+    <filter id="bananaShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <ellipse cx="111" cy="183" rx="66" ry="11" fill="#120b05" opacity=".55" filter="url(#bananaShadow)"/>
+  <path d="M40 28 C48 84 83 128 133 135 C157 138 179 124 193 100 C190 139 165 165 129 170 C77 177 34 132 22 75 C17 51 23 34 40 28Z" fill="url(#bananaPeelBack)" stroke="#81501d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M39 30 C52 80 83 119 128 126 C151 130 172 119 190 99 C177 139 151 151 124 151 C76 151 39 111 29 66 C25 48 29 36 39 30Z" fill="url(#bananaFlesh)" stroke="#b98b42" stroke-width="2.5"/>
+  <path d="M39 29 C31 19 29 12 35 8 C41 4 48 9 48 17 L47 34Z" fill="#62401f" stroke="#392717" stroke-width="3"/>
+  <path d="M40 30 C22 45 15 65 22 91 C29 119 48 143 76 158 C48 144 24 126 13 97 C3 69 12 43 40 30Z" fill="url(#bananaPeel)" stroke="#93601e" stroke-width="3"/>
+  <path d="M39 31 C49 69 69 96 96 115 C77 108 53 89 39 59Z" fill="#fff1a0" opacity=".72"/>
+  <path d="M127 150 C145 163 165 162 180 143 C173 164 153 179 128 176 C112 174 99 167 89 157Z" fill="url(#bananaPeel)" stroke="#87531c" stroke-width="3"/>
+  <path d="M190 99 C203 95 208 101 205 111 C202 121 192 127 181 127 C188 119 191 109 190 99Z" fill="#68401c" stroke="#4a2b15" stroke-width="3"/>
+  <path d="M61 53 C76 89 100 111 135 119" fill="none" stroke="#fff9d4" stroke-width="7" stroke-linecap="round" opacity=".62"/>
+  <path d="M54 39 C66 67 82 86 102 99" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/>
+  <g fill="#8a581d" opacity=".55"><ellipse cx="49" cy="81" rx="1.8" ry="3" transform="rotate(-25 49 81)"/><ellipse cx="66" cy="109" rx="1.5" ry="2.5"/><ellipse cx="89" cy="127" rx="1.6" ry="2.4"/><ellipse cx="112" cy="137" rx="1.3" ry="2"/><ellipse cx="153" cy="133" rx="1.7" ry="2.5"/><ellipse cx="171" cy="119" rx="1.5" ry="2.2"/></g>
+  <path d="M29 34 C12 54 11 75 19 96" fill="none" stroke="#fff0a0" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+  <path d="M37 30 C35 21 36 15 40 13" fill="none" stroke="#b18a42" stroke-width="2"/>
+  <path d="M31 28 Q37 24 43 28" fill="none" stroke="#453019" stroke-width="2"/>
+  <path d="M180 145 Q190 133 194 119" fill="none" stroke="#f8d95b" stroke-width="3" opacity=".5"/>
+  <path d="M27 38 Q84 118 149 131" fill="none" stroke="#9c681f" stroke-width="1.5" opacity=".28"/>
+</svg>
                 <span class="banana-sparkle banana-sparkle-one">✦</span><span class="banana-sparkle banana-sparkle-two">✧</span>
               </div>
-              <div class="banana-caption"><b>BANANA BURST</b><span>AN ORIGINAL ARCADE CHARACTER</span></div>
+              <div class="banana-caption"><b>BANANA BURST</b><span>NATURAL BANANA VISUAL</span></div>
             </div>
             <div class="experience-card-copy">
               <h3>Slots & instant games</h3>
