@@ -2866,3 +2866,38 @@ a:focus-visible,button:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .casino-profile-snapshot>article,.review-guide-grid>a,.method-block{transform:none!important;transition:none!important}
 }
+
+
+/* Tactile hover states for the interior 3D system */
+.casino-profile-snapshot>article{
+  transform:perspective(900px) rotateX(1.5deg) translateZ(0);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;
+}
+.casino-profile-snapshot>article:hover{
+  transform:perspective(900px) rotateX(0) translateY(-6px) translateZ(14px);
+  box-shadow:0 26px 42px #17251b22,inset 0 1px #fff;
+}
+.review-guide-grid>a{
+  transform:perspective(1000px) rotateX(1.4deg) translateZ(0);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;
+}
+.review-guide-grid>a:hover,.review-guide-grid>a:focus-visible{
+  transform:perspective(1000px) rotateX(0) rotateY(-1deg) translateY(-7px) translateZ(16px);
+  box-shadow:0 28px 48px #17251b24,inset 0 1px #fff;
+}
+.method-sidebar{transform:perspective(1100px) rotateY(1deg) translateZ(6px)}
+.method-block{transform:perspective(1000px) rotateX(.7deg) translateZ(0)}
+.method-block:hover{transform:perspective(1000px) rotateX(0) translateX(5px) translateZ(10px)}
+.review-status-card{transform:perspective(1000px) rotateY(-2deg) translateZ(8px)}
+.casino-art-scene{perspective:1300px}
+.casino-art-scene .casino-art-888-number,.casino-art-scene .casino-art-stake-diamond,
+.casino-art-scene .casino-art-betway-card{transform:translateZ(32px)}
+.casino-art-scene .casino-art-888-card,.casino-art-scene .casino-art-stake-cube,
+.casino-art-scene .casino-art-betway-die{transform:translateZ(48px) rotateY(-5deg)}
+@media(max-width:760px){
+  .casino-profile-snapshot>article,.review-guide-grid>a,.method-sidebar,.method-block,.review-status-card{transform:none}
+  .casino-profile-snapshot>article:hover,.review-guide-grid>a:hover,.method-block:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .casino-profile-snapshot>article,.review-guide-grid>a,.method-sidebar,.method-block,.review-status-card{transform:none!important;transition:none!important}
+}
