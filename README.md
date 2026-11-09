@@ -1,39 +1,40 @@
 # Slot Reviews
 
-Editorial-first international casino research site. Initial language: English. Primary domain: https://slot-reviews.com.
+International editorial casino research portal. Built with Astro 7, TypeScript and GSAP, deployed as static assets on Cloudflare Workers.
 
 ## Stack
-- Astro 5 / TypeScript
-- Static output
-- Custom responsive CSS; no UI framework dependency
+- Astro 7.4.7 / TypeScript
+- GSAP 3.15.1 + ScrollTrigger for restrained motion
+- Static HTML generation
+- Cloudflare Workers Static Assets
+- Node.js 22.22.0+
 
-## Local development
+## Development
 ```sh
-npm install
+npm ci
 npm run dev
 npm run check
 npm run build
 npm run preview
 ```
 
-## Editorial rules
-- Never invent casino ratings, bonuses, licensing claims, authors or player testimonials.
-- Verify material claims against primary sources where possible.
-- Display publication and last-checked dates on published reviews.
-- Clearly disclose affiliate relationships near commercial links.
+## Deployment
+Cloudflare Workers Builds:
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`
+
+The primary domain is configured as `https://slot-reviews.com`. Do not attach or switch the production custom domain until the redesigned preview is reviewed and approved.
+
+## Editorial policy
+- Never invent casino ratings, bonuses, licences, authors, testimonials or player statistics.
+- Check material claims against primary sources wherever possible.
+- Distinguish published operator terms from directly observed product experience.
 - Keep commercial arrangements separate from editorial conclusions.
-- Publish a complete, jurisdiction-appropriate privacy notice before enabling data collection.
+- Disclose affiliate relationships near relevant commercial links.
+- Country-level research requires its own local legal, operator-availability, partner, language and source checks.
+- Do not publish placeholder market pages or submit unready routes to the sitemap.
+- Complete and review the privacy notice before enabling optional analytics or data collection.
 
-## Planned architecture
-- Main domain: editorial hub, directory, methodology, guides and news.
-- Brand subdomains (for example, brand.slot-reviews.com): focused, canonicalized brand dossiers where useful.
-- Future locales: use language-specific routes and reciprocal hreflang only after localized editorial content exists.
-
-## Launch checklist
-- Confirm domain ownership, DNS and HTTPS.
-- Add sitemap generation and validate canonical URLs.
-- Add hreflang only when translated equivalents are genuinely available.
-- Complete privacy/legal pages and contact details.
-- Configure analytics only after consent and privacy review.
-- Add structured data only for facts visible on the page.
-- Test accessibility, mobile layouts and Core Web Vitals.
+## Design system
+The first redesign direction is cinematic editorial: midnight navy, acid-lime accents, ultraviolet light, dimensional CSS/SVG compositions, expressive typography and motion that respects reduced-motion preferences.

@@ -1,26 +1,56 @@
 ---
 import '../styles/global.css';
-const { title = 'Slot Reviews — Independent Casino Intelligence', description = 'Independent research, transparent methodology and practical guides to online casinos.' } = Astro.props;
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+const {
+  title = 'Slot Reviews — Independent Casino Intelligence',
+  description = 'Independent casino research, clear explanations and evidence-led reviews. Know the details behind the game.',
+  image = '/social-card.svg',
+  noindex = false
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://slot-reviews.com').toString();
+const socialImage = new URL(image, 'https://slot-reviews.com').toString();
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101b18" />
+    <meta name="theme-color" content="#080a12" />
+    <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Slot Reviews" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="Slot Reviews" />
-    <script type="application/ld+json" set:html={JSON.stringify({ '@context':'https://schema.org', '@type':'Organization', name:'Slot Reviews', url:'https://slot-reviews.com', description })} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Slot Reviews',
+      url: 'https://slot-reviews.com',
+      description: 'Independent casino research and editorial reviews.'
+    })} />
   </head>
   <body>
     <slot />
+    <script>import '../scripts/client';</script>
   </body>
 </html>

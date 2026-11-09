@@ -1,13 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 ---
-<BaseLayout title="Review Methodology & Editorial Standards | Slot Reviews" description="How Slot Reviews researches casino operators, verifies information and handles affiliate relationships.">
-  <header class="site-header wrap"><a class="brand" href="/"><span class="brand-mark">S</span><span>slot<span class="brand-light">reviews</span><small>INDEPENDENT CASINO INTELLIGENCE</small></span></a><nav><a href="/casinos/">Casino reviews</a><a href="/methodology/">How we review</a><a href="/privacy/">Our policies</a></nav><a class="header-link" href="/casinos/">Directory ↗</a></header>
-  <main class="inner-page wrap"><p class="eyebrow">EDITORIAL STANDARD / 02</p><h1>Show the work.<br/><em>Earn the trust.</em></h1><p class="page-lede">A review is only useful when readers can understand the evidence behind it. Our methodology is designed to make research consistent, transparent and open to correction.</p>
-  <div class="method-note"><b>Publication status</b><p>This is the initial editorial framework. Individual casino assessments will be published only after the relevant checks have been completed and documented.</p></div>
-  <h2 class="section-heading">Our review framework</h2><div class="criteria-list"><div><b>01</b><span>Operator & licensing</span><small>We identify the operating company and check licence claims against relevant regulator records where available.</small></div><div><b>02</b><span>Bonus terms & conditions</span><small>We examine wagering requirements, contribution rules, caps, eligibility, expiry and withdrawal restrictions.</small></div><div><b>03</b><span>Deposits & withdrawals</span><small>We document supported payment methods, stated limits, fees, currencies and processing-time claims.</small></div><div><b>04</b><span>Product & support</span><small>We assess navigation, mobile usability, game information and the accessibility of customer support.</small></div><div><b>05</b><span>Safer gambling</span><small>We look for clear access to age restrictions, deposit limits, time-outs, self-exclusion and support resources.</small></div></div>
-  <h2 class="section-heading">Evidence and updates</h2><p class="body-copy">Material claims should be supported by primary sources where possible, including operator terms, regulator registers and direct observations. Reviews will display a publication date and a last-checked date. If information cannot be verified, we will say so rather than infer an answer.</p>
-  <h2 class="section-heading">Commercial independence</h2><p class="body-copy">The site may earn revenue through affiliate links. If a commercial relationship exists, it will be disclosed near the relevant content. Affiliate status does not buy a positive rating, editorial approval or removal of material criticism. Commercial links will not be presented as independent endorsements.</p>
-  <h2 class="section-heading">Corrections</h2><p class="body-copy">When material information changes or an error is identified, we aim to review the affected page and make a clear correction. Each published review will provide a route for readers and operators to flag factual issues.</p>
-  </main><footer class="site-footer"><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Slot Reviews</span><a href="/">Home</a><a href="/privacy/">Privacy</a><span>18+ · Play responsibly</span></div></footer>
+<BaseLayout title="Review Methodology & Editorial Standards | Slot Reviews" description="How Slot Reviews researches casino operators, verifies terms, checks local availability and handles affiliate relationships.">
+  <div id="top"></div>
+  <SiteHeader active="methodology" />
+  <main class="inner-page method-page">
+    <section class="inner-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> EDITORIAL STANDARD / 02</p>
+        <h1>Show the work.<br/><em>Earn the trust.</em></h1>
+        <p class="inner-lede">A review is only useful when readers can understand the evidence behind it. Our methodology is designed to make research consistent, transparent and open to correction.</p>
+        <div class="inner-hero-meta"><span><i></i> PUBLIC EDITORIAL FRAMEWORK</span><span>LAST REVIEWED: NOVEMBER 2026</span></div>
+      </div>
+    </section>
+    <section class="method-body section-light">
+      <div class="wrap method-layout">
+        <aside class="method-sidebar"><span class="eyebrow light-eyebrow">ON THIS PAGE</span><a href="#licensing">01 / Operator & licensing</a><a href="#bonus-terms">02 / Bonus terms</a><a href="#payments">03 / Payments</a><a href="#experience">04 / Experience</a><a href="#safer-play">05 / Safer play</a><a href="#disclosure">06 / Commercial disclosure</a><a href="#corrections">07 / Corrections</a></aside>
+        <div class="method-article">
+          <div class="method-intro"><p class="eyebrow light-eyebrow">OUR FRAMEWORK</p><h2>One consistent<br/><em>standard of proof.</em></h2><p>This is our initial editorial framework. Individual assessments will be published only after the relevant checks have been completed and documented.</p></div>
+          <article class="method-block" id="licensing"><span>01</span><div><h3>Operator identity and licensing</h3><p>We identify the operating company and check material licence claims against relevant regulator records where available. A brand name, a corporate address or a logo is not, by itself, proof of a licence.</p><small>PRIMARY SOURCES · COMPANY RECORDS · REGULATOR REGISTERS</small></div></article>
+          <article class="method-block" id="bonus-terms"><span>02</span><div><h3>Bonus terms and conditions</h3><p>We examine wagering requirements, eligible games, contribution rules, bonus caps, expiry, deposit requirements, withdrawal restrictions and offer-specific exclusions. Promotional headlines are never treated as the full offer.</p><small>TERMS & CONDITIONS · OFFER PAGES · ELIGIBILITY RULES</small></div></article>
+          <article class="method-block" id="payments"><span>03</span><div><h3>Deposits and withdrawals</h3><p>We document the payment methods shown for the relevant market, supported currencies, stated fees, limits and processing-time conditions. Availability in one country is not assumed to apply in another.</p><small>PAYMENT POLICIES · CASHIER INFORMATION · MARKET RESTRICTIONS</small></div></article>
+          <article class="method-block" id="experience"><span>04</span><div><h3>Product and customer support</h3><p>Where direct testing is performed, we distinguish observed experience from operator claims. We record the device, date and method where material. We do not describe a feature as tested if it has not been tested.</p><small>DOCUMENTED OBSERVATIONS · SUPPORT CHANNELS · MOBILE USABILITY</small></div></article>
+          <article class="method-block" id="safer-play"><span>05</span><div><h3>Safer-play information</h3><p>We look for clear access to age restrictions, deposit and loss limits, time-outs, self-exclusion and independent support resources. Information is checked for the market being discussed.</p><small>PLAYER CONTROLS · SELF-EXCLUSION · SUPPORT INFORMATION</small></div></article>
+          <section class="method-callout" id="disclosure"><span class="eyebrow light-eyebrow">06 / COMMERCIAL DISCLOSURE</span><h3>Revenue never buys<br/><em>an editorial verdict.</em></h3><p>The site may earn revenue through affiliate relationships. Where a commercial relationship exists, it will be clearly disclosed near relevant links. Compensation does not buy a positive review, a rating or the removal of material criticism. We will not present paid placement as independent endorsement.</p></section>
+          <section class="correction-block" id="corrections"><span class="eyebrow light-eyebrow">07 / CORRECTIONS & UPDATES</span><h3>When the facts change,<br/>the page should too.</h3><p>Published reviews will show a publication date and a last-checked date. If a material detail changes or an error is identified, we aim to review the affected page and record a clear correction. Readers and operators will have a route to flag factual issues.</p></section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
 </BaseLayout>

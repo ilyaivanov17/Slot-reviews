@@ -1,8 +1,34 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 ---
-<BaseLayout title="Casino Research Directory | Slot Reviews" description="Browse independent casino research. Profiles are published only when supporting information has been checked.">
-  <header class="site-header wrap"><a class="brand" href="/"><span class="brand-mark">S</span><span>slot<span class="brand-light">reviews</span><small>INDEPENDENT CASINO INTELLIGENCE</small></span></a><nav><a href="/casinos/">Casino reviews</a><a href="/methodology/">How we review</a><a href="/privacy/">Our policies</a></nav><a class="header-link" href="/methodology/">Our standards ↗</a></header>
-  <main class="inner-page wrap"><p class="eyebrow">THE DIRECTORY / 01</p><h1>Casino research,<br/><em>not casino hype.</em></h1><p class="page-lede">We are building a directory of evidence-led casino profiles. Each listing will explain what has been checked, when it was checked, and what still needs verification.</p><div class="status-panel"><span class="status-dot"></span><div><b>Research programme underway</b><p>Profiles are not yet published. We won't fill the directory with unverified claims, placeholder ratings or invented player reviews.</p></div></div><h2 class="section-heading">What each profile will cover</h2><div class="criteria-list"><div><b>01</b><span>Ownership & licensing</span><small>Operator identity, corporate details and regulator records.</small></div><div><b>02</b><span>Bonus terms</span><small>Wagering, eligibility, limits, expiry and withdrawal conditions.</small></div><div><b>03</b><span>Payments</span><small>Available methods, fees, limits and published processing times.</small></div><div><b>04</b><span>Player experience</span><small>Product usability, support access and documented observations.</small></div></div><a class="button button-dark" href="/methodology/">Read the review methodology ↗</a></main>
-  <footer class="site-footer"><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Slot Reviews</span><a href="/">Home</a><a href="/privacy/">Privacy</a><span>18+ · Play responsibly</span></div></footer>
+<BaseLayout title="Casino Research Directory | Slot Reviews" description="Independent casino research with transparent evidence standards. Profiles are published only after operator, terms and local availability checks.">
+  <div id="top"></div>
+  <SiteHeader active="casinos" />
+  <main class="inner-page directory-page">
+    <section class="inner-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE RESEARCH INDEX / 01</p>
+        <h1>Casino research.<br/><em>Not casino hype.</em></h1>
+        <p class="inner-lede">A useful directory starts with evidence, not a list of logos. Every profile will show what has been checked, when it was checked, and what still needs verification.</p>
+        <div class="inner-hero-meta"><span><i></i> EDITORIAL PROGRAMME UNDERWAY</span><span>NO FABRICATED RATINGS</span></div>
+      </div>
+    </section>
+    <section class="directory-explainer section-light">
+      <div class="wrap">
+        <div class="directory-status"><div class="status-symbol">✳</div><div><span class="eyebrow light-eyebrow">CURRENT STATUS</span><h2>Building the evidence base.</h2><p>Casino profiles are being researched. We won't fill the directory with placeholder scores, invented offers or player testimonials. Profiles appear here only after the required checks are complete.</p></div></div>
+        <div class="section-heading-row reveal"><div><p class="eyebrow light-eyebrow">WHAT EVERY PROFILE COVERS</p><h2>Five lenses.<br/><em>One clear picture.</em></h2></div><p>We separate verifiable facts from subjective observations and explain where evidence is limited.</p></div>
+        <div class="criteria-cards">
+          <article class="criteria-card reveal"><span>01 / IDENTITY</span><div class="criteria-icon">◈</div><h3>Operator<br/>and licence</h3><p>Company identity, ownership, licence claims and regulator records.</p></article>
+          <article class="criteria-card reveal"><span>02 / TERMS</span><div class="criteria-icon">⌘</div><h3>Bonus terms<br/>and conditions</h3><p>Wagering, eligibility, max cashout, expiry and restrictions.</p></article>
+          <article class="criteria-card reveal"><span>03 / BANKING</span><div class="criteria-icon">↗</div><h3>Deposits and<br/>withdrawals</h3><p>Payment methods, limits, fees, currencies and processing terms.</p></article>
+          <article class="criteria-card reveal"><span>04 / EXPERIENCE</span><div class="criteria-icon">◎</div><h3>Product and<br/>support</h3><p>Navigation, mobile usability and access to customer support.</p></article>
+          <article class="criteria-card reveal"><span>05 / PLAYER TOOLS</span><div class="criteria-icon">✳</div><h3>Safer-play<br/>features</h3><p>Limits, time-outs, self-exclusion and support resources.</p></article>
+        </div>
+        <a class="button button-dark" href="/methodology/">Read the full methodology <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
 </BaseLayout>

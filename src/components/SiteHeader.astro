@@ -1,0 +1,36 @@
+---
+const { active = 'home' } = Astro.props;
+const links = [
+  { href: '/casinos/', label: 'Casino research', key: 'casinos' },
+  { href: '/markets/', label: 'Markets', key: 'markets' },
+  { href: '/methodology/', label: 'Our method', key: 'methodology' }
+];
+---
+<div class="topline">
+  <span class="topline-pulse"></span>
+  <span>INDEPENDENT BY DESIGN</span>
+  <span class="topline-divider">/</span>
+  <span>RESEARCH BEFORE RECOMMENDATION</span>
+  <a href="/methodology/" class="topline-link">How we work <span>↗</span></a>
+</div>
+<header class="site-header" data-header>
+  <div class="header-inner wrap">
+    <a class="brand" href="/" aria-label="Slot Reviews home">
+      <span class="brand-emblem"><span>SR</span><i></i></span>
+      <span class="brand-word">SLOT<span>REVIEWS</span><small>CASINO INTELLIGENCE</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      {links.map((link) => <a class:list={{ active: active === link.key }} href={link.href}>{link.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="/casinos/">Explore research <span>↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-panel" data-mobile-panel>
+    {links.map((link) => <a href={link.href}>{link.label}<span>↗</span></a>)}
+    <a href="/methodology/">Editorial standards <span>↗</span></a>
+  </div>
+</header>

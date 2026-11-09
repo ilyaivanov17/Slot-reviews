@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#101b18"/><text x="32" y="44" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="42" fill="#c7e27b">S</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9f36a"/><stop offset="1" stop-color="#a88aff"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="#080a12"/>
+  <path d="M19 5h26l14 27-14 27H19L5 32 19 5Z" fill="none" stroke="url(#g)" stroke-width="1.5"/>
+  <text x="32" y="39" text-anchor="middle" fill="#c9f36a" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="-2">SR</text>
+</svg>
