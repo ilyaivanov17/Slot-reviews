@@ -296,3 +296,21 @@ if (!reduceMotion && !saveData && finePointer) {
     });
   }
 }
+
+
+/* Subtle depth reveal for editorial interior sections */
+if (!reduceMotion && !saveData) {
+  const interiorCards = document.querySelectorAll<HTMLElement>(
+    '.casino-profile-snapshot > article, .review-guide-grid > a, .method-callout, .review-status-card'
+  );
+  if (interiorCards.length) {
+    gsap.fromTo(interiorCards,
+      { y: 22, opacity: 0, rotateX: 3, transformPerspective: 1000 },
+      {
+        y: 0, opacity: 1, rotateX: 0,
+        duration: 0.75, stagger: 0.08, ease: 'power3.out',
+        scrollTrigger: { trigger: interiorCards[0].parentElement, start: 'top 82%', once: true }
+      }
+    );
+  }
+}
