@@ -6,18 +6,20 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  lang?: string;
 }
 const {
   title = 'Slot Reviews — Independent Casino Intelligence',
   description = 'Independent casino research, clear explanations and evidence-led reviews. Know the details behind the game.',
   image = '/social-card.svg',
-  noindex = false
+  noindex = false,
+  lang = 'en'
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://slot-reviews.com').toString();
 const socialImage = new URL(image, 'https://slot-reviews.com').toString();
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,7 +48,7 @@ const socialImage = new URL(image, 'https://slot-reviews.com').toString();
       '@type': 'Organization',
       name: 'Slot Reviews',
       url: 'https://slot-reviews.com',
-      description: 'Independent casino research and editorial reviews.'
+      description: 'Independent online casino website reviews and comparisons.'
     })} />
   </head>
   <body>
