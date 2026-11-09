@@ -151,11 +151,47 @@ if (!reduceMotion && !saveData) {
         y: '-=7', duration: 3.8, repeat: -1, yoyo: true, stagger: 0.18,
         ease: 'sine.inOut', delay: 1.4
       });
+      const profilePhoto = profileScene.querySelector<HTMLElement>('.casino-profile-photo');
+      if (profilePhoto) {
+        gsap.fromTo(profilePhoto, { scale: 1.12, autoAlpha: 0.35 }, {
+          scale: 1.035, autoAlpha: 1, duration: 1.7, ease: 'power3.out', delay: 0.15
+        });
+      }
     }
+
+    const snapshotCards = gsap.utils.toArray<HTMLElement>('.casino-profile-snapshot article');
+    if (snapshotCards.length) {
+      gsap.fromTo(snapshotCards, { y: 22, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.09, ease: 'power3.out',
+        scrollTrigger: { trigger: '.casino-profile-snapshot', start: 'top 88%', once: true }
+      });
+    }
+
+    const profileLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.profile-contents a[href^="#"]'));
+    const setCurrentProfileLink = (current: HTMLAnchorElement) => {
+      profileLinks.forEach((link) => {
+        const isCurrent = link === current;
+        link.classList.toggle('is-current', isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    profileLinks.forEach((link) => {
+      const targetId = link.getAttribute('href')?.slice(1);
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!target) return;
+      ScrollTrigger.create({
+        trigger: target,
+        start: 'top 38%',
+        end: 'bottom 38%',
+        onEnter: () => setCurrentProfileLink(link),
+        onEnterBack: () => setCurrentProfileLink(link)
+      });
+    });
   }
 
   const revealTargets = gsap.utils.toArray<HTMLElement>(
-    '.review-compare-panel, .review-section-heading, .review-integrity-note, .review-global-layout > div, .review-directory-intro, .casino-review-lead, .review-info-block, .review-sources, .method-block, .method-callout'
+    '.review-compare-panel, .review-section-heading, .review-integrity-note, .review-global-layout > div, .review-directory-intro, .casino-review-lead, .casino-profile-snapshot article, .profile-reading-guide, .profile-contents, .review-info-block, .review-sources, .review-source-link, .method-intro, .method-block, .method-callout'
   );
   revealTargets.forEach((element) => {
     gsap.fromTo(element,
