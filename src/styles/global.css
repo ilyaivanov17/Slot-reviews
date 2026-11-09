@@ -3162,3 +3162,85 @@ a:focus-visible,button:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .roulette-wheel,.roulette-ball{animation:none!important}
 }
+
+
+/* Physical European roulette wheel: 37 correctly coloured pockets, bowl and spindle */
+.review-casino-stage{perspective:1700px;perspective-origin:52% 46%}
+.roulette-wheel-shell{
+  transform:rotateX(24deg) rotateZ(-11deg);
+  transform-style:preserve-3d;
+  padding:clamp(13px,2vw,20px);
+  border:2px solid #f2dba0;
+  background:
+    radial-gradient(ellipse at 28% 17%,#fff5cf 0 1%,transparent 20%),
+    conic-gradient(from 8deg,#f2d99a,#70502a 9%,#d8b66d 17%,#302315 27%,#f5dfa4 38%,#79572d 49%,#e6c67e 61%,#241b10 73%,#d9b775 86%,#f2d99a);
+  box-shadow:0 48px 70px #000d,0 18px 25px #000b,inset 0 0 0 3px #fff3c4,inset 0 0 0 8px #4a351b,inset 0 0 0 11px #e5c77f;
+}
+.roulette-wheel-shell:before{
+  content:"";position:absolute;inset:7px;border-radius:50%;z-index:0;
+  background:repeating-conic-gradient(#241b11 0deg 1.2deg,#d8b775 1.2deg 2deg);
+  transform:translateZ(-24px);
+  box-shadow:0 22px 0 -4px #2a2015,0 27px 0 -5px #b28a4d,0 34px 0 -7px #100d09,0 42px 20px #000c;
+}
+.roulette-wheel-shell:after{
+  content:"";position:absolute;z-index:7;inset:4px;border-radius:50%;
+  border:3px solid #f1d99b;box-shadow:inset 0 0 0 4px #20170e,inset 0 0 0 6px #c49b59,0 0 18px #f1d99b55;
+  transform:translateZ(16px);pointer-events:none;
+}
+.roulette-wheel{
+  overflow:visible;transform:translateZ(9px);
+  border:10px solid #21180e;
+  background:
+    radial-gradient(circle at center,#07100a 0 22%,#c59b55 22.4% 23.2%,#17130d 23.5% 27%,transparent 27.5% 37%,#d6b775 37.4% 38.5%,#2a2115 39% 40%,transparent 40.5% 47%,#d8b775 47.3% 48.5%,#17120c 49% 50%,transparent 51%),
+    repeating-conic-gradient(from -4.86486deg,#c9a968 0deg .55deg,transparent .55deg 9.72973deg),
+    conic-gradient(from -4.86486deg,#17623c 0deg 9.72973deg,transparent 9.72973deg),
+    repeating-conic-gradient(from -4.86486deg,#b52d2b 0deg 9.72973deg,#111713 9.72973deg 19.45946deg);
+  box-shadow:inset 0 0 0 4px #e6c985,inset 0 0 0 9px #21180e,inset 0 18px 22px #fff2,inset 0 -28px 36px #000e,0 0 0 3px #d6b775,0 15px 18px #000b;
+  animation:roulette-turn 75s linear infinite;
+}
+.roulette-number-ring{transform:translateZ(21px);pointer-events:none}
+.roulette-number-ring span{
+  width:clamp(17px,2.1vw,23px);margin-left:clamp(-11px,-1.05vw,-8px);
+  height:clamp(30px,3.2vw,38px);margin-top:calc(clamp(30px,3.2vw,38px) * -.5);
+  display:flex;align-items:flex-start;justify-content:center;padding-top:3px;
+  border:1px solid #d8bd82;border-radius:3px 3px 5px 5px;
+  font:700 clamp(8px,.8vw,10px) var(--mono);color:#fff5df;
+  text-shadow:0 1px 3px #000;
+  box-shadow:inset 0 1px #fff5,inset 0 -5px 6px #0008,0 2px 5px #000c;
+  transform:rotate(calc(var(--pocket-index)*9.72973deg)) translateY(calc(-1 * min(36vw, 155px))) translateZ(16px) rotate(calc(var(--pocket-index)*-9.72973deg));
+}
+.roulette-number-ring .pocket-green{background:linear-gradient(90deg,#06351e,#16834a 45%,#064025)}
+.roulette-number-ring .pocket-red{background:linear-gradient(90deg,#4d1010,#bd302b 48%,#510f10)}
+.roulette-number-ring .pocket-black{background:linear-gradient(90deg,#080b0a,#303632 48%,#080b0a)}
+.roulette-hub{
+  left:50%;top:50%;width:27%;height:27%;
+  transform:translate3d(-50%,-50%,48px);
+  border:4px solid #1b160f;
+  background:radial-gradient(circle at 28% 20%,#f1d99b 0 2%,#b58c4c 8%,#244a31 30%,#102419 64%,#050a07 100%);
+  box-shadow:0 0 0 3px #d9b978,0 0 0 7px #21190f,0 0 0 9px #e6c985,0 18px 25px #000e,inset 0 5px 7px #fff7,inset 0 -14px 20px #000e;
+}
+.roulette-hub>span{font-size:clamp(30px,3.8vw,44px);line-height:1;color:#f3d99b}
+.roulette-hub small{font-size:5px;letter-spacing:.18em}
+.roulette-spindle{
+  position:absolute;z-index:9;left:50%;top:50%;width:8%;aspect-ratio:1;border-radius:50%;
+  transform:translate3d(-50%,-50%,62px);
+  border:2px solid #fff0bd;
+  background:radial-gradient(circle at 30% 24%,#fff 0 8%,#e8cf91 16%,#a77a36 45%,#2a1d0d 72%,#090806 100%);
+  box-shadow:0 4px 8px #000d,0 0 0 3px #3b2b18,0 0 0 5px #d6b775,inset 0 2px 3px #fff8;
+}
+.roulette-ball{
+  z-index:10;width:clamp(11px,1.2vw,15px);height:clamp(11px,1.2vw,15px);
+  offset-path:ellipse(43% 43% at 50% 50%);offset-distance:0%;offset-rotate:0deg;
+  animation:roulette-ball-orbit 8s linear infinite;
+  background:radial-gradient(circle at 28% 20%,#fff 0 12%,#f7f4e9 24%,#c8c4b8 52%,#77766f 78%,#292923 100%);
+  box-shadow:0 2px 5px #000d,0 0 0 1px #fff9,0 0 16px #fff9;
+}
+@keyframes roulette-ball-orbit{
+  0%{offset-distance:0%;transform:translateZ(32px)}
+  100%{offset-distance:100%;transform:translateZ(32px)}
+}
+@media(max-width:760px){
+  .roulette-wheel-shell{transform:rotateX(17deg) rotateZ(-9deg)}
+  .roulette-number-ring span{transform:rotate(calc(var(--pocket-index)*9.72973deg)) translateY(calc(-1 * min(36vw, 130px))) translateZ(13px) rotate(calc(var(--pocket-index)*-9.72973deg))}
+}
+@media(prefers-reduced-motion:reduce){.roulette-wheel,.roulette-ball{animation:none!important}}
