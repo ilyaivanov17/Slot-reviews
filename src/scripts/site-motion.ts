@@ -5,6 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
+const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const mobilePanel = document.querySelector<HTMLElement>('[data-mobile-panel]');
 const header = document.querySelector<HTMLElement>('[data-header]');
@@ -47,7 +48,7 @@ window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress);
 updateProgress();
 
-if (!reduceMotion && !('saveData' in (navigator as Navigator & { connection?: { saveData?: boolean } }).connection!)) {
+if (!reduceMotion && !saveData) {
   const homeHero = document.querySelector<HTMLElement>('.review-hero');
   const innerHero = document.querySelector<HTMLElement>('.inner-hero');
 
@@ -68,7 +69,7 @@ if (!reduceMotion && !('saveData' in (navigator as Navigator & { connection?: { 
   }
 
   const revealTargets = gsap.utils.toArray<HTMLElement>(
-    '.review-casino-card, .review-guide-grid > a, .review-compare-panel, .review-directory-intro, .casino-review-lead, .review-info-block, .review-sources, .method-block, .method-callout'
+    '.review-compare-panel, .review-directory-intro, .casino-review-lead, .review-info-block, .review-sources, .method-block, .method-callout'
   );
   revealTargets.forEach((element) => {
     gsap.fromTo(element,
