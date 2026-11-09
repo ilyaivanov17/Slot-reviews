@@ -972,3 +972,19 @@ body{background:var(--night)}
 @media(prefers-reduced-motion:reduce){
   .casino-playing-card,.casino-slot-machine,.casino-die,.casino-chip-stack{animation:none!important}
 }
+
+.topline-suits{margin-left:18px;color:#d9b978;font:12px Georgia,serif;letter-spacing:.35em;opacity:.8}
+.footer-suit-mark{
+  position:absolute;z-index:1;right:5%;top:15%;color:#d9b97855;
+  font:italic 29px Georgia,serif;letter-spacing:.2em;pointer-events:none;
+}
+.footer-suit-mark span{color:#a94b43}
+@media(max-width:700px){.topline-suits{display:none}.footer-suit-mark{font-size:19px;right:7%;top:10%}}
+@media(min-width:701px){
+  .casino-chip-stack{right:4%;top:48%;bottom:auto;transform:rotate(-8deg) scale(.92)}
+  .casino-dice{right:15%;left:auto;top:63%;bottom:auto;transform:rotate(-11deg) scale(.88)}
+}
+@media(max-width:700px){
+  .casino-chip-stack{right:3%;top:45%;bottom:auto;transform:scale(.66) rotate(-8deg);transform-origin:top right}
+  .casino-dice{right:22%;left:auto;top:50%;bottom:auto;transform:scale(.65) rotate(-11deg);transform-origin:top right}
+}
