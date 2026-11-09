@@ -3385,3 +3385,54 @@ a:focus-visible,button:focus-visible{
 .casino-die.face-three i:nth-child(3){display:block}
 .casino-die.face-three i:nth-child(1){top:15%;left:15%}
 .casino-die.face-three i:nth-child(5){right:15%;bottom:15%;left:auto;top:auto}
+
+
+/* Cinematic floating objects and staged section lighting */
+.review-hero{isolation:isolate}
+.review-hero:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 70% 34%,#d9b97812,transparent 34%),linear-gradient(115deg,transparent 38%,#ffffff05 51%,transparent 64%);
+  mix-blend-mode:screen;
+}
+.review-hero-layout,.review-hero-bottom{position:relative;z-index:1}
+.review-casino-stage{transform-style:preserve-3d}
+.casino-slot-machine,.casino-chip-stack,.casino-dice,.casino-card-fan,.review-casino-chip,.review-casino-stamp{
+  transform-style:preserve-3d;will-change:transform;
+}
+.casino-dice{transform-style:preserve-3d;filter:drop-shadow(0 25px 22px #000c) drop-shadow(0 0 24px #d9b97830)}
+.casino-die{backface-visibility:hidden;border-radius:16px}
+.casino-die i{width:10px;height:10px}
+.banana-mascot{
+  width:clamp(154px,18vw,210px);
+  filter:drop-shadow(0 26px 20px #000b) drop-shadow(0 0 24px #ffd34838);
+  transform-origin:55% 78%;
+}
+.banana-mascot svg{overflow:visible;filter:drop-shadow(2px 4px 1px #633d18aa)}
+.banana-mascot svg path{vector-effect:non-scaling-stroke}
+.banana-mascot svg ellipse{display:none}
+.banana-mascot svg g{filter:url(#bananaTexture)}
+.banana-mascot .banana-sparkle{position:absolute}
+.banana-caption{transform:translateZ(30px);text-shadow:0 2px 8px #000}
+.review-portal>section:not(.review-hero){transform-style:preserve-3d}
+.review-portal>section:not(.review-hero) .wrap{transform-style:preserve-3d;will-change:transform}
+.review-section-heading,.experience-heading{transform-style:preserve-3d}
+.review-casino-card,.review-guide-grid>a,.experience-card{backface-visibility:hidden;transform-style:preserve-3d}
+.review-featured .review-casino-card,.review-guides .review-guide-grid>a{
+  box-shadow:0 20px 42px #0002,0 2px 0 #d9b97818;
+  transition:box-shadow .45s,border-color .45s;
+}
+.review-featured .review-casino-card:hover,.review-guides .review-guide-grid>a:hover{
+  box-shadow:0 34px 70px #0004,0 0 0 1px #d9b97855;
+}
+.experience-art{box-shadow:0 28px 52px #02080588,inset 0 1px #ffffff38}
+.experience-card:hover .experience-art{box-shadow:0 38px 68px #020805aa,inset 0 1px #ffffff55}
+.review-compare-panel,.review-global-layout>div,.review-section-heading>div{transform-style:preserve-3d}
+@media(max-width:760px){
+  .review-portal>section:not(.review-hero) .wrap{will-change:auto}
+  .banana-mascot{width:132px}
+}
+@media(prefers-reduced-motion:reduce){
+  .review-hero:after{display:none}
+  .casino-slot-machine,.casino-chip-stack,.casino-dice,.casino-card-fan,.review-casino-chip,.review-casino-stamp{will-change:auto}
+  .banana-mascot{filter:none}
+}
