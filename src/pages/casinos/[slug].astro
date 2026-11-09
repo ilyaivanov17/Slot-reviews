@@ -13,13 +13,42 @@ const { profile } = Astro.props;
   <div id="top"></div>
   <SiteHeader active="casinos" />
   <main class="inner-page casino-review-page">
-    <section class="inner-hero"><div class="wrap">
-      <p class="eyebrow"><span class="eyebrow-line"></span> INTERNATIONAL CASINO PROFILE</p>
+    <section class={`inner-hero casino-profile-hero casino-profile-hero--${profile.slug}`}>
+      <div class={`casino-profile-art casino-profile-art--${profile.slug}`} aria-hidden="true">
+        {profile.slug === '888casino' && <div class="casino-art-scene casino-art-scene--888">
+          <div class="casino-art-888-halo casino-art-reveal"></div>
+          <div class="casino-art-888-number casino-art-reveal">8</div>
+          <div class="casino-art-888-card casino-art-reveal"><span>8</span><b>♠</b><small>888</small></div>
+          <div class="casino-art-888-chip casino-art-reveal"><b>888</b><small>EST. PROFILE</small></div>
+          <div class="casino-art-888-arc"></div>
+          <div class="casino-art-caption">THE CLASSIC TABLE / 01</div>
+        </div>}
+        {profile.slug === 'stake' && <div class="casino-art-scene casino-art-scene--stake">
+          <div class="casino-art-stake-grid"></div>
+          <div class="casino-art-stake-orbit casino-art-reveal"></div>
+          <div class="casino-art-stake-diamond casino-art-reveal"><span>S</span></div>
+          <div class="casino-art-stake-cube casino-art-reveal"><i></i><i></i><i></i></div>
+          <div class="casino-art-stake-chip casino-art-reveal">S</div>
+          <div class="casino-art-caption">DIGITAL TABLE / 02</div>
+        </div>}
+        {profile.slug === 'betway' && <div class="casino-art-scene casino-art-scene--betway">
+          <div class="casino-art-betway-glow"></div>
+          <div class="casino-art-betway-ring casino-art-reveal"></div>
+          <div class="casino-art-betway-card casino-art-reveal"><span>K</span><b>♥</b><small>K</small></div>
+          <div class="casino-art-betway-die casino-art-reveal"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="casino-art-betway-token casino-art-reveal">B</div>
+          <div class="casino-art-caption">THE RED ROOM / 03</div>
+        </div>}
+      </div>
+      <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span> INTERNATIONAL CASINO PROFILE / {profile.slug.toUpperCase()}</p>
       <h1>{profile.name}<br/><em>website review.</em></h1>
       <p class="inner-lede">{profile.shortDescription}</p>
       <div class="inner-hero-meta"><span><i></i> DESK RESEARCH</span><span>LAST CHECKED {profile.lastChecked.toUpperCase()}</span><span>NOT YET RATED</span></div>
+      <div class="casino-profile-hero-foot"><span>OPERATOR / TERMS / PRODUCT / PLAYER PROTECTION</span><span>18+ · {profile.name.toUpperCase()}</span></div>
     </div></section>
     <section class="casino-review-body section-light"><div class="wrap">
+      <div class="casino-profile-index"><span>THE REVIEW FILE</span><b>{profile.name.toUpperCase()}</b><i>♠ &nbsp; ♦ &nbsp; ♣ &nbsp; ♥</i></div>
       <div class="casino-review-lead">
         <div><p class="eyebrow light-eyebrow">EDITORIAL STATUS</p><h2>Public-source profile.<br/><em>Not a hands-on verdict.</em></h2><p>We have reviewed the operator’s public legal, product and help information linked on this page. We have not completed account creation, deposits, withdrawals, gameplay, device testing or customer-support tests. For that reason, this profile has no star rating and is not a recommendation.</p></div>
         <aside class="review-status-card"><span>REVIEW STATUS</span><strong>IN PROGRESS</strong><small>No product score published</small><a href={profile.homepage} target="_blank" rel="noopener noreferrer">Visit official website ↗</a></aside>
