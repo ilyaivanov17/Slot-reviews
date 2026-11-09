@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 const { profile } = Astro.props;
 ---
-<BaseLayout title={`${profile.name} Casino Review & Operator Profile | Slot Reviews`} description={`Research profile for ${profile.name}: operator identity, licensing information, availability notes and independent review status.`} noindex={true}>
+<BaseLayout title={`${profile.name} Casino Review & Operator Profile | Slot Reviews`} description={`Research profile for ${profile.name}: operator identity, licensing information, product details and independent review status.`} noindex={true}>
   <div id="top"></div>
   <SiteHeader active="casinos" />
   <main class="inner-page casino-review-page">
@@ -21,17 +21,22 @@ const { profile } = Astro.props;
     </div></section>
     <section class="casino-review-body section-light"><div class="wrap">
       <div class="casino-review-lead">
-        <div><p class="eyebrow light-eyebrow">EDITORIAL STATUS</p><h2>Public-source profile.<br/><em>Not a hands-on verdict.</em></h2><p>We have reviewed the operator’s public legal and product information linked on this page. We have not completed account creation, deposits, withdrawals, gameplay, device testing or customer-support tests. For that reason, this profile has no star rating and is not a recommendation.</p></div>
+        <div><p class="eyebrow light-eyebrow">EDITORIAL STATUS</p><h2>Public-source profile.<br/><em>Not a hands-on verdict.</em></h2><p>We have reviewed the operator’s public legal, product and help information linked on this page. We have not completed account creation, deposits, withdrawals, gameplay, device testing or customer-support tests. For that reason, this profile has no star rating and is not a recommendation.</p></div>
         <aside class="review-status-card"><span>REVIEW STATUS</span><strong>IN PROGRESS</strong><small>No product score published</small><a href={profile.homepage} target="_blank" rel="noopener noreferrer">Visit official website ↗</a></aside>
       </div>
       <div class="casino-review-grid">
         <article class="casino-review-main">
-          <section class="review-info-block"><span>01 / OPERATOR</span><h3>Who runs the website?</h3><p>{profile.operator}</p></section>
-          <section class="review-info-block"><span>02 / LICENSING</span><h3>What licence information is published?</h3><p>{profile.licenceSummary}</p></section>
-          <section class="review-info-block"><span>03 / LOCATION & ACCESS</span><h3>Is the website available everywhere?</h3><p>{profile.availabilitySummary}</p></section>
-          <section class="review-info-block"><span>04 / CASINO PRODUCT</span><h3>What does the brand offer?</h3><p>{profile.productSummary}</p></section>
-          <section class="review-info-block"><span>05 / LANGUAGES</span><h3>Language support</h3><p>{profile.languagesSummary}</p></section>
-          <section class="review-info-block"><span>06 / WHAT WE STILL NEED TO TEST</span><h3>Not yet independently verified</h3><ul><li>Registration and identity-verification journey</li><li>Cashier, deposit methods, fees and minimums</li><li>Withdrawal process, limits and timing</li><li>Current welcome offers and full bonus terms</li><li>Game catalogue and software providers</li><li>Mobile performance and customer support</li><li>Responsible-gambling tools and complaint process</li></ul></section>
+          <section class="review-info-block"><span>01 / OPERATOR</span><div><h3>Who runs the website?</h3><p>{profile.operator}</p></div></section>
+          <section class="review-info-block"><span>02 / LICENSING</span><div><h3>What licence information is published?</h3><p>{profile.licenceSummary}</p></div></section>
+          <section class="review-info-block"><span>03 / LOCATION & ACCESS</span><div><h3>Is the website available everywhere?</h3><p>{profile.availabilitySummary}</p></div></section>
+          <section class="review-info-block"><span>04 / PRODUCT</span><div><h3>What does the brand offer?</h3><p>{profile.productSummary}</p></div></section>
+          <section class="review-info-block"><span>05 / GAMES</span><div><h3>Casino games and providers</h3><p>{profile.gamesSummary}</p></div></section>
+          <section class="review-info-block"><span>06 / PAYMENTS</span><div><h3>Deposits and withdrawals</h3><p>{profile.paymentsSummary}</p></div></section>
+          <section class="review-info-block"><span>07 / PROMOTIONS</span><div><h3>Bonuses and offer conditions</h3><p>{profile.bonusSummary}</p></div></section>
+          <section class="review-info-block"><span>08 / SUPPORT & MOBILE</span><div><h3>Customer service and mobile access</h3><p>{profile.supportSummary}</p></div></section>
+          <section class="review-info-block"><span>09 / PLAYER PROTECTION</span><div><h3>Responsible-play tools</h3><p>{profile.saferPlaySummary}</p></div></section>
+          <section class="review-info-block"><span>10 / LANGUAGES</span><div><h3>Language support</h3><p>{profile.languagesSummary}</p></div></section>
+          <section class="review-info-block"><span>11 / WHAT WE STILL NEED TO TEST</span><div><h3>Independent testing not yet complete</h3><ul><li>Registration and identity-verification journey</li><li>Live cashier, deposits, fees and minimums</li><li>Withdrawal process, limits and actual processing time</li><li>Current welcome offers and complete bonus terms</li><li>Game catalogue, providers and game functionality</li><li>Mobile performance and customer-support response</li><li>Responsible-gambling controls and complaint process</li></ul></div></section>
         </article>
         <aside class="casino-review-aside">
           <div class="review-warning"><strong>Location matters</strong><p>{profile.caveat}</p></div>
@@ -39,7 +44,7 @@ const { profile } = Astro.props;
           <div class="review-date">EDITORIAL CHECK: {profile.lastChecked.toUpperCase()}<br/>Official terms can change without notice.</div>
         </aside>
       </div>
-      <div class="casino-review-bottom"><h2>What a full review will contain</h2><p>Once hands-on testing is complete, we will publish a dated verdict, evidence-based category scores, meaningful pros and cons, current terms, product observations and the relevant market-specific limitations. The overall verdict will not be inferred from licensing alone.</p><a class="underlined-link" href="/methodology/">How we assess casino websites ↗</a></div>
+      <div class="casino-review-bottom"><h2>What a full review will contain</h2><p>Once hands-on testing is complete, we will publish a dated verdict, evidence-based category scores, meaningful pros and cons, current terms, product observations and the relevant location limitations. The overall verdict will not be inferred from licensing alone.</p><a class="underlined-link" href="/methodology/">How we assess casino websites ↗</a></div>
     </div></section>
   </main>
   <SiteFooter />
