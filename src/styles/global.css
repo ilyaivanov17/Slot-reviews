@@ -988,3 +988,18 @@ body{background:var(--night)}
   .casino-chip-stack{right:3%;top:45%;bottom:auto;transform:scale(.66) rotate(-8deg);transform-origin:top right}
   .casino-dice{right:22%;left:auto;top:50%;bottom:auto;transform:scale(.65) rotate(-11deg);transform-origin:top right}
 }
+
+.review-card-grid-directory .review-casino-card:after{
+  content:attr(data-suit);position:absolute;z-index:0;right:24px;top:53px;
+  width:48px;height:58px;display:grid;place-items:center;
+  color:#e0bd7b;background:#d9b9780b;border:1px solid #d9b97855;
+  border-radius:25px 25px 5px 5px;font:28px Georgia,serif;pointer-events:none;
+}
+.review-card-grid-directory .review-casino-card h3,
+.review-card-grid-directory .review-casino-card>p,
+.review-card-grid-directory .directory-facts,
+.review-card-grid-directory .review-card-bottom{position:relative;z-index:1}
+.review-card-grid-directory .directory-facts dt{color:#d8bc83}
+.review-card-grid-directory .directory-facts dd{color:#bac6b8}
+.review-card-grid-directory .directory-facts div{border-color:#d9b97822}
+.review-card-grid-directory .review-card-bottom{border-color:#d9b97832}
