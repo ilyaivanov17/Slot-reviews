@@ -3,33 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
-<BaseLayout title="Review Methodology & Editorial Standards | Slot Reviews" description="How Slot Reviews researches casino operators, verifies terms, checks local availability and handles affiliate relationships.">
-  <div id="top"></div>
-  <SiteHeader active="methodology" />
+<BaseLayout title="How We Review Online Casinos | Slot Reviews" description="Our evidence-based review framework for casino websites, including research methods, testing standards, score categories and commercial disclosure.">
+  <div id="top"></div><SiteHeader active="methodology" />
   <main class="inner-page method-page">
-    <section class="inner-hero">
-      <div class="wrap">
-        <p class="eyebrow"><span class="eyebrow-line"></span> EDITORIAL STANDARD / 02</p>
-        <h1>Show the work.<br/><em>Earn the trust.</em></h1>
-        <p class="inner-lede">A review is only useful when readers can understand the evidence behind it. Our methodology is designed to make research consistent, transparent and open to correction.</p>
-        <div class="inner-hero-meta"><span><i></i> PUBLIC EDITORIAL FRAMEWORK</span><span>LAST REVIEWED: NOVEMBER 2026</span></div>
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> HOW WE REVIEW</p><h1>Every claim<br/><em>needs evidence.</em></h1><p class="inner-lede">We review the website as a product, the company behind it and the terms that govern the customer experience. A translated article can reach more readers; it cannot make one casino licence valid everywhere.</p><div class="inner-hero-meta"><span><i></i> EDITORIAL FRAMEWORK</span><span>VERSION 1.0 · NOVEMBER 2026</span></div></div></section>
+    <section class="method-body section-light"><div class="wrap method-layout">
+      <aside class="method-sidebar"><span class="eyebrow light-eyebrow">ON THIS PAGE</span><a href="#research">01 / Research stages</a><a href="#eligibility">02 / Legal and access check</a><a href="#scoring">03 / Review scoring</a><a href="#testing">04 / Hands-on testing</a><a href="#updates">05 / Updates</a><a href="#disclosure">06 / Affiliate disclosure</a></aside>
+      <div class="method-article">
+        <div class="method-intro"><p class="eyebrow light-eyebrow">THE REVIEW MODEL</p><h2>One framework.<br/><em>Clear evidence labels.</em></h2><p>Each page distinguishes three evidence types: operator-published information, facts checked against independent primary sources, and observations made by our reviewers. We never present one type as another.</p></div>
+        <article class="method-block" id="research"><span>01</span><div><h3>Research the complete website</h3><p>We identify the exact domain, brand, operating company and products. We read current terms, bonus rules, payment policies, privacy information and player-protection material. Every material claim gets a source and a check date.</p><small>OPERATOR TERMS · PRIMARY SOURCES · DATED RESEARCH</small></div></article>
+        <article class="method-block" id="eligibility"><span>02</span><div><h3>Check licence and location restrictions separately</h3><p>We identify the company and licence relevant to the specific website version. We check the regulator's public register when available and record the scope of the permission. Availability and legality are not universal attributes of a brand: they depend on the visitor's location and the exact service. This check is a gate, not a quality score.</p><small>LEGAL ENTITY · REGULATOR · PRODUCT SCOPE · LOCATION TERMS</small></div></article>
+        <article class="method-block" id="scoring"><span>03</span><div><h3>Score only after adequate testing</h3><p>When a complete hands-on review is possible, the product score is based on the categories below. A score is withheld when material sections remain untested or the available evidence is not comparable. Legal eligibility is reported separately and is never offset by a high product score.</p>
+          <table class="review-score-table"><thead><tr><th>Category</th><th>Weight</th></tr></thead><tbody>
+            <tr><td>Payments and withdrawals</td><td>20%</td></tr><tr><td>Bonus terms and transparency</td><td>15%</td></tr><tr><td>Games and software providers</td><td>15%</td></tr><tr><td>Website, mobile and usability</td><td>15%</td></tr><tr><td>Responsible-play tools</td><td>15%</td></tr><tr><td>Registration and account controls</td><td>10%</td></tr><tr><td>Customer support</td><td>10%</td></tr>
+          </tbody></table><small>PRODUCT SCORE: 100% · LEGAL / LOCATION CHECK: SEPARATE GATE</small>
+        </div></article>
+        <article class="method-block" id="testing"><span>04</span><div><h3>Record what was actually tested</h3><p>Hands-on testing records the date, device, website version, location context, test method and any limitations. We do not claim to have deposited, withdrawn, played games or contacted support unless those steps were actually completed. Public-source research is labelled as desk research and is not given a fabricated score.</p><small>TEST LOGS · DEVICE CONTEXT · REPRODUCIBLE OBSERVATIONS</small></div></article>
+        <article class="method-block" id="updates"><span>05</span><div><h3>Keep reviews current and correctable</h3><p>Every review records publication and last-checked dates. Material changes to licences, operating companies, bonus terms or withdrawal policies trigger a review of the affected section. Readers and operators can report factual errors for editorial assessment.</p><small>REVIEW DATES · VERSION HISTORY · CORRECTIONS</small></div></article>
+        <section class="method-callout" id="disclosure"><span class="eyebrow light-eyebrow">06 / COMMERCIAL DISCLOSURE</span><h3>Commercial links do not<br/><em>buy a verdict.</em></h3><p>Where an affiliate or other commercial relationship exists, it will be disclosed next to relevant links. Commercial arrangements do not determine a review score, guarantee a positive verdict or remove material criticism. We will not present paid placement as independent editorial endorsement.</p></section>
       </div>
-    </section>
-    <section class="method-body section-light">
-      <div class="wrap method-layout">
-        <aside class="method-sidebar"><span class="eyebrow light-eyebrow">ON THIS PAGE</span><a href="#licensing">01 / Operator & licensing</a><a href="#bonus-terms">02 / Bonus terms</a><a href="#payments">03 / Payments</a><a href="#experience">04 / Experience</a><a href="#safer-play">05 / Safer play</a><a href="#disclosure">06 / Commercial disclosure</a><a href="#corrections">07 / Corrections</a></aside>
-        <div class="method-article">
-          <div class="method-intro"><p class="eyebrow light-eyebrow">OUR FRAMEWORK</p><h2>One consistent<br/><em>standard of proof.</em></h2><p>This is our initial editorial framework. Individual assessments will be published only after the relevant checks have been completed and documented.</p></div>
-          <article class="method-block" id="licensing"><span>01</span><div><h3>Operator identity and licensing</h3><p>We identify the operating company and check material licence claims against relevant regulator records where available. A brand name, a corporate address or a logo is not, by itself, proof of a licence.</p><small>PRIMARY SOURCES · COMPANY RECORDS · REGULATOR REGISTERS</small></div></article>
-          <article class="method-block" id="bonus-terms"><span>02</span><div><h3>Bonus terms and conditions</h3><p>We examine wagering requirements, eligible games, contribution rules, bonus caps, expiry, deposit requirements, withdrawal restrictions and offer-specific exclusions. Promotional headlines are never treated as the full offer.</p><small>TERMS & CONDITIONS · OFFER PAGES · ELIGIBILITY RULES</small></div></article>
-          <article class="method-block" id="payments"><span>03</span><div><h3>Deposits and withdrawals</h3><p>We document the payment methods shown for the relevant market, supported currencies, stated fees, limits and processing-time conditions. Availability in one country is not assumed to apply in another.</p><small>PAYMENT POLICIES · CASHIER INFORMATION · MARKET RESTRICTIONS</small></div></article>
-          <article class="method-block" id="experience"><span>04</span><div><h3>Product and customer support</h3><p>Where direct testing is performed, we distinguish observed experience from operator claims. We record the device, date and method where material. We do not describe a feature as tested if it has not been tested.</p><small>DOCUMENTED OBSERVATIONS · SUPPORT CHANNELS · MOBILE USABILITY</small></div></article>
-          <article class="method-block" id="safer-play"><span>05</span><div><h3>Safer-play information</h3><p>We look for clear access to age restrictions, deposit and loss limits, time-outs, self-exclusion and independent support resources. Information is checked for the market being discussed.</p><small>PLAYER CONTROLS · SELF-EXCLUSION · SUPPORT INFORMATION</small></div></article>
-          <section class="method-callout" id="disclosure"><span class="eyebrow light-eyebrow">06 / COMMERCIAL DISCLOSURE</span><h3>Revenue never buys<br/><em>an editorial verdict.</em></h3><p>The site may earn revenue through affiliate relationships. Where a commercial relationship exists, it will be clearly disclosed near relevant links. Compensation does not buy a positive review, a rating or the removal of material criticism. We will not present paid placement as independent endorsement.</p></section>
-          <section class="correction-block" id="corrections"><span class="eyebrow light-eyebrow">07 / CORRECTIONS & UPDATES</span><h3>When the facts change,<br/>the page should too.</h3><p>Published reviews will show a publication date and a last-checked date. If a material detail changes or an error is identified, we aim to review the affected page and record a clear correction. Readers and operators will have a route to flag factual issues.</p></section>
-        </div>
-      </div>
-    </section>
-  </main>
-  <SiteFooter />
+    </div></section>
+  </main><SiteFooter />
 </BaseLayout>
