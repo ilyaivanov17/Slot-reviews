@@ -2,33 +2,30 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import { casinos } from '../../data/casinos';
 ---
-<BaseLayout title="Casino Research Directory | Slot Reviews" description="Independent casino research with transparent evidence standards. Profiles are published only after operator, terms and local availability checks.">
+<BaseLayout title="Online Casino Reviews & Operator Profiles | Slot Reviews" description="Explore online casino website profiles with operator, licensing, availability and product research. Reviews are labelled by evidence status.">
   <div id="top"></div>
   <SiteHeader active="casinos" />
-  <main class="inner-page directory-page">
-    <section class="inner-hero">
-      <div class="wrap">
-        <p class="eyebrow"><span class="eyebrow-line"></span> THE RESEARCH INDEX / 01</p>
-        <h1>Casino research.<br/><em>Not casino hype.</em></h1>
-        <p class="inner-lede">A useful directory starts with evidence, not a list of logos. Every profile will show what has been checked, when it was checked, and what still needs verification.</p>
-        <div class="inner-hero-meta"><span><i></i> EDITORIAL PROGRAMME UNDERWAY</span><span>NO FABRICATED RATINGS</span></div>
+  <main class="inner-page review-directory-page">
+    <section class="inner-hero"><div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span> CASINO WEBSITE DIRECTORY</p>
+      <h1>Casino reviews.<br/><em>Site by site.</em></h1>
+      <p class="inner-lede">A growing directory of online casino websites. Each profile identifies the operator behind the brand, published licensing information, access restrictions and what our editorial team has — or has not — independently tested.</p>
+      <div class="inner-hero-meta"><span><i></i> GLOBAL BRAND COVERAGE</span><span>{casinos.length} INITIAL PROFILES</span></div>
+    </div></section>
+    <section class="review-directory-body section-light"><div class="wrap">
+      <div class="review-directory-intro"><div><p class="eyebrow light-eyebrow">THE DATABASE</p><h2>Know the website<br/><em>before the headline.</em></h2></div><p>Profiles are organised around the casino brand and website, not around a single country. However, the company, licence, terms and availability can change by visitor location. That information is shown inside each profile.</p></div>
+      <div class="review-card-grid review-card-grid-directory">
+        {casinos.map((casino,index) => <article class="review-casino-card">
+          <div class="review-card-top"><span>INTERNATIONAL BRAND PROFILE</span><span>0{index+1}</span></div>
+          <h3>{casino.name}</h3><p>{casino.shortDescription}</p>
+          <dl class="directory-facts"><div><dt>Operator</dt><dd>{casino.operator}</dd></div><div><dt>Review status</dt><dd>Desk research · hands-on testing pending</dd></div></dl>
+          <div class="review-card-bottom"><span>CHECKED {casino.lastChecked.toUpperCase()}</span><a href={`/casinos/${casino.slug}/`}>Open review ↗</a></div>
+        </article>)}
       </div>
-    </section>
-    <section class="directory-explainer section-light">
-      <div class="wrap">
-        <div class="directory-status"><div class="status-symbol">✳</div><div><span class="eyebrow light-eyebrow">CURRENT STATUS</span><h2>Building the evidence base.</h2><p>Casino profiles are being researched. We won't fill the directory with placeholder scores, invented offers or player testimonials. Profiles appear here only after the required checks are complete.</p></div></div>
-        <div class="section-heading-row reveal"><div><p class="eyebrow light-eyebrow">WHAT EVERY PROFILE COVERS</p><h2>Five lenses.<br/><em>One clear picture.</em></h2></div><p>We separate verifiable facts from subjective observations and explain where evidence is limited.</p></div>
-        <div class="criteria-cards">
-          <article class="criteria-card reveal"><span>01 / IDENTITY</span><div class="criteria-icon">◈</div><h3>Operator<br/>and licence</h3><p>Company identity, ownership, licence claims and regulator records.</p></article>
-          <article class="criteria-card reveal"><span>02 / TERMS</span><div class="criteria-icon">⌘</div><h3>Bonus terms<br/>and conditions</h3><p>Wagering, eligibility, max cashout, expiry and restrictions.</p></article>
-          <article class="criteria-card reveal"><span>03 / BANKING</span><div class="criteria-icon">↗</div><h3>Deposits and<br/>withdrawals</h3><p>Payment methods, limits, fees, currencies and processing terms.</p></article>
-          <article class="criteria-card reveal"><span>04 / EXPERIENCE</span><div class="criteria-icon">◎</div><h3>Product and<br/>support</h3><p>Navigation, mobile usability and access to customer support.</p></article>
-          <article class="criteria-card reveal"><span>05 / PLAYER TOOLS</span><div class="criteria-icon">✳</div><h3>Safer-play<br/>features</h3><p>Limits, time-outs, self-exclusion and support resources.</p></article>
-        </div>
-        <a class="button button-dark" href="/methodology/">Read the full methodology <span>↗</span></a>
-      </div>
-    </section>
+      <p class="directory-disclaimer">We do not describe any brand as “available worldwide”. Always check the current terms and local rules for your location. Never use a VPN or other method to bypass a gambling operator’s restrictions.</p>
+    </div></section>
   </main>
   <SiteFooter />
 </BaseLayout>
