@@ -18,6 +18,12 @@ import { casinos } from '../../data/casinos';
       <div class="review-directory-intro"><div><p class="eyebrow light-eyebrow">THE DATABASE</p><h2>Know the website<br/><em>before the headline.</em></h2></div><p>Profiles are organised around the casino brand and website, not around a single country. However, the company, licence, terms and availability can change by visitor location. That information is shown inside each profile.</p></div>
       <div class="review-card-grid review-card-grid-directory">
         {casinos.map((casino,index) => <article class="review-casino-card" data-suit={["♠", "♥", "♦", "♣"][index % 4]}>
+          <div class="review-card-art" aria-hidden="true">
+            {casino.slug === '888casino' && <img src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async" />}
+            {casino.slug === 'stake' && <img src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&amp;dl=pexels-shvetsa-6664144.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async" />}
+            {casino.slug === 'betway' && <img src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&amp;dl=pexels-siarhei-nester-318033361-28827841.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async" />}
+            <span>{casino.slug.toUpperCase()} / PROFILE ART</span>
+          </div>
           <div class="review-card-top"><span>INTERNATIONAL BRAND PROFILE</span><span>0{index+1}</span></div>
           <h3>{casino.name}</h3><p>{casino.shortDescription}</p>
           <dl class="directory-facts"><div><dt>Operator</dt><dd>{casino.operator}</dd></div><div><dt>Review status</dt><dd>Desk research · hands-on testing pending</dd></div></dl>
