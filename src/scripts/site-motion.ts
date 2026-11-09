@@ -4,9 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
 const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const mobilePanel = document.querySelector<HTMLElement>('[data-mobile-panel]');
 const header = document.querySelector<HTMLElement>('[data-header]');
+
+document.documentElement.classList.add('has-motion');
 
 menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
@@ -15,68 +18,120 @@ menuButton?.addEventListener('click', () => {
   mobilePanel?.classList.toggle('is-open', !isOpen);
 });
 
-if (mobilePanel) {
-  mobilePanel.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      menuButton?.setAttribute('aria-expanded', 'false');
-      menuButton?.setAttribute('aria-label', 'Open navigation');
-      mobilePanel.classList.remove('is-open');
-    });
-  });
-}
-
-const updateHeader = () => {
-  header?.classList.toggle('is-scrolled', window.scrollY > 24);
+const closeMenu = () => {
+  menuButton?.setAttribute('aria-expanded', 'false');
+  menuButton?.setAttribute('aria-label', 'Open navigation');
+  mobilePanel?.classList.remove('is-open');
 };
+
+mobilePanel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (event: KeyboardEvent) => {
+  if (event.key === 'Escape') closeMenu();
+});
+
+const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 
-if (!reduceMotion) {
-  const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  intro.from('.hero-eyebrow', { y: 16, opacity: 0, duration: 0.65 })
-    .from('.hero-copy h1', { y: 28, opacity: 0, duration: 0.9 }, '-=0.35')
-    .from('.hero-lede, .hero-buttons, .hero-proof', { y: 18, opacity: 0, stagger: 0.1, duration: 0.6 }, '-=0.45')
-    .from('.hero-stage', { scale: 0.92, opacity: 0, rotate: 2, duration: 1.1 }, '-=0.85')
-    .from('.hero-bottom', { y: 12, opacity: 0, duration: 0.55 }, '-=0.5');
+let progressFrame = 0;
+const updateProgress = () => {
+  if (progressFrame) return;
+  progressFrame = window.requestAnimationFrame(() => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+    document.documentElement.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, progress))));
+    progressFrame = 0;
+  });
+};
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
 
-  gsap.utils.toArray<HTMLElement>('.reveal').forEach((element) => {
+if (!reduceMotion && !('saveData' in (navigator as Navigator & { connection?: { saveData?: boolean } }).connection!)) {
+  const homeHero = document.querySelector<HTMLElement>('.review-hero');
+  const innerHero = document.querySelector<HTMLElement>('.inner-hero');
+
+  if (homeHero) {
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    intro
+      .from('.review-hero-copy .eyebrow', { y: 18, opacity: 0, duration: 0.6 })
+      .from('.review-hero-copy h1', { y: 42, opacity: 0, duration: 1.0 }, '-=0.28')
+      .from('.review-hero-lede', { y: 20, opacity: 0, duration: 0.65 }, '-=0.55')
+      .from('.review-hero-actions', { y: 16, opacity: 0, duration: 0.6 }, '-=0.4')
+      .from('.review-hero-meta', { y: 12, opacity: 0, duration: 0.55 }, '-=0.4')
+      .from('.review-hero-side', { x: 36, opacity: 0, rotateY: -7, duration: 0.95 }, '-=0.8')
+      .from('.review-hero-bottom', { y: 10, opacity: 0, duration: 0.5 }, '-=0.55');
+  } else if (innerHero) {
+    gsap.from(innerHero.querySelectorAll('.eyebrow, h1, .inner-lede, .inner-hero-meta'), {
+      y: 24, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'power3.out'
+    });
+  }
+
+  const revealTargets = gsap.utils.toArray<HTMLElement>(
+    '.review-casino-card, .review-guide-grid > a, .review-compare-panel, .review-directory-intro, .casino-review-lead, .review-info-block, .review-sources, .method-block, .method-callout'
+  );
+  revealTargets.forEach((element) => {
     gsap.fromTo(element,
-      { y: 34, opacity: 0 },
+      { y: 28, autoAlpha: 0 },
       {
         y: 0,
-        opacity: 1,
+        autoAlpha: 1,
         duration: 0.8,
         ease: 'power2.out',
-        scrollTrigger: {
-          trigger: element,
-          start: 'top 88%',
-          once: true
-        }
+        scrollTrigger: { trigger: element, start: 'top 88%', once: true }
       }
     );
   });
 
-  gsap.utils.toArray<HTMLElement>('.pillar-card').forEach((card, index) => {
-    gsap.fromTo(card, { y: 24 }, {
-      y: 0,
-      duration: 0.75,
-      delay: index * 0.08,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: card, start: 'top 90%', once: true }
+  gsap.utils.toArray<HTMLElement>('.review-card-grid, .review-guide-grid').forEach((grid) => {
+    const children = Array.from(grid.children).filter((child): child is HTMLElement => child instanceof HTMLElement);
+    if (children.length > 1) {
+      gsap.fromTo(children,
+        { y: 32, autoAlpha: 0, rotateX: 3 },
+        {
+          y: 0, autoAlpha: 1, rotateX: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out',
+          scrollTrigger: { trigger: grid, start: 'top 82%', once: true }
+        }
+      );
+    }
+  });
+
+  gsap.utils.toArray<HTMLElement>('.review-compare-line').forEach((line, index) => {
+    gsap.fromTo(line, { x: 26, autoAlpha: 0 }, {
+      x: 0, autoAlpha: 1, duration: 0.55, delay: index * 0.035, ease: 'power2.out',
+      scrollTrigger: { trigger: line, start: 'top 92%', once: true }
     });
   });
 
-  const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
-  const core = stage?.querySelector<HTMLElement>('.stage-core');
-  if (stage && core && window.matchMedia('(pointer: fine)').matches) {
-    stage.addEventListener('pointermove', (event: PointerEvent) => {
-      const rect = stage.getBoundingClientRect();
+  const heroSide = document.querySelector<HTMLElement>('.review-hero-side');
+  if (heroSide && finePointer) {
+    heroSide.addEventListener('pointermove', (event: PointerEvent) => {
+      const rect = heroSide.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
-      gsap.to(core, { rotateY: x * 13, rotateX: -y * 13, x: x * 12, y: y * 12, duration: 0.7, ease: 'power2.out' });
+      gsap.to(heroSide, { rotateY: x * 3.5, rotateX: -y * 3.5, duration: 0.45, ease: 'power2.out', transformPerspective: 900 });
     });
-    stage.addEventListener('pointerleave', () => {
-      gsap.to(core, { rotateY: 0, rotateX: 0, x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.55)' });
+    heroSide.addEventListener('pointerleave', () => {
+      gsap.to(heroSide, { rotateY: 0, rotateX: 0, duration: 0.75, ease: 'elastic.out(1, 0.55)' });
     });
   }
+
+  gsap.utils.toArray<HTMLElement>('.review-casino-card').forEach((card) => {
+    if (!finePointer) return;
+    card.addEventListener('pointermove', (event: PointerEvent) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--pointer-x', `${(x + 0.5) * 100}%`);
+      card.style.setProperty('--pointer-y', `${(y + 0.5) * 100}%`);
+      gsap.to(card, { '--tilt-x': `${-y * 3}deg`, '--tilt-y': `${x * 3.5}deg`, duration: 0.3, ease: 'power2.out' });
+    });
+    card.addEventListener('pointerleave', () => {
+      gsap.to(card, { '--tilt-x': '0deg', '--tilt-y': '0deg', duration: 0.65, ease: 'elastic.out(1, 0.55)' });
+    });
+  });
 }
+
+window.addEventListener('load', () => {
+  ScrollTrigger.refresh();
+}, { once: true });
