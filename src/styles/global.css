@@ -3041,3 +3041,124 @@ a:focus-visible,button:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .experience-art,.experience-art .experience-photo,.experience-art:after{transform:none!important;transition:none!important}
 }
+
+
+/* Hero roulette — a machined, raised roulette rotor rather than a flat graphic */
+.review-casino-stage{perspective:1500px;perspective-origin:52% 42%}
+.roulette-wheel-shell{
+  isolation:isolate;
+  transform-style:preserve-3d;
+  transform:rotateX(19deg) rotateZ(-10deg);
+  transform-origin:50% 50%;
+  border:2px solid #f3dda4;
+  padding:13px;
+  background:
+    radial-gradient(ellipse at 34% 18%,#fff4 0,transparent 28%),
+    linear-gradient(145deg,#fff0c2 0%,#b98b43 9%,#332516 22%,#120f0b 48%,#d4ad66 75%,#5d421f 100%);
+  box-shadow:
+    0 48px 42px -20px #000d,
+    0 26px 70px #000b,
+    0 0 0 3px #3d2c17,
+    0 0 0 5px #d9b97899,
+    0 0 0 10px #120f0b,
+    0 0 0 12px #d9b97855,
+    inset 0 4px 4px #fff8,
+    inset 0 -13px 18px #000c;
+  filter:drop-shadow(0 28px 24px #0009);
+}
+.roulette-wheel-shell:before{
+  content:"";position:absolute;z-index:-1;inset:7px;border-radius:50%;
+  border:9px solid #332516;
+  background:linear-gradient(180deg,#a67a39,#251a0e);
+  box-shadow:0 14px 0 -3px #17120c,0 21px 0 -5px #80602f,0 27px 18px -8px #000d;
+  transform:translateZ(-24px);
+}
+.roulette-wheel-shell:after{
+  content:"";position:absolute;z-index:6;inset:5px;border-radius:50%;
+  border:1px solid #fff0c5aa;
+  box-shadow:inset 0 0 0 3px #17120c,inset 0 0 0 5px #d9b978aa,0 0 16px #f1d99b44;
+  transform:translateZ(12px);
+  pointer-events:none;
+  animation:none;
+}
+.roulette-wheel{
+  overflow:visible;
+  transform:translateZ(8px);
+  border:8px solid #21190f;
+  background:
+    radial-gradient(circle at center,#07100a 0 27%,transparent 27.5% 39%,#e2c17b 39.3% 40.2%,#3a2b18 40.5% 42.5%,transparent 43% 46%,#e2c17b 46.5% 47.8%,#20180f 48% 50%,transparent 50.5%),
+    conic-gradient(from -4.86deg,#247044 0deg 9.72973deg,transparent 9.72973deg),
+    repeating-conic-gradient(from -4.86deg,#18231c 0deg 9.72973deg,#9d302d 9.72973deg 19.45946deg);
+  box-shadow:
+    inset 0 0 0 3px #e4c27d,
+    inset 0 0 0 7px #20170d,
+    inset 0 10px 18px #fff3,
+    inset 0 -24px 35px #000e,
+    0 0 0 2px #d9b978,
+    0 12px 20px #0009;
+  animation:roulette-turn 75s linear infinite;
+}
+.roulette-wheel:before{
+  inset:12%;border:2px solid #d9b978;
+  box-shadow:inset 0 0 0 5px #10140e,inset 0 0 0 7px #c69d59,inset 0 0 22px #000c,0 0 0 2px #080b08;
+  transform:translateZ(8px);
+}
+.roulette-wheel:after{
+  inset:3%;border:2px solid #f0d69a;
+  box-shadow:inset 0 0 0 3px #21190f,0 0 0 2px #120f0b,0 0 12px #f1d99b44;
+  transform:translateZ(5px);
+}
+.roulette-number-ring{transform:translateZ(20px);pointer-events:none}
+.roulette-number-ring span{
+  padding:3px 0;width:24px;margin-left:-12px;margin-top:-9px;
+  border-radius:3px;
+  background:linear-gradient(90deg,#080d09,#26382a 48%,#080d09);
+  border:1px solid #d9b9788a;
+  color:#f9edcf;
+  text-shadow:0 2px 4px #000,0 0 7px #fff4;
+  box-shadow:0 3px 5px #000b,inset 0 1px #fff5;
+  transform:rotate(calc(var(--pocket-index)*9.72973deg)) translateY(calc(-1 * min(36vw, 155px))) translateZ(15px) rotate(calc(var(--pocket-index)*-9.72973deg));
+}
+.roulette-number-ring span:first-child{
+  color:#e6f4dc;background:linear-gradient(90deg,#0c3a25,#24764a,#0c3a25);
+  border-color:#e6d29b;
+}
+.roulette-hub{
+  left:50%;top:50%;width:30%;height:30%;
+  transform:translate3d(-50%,-50%,48px);
+  border:3px solid #e8c77f;
+  background:
+    radial-gradient(circle at 30% 22%,#7b9a68 0%,#24452d 24%,#112318 58%,#060b08 100%);
+  box-shadow:
+    0 0 0 4px #17130d,
+    0 0 0 7px #d9b978,
+    0 0 0 10px #302315,
+    0 16px 25px #000d,
+    inset 0 4px 5px #fff6,
+    inset 0 -12px 18px #000d,
+    0 0 35px #d9b97833;
+}
+.roulette-hub>span{
+  font-size:clamp(34px,4vw,48px);
+  text-shadow:0 2px 1px #fff5,0 6px 10px #000b;
+}
+.roulette-ball{
+  z-index:8;left:50%;top:50%;width:15px;height:15px;
+  offset-path:ellipse(43% 43% at 50% 50%);
+  offset-distance:0%;
+  offset-rotate:0deg;
+  animation:roulette-ball-orbit 8s linear infinite;
+  background:radial-gradient(circle at 28% 22%,#fff 0 14%,#fff9 20%,#e8e1d2 43%,#777263 76%,#28251e 100%);
+  box-shadow:0 2px 4px #000d,0 0 0 2px #fff6,0 0 18px #fff9;
+}
+@keyframes roulette-ball-orbit{
+  from{offset-distance:0%;transform:translateZ(30px)}
+  to{offset-distance:100%;transform:translateZ(30px)}
+}
+@media(max-width:760px){
+  .roulette-wheel-shell{transform:rotateX(14deg) rotateZ(-8deg);filter:drop-shadow(0 24px 22px #000a)}
+  .roulette-number-ring span{transform:rotate(calc(var(--pocket-index)*9.72973deg)) translateY(calc(-1 * min(36vw, 130px))) translateZ(12px) rotate(calc(var(--pocket-index)*-9.72973deg))}
+}
+@media(prefers-reduced-motion:reduce){
+  .roulette-wheel,.roulette-ball{animation:none!important}
+}
