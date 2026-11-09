@@ -1,0 +1,274 @@
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+const mobilePanel = document.querySelector<HTMLElement>('[data-mobile-panel]');
+const header = document.querySelector<HTMLElement>('[data-header]');
+
+document.documentElement.classList.add('has-motion');
+
+menuButton?.addEventListener('click', () => {
+  const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+  mobilePanel?.classList.toggle('is-open', !isOpen);
+});
+
+const closeMenu = () => {
+  menuButton?.setAttribute('aria-expanded', 'false');
+  menuButton?.setAttribute('aria-label', 'Open navigation');
+  mobilePanel?.classList.remove('is-open');
+};
+
+mobilePanel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (event: KeyboardEvent) => {
+  if (event.key === 'Escape') closeMenu();
+});
+
+const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+
+let progressFrame = 0;
+const updateProgress = () => {
+  if (progressFrame) return;
+  progressFrame = window.requestAnimationFrame(() => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+    document.documentElement.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, progress))));
+    progressFrame = 0;
+  });
+};
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+if (!reduceMotion && !saveData) {
+  const homeHero = document.querySelector<HTMLElement>('.review-hero');
+  const innerHero = document.querySelector<HTMLElement>('.inner-hero');
+
+  if (homeHero) {
+    const experienceSection = document.querySelector<HTMLElement>('.review-experience');
+    if (experienceSection) {
+      gsap.fromTo(experienceSection.querySelectorAll('.experience-heading > div, .experience-footnote'),
+        { y: 30, autoAlpha: 0 },
+        {
+          y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.12, ease: 'power3.out',
+          scrollTrigger: { trigger: experienceSection, start: 'top 78%', once: true }
+        }
+      );
+
+      const experienceCards = gsap.utils.toArray<HTMLElement>('.experience-card');
+      gsap.fromTo(experienceCards,
+        { y: 42, autoAlpha: 0, rotateX: 3, scale: 0.98 },
+        {
+          y: 0, autoAlpha: 1, rotateX: 0, scale: 1, duration: 0.95, stagger: 0.13, ease: 'power3.out',
+          scrollTrigger: { trigger: '.experience-grid', start: 'top 82%', once: true }
+        }
+      );
+      gsap.utils.toArray<HTMLElement>('.experience-photo').forEach((photo) => {
+        const card = photo.closest<HTMLElement>('.experience-card');
+        if (!card) return;
+        gsap.fromTo(photo, { autoAlpha: 0.58, filter: 'brightness(0.78)' }, {
+          autoAlpha: 1, filter: 'brightness(1)', duration: 1.25, ease: 'power3.out',
+          scrollTrigger: { trigger: card, start: 'top 82%', once: true }
+        });
+      });
+
+      gsap.fromTo('.banana-mascot',
+        { x: -60, y: 36, rotation: -45, scale: 0.62, autoAlpha: 0 },
+        {
+          x: 0, y: 0, rotation: -17, scale: 1, autoAlpha: 1,
+          duration: 1.2, ease: 'back.out(1.7)',
+          scrollTrigger: { trigger: '.experience-slots', start: 'top 78%', once: true },
+          onComplete: () => {
+            gsap.to('.banana-mascot', {
+              y: -16, rotation: -8, duration: 1.75, repeat: -1, yoyo: true,
+              ease: 'sine.inOut'
+            });
+          }
+        }
+      );
+      gsap.to('.banana-sparkle', {
+        scale: 1.35, rotation: 24, opacity: 0.55, duration: 1.15,
+        repeat: -1, yoyo: true, stagger: 0.4, ease: 'sine.inOut'
+      });
+
+      if (finePointer) {
+        experienceCards.forEach((card) => {
+          card.addEventListener('pointermove', (event: PointerEvent) => {
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            card.style.setProperty('--experience-x', `${(x + 0.5) * 100}%`);
+            card.style.setProperty('--experience-y', `${(y + 0.5) * 100}%`);
+            gsap.to(card, {
+              '--experience-tilt-x': `${-y * 2.2}deg`,
+              '--experience-tilt-y': `${x * 2.8}deg`,
+              duration: 0.35, ease: 'power2.out'
+            });
+          });
+          card.addEventListener('pointerleave', () => {
+            gsap.to(card, {
+              '--experience-tilt-x': '0deg',
+              '--experience-tilt-y': '0deg',
+              duration: 0.7, ease: 'elastic.out(1, 0.55)'
+            });
+          });
+        });
+      }
+    }
+
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    intro
+      .from('.review-hero-copy .eyebrow', { y: 18, opacity: 0, duration: 0.6 })
+      .from('.review-hero-copy h1', { y: 42, opacity: 0, duration: 1.0 }, '-=0.28')
+      .from('.roulette-wheel-shell', { scale: 0.78, rotation: -28, opacity: 0, duration: 1.45, ease: 'power3.out' }, '-=0.9')
+      .from('.casino-card-fan .casino-playing-card', { y: 36, rotation: 0, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'back.out(1.5)' }, '-=1.15')
+      .from('.casino-slot-machine, .casino-dice, .casino-chip-stack', { y: 22, scale: 0.7, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'back.out(1.5)' }, '-=0.8')
+      .from('.review-casino-chip, .review-casino-stamp', { y: 20, scale: 0.85, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'back.out(1.4)' }, '-=0.8')
+      .from('.review-hero-lede', { y: 20, opacity: 0, duration: 0.65 }, '-=0.55')
+      .from('.review-hero-actions', { y: 16, opacity: 0, duration: 0.6 }, '-=0.4')
+      .from('.review-hero-meta', { y: 12, opacity: 0, duration: 0.55 }, '-=0.4')
+      .from('.review-hero-side', { x: 36, opacity: 0, rotateY: -7, duration: 0.95 }, '-=0.8')
+      .from('.review-hero-bottom', { y: 10, opacity: 0, duration: 0.5 }, '-=0.55');
+  } else if (innerHero) {
+    gsap.from(innerHero.querySelectorAll('.eyebrow, h1, .inner-lede, .inner-hero-meta'), {
+      y: 24, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'power3.out'
+    });
+    const profileScene = document.querySelector<HTMLElement>('.casino-profile-art');
+    if (profileScene) {
+      gsap.from(profileScene.querySelectorAll('.casino-art-reveal'), {
+        y: 28, scale: 0.86, opacity: 0, duration: 1.05, stagger: 0.12,
+        ease: 'power3.out', delay: 0.12
+      });
+      gsap.to(profileScene.querySelectorAll('.casino-art-reveal'), {
+        y: '-=7', duration: 3.8, repeat: -1, yoyo: true, stagger: 0.18,
+        ease: 'sine.inOut', delay: 1.4
+      });
+      const profilePhoto = profileScene.querySelector<HTMLElement>('.casino-profile-photo');
+      if (profilePhoto) {
+        gsap.fromTo(profilePhoto, { scale: 1.12, autoAlpha: 0.35 }, {
+          scale: 1.035, autoAlpha: 1, duration: 1.7, ease: 'power3.out', delay: 0.15
+        });
+      }
+    }
+
+    const snapshotCards = gsap.utils.toArray<HTMLElement>('.casino-profile-snapshot article');
+    if (snapshotCards.length) {
+      gsap.fromTo(snapshotCards, { y: 22, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.09, ease: 'power3.out',
+        scrollTrigger: { trigger: '.casino-profile-snapshot', start: 'top 88%', once: true }
+      });
+    }
+
+    const profileLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.profile-contents a[href^="#"]'));
+    const setCurrentProfileLink = (current: HTMLAnchorElement) => {
+      profileLinks.forEach((link) => {
+        const isCurrent = link === current;
+        link.classList.toggle('is-current', isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    profileLinks.forEach((link) => {
+      const targetId = link.getAttribute('href')?.slice(1);
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!target) return;
+      ScrollTrigger.create({
+        trigger: target,
+        start: 'top 38%',
+        end: 'bottom 38%',
+        onEnter: () => setCurrentProfileLink(link),
+        onEnterBack: () => setCurrentProfileLink(link)
+      });
+    });
+  }
+
+  const revealTargets = gsap.utils.toArray<HTMLElement>(
+    '.review-compare-panel, .review-section-heading, .review-integrity-note, .review-global-layout > div, .review-directory-intro, .casino-review-lead, .casino-profile-snapshot article, .profile-reading-guide, .profile-contents, .review-info-block, .review-sources, .review-source-link, .method-intro, .method-block, .method-callout'
+  );
+  revealTargets.forEach((element) => {
+    gsap.fromTo(element,
+      { y: 28, autoAlpha: 0 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: element, start: 'top 88%', once: true }
+      }
+    );
+  });
+
+  gsap.utils.toArray<HTMLElement>('.review-card-grid, .review-guide-grid').forEach((grid) => {
+    const children = Array.from(grid.children).filter((child): child is HTMLElement => child instanceof HTMLElement);
+    if (children.length > 1) {
+      gsap.fromTo(children,
+        { y: 32, autoAlpha: 0, rotateX: 3 },
+        {
+          y: 0, autoAlpha: 1, rotateX: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out',
+          scrollTrigger: { trigger: grid, start: 'top 82%', once: true }
+        }
+      );
+    }
+  });
+
+  gsap.utils.toArray<HTMLElement>('.review-compare-line').forEach((line, index) => {
+    gsap.fromTo(line, { x: 26, autoAlpha: 0 }, {
+      x: 0, autoAlpha: 1, duration: 0.55, delay: index * 0.035, ease: 'power2.out',
+      scrollTrigger: { trigger: line, start: 'top 92%', once: true }
+    });
+  });
+
+  gsap.utils.toArray<HTMLElement>('.casino-floating-suits span').forEach((suit, index) => {
+    gsap.to(suit, { y: index % 2 === 0 ? -18 : 15, rotation: index % 2 === 0 ? 12 : -10, duration: 3.4 + index * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  });
+
+  const rouletteShell = document.querySelector<HTMLElement>('.roulette-wheel-shell');
+  if (rouletteShell) {
+    gsap.to(rouletteShell, {
+      y: 34,
+      rotation: 2,
+      ease: 'none',
+      scrollTrigger: { trigger: '.review-hero', start: 'top top', end: 'bottom top', scrub: 1 }
+    });
+  }
+
+  const heroSide = document.querySelector<HTMLElement>('.review-hero-side');
+  if (heroSide && finePointer) {
+    heroSide.addEventListener('pointermove', (event: PointerEvent) => {
+      const rect = heroSide.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      gsap.to(heroSide, { rotateY: x * 3.5, rotateX: -y * 3.5, duration: 0.45, ease: 'power2.out', transformPerspective: 900 });
+    });
+    heroSide.addEventListener('pointerleave', () => {
+      gsap.to(heroSide, { rotateY: 0, rotateX: 0, duration: 0.75, ease: 'elastic.out(1, 0.55)' });
+    });
+  }
+
+  gsap.utils.toArray<HTMLElement>('.review-casino-card').forEach((card) => {
+    if (!finePointer) return;
+    card.addEventListener('pointermove', (event: PointerEvent) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--pointer-x', `${(x + 0.5) * 100}%`);
+      card.style.setProperty('--pointer-y', `${(y + 0.5) * 100}%`);
+      gsap.to(card, { '--tilt-x': `${-y * 3}deg`, '--tilt-y': `${x * 3.5}deg`, duration: 0.3, ease: 'power2.out' });
+    });
+    card.addEventListener('pointerleave', () => {
+      gsap.to(card, { '--tilt-x': '0deg', '--tilt-y': '0deg', duration: 0.65, ease: 'elastic.out(1, 0.55)' });
+    });
+  });
+}
+
+window.addEventListener('load', () => {
+  ScrollTrigger.refresh();
+}, { once: true });

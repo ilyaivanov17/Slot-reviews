@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { casinos } from '../../data/casinos';
+
+export function getStaticPaths() {
+  return casinos.map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+const { profile } = Astro.props;
+---
+<BaseLayout title={`${profile.name} Casino Review & Operator Profile | Slot Reviews`} description={`Research profile for ${profile.name}: operator identity, licensing information, product details and independent review status.`} noindex={true}>
+  <div id="top"></div>
+  <SiteHeader active="casinos" />
+  <main class="inner-page casino-review-page">
+    <section class={`inner-hero casino-profile-hero casino-profile-hero--${profile.slug}`}>
+      <div class={`casino-profile-art casino-profile-art--${profile.slug}`} aria-hidden="true">
+        {profile.slug === '888casino' && <div class="casino-art-scene casino-art-scene--888">
+          <img class="casino-profile-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+          <div class="casino-art-888-halo casino-art-reveal"></div>
+          <div class="casino-art-888-number casino-art-reveal">8</div>
+          <div class="casino-art-888-card casino-art-reveal"><span>8</span><b>♠</b><small>888</small></div>
+          <div class="casino-art-888-chip casino-art-reveal"><b>888</b><small>EST. PROFILE</small></div>
+          <div class="casino-art-888-arc"></div>
+          <div class="casino-art-caption">THE CLASSIC TABLE / 01</div>
+        </div>}
+        {profile.slug === 'stake' && <div class="casino-art-scene casino-art-scene--stake">
+          <img class="casino-profile-photo" src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&amp;dl=pexels-shvetsa-6664144.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+          <div class="casino-art-stake-grid"></div>
+          <div class="casino-art-stake-orbit casino-art-reveal"></div>
+          <div class="casino-art-stake-diamond casino-art-reveal"><span>S</span></div>
+          <div class="casino-art-stake-cube casino-art-reveal"><i></i><i></i><i></i></div>
+          <div class="casino-art-stake-chip casino-art-reveal">S</div>
+          <div class="casino-art-caption">DIGITAL TABLE / 02</div>
+        </div>}
+        {profile.slug === 'betway' && <div class="casino-art-scene casino-art-scene--betway">
+          <img class="casino-profile-photo" src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&amp;dl=pexels-siarhei-nester-318033361-28827841.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+          <div class="casino-art-betway-glow"></div>
+          <div class="casino-art-betway-ring casino-art-reveal"></div>
+          <div class="casino-art-betway-card casino-art-reveal"><span>K</span><b>♥</b><small>K</small></div>
+          <div class="casino-art-betway-die casino-art-reveal"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="casino-art-betway-token casino-art-reveal">B</div>
+          <div class="casino-art-caption">THE RED ROOM / 03</div>
+        </div>}
+      </div>
+      <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span> INTERNATIONAL CASINO PROFILE / {profile.slug.toUpperCase()}</p>
+      <h1>{profile.name}<br/><em>website review.</em></h1>
+      <p class="inner-lede">{profile.shortDescription}</p>
+      <div class="inner-hero-meta"><span><i></i> DESK RESEARCH</span><span>LAST CHECKED {profile.lastChecked.toUpperCase()}</span><span>NOT YET RATED</span></div>
+      <div class="casino-profile-hero-foot"><span>OPERATOR / TERMS / PRODUCT / PLAYER PROTECTION</span><span>18+ · {profile.name.toUpperCase()}</span></div>
+    </div></section>
+    <section class="casino-review-body section-light"><div class="wrap">
+      <div class="casino-profile-index"><span>THE REVIEW FILE</span><b>{profile.name.toUpperCase()}</b><i>♠ &nbsp; ♦ &nbsp; ♣ &nbsp; ♥</i></div>
+      <div class="casino-profile-snapshot" aria-label="Profile snapshot">
+        <article><span>EDITORIAL STATUS</span><strong>DESK RESEARCH</strong><small>Public-source review only</small></article>
+        <article><span>SOURCE REGISTER</span><strong>{String(profile.sources.length).padStart(2, '0')} LINKS</strong><small>Operator-published material</small></article>
+        <article><span>LAST CHECKED</span><strong>{profile.lastChecked}</strong><small>Terms may change at any time</small></article>
+        <article><span>PRODUCT SCORE</span><strong>NOT RATED</strong><small>Hands-on testing pending</small></article>
+      </div>
+      <div class="casino-review-lead">
+        <div><p class="eyebrow light-eyebrow">EDITORIAL STATUS</p><h2>Public-source profile.<br/><em>Not a hands-on verdict.</em></h2><p>We have reviewed the operator’s public legal, product and help information linked on this page. We have not completed account creation, deposits, withdrawals, gameplay, device testing or customer-support tests. For that reason, this profile has no star rating and is not a recommendation.</p></div>
+        <aside class="review-status-card"><span>REVIEW STATUS</span><strong>IN PROGRESS</strong><small>No product score published</small><a href={profile.homepage} target="_blank" rel="noopener noreferrer">Visit official website ↗</a></aside>
+      </div>
+      <div class="casino-review-grid">
+        <article class="casino-review-main">
+          <div class="profile-reading-guide">
+            <span>IN THIS PROFILE</span>
+            <p>Move directly to the information you need. Legal access and product quality are assessed separately.</p>
+          </div>
+          <section class="review-info-block" id="operator"><span>01 / OPERATOR</span><div><h3>Who runs the website?</h3><p>{profile.operator}</p></div></section>
+          <section class="review-info-block" id="licensing"><span>02 / LICENSING</span><div><h3>What licence information is published?</h3><p>{profile.licenceSummary}</p></div></section>
+          <section class="review-info-block" id="location"><span>03 / LOCATION & ACCESS</span><div><h3>Is the website available everywhere?</h3><p>{profile.availabilitySummary}</p></div></section>
+          <section class="review-info-block" id="product"><span>04 / PRODUCT</span><div><h3>What does the brand offer?</h3><p>{profile.productSummary}</p></div></section>
+          <section class="review-info-block" id="games"><span>05 / GAMES</span><div><h3>Casino games and providers</h3><p>{profile.gamesSummary}</p></div></section>
+          <section class="review-info-block" id="payments"><span>06 / PAYMENTS</span><div><h3>Deposits and withdrawals</h3><p>{profile.paymentsSummary}</p></div></section>
+          <section class="review-info-block" id="promotions"><span>07 / PROMOTIONS</span><div><h3>Bonuses and offer conditions</h3><p>{profile.bonusSummary}</p></div></section>
+          <section class="review-info-block" id="support"><span>08 / SUPPORT & MOBILE</span><div><h3>Customer service and mobile access</h3><p>{profile.supportSummary}</p></div></section>
+          <section class="review-info-block" id="player-protection"><span>09 / PLAYER PROTECTION</span><div><h3>Responsible-play tools</h3><p>{profile.saferPlaySummary}</p></div></section>
+          <section class="review-info-block" id="languages"><span>10 / LANGUAGES</span><div><h3>Language support</h3><p>{profile.languagesSummary}</p></div></section>
+          <section class="review-info-block" id="testing"><span>11 / WHAT WE STILL NEED TO TEST</span><div><h3>Independent testing not yet complete</h3><ul><li>Registration and identity-verification journey</li><li>Live cashier, deposits, fees and minimums</li><li>Withdrawal process, limits and actual processing time</li><li>Current welcome offers and complete bonus terms</li><li>Game catalogue, providers and game functionality</li><li>Mobile performance and customer-support response</li><li>Responsible-gambling controls and complaint process</li></ul></div></section>
+        </article>
+        <aside class="casino-review-aside">
+          <nav class="profile-contents" aria-label="Profile sections">
+            <span>JUMP TO SECTION</span>
+            <a href="#operator"><i>01</i> Operator</a>
+            <a href="#licensing"><i>02</i> Licensing</a>
+            <a href="#location"><i>03</i> Location & access</a>
+            <a href="#product"><i>04</i> Product</a>
+            <a href="#games"><i>05</i> Games</a>
+            <a href="#payments"><i>06</i> Payments</a>
+            <a href="#promotions"><i>07</i> Promotions</a>
+            <a href="#support"><i>08</i> Support & mobile</a>
+            <a href="#player-protection"><i>09</i> Player protection</a>
+            <a href="#languages"><i>10</i> Languages</a>
+            <a href="#testing"><i>11</i> Testing still needed</a>
+          </nav>
+          <div class="review-warning"><strong>Location matters</strong><p>{profile.caveat}</p><a href="/guides/check-casino-licence/">How to verify a licence ↗</a></div>
+          <div class="review-sources">
+            <div class="review-sources-heading"><div><span>DOCUMENTATION</span><h3>Sources cited</h3></div><b>{String(profile.sources.length).padStart(2, '0')}</b></div>
+            {profile.sources.map((source, index) => <a class="review-source-link" href={source.url} target="_blank" rel="noopener noreferrer"><i>{String(index + 1).padStart(2, '0')}</i><span><b>{source.label}</b><small>OPERATOR-PUBLISHED SOURCE</small></span><em>↗</em></a>)}
+            <p class="source-caution">Operator material is not the same as independent confirmation by a regulator. Check the regulator’s register for the relevant company, domain and product.</p>
+          </div>
+          <div class="review-date">EDITORIAL CHECK: {profile.lastChecked.toUpperCase()}<br/>Official terms can change without notice.</div>
+        </aside>
+      </div>
+      <div class="casino-review-bottom">
+        <span class="eyebrow light-eyebrow">THE NEXT EDITORIAL STEP</span>
+        <h2>Evidence first.<br/><em>Verdict when it is earned.</em></h2>
+        <p>Once hands-on testing is complete, we will publish a dated verdict, evidence-based category scores, meaningful pros and cons, current terms, product observations and the relevant location limitations. The overall verdict will not be inferred from licensing alone.</p>
+        <div class="profile-next-links"><a href="/methodology/">How we assess casino websites <span>↗</span></a><a href="/casinos/">Back to all casino profiles <span>↗</span></a><a href="/compare/">Compare published information <span>↗</span></a></div>
+      </div>
+    </div></section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,39 +1,63 @@
 # Slot Reviews
 
-Editorial-first international casino research site. Initial language: English. Primary domain: https://slot-reviews.com.
+International editorial publication reviewing online casino websites, operating companies, product terms and player-facing features.
+
+## Product structure
+
+- Casino reviews: one profile per brand / website, with exact operator, source links and review status.
+- Comparison: side-by-side comparison of casino websites and review evidence.
+- Guides: practical explanations about operator identity, licences, bonus terms and withdrawals.
+- Methodology: transparent review criteria, testing requirements and commercial disclosure.
+- Language editions are separate editorial translations, not country landing pages. English is the initial edition; German, Spanish and French are planned.
+- Country-specific availability and legal restrictions are checked within each casino profile. They do not define the site's main navigation or content architecture.
+
+## Editorial rules
+
+- Never describe one licence as global permission.
+- Never imply a brand is available worldwide.
+- Distinguish operator claims, regulator-verified facts and hands-on testing.
+- Do not publish ratings, bonuses, payout speeds, user testimonials or test claims without evidence.
+- A product score is withheld until adequate testing is complete. Location / legal eligibility is a separate check, not a score.
+- Disclose affiliate relationships next to relevant commercial links.
 
 ## Stack
-- Astro 5 / TypeScript
-- Static output
-- Custom responsive CSS; no UI framework dependency
 
-## Local development
+- Astro 7.4.7
+- TypeScript 5.9.3
+- GSAP 3.15.1
+- Wrangler 4.158.0
+- Node.js 22.23.4 or newer
+- Cloudflare Workers Static Assets
+
+## Development
+
 ```sh
 npm install
 npm run dev
 npm run check
 npm run build
-npm run preview
 ```
 
-## Editorial rules
-- Never invent casino ratings, bonuses, licensing claims, authors or player testimonials.
-- Verify material claims against primary sources where possible.
-- Display publication and last-checked dates on published reviews.
-- Clearly disclose affiliate relationships near commercial links.
-- Keep commercial arrangements separate from editorial conclusions.
-- Publish a complete, jurisdiction-appropriate privacy notice before enabling data collection.
+## Deployment
 
-## Planned architecture
-- Main domain: editorial hub, directory, methodology, guides and news.
-- Brand subdomains (for example, brand.slot-reviews.com): focused, canonicalized brand dossiers where useful.
-- Future locales: use language-specific routes and reciprocal hreflang only after localized editorial content exists.
+Cloudflare Workers Builds:
+- Build command: `npm run build`
+- Production deploy command: `npx wrangler deploy`
+- Preview command for non-production branches: `npx wrangler preview`
+- Root directory: `/`
 
-## Launch checklist
-- Confirm domain ownership, DNS and HTTPS.
-- Add sitemap generation and validate canonical URLs.
-- Add hreflang only when translated equivalents are genuinely available.
-- Complete privacy/legal pages and contact details.
-- Configure analytics only after consent and privacy review.
-- Add structured data only for facts visible on the page.
-- Test accessibility, mobile layouts and Core Web Vitals.
+The custom domain remains attached to the approved production environment only. Review branch previews before merging or changing production routing.
+
+## Homepage photography
+
+The homepage uses individually selected high-resolution photographs from Pexels, rather than generated contact-sheet crops or low-resolution thumbnails.
+
+| Placement | Photograph | Contributor | Original dimensions |
+| --- | --- | --- | --- |
+| Hero / roulette atmosphere | [Luxury casino interior with roulette table](https://www.pexels.com/photo/a-roulette-table-inside-a-casino-7594128/) | Pavel Danilyuk | 4895 × 3268 |
+| Slots | [Slot machines in a dimly lit casino](https://www.pexels.com/photo/slot-machines-3021120/) | Darya Sannikova | 3028 × 2007 |
+| Live casino | [Croupier hands dealing at a blackjack table](https://www.pexels.com/photo/close-up-of-blackjack-table-and-croupier-hands-6664144/) | Anna Shvets | 6133 × 4089 |
+| Sportsbook | [Illuminated football stadium at night](https://www.pexels.com/photo/illuminated-soccer-stadium-at-night-28827841/) | Siarhei Nester | 6016 × 4016 |
+| Crash / arcade | [Neon-lit gaming room](https://www.pexels.com/photo/neon-signages-inside-a-computer-gaming-shop-9072202/) | Yan Krukau | 5890 × 3927 |
+
+Pexels states that its photos may be used in commercial projects under the Pexels License. Attribution is not required, but source and contributor details are retained here. Visible trademarks, logos, recognizable people, and other third-party rights are not automatically covered by the photo license; images should not imply endorsement by depicted people or brands. See the [Pexels commercial-use guidance](https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project) and [Pexels license terms](https://www.pexels.com/terms-of-service/).

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { casinos } from '../data/casinos';
+---
+<BaseLayout title="Compare Online Casino Websites | Slot Reviews" description="Side-by-side comparison of casino brands, operating companies, published licence information and review status." noindex={true}>
+  <div id="top"></div><SiteHeader active="compare" />
+  <main class="inner-page compare-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> CASINO COMPARISON</p><h1>Compare the<br/><em>whole website.</em></h1><p class="inner-lede">A side-by-side view of what operators publish about their companies, licences and location restrictions. This is not a quality ranking: product testing is still in progress.</p><div class="inner-hero-meta"><span><i></i> PUBLIC INFORMATION</span><span>NO SPONSORED RANK ORDER</span></div></div></section>
+    <section class="compare-body section-light"><div class="wrap">
+      <div class="comparison-table-wrap"><table class="comparison-table global-comparison">
+        <thead><tr><th>Website</th><th>Operating company</th><th>Published licensing information</th><th>Location note</th><th>Review status</th></tr></thead>
+        <tbody>{casinos.map((casino) => <tr><td><a href={`/casinos/${casino.slug}/`}>{casino.name} ↗</a></td><td>{casino.operator}</td><td>{casino.licenceSummary}</td><td>{casino.availabilitySummary}</td><td><span class="table-status">Desk research</span></td></tr>)}</tbody>
+      </table></div>
+      <p class="comparison-source">Information is based on each operator’s public materials linked in its profile. A licence mentioned by an operator should be independently confirmed with the relevant regulator before being relied on.</p>
+      <a class="button button-dark" href="/casinos/">Browse individual profiles ↗</a>
+    </div></section>
+  </main><SiteFooter />
+</BaseLayout>
