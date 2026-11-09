@@ -2556,3 +2556,9 @@ body{background:var(--night)}
 @media(prefers-reduced-motion:reduce){
   .profile-contents a,.profile-next-links a,.review-source-link{transition:none!important}
 }
+
+.profile-contents a.is-current{
+  padding-left:5px;border-bottom-color:#d9b97845;
+  color:#f0d28d;background:linear-gradient(90deg,#d9b9781b,transparent);
+}
+.profile-contents a.is-current i{color:#f0d28d}
