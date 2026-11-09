@@ -1784,7 +1784,6 @@ body{background:var(--night)}
 .experience-card-copy h3{font-size:clamp(20px,2.1vw,26px);text-shadow:0 2px 14px #0009}
 .experience-card-copy p{max-width:390px;color:#d2d8cc}
 @media(max-width:760px){
-  .review-hero-photo{inset:0 -10% 5%;width:120%;height:88%;opacity:.24;mask-image:radial-gradient(ellipse at 55% 48%,#000 22%,transparent 88%)}
   .experience-card-top{left:18px;right:18px;top:17px}
   .experience-card-copy{left:20px;right:19px;bottom:17px}
   .experience-photo{object-position:center}
