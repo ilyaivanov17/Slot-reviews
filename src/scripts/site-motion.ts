@@ -272,3 +272,27 @@ if (!reduceMotion && !saveData) {
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
 }, { once: true });
+
+
+/* Pointer-driven 3D stage: layered parallax with a calm return to rest */
+if (!reduceMotion && !saveData && finePointer) {
+  const stage = document.querySelector<HTMLElement>('.review-casino-stage');
+  const wheel = stage?.querySelector<HTMLElement>('.roulette-wheel-shell');
+  const cards = stage?.querySelectorAll<HTMLElement>('.casino-playing-card');
+  if (stage && wheel) {
+    stage.addEventListener('pointermove', (event: PointerEvent) => {
+      const rect = stage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      gsap.to(wheel, {rotateX:-y*8,rotateY:x*10,x:x*9,y:y*7,duration:.5,ease:'power3.out',transformPerspective:1100,overwrite:'auto'});
+      cards?.forEach((card,index) => gsap.to(card, {
+        rotateY:x*(index-1)*8,rotateX:-y*5,x:x*(index-1)*8,
+        duration:.65,ease:'power3.out',overwrite:'auto'
+      }));
+    });
+    stage.addEventListener('pointerleave', () => {
+      gsap.to(wheel,{rotateX:0,rotateY:0,x:0,y:0,duration:1,ease:'elastic.out(1,.55)',overwrite:'auto'});
+      cards?.forEach(card=>gsap.to(card,{rotateX:0,rotateY:0,x:0,duration:.9,ease:'elastic.out(1,.6)',overwrite:'auto'}));
+    });
+  }
+}
