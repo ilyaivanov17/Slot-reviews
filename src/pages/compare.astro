@@ -2,52 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { casinos, registrySource, registryUpdated } from '../data/casinos';
+import { casinos } from '../data/casinos';
 ---
-<BaseLayout
-  title="Compare Casino Operators in Germany | Slot Reviews"
-  description="Compare the operator identity and virtual-slot permission details recorded in Germany's official GGL whitelist. Independent product testing is still in progress."
-  noindex={true}
->
-  <div id="top"></div>
-  <SiteHeader active="compare" />
+<BaseLayout title="Compare Online Casino Websites | Slot Reviews" description="Side-by-side comparison of casino brands, operating companies, published licence information and review status." noindex={true}>
+  <div id="top"></div><SiteHeader active="compare" />
   <main class="inner-page compare-page">
-    <section class="inner-hero">
-      <div class="wrap">
-        <p class="eyebrow"><span class="eyebrow-line"></span> THE COMPARISON DESK / GERMANY</p>
-        <h1>Compare the facts.<br/><em>Not the hype.</em></h1>
-        <p class="inner-lede">This first comparison is deliberately narrow: it places the legal entities, listed domains and virtual-slot register dates side by side. It does not rank the operators or imply that their products have been tested.</p>
-        <div class="inner-hero-meta"><span><i></i> REGISTER DATA SNAPSHOT</span><span>UPDATED {registryUpdated.toUpperCase()}</span></div>
-      </div>
-    </section>
-    <section class="compare-body section-light">
-      <div class="wrap">
-        <div class="profile-notice">
-          <strong>How to read this comparison</strong>
-          <p>All entries below are recorded in the GGL whitelist under “Virtuelle Automatenspiele”. That is a category-specific regulatory fact, not a quality score or approval of bonuses, payouts, customer service or every casino game.</p>
-        </div>
-        <div class="comparison-table-wrap">
-          <table class="comparison-table">
-            <thead><tr><th>Operator</th><th>Legal entity</th><th>Listed domain</th><th>Initial permission</th><th>Category</th><th>Hands-on review</th></tr></thead>
-            <tbody>
-              {casinos.map((profile) => <tr>
-                <td><a href={`/casinos/${profile.slug}/`}>{profile.name} ↗</a></td>
-                <td>{profile.operator}</td>
-                <td>{profile.domain}</td>
-                <td>{profile.permissionDate}</td>
-                <td>Virtual slots</td>
-                <td><span class="table-status">Pending</span></td>
-              </tr>)}
-            </tbody>
-          </table>
-        </div>
-        <p class="comparison-source">Source: <a href={registrySource} target="_blank" rel="noopener noreferrer">official GGL whitelist</a>, snapshot {registryUpdated}. Always consult the live register for current status.</p>
-        <div class="comparison-next">
-          <div><p class="eyebrow light-eyebrow">NEXT REVIEW LAYER</p><h2>What a complete review<br/><em>will compare.</em></h2><p>Payments, fees, processing rules, bonus restrictions, game selection, platform usability, customer support and safer-play controls will be added only after current evidence is collected for the same market and date.</p></div>
-          <a class="button button-dark" href="/methodology/">Read our review method ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <SiteFooter />
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> CASINO COMPARISON</p><h1>Compare the<br/><em>whole website.</em></h1><p class="inner-lede">A side-by-side view of what operators publish about their companies, licences and location restrictions. This is not a quality ranking: product testing is still in progress.</p><div class="inner-hero-meta"><span><i></i> PUBLIC INFORMATION</span><span>NO SPONSORED RANK ORDER</span></div></div></section>
+    <section class="compare-body section-light"><div class="wrap">
+      <div class="comparison-table-wrap"><table class="comparison-table global-comparison">
+        <thead><tr><th>Website</th><th>Operating company</th><th>Published licensing information</th><th>Location note</th><th>Review status</th></tr></thead>
+        <tbody>{casinos.map((casino) => <tr><td><a href={`/casinos/${casino.slug}/`}>{casino.name} ↗</a></td><td>{casino.operator}</td><td>{casino.licenceSummary}</td><td>{casino.availabilitySummary}</td><td><span class="table-status">Desk research</span></td></tr>)}</tbody>
+      </table></div>
+      <p class="comparison-source">Information is based on each operator’s public materials linked in its profile. A licence mentioned by an operator should be independently confirmed with the relevant regulator before being relied on.</p>
+      <a class="button button-dark" href="/casinos/">Browse individual profiles ↗</a>
+    </div></section>
+  </main><SiteFooter />
 </BaseLayout>
