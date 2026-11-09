@@ -70,6 +70,17 @@ if (!reduceMotion && !saveData) {
     gsap.from(innerHero.querySelectorAll('.eyebrow, h1, .inner-lede, .inner-hero-meta'), {
       y: 24, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'power3.out'
     });
+    const profileScene = document.querySelector<HTMLElement>('.casino-profile-art');
+    if (profileScene) {
+      gsap.from(profileScene.querySelectorAll('.casino-art-reveal'), {
+        y: 28, scale: 0.86, opacity: 0, duration: 1.05, stagger: 0.12,
+        ease: 'power3.out', delay: 0.12
+      });
+      gsap.to(profileScene.querySelectorAll('.casino-art-reveal'), {
+        y: '-=7', duration: 3.8, repeat: -1, yoyo: true, stagger: 0.18,
+        ease: 'sine.inOut', delay: 1.4
+      });
+    }
   }
 
   const revealTargets = gsap.utils.toArray<HTMLElement>(
