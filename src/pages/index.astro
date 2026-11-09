@@ -3,6 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { casinos } from '../data/casinos';
+
+const rouletteNumbers = ["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"];
+const rouletteReds = new Set(["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"]);
+const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
+  const colour = number === "0" ? "#08713d" : rouletteReds.has(number) ? "#b52d2b" : "#111713";
+  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
+}).join(", ")})`;
 ---
 <BaseLayout
   title="Online Casino Reviews & Comparisons | Slot Reviews"
@@ -27,9 +34,9 @@ import { casinos } from '../data/casinos';
         <div class="review-casino-stage" aria-label="Three-dimensional European roulette wheel with numbered red, black and green pockets">
           <img class="review-hero-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
           <div class="roulette-wheel-shell" aria-hidden="true">
-            <div class="roulette-wheel">
+            <div class="roulette-wheel" style={`--roulette-pocket-surface:${roulettePocketGradient}`}>
               <div class="roulette-number-ring">
-                {["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"].map((number, index) => <span class={number === "0" ? "pocket-green" : ["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"].includes(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
+                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "pocket-green" : rouletteReds.has(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
               </div>
               <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
             </div>
