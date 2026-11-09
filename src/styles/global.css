@@ -2747,3 +2747,26 @@ a:focus-visible,button:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .experience-art .experience-photo,.review-guide-grid>a:after,.review-card-bottom a:after{transition:none!important}
 }
+
+
+/* Premium 3D layer — restrained depth, tactile surfaces, pointer-led perspective */
+.review-hero{perspective:1600px;transform-style:preserve-3d}
+.review-casino-stage{perspective:1500px;transform-style:preserve-3d;transform:translateZ(0);isolation:isolate}
+.review-casino-stage:before{content:"";position:absolute;z-index:0;inset:8% 5%;border-radius:50%;background:radial-gradient(ellipse,#b58c4a20 0%,#315a3b20 34%,transparent 72%);filter:blur(28px);pointer-events:none}
+.roulette-wheel-shell{transform-style:preserve-3d;filter:drop-shadow(0 34px 34px #0009) drop-shadow(0 0 34px #b58c4a18);will-change:transform}
+.roulette-wheel{transform-style:preserve-3d;box-shadow:inset 0 3px 5px #fff5,inset 0 -15px 24px #000a,0 20px 38px #0008}
+.roulette-number-ring{transform:translateZ(12px);transform-style:preserve-3d}
+.roulette-hub{transform:translateZ(24px);box-shadow:inset 0 2px 3px #fff7,inset 0 -8px 14px #0009,0 8px 18px #0009}
+.casino-playing-card{transform-style:preserve-3d;box-shadow:0 22px 32px #0008,inset 0 1px #fff9;backface-visibility:hidden}
+.casino-slot-machine{transform-style:preserve-3d;box-shadow:0 26px 38px #0009,inset 0 1px #ffffff24}
+.casino-die{transform-style:preserve-3d;box-shadow:inset -7px -9px 13px #0005,0 16px 26px #0008}
+.review-casino-card{transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(0);transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .35s,border-color .35s}
+.review-casino-card>*{transform:translateZ(12px)}
+.experience-card{transform:perspective(1200px) rotateX(var(--experience-tilt-x,0deg)) rotateY(var(--experience-tilt-y,0deg));transform-style:preserve-3d;will-change:transform;box-shadow:0 22px 46px #0005,inset 0 1px #ffffff20}
+.experience-card-copy,.experience-card-top{transform:translateZ(22px)}
+.experience-art .experience-photo{transform:translateZ(-8px) scale(1.06)}
+.review-hero-side{transform-style:preserve-3d;box-shadow:0 32px 70px #0008,inset 0 1px #ffffff1a,inset 0 -1px #0008}
+.hero-side-head,.hero-question,.hero-side-foot{transform:translateZ(12px)}
+.review-compare-panel,.review-guide-grid>a,.review-hero-side{backdrop-filter:blur(18px) saturate(1.12)}
+@media(max-width:760px){.review-casino-stage{perspective:none}.roulette-wheel-shell{filter:drop-shadow(0 18px 22px #0008)}.experience-card{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.roulette-wheel-shell,.review-casino-card,.experience-card{transform:none!important;will-change:auto}}
