@@ -1003,3 +1003,201 @@ body{background:var(--night)}
 .review-card-grid-directory .directory-facts dd{color:#bac6b8}
 .review-card-grid-directory .directory-facts div{border-color:#d9b97822}
 .review-card-grid-directory .review-card-bottom{border-color:#d9b97832}
+
+
+/* Individual casino profile scenes */
+.casino-profile-hero{
+  min-height:520px;
+  padding:96px 0 74px;
+  isolation:isolate;
+  overflow:hidden;
+}
+.casino-profile-hero .wrap{max-width:1240px}
+.casino-profile-hero .wrap>h1,
+.casino-profile-hero .wrap>.eyebrow,
+.casino-profile-hero .wrap>.inner-lede,
+.casino-profile-hero .wrap>.inner-hero-meta,
+.casino-profile-hero .wrap>.casino-profile-hero-foot{
+  position:relative;z-index:3;max-width:58%;
+}
+.casino-profile-hero .wrap>h1{font-size:clamp(58px,6.6vw,88px);text-wrap:balance}
+.casino-profile-hero .wrap>.inner-lede{max-width:540px}
+.casino-profile-art{position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden}
+.casino-art-scene{position:absolute;inset:0;overflow:hidden}
+.casino-art-caption{
+  position:absolute;right:max(36px,calc((100vw - 1240px)/2));bottom:32px;
+  color:#d9b9789c;font:8px var(--mono);letter-spacing:.2em;
+}
+.casino-profile-hero-foot{
+  display:flex;justify-content:space-between;gap:12px;margin-top:30px;
+  border-top:1px solid #d9b97833;padding-top:13px;
+  color:#b6ad91;font:7px var(--mono);letter-spacing:.15em;
+}
+.casino-art-reveal{transform-origin:center;will-change:transform,opacity}
+
+/* 888casino — classic red velvet and gilded room */
+.casino-profile-hero--888casino{
+  background:
+    radial-gradient(ellipse at 76% 44%,#682c2d 0%,#351a20 28%,transparent 58%),
+    linear-gradient(120deg,#100c0d,#211014 58%,#100c0d);
+  border-bottom-color:#ba8d51;
+}
+.casino-profile-hero--888casino:before{border-color:#e0bd7b30;box-shadow:0 0 0 22px #d9b9780b,0 0 0 47px #a43c370b}
+.casino-art-scene--888:before,.casino-art-scene--888:after{
+  content:"";position:absolute;border:1px solid #d9b97877;border-radius:50%;
+  width:440px;height:440px;right:11%;top:50%;transform:translateY(-50%);
+  box-shadow:0 0 0 18px #d9b9780b,0 0 0 42px #d9b97807,0 0 55px #d9b97820;
+}
+.casino-art-scene--888:after{width:350px;height:350px;border-style:dashed;animation:casino-orbit 75s linear infinite}
+.casino-art-888-halo{
+  position:absolute;right:19%;top:50%;width:270px;height:270px;transform:translateY(-50%);
+  border-radius:50%;background:radial-gradient(circle at 35% 28%,#e4c78e,#a95e42 23%,#5e2024 62%,#1d0f13);
+  box-shadow:0 0 0 9px #291516,0 0 0 11px #d9b978,0 0 70px #d9b97855,inset -24px -25px 40px #180d13;
+}
+.casino-art-888-number{
+  position:absolute;right:calc(19% + 72px);top:50%;transform:translateY(-54%);
+  color:#f2ddb0;font:italic 220px/.8 var(--serif);text-shadow:0 4px 30px #160b0e;
+}
+.casino-art-888-card{
+  position:absolute;right:8%;top:19%;width:108px;height:154px;transform:rotate(13deg);
+  display:flex;flex-direction:column;justify-content:space-between;padding:11px;
+  background:linear-gradient(145deg,#fff8e9,#ded1b4);border:2px solid #d6b66f;border-radius:7px;
+  color:#8e292d;box-shadow:0 20px 40px #0008,inset 0 0 0 4px #fff8;
+}
+.casino-art-888-card span,.casino-art-888-card small{font:700 14px var(--display)}
+.casino-art-888-card b{font:48px Georgia,serif;text-align:center}
+.casino-art-888-chip{
+  position:absolute;right:31%;bottom:16%;width:105px;height:105px;border-radius:50%;
+  background:repeating-conic-gradient(#f0d69a 0 9deg,#7c2d2e 9deg 18deg);
+  border:6px solid #d4b16b;box-shadow:0 0 0 5px #36181b,0 16px 40px #0009;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f9e6bf;
+}
+.casino-art-888-chip:before{content:"";position:absolute;inset:12px;border:1px solid #f5dca1;border-radius:50%;background:#66292b}
+.casino-art-888-chip b,.casino-art-888-chip small{position:relative;z-index:1}
+.casino-art-888-chip b{font:italic 26px var(--serif)}
+.casino-art-888-chip small{font:5px var(--mono);letter-spacing:.12em}
+.casino-art-888-arc{position:absolute;right:4%;top:8%;width:560px;height:560px;border:1px solid #e0bd7b30;border-radius:50%;box-shadow:0 0 0 26px #d9b97807}
+
+/* Stake — dark digital table, geometric cube and cool light */
+.casino-profile-hero--stake{
+  background:
+    radial-gradient(ellipse at 78% 42%,#293d3b 0%,#121a1b 30%,transparent 60%),
+    linear-gradient(120deg,#070b0c,#101719 58%,#070b0c);
+  border-bottom-color:#8aa39d;
+}
+.casino-profile-hero--stake:before{border-color:#b6d3ca30;box-shadow:0 0 0 22px #a9c5bd09,0 0 0 47px #a9c5bd05}
+.casino-art-scene--stake{background-image:linear-gradient(#c2d4d10a 1px,transparent 1px),linear-gradient(90deg,#c2d4d10a 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(90deg,transparent,#000 48%,#000)}
+.casino-art-stake-grid{position:absolute;right:9%;top:50%;width:440px;height:440px;transform:translateY(-50%) rotate(45deg);border:1px solid #b6d3ca55;box-shadow:0 0 0 24px #b6d3ca08,0 0 0 52px #b6d3ca05}
+.casino-art-stake-orbit{
+  position:absolute;right:12%;top:50%;width:390px;height:390px;transform:translateY(-50%) rotateX(62deg) rotate(-24deg);
+  border:1px solid #d9e8e3a0;border-radius:50%;box-shadow:0 0 40px #9ebeb344;
+}
+.casino-art-stake-diamond{
+  position:absolute;right:22%;top:50%;width:220px;height:220px;transform:translateY(-50%) rotate(45deg);
+  display:grid;place-items:center;border:1px solid #c3d9d1;background:linear-gradient(145deg,#c6d8d21c,#263a3922);
+  box-shadow:0 0 0 12px #8da9a50e,0 0 70px #97bbb555,inset 0 0 44px #b7d2ca2b;
+}
+.casino-art-stake-diamond span{transform:rotate(-45deg);color:#eff8f4;font:italic 132px/.8 var(--serif);text-shadow:0 0 35px #d5f2e4aa}
+.casino-art-stake-cube{position:absolute;right:8%;top:23%;width:125px;height:125px;transform:rotate(30deg);filter:drop-shadow(0 25px 24px #0009)}
+.casino-art-stake-cube i{position:absolute;inset:0;border:1px solid #d5e2df;background:#9fb8b11b;backdrop-filter:blur(4px)}
+.casino-art-stake-cube i:nth-child(1){transform:rotate(0deg) skewY(30deg) scaleX(.86)}
+.casino-art-stake-cube i:nth-child(2){transform:rotate(60deg) skewY(30deg) scaleX(.86)}
+.casino-art-stake-cube i:nth-child(3){transform:rotate(-60deg) skewY(30deg) scaleX(.86)}
+.casino-art-stake-chip{
+  position:absolute;right:34%;bottom:12%;width:78px;height:78px;border:5px dashed #d4e1dc;border-radius:50%;
+  display:grid;place-items:center;color:#d4e1dc;font:italic 28px var(--serif);
+  box-shadow:0 0 0 5px #263a39,0 0 0 6px #b8d0c7,0 0 35px #9bbeb655;
+}
+
+/* Betway — red table, club-room light and card symbols */
+.casino-profile-hero--betway{
+  background:
+    radial-gradient(ellipse at 78% 40%,#7d2a2e 0%,#3b151c 30%,transparent 58%),
+    linear-gradient(120deg,#0d0b0c,#231014 60%,#0d0b0c);
+  border-bottom-color:#bd7770;
+}
+.casino-profile-hero--betway:before{border-color:#d99c8733;box-shadow:0 0 0 22px #c44c4209,0 0 0 47px #c44c4206}
+.casino-art-betway-glow{
+  position:absolute;right:9%;top:50%;width:480px;height:300px;transform:translateY(-50%);
+  border-radius:50%;background:radial-gradient(ellipse,#c64a3a36,transparent 70%);filter:blur(16px);
+}
+.casino-art-betway-ring{
+  position:absolute;right:12%;top:50%;width:400px;height:400px;transform:translateY(-50%) rotate(-20deg);
+  border:1px solid #e5be8577;border-radius:50%;box-shadow:0 0 0 18px #d9b97809,0 0 0 40px #d9b97805;
+}
+.casino-art-betway-ring:before,.casino-art-betway-ring:after{
+  content:"";position:absolute;inset:36px;border:1px dashed #e5be8555;border-radius:50%;
+}
+.casino-art-betway-ring:after{inset:82px;border-style:solid}
+.casino-art-betway-card{
+  position:absolute;right:23%;top:23%;width:132px;height:190px;transform:rotate(-12deg);
+  display:flex;flex-direction:column;justify-content:space-between;padding:13px;
+  background:linear-gradient(145deg,#fff9ec,#ded5c5);border:2px solid #cba46a;border-radius:8px;
+  box-shadow:0 24px 45px #0009,inset 0 0 0 4px #fff9;color:#9a3035;
+}
+.casino-art-betway-card span,.casino-art-betway-card small{font:700 16px var(--display)}
+.casino-art-betway-card b{font:66px Georgia,serif;text-align:center}
+.casino-art-betway-die{
+  position:absolute;right:8%;bottom:17%;width:74px;height:74px;border:2px solid #efc98d;border-radius:13px;
+  background:linear-gradient(145deg,#bd4841,#641e28);transform:rotate(15deg);box-shadow:0 18px 40px #0009,inset 0 0 0 5px #7f2e31;
+}
+.casino-art-betway-die i{position:absolute;width:9px;height:9px;background:#f5e4c8;border-radius:50%}
+.casino-art-betway-die i:nth-child(1){top:12px;left:12px}
+.casino-art-betway-die i:nth-child(2){top:12px;right:12px}
+.casino-art-betway-die i:nth-child(3){top:31px;left:31px}
+.casino-art-betway-die i:nth-child(4){bottom:12px;left:12px}
+.casino-art-betway-die i:nth-child(5){bottom:12px;right:12px}
+.casino-art-betway-die i:nth-child(6){top:12px;left:31px}
+.casino-art-betway-token{
+  position:absolute;right:39%;bottom:12%;width:92px;height:92px;border-radius:50%;
+  display:grid;place-items:center;color:#f2d9a4;font:italic 38px var(--serif);
+  border:6px dashed #e9c886;background:radial-gradient(circle,#9d3837 0 58%,#4b1b22 60%);
+  box-shadow:0 0 0 5px #1d1214,0 0 0 7px #c69d61,0 15px 35px #0008;
+}
+.casino-profile-index{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;
+  padding:0 0 12px;border-bottom:1px solid #cbb98f66;
+  color:#9a7945;font:8px var(--mono);letter-spacing:.13em;
+}
+.casino-profile-index b{color:#26352a;font-weight:500}
+.casino-profile-index i{margin-left:auto;color:#a88750;font:normal 15px Georgia,serif;letter-spacing:.25em}
+@media(max-width:900px){
+  .casino-profile-hero .wrap>h1,.casino-profile-hero .wrap>.eyebrow,
+  .casino-profile-hero .wrap>.inner-lede,.casino-profile-hero .wrap>.inner-hero-meta,
+  .casino-profile-hero .wrap>.casino-profile-hero-foot{max-width:66%}
+  .casino-art-888-halo{right:10%;width:235px;height:235px}
+  .casino-art-888-number{right:calc(10% + 60px);font-size:190px}
+  .casino-art-888-card{right:2%;transform:scale(.84) rotate(13deg);transform-origin:top right}
+  .casino-art-stake-diamond{right:17%;width:180px;height:180px}
+  .casino-art-stake-diamond span{font-size:110px}
+  .casino-art-betway-card{right:17%;transform:scale(.85) rotate(-12deg);transform-origin:top right}
+}
+@media(max-width:700px){
+  .casino-profile-hero{min-height:580px;padding:58px 0 54px}
+  .casino-profile-hero .wrap>h1,.casino-profile-hero .wrap>.eyebrow,
+  .casino-profile-hero .wrap>.inner-lede,.casino-profile-hero .wrap>.inner-hero-meta,
+  .casino-profile-hero .wrap>.casino-profile-hero-foot{max-width:100%}
+  .casino-profile-art{opacity:.38}
+  .casino-profile-hero .wrap>h1{font-size:clamp(50px,12vw,72px)}
+  .casino-profile-hero .wrap>.inner-lede{max-width:430px;text-shadow:0 2px 12px #080b0a}
+  .casino-profile-hero .wrap>.inner-hero-meta{gap:12px}
+  .casino-profile-hero-foot{margin-top:22px;font-size:6px;gap:8px}
+  .casino-art-caption{right:20px;bottom:18px;font-size:6px}
+  .casino-art-888-halo{right:-3%;top:62%;width:220px;height:220px}
+  .casino-art-888-number{right:calc(-3% + 56px);top:62%;font-size:175px}
+  .casino-art-888-card{right:2%;top:42%;transform:scale(.7) rotate(13deg)}
+  .casino-art-888-chip{right:37%;bottom:5%;transform:scale(.7)}
+  .casino-art-stake-diamond{right:5%;top:61%;width:175px;height:175px}
+  .casino-art-stake-diamond span{font-size:106px}
+  .casino-art-stake-orbit{right:-8%;top:61%;width:290px;height:290px}
+  .casino-art-stake-cube{right:3%;top:39%;transform:scale(.72) rotate(30deg)}
+  .casino-art-stake-chip{right:39%;bottom:4%;transform:scale(.72)}
+  .casino-art-betway-ring{right:-7%;top:61%;width:310px;height:310px}
+  .casino-art-betway-card{right:26%;top:42%;transform:scale(.72) rotate(-12deg)}
+  .casino-art-betway-die{right:5%;bottom:8%;transform:scale(.75) rotate(15deg)}
+  .casino-art-betway-token{right:46%;bottom:4%;transform:scale(.68)}
+}
+@media(prefers-reduced-motion:reduce){
+  .casino-art-reveal,.casino-art-scene--888:after{will-change:auto}
+  .casino-art-scene--888:after{animation:none}
+}
