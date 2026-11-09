@@ -522,3 +522,8 @@ button{font:inherit}
   .review-info-block{grid-template-columns:1fr;gap:8px}
   .global-comparison{min-width:900px}
 }
+
+.review-score-table{width:100%;border-collapse:collapse;margin:20px 0 14px;background:#f1f0e8}
+.review-score-table th,.review-score-table td{padding:12px 14px;text-align:left;border-bottom:1px solid #d1d4ca;font-size:10px}
+.review-score-table th{color:#798276;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.review-score-table td:last-child{color:#6c8346;font:700 11px var(--mono);white-space:nowrap}
