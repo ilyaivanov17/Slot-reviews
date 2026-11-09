@@ -34,6 +34,22 @@ import { casinos } from '../data/casinos';
             </div>
             <span class="roulette-ball"></span>
           </div>
+          <div class="casino-card-fan" aria-hidden="true">
+            <div class="casino-playing-card playing-ace"><span class="playing-corner">A <i>♠</i></span><b>♠</b><span class="playing-corner playing-corner-bottom">A <i>♠</i></span></div>
+            <div class="casino-playing-card playing-queen"><span class="playing-corner">Q <i>♥</i></span><b>♥</b><span class="playing-corner playing-corner-bottom">Q <i>♥</i></span></div>
+            <div class="casino-playing-card playing-king"><span class="playing-corner">K <i>♦</i></span><b>♦</b><span class="playing-corner playing-corner-bottom">K <i>♦</i></span></div>
+          </div>
+          <div class="casino-slot-machine" aria-hidden="true">
+            <span class="slot-machine-label">THE REVIEW DESK</span>
+            <div class="slot-machine-reels"><b>7</b><b>♦</b><b>7</b></div>
+            <span class="slot-machine-foot">CHECK THE DETAILS</span>
+          </div>
+          <div class="casino-chip-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><b>SR</b></div>
+          <div class="casino-dice" aria-hidden="true">
+            <div class="casino-die"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="casino-die die-red"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="casino-floating-suits" aria-hidden="true"><span>♠</span><span>♦</span><span>♣</span><span>♥</span></div>
           <div class="review-casino-chip chip-gold" aria-hidden="true"><b>18+</b><small>PLAY RESPONSIBLY</small></div>
           <div class="review-casino-chip chip-green" aria-hidden="true"><b>01</b><small>FACTS FIRST</small></div>
           <div class="review-casino-stamp" aria-hidden="true"><span>THE HOUSE IS IN THE DETAILS</span><b>✳</b></div>
@@ -65,6 +81,7 @@ import { casinos } from '../data/casinos';
         <div class="review-card-grid">
           {casinos.map((casino, index) => <article class="review-casino-card">
             <div class="review-card-top"><span>OPERATOR PROFILE</span><span>0{index + 1}</span></div>
+            <div class="review-card-suit" aria-hidden="true">{['♠', '♥', '♦', '♣'][index % 4]}</div>
             <div class="review-card-identity">
               <div class="review-card-monogram" aria-hidden="true">{casino.name.slice(0, 1)}</div>
               <div class="review-card-domain"><span>CASINO WEBSITE</span><a href={casino.homepage} target="_blank" rel="noopener noreferrer">{new URL(casino.homepage).hostname} ↗</a></div>
@@ -83,7 +100,7 @@ import { casinos } from '../data/casinos';
       <div class="wrap review-compare-layout">
         <div><p class="eyebrow"><span class="eyebrow-line"></span> 02 / SIDE-BY-SIDE COMPARISON</p><h2>Don't compare<br/>only the <em>offer.</em></h2><p>Compare the actual websites: operating companies, licensing entities, game selection, payment rules, withdrawal conditions, support and safer-play tools. Where a brand changes by location, we show that distinction.</p><a class="button button-lime" href="/compare/">Open casino comparison <span>↗</span></a></div>
         <div class="review-compare-panel">
-          <div class="review-compare-head"><span>REVIEW FRAMEWORK</span><span>7 DIMENSIONS</span></div>
+          <div class="review-compare-head"><span>REVIEW FRAMEWORK</span><span>♠ &nbsp; ♦ &nbsp; ♣ &nbsp; ♥</span></div>
           {['Operator & licence','Bonus terms','Deposits & withdrawals','Games & providers','Website & mobile','Customer support','Player protection'].map((item,index) => <div class="review-compare-line"><span>0{index + 1}</span><b>{item}</b><i>CHECKED PER REVIEW</i></div>)}
         </div>
       </div>
