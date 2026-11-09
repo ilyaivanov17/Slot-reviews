@@ -4,8 +4,7 @@ export const languageEditions = [
   { code: 'en', label: 'English', status: 'published' },
   { code: 'de', label: 'Deutsch', status: 'planned' },
   { code: 'es', label: 'Español', status: 'planned' },
-  { code: 'fr', label: 'Français', status: 'planned' },
-  { code: 'ru', label: 'Русский', status: 'planned' }
+  { code: 'fr', label: 'Français', status: 'planned' }
 ] as const;
 
 export type LocaleCode = (typeof languageEditions)[number]['code'];
