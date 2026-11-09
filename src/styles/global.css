@@ -527,3 +527,70 @@ button{font:inherit}
 .review-score-table th,.review-score-table td{padding:12px 14px;text-align:left;border-bottom:1px solid #d1d4ca;font-size:10px}
 .review-score-table th{color:#798276;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .review-score-table td:last-child{color:#6c8346;font:700 11px var(--mono);white-space:nowrap}
+
+/* Motion system: page transitions, editorial reveals and tactile cards */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:portal-exit .24s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:portal-enter .62s cubic-bezier(.16,1,.3,1) both}
+.site-header{view-transition-name:site-header}
+::view-transition-old(site-header),::view-transition-new(site-header){animation:none}
+@keyframes portal-exit{to{opacity:0;transform:translateY(-9px) scale(.995);filter:blur(3px)}}
+@keyframes portal-enter{from{opacity:0;transform:translateY(18px) scale(.99);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+body:before{content:"";position:fixed;z-index:120;top:0;left:0;width:100%;height:2px;pointer-events:none;background:linear-gradient(90deg,var(--lime),var(--violet));transform:scaleX(var(--scroll-progress,0));transform-origin:left;box-shadow:0 0 12px #c9f36a88}
+.review-hero{isolation:isolate}
+.review-hero:before,.review-hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #b8a6ff24;border-radius:50%;width:660px;height:660px;right:-155px;top:-245px;transform:rotate(-28deg);animation:orbit-drift 44s linear infinite}
+.review-hero:after{width:510px;height:510px;right:-80px;top:-170px;border-color:#c9f36a35;border-style:dashed;animation-direction:reverse;animation-duration:58s}
+@keyframes orbit-drift{to{transform:rotate(332deg)}}
+.review-hero-side{position:relative;overflow:hidden;transform-style:preserve-3d}
+.review-hero-side:before{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(125deg,#ffffff14 0%,transparent 32%,transparent 65%,#a88aff0d 100%)}
+.review-hero-side:after{content:"";position:absolute;left:-30%;top:-80%;width:60%;height:250%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff0c,transparent);animation:glass-sweep 8s ease-in-out infinite}
+@keyframes glass-sweep{0%,20%{left:-50%;opacity:0}35%{opacity:1}65%,100%{left:130%;opacity:0}}
+.review-hero-side>*{position:relative;z-index:1}
+.review-casino-card{position:relative;isolation:isolate;overflow:hidden;transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .18s ease,border-color .3s,box-shadow .3s}
+.review-casino-card:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;background:radial-gradient(420px circle at var(--pointer-x,50%) var(--pointer-y,50%),#c9f36a25,transparent 58%);transition:opacity .3s}
+.review-casino-card:hover{border-color:#9fbf59;box-shadow:0 24px 60px #12191a20}
+.review-casino-card:hover:before{opacity:1}
+.review-card-identity{display:flex;align-items:center;gap:13px;margin:26px 0 0}
+.review-card-monogram{position:relative;width:46px;height:46px;display:grid;place-items:center;flex:none;border:1px solid #9eaa8c;background:linear-gradient(145deg,#1c2430,#394335);color:var(--lime);font:700 19px var(--display);box-shadow:inset 0 0 20px #c9f36a12}
+.review-card-monogram:after{content:"";position:absolute;inset:5px;border:1px solid #c9f36a4a}
+.review-card-domain{display:flex;flex-direction:column;gap:4px;min-width:0}
+.review-card-domain span{color:#858b80;font:7px var(--mono);letter-spacing:.13em}
+.review-card-domain a{color:#6a784f;font-size:9px;font-weight:800;overflow-wrap:anywhere}
+.review-casino-card h3{margin:16px 0 9px}
+.review-casino-card .review-card-status{position:relative;overflow:hidden}
+.review-casino-card .review-card-status:after{content:"";position:absolute;inset:0;width:45%;transform:translateX(-150%);background:linear-gradient(90deg,transparent,#ffffff80,transparent);animation:status-shine 5.5s ease-in-out infinite}
+@keyframes status-shine{0%,65%{transform:translateX(-150%)}85%,100%{transform:translateX(260%)}}
+.review-guide-grid>a{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.review-guide-grid>a:after{content:"";position:absolute;right:-45px;bottom:-75px;width:150px;height:150px;border:1px solid #9db56d55;border-radius:50%;box-shadow:0 0 0 15px #9db56d10,0 0 0 31px #9db56d08;transition:transform .5s}
+.review-guide-grid>a:hover{transform:translateY(-7px);border-color:#a3b875;box-shadow:0 20px 50px #1d27161a}
+.review-guide-grid>a:hover:after{transform:scale(1.22) rotate(24deg)}
+.button,.header-cta,.underlined-link,.review-card-bottom a{position:relative}
+.button{overflow:hidden}
+.button:after{content:"";position:absolute;top:-60%;left:-45%;width:35%;height:220%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);transition:left .65s cubic-bezier(.2,.8,.2,1)}
+.button:hover:after{left:125%}
+.primary-nav a{transition:color .25s}
+.primary-nav a:before{content:"";position:absolute;left:50%;bottom:-12px;width:4px;height:4px;background:var(--lime);border-radius:50%;transform:translateX(-50%) scale(0);transition:transform .25s}
+.primary-nav a:hover:before,.primary-nav a.active:before{transform:translateX(-50%) scale(1)}
+.site-footer{position:relative;isolation:isolate;overflow:hidden}
+.site-footer:before{content:"";position:absolute;z-index:-1;right:-150px;top:-260px;width:540px;height:540px;border:1px solid #a88aff1e;border-radius:50%;box-shadow:0 0 0 35px #a88aff07,0 0 0 75px #a88aff05;pointer-events:none}
+.inner-hero{position:relative;isolation:isolate;overflow:hidden}
+.inner-hero:after{content:"";position:absolute;z-index:-1;right:-190px;top:-260px;width:560px;height:560px;border:1px solid #a88aff24;border-radius:50%;box-shadow:0 0 0 28px #a88aff08,0 0 0 60px #a88aff06;pointer-events:none}
+.review-compare-panel{position:relative;overflow:hidden}
+.review-compare-panel:after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(transparent,var(--lime),transparent);opacity:.7}
+.review-compare-line{transition:padding-left .25s ease,background .25s ease}
+.review-compare-line:hover{padding-left:8px;background:linear-gradient(90deg,#c9f36a0c,transparent)}
+.review-info-block{transition:background .25s ease,padding-left .25s ease}
+.review-info-block:hover{padding-left:10px;background:linear-gradient(90deg,#c9f36a0b,transparent)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.has-motion .review-casino-card,.has-motion .review-guide-grid>a{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+  .review-hero:before,.review-hero:after,.review-hero-side:after,.review-casino-card .review-card-status:after{animation:none!important}
+  .has-motion .review-casino-card,.has-motion .review-guide-grid>a{will-change:auto}
+}
+@media(max-width:700px){
+  .review-hero:before{width:430px;height:430px;right:-210px;top:-100px}
+  .review-hero:after{width:330px;height:330px;right:-165px;top:-55px}
+  .review-hero-side:after{display:none}
+}
