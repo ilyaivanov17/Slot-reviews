@@ -3436,3 +3436,5 @@ a:focus-visible,button:focus-visible{
   .casino-slot-machine,.casino-chip-stack,.casino-dice,.casino-card-fan,.review-casino-chip,.review-casino-stamp{will-change:auto}
   .banana-mascot{filter:none}
 }
+
+.banana-mascot svg path:nth-of-type(4){stroke-width:3;opacity:1}
