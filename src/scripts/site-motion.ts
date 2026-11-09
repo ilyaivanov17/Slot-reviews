@@ -53,6 +53,88 @@ if (!reduceMotion && !saveData) {
   const innerHero = document.querySelector<HTMLElement>('.inner-hero');
 
   if (homeHero) {
+    const experienceSection = document.querySelector<HTMLElement>('.review-experience');
+    if (experienceSection) {
+      gsap.fromTo(experienceSection.querySelectorAll('.experience-heading > div, .experience-footnote'),
+        { y: 30, autoAlpha: 0 },
+        {
+          y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.12, ease: 'power3.out',
+          scrollTrigger: { trigger: experienceSection, start: 'top 78%', once: true }
+        }
+      );
+
+      const experienceCards = gsap.utils.toArray<HTMLElement>('.experience-card');
+      gsap.fromTo(experienceCards,
+        { y: 42, autoAlpha: 0, rotateX: 3, scale: 0.98 },
+        {
+          y: 0, autoAlpha: 1, rotateX: 0, scale: 1, duration: 0.95, stagger: 0.13, ease: 'power3.out',
+          scrollTrigger: { trigger: '.experience-grid', start: 'top 82%', once: true }
+        }
+      );
+
+      gsap.to('.slot-reel-strip', {
+        y: -47, duration: 0.58, repeat: -1, repeatDelay: 2.7, stagger: 0.16,
+        ease: 'power2.inOut', delay: 1.1
+      });
+      gsap.to('.banana-mascot', {
+        y: -17, rotation: '+=8', duration: 1.9, repeat: -1, yoyo: true,
+        ease: 'sine.inOut', delay: 0.35
+      });
+      gsap.to('.banana-sparkle', {
+        scale: 1.35, rotation: 24, opacity: 0.55, duration: 1.15,
+        repeat: -1, yoyo: true, stagger: 0.4, ease: 'sine.inOut'
+      });
+      gsap.to('.slot-coin-one, .slot-coin-two', {
+        y: -12, rotation: '+=18', duration: 2.8, repeat: -1, yoyo: true,
+        stagger: 0.35, ease: 'sine.inOut'
+      });
+      gsap.to('.live-orbit-chip', {
+        rotation: 360, duration: 14, repeat: -1, ease: 'none'
+      });
+      gsap.to('.live-card-a, .live-card-b', {
+        y: -7, rotation: '+=4', duration: 2.6, repeat: -1, yoyo: true,
+        stagger: 0.28, ease: 'sine.inOut'
+      });
+      gsap.to('.sports-ball', {
+        y: -9, rotation: 360, duration: 4.2, repeat: -1,
+        ease: 'none', yoyo: true, repeatDelay: 0.35
+      });
+      gsap.to('.crash-rocket', {
+        x: 40, y: -36, rotation: '+=17', duration: 2.3,
+        repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.45
+      });
+      gsap.to('.crash-orbit-a', {
+        rotation: 360, duration: 22, repeat: -1, ease: 'none'
+      });
+      gsap.to('.crash-orbit-b', {
+        rotation: -360, duration: 30, repeat: -1, ease: 'none'
+      });
+
+      if (finePointer) {
+        experienceCards.forEach((card) => {
+          card.addEventListener('pointermove', (event: PointerEvent) => {
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            card.style.setProperty('--experience-x', `${(x + 0.5) * 100}%`);
+            card.style.setProperty('--experience-y', `${(y + 0.5) * 100}%`);
+            gsap.to(card, {
+              '--experience-tilt-x': `${-y * 2.2}deg`,
+              '--experience-tilt-y': `${x * 2.8}deg`,
+              duration: 0.35, ease: 'power2.out'
+            });
+          });
+          card.addEventListener('pointerleave', () => {
+            gsap.to(card, {
+              '--experience-tilt-x': '0deg',
+              '--experience-tilt-y': '0deg',
+              duration: 0.7, ease: 'elastic.out(1, 0.55)'
+            });
+          });
+        });
+      }
+    }
+
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
     intro
       .from('.review-hero-copy .eyebrow', { y: 18, opacity: 0, duration: 0.6 })
