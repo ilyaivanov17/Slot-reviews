@@ -47,3 +47,17 @@ Cloudflare Workers Builds:
 - Root directory: `/`
 
 The custom domain remains attached to the approved production environment only. Review branch previews before merging or changing production routing.
+
+## Homepage photography
+
+The homepage uses individually selected high-resolution photographs from Pexels, rather than generated contact-sheet crops or low-resolution thumbnails.
+
+| Placement | Photograph | Contributor | Original dimensions |
+| --- | --- | --- | --- |
+| Hero / roulette atmosphere | [Luxury casino interior with roulette table](https://www.pexels.com/photo/a-roulette-table-inside-a-casino-7594128/) | Pavel Danilyuk | 4895 × 3268 |
+| Slots | [Slot machines in a dimly lit casino](https://www.pexels.com/photo/slot-machines-3021120/) | Darya Sannikova | 3028 × 2007 |
+| Live casino | [Croupier hands dealing at a blackjack table](https://www.pexels.com/photo/close-up-of-blackjack-table-and-croupier-hands-6664144/) | Anna Shvets | 6133 × 4089 |
+| Sportsbook | [Illuminated football stadium at night](https://www.pexels.com/photo/illuminated-soccer-stadium-at-night-28827841/) | Siarhei Nester | 6016 × 4016 |
+| Crash / arcade | [Neon-lit gaming room](https://www.pexels.com/photo/neon-signages-inside-a-computer-gaming-shop-9072202/) | Yan Krukau | 5890 × 3927 |
+
+Pexels states that its photos may be used in commercial projects under the Pexels License. Attribution is not required, but source and contributor details are retained here. Visible trademarks, logos, recognizable people, and other third-party rights are not automatically covered by the photo license; images should not imply endorsement by depicted people or brands. See the [Pexels commercial-use guidance](https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project) and [Pexels license terms](https://www.pexels.com/terms-of-service/).
