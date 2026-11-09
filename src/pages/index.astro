@@ -36,6 +36,11 @@ import { casinos } from '../data/casinos';
       </div>
       <div class="wrap review-hero-bottom"><span>CASINO REVIEWS / COMPARISONS / PLAYER GUIDES</span><span>18+ · GAMBLE RESPONSIBLY</span></div>
     </section>
+    <div class="review-marquee" aria-label="Review categories">
+      <div class="review-marquee-track">
+        {Array.from({ length: 2 }).map(() => <div class="review-marquee-run"><span>OPERATOR & LICENCE</span><i>✳</i><span>BONUS CONDITIONS</span><i>✳</i><span>PAYMENTS & WITHDRAWALS</span><i>✳</i><span>GAMES & PROVIDERS</span><i>✳</i><span>PLAYER PROTECTION</span><i>✳</i></div>)}
+      </div>
+    </div>
 
     <section class="review-featured section-light">
       <div class="wrap">
@@ -46,6 +51,10 @@ import { casinos } from '../data/casinos';
         <div class="review-card-grid">
           {casinos.map((casino, index) => <article class="review-casino-card">
             <div class="review-card-top"><span>OPERATOR PROFILE</span><span>0{index + 1}</span></div>
+            <div class="review-card-identity">
+              <div class="review-card-monogram" aria-hidden="true">{casino.name.slice(0, 1)}</div>
+              <div class="review-card-domain"><span>CASINO WEBSITE</span><a href={casino.homepage} target="_blank" rel="noopener noreferrer">{casino.homepage.replace(/^https?:\\/\\//, '').replace(/\\/$/, '')} ↗</a></div>
+            </div>
             <h3>{casino.name}</h3>
             <p>{casino.shortDescription}</p>
             <div class="review-card-status">DESK RESEARCH · NOT YET RATED</div>
