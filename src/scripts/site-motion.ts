@@ -84,7 +84,7 @@ if (!reduceMotion && !saveData) {
   }
 
   const revealTargets = gsap.utils.toArray<HTMLElement>(
-    '.review-compare-panel, .review-directory-intro, .casino-review-lead, .review-info-block, .review-sources, .method-block, .method-callout'
+    '.review-compare-panel, .review-section-heading, .review-integrity-note, .review-global-layout > div, .review-directory-intro, .casino-review-lead, .review-info-block, .review-sources, .method-block, .method-callout'
   );
   revealTargets.forEach((element) => {
     gsap.fromTo(element,
