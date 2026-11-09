@@ -594,3 +594,12 @@ body:before{content:"";position:fixed;z-index:120;top:0;left:0;width:100%;height
   .review-hero:after{width:330px;height:330px;right:-165px;top:-55px}
   .review-hero-side:after{display:none}
 }
+
+.review-marquee{position:relative;overflow:hidden;background:var(--lime);color:#111522;padding:17px 0;transform:rotate(-1deg) scale(1.015);margin:0;z-index:2}
+.review-marquee-track{display:flex;width:max-content;animation:review-marquee-scroll 34s linear infinite}
+.review-marquee-run{display:flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap;font:700 10px var(--mono);letter-spacing:.12em}
+.review-marquee-run i{font-style:normal;font-size:15px}
+@keyframes review-marquee-scroll{to{transform:translateX(-50%)}}
+.review-marquee:hover .review-marquee-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.review-marquee-track{animation:none}.review-marquee{transform:none}}
+@media(max-width:700px){.review-marquee{padding:13px 0}.review-marquee-run{font-size:8px;gap:20px}}
