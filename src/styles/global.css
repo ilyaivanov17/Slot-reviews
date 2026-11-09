@@ -3147,7 +3147,7 @@ a:focus-visible,button:focus-visible{
   offset-path:ellipse(43% 43% at 50% 50%);
   offset-distance:0%;
   offset-rotate:0deg;
-  animation:roulette-ball-orbit 8s linear infinite;
+  animation:roulette-ball-orbit 8s linear infinite reverse;
   background:radial-gradient(circle at 28% 22%,#fff 0 14%,#fff9 20%,#e8e1d2 43%,#777263 76%,#28251e 100%);
   box-shadow:0 2px 4px #000d,0 0 0 2px #fff6,0 0 18px #fff9;
 }
@@ -3234,6 +3234,7 @@ a:focus-visible,button:focus-visible{
   background:radial-gradient(circle at 28% 20%,#fff 0 12%,#f7f4e9 24%,#c8c4b8 52%,#77766f 78%,#292923 100%);
   box-shadow:0 2px 5px #000d,0 0 0 1px #fff9,0 0 16px #fff9;
 }
+@keyframes roulette-turn{to{transform:translateZ(9px) rotate(360deg)}}
 @keyframes roulette-ball-orbit{
   0%{offset-distance:0%;transform:translateZ(32px)}
   100%{offset-distance:100%;transform:translateZ(32px)}
