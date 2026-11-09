@@ -57,6 +57,8 @@ if (!reduceMotion && !saveData) {
     intro
       .from('.review-hero-copy .eyebrow', { y: 18, opacity: 0, duration: 0.6 })
       .from('.review-hero-copy h1', { y: 42, opacity: 0, duration: 1.0 }, '-=0.28')
+      .from('.roulette-wheel-shell', { scale: 0.78, rotation: -28, opacity: 0, duration: 1.45, ease: 'power3.out' }, '-=0.9')
+      .from('.review-casino-chip, .review-casino-stamp', { y: 20, scale: 0.85, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'back.out(1.4)' }, '-=0.8')
       .from('.review-hero-lede', { y: 20, opacity: 0, duration: 0.65 }, '-=0.55')
       .from('.review-hero-actions', { y: 16, opacity: 0, duration: 0.6 }, '-=0.4')
       .from('.review-hero-meta', { y: 12, opacity: 0, duration: 0.55 }, '-=0.4')
@@ -103,6 +105,16 @@ if (!reduceMotion && !saveData) {
       scrollTrigger: { trigger: line, start: 'top 92%', once: true }
     });
   });
+
+  const rouletteShell = document.querySelector<HTMLElement>('.roulette-wheel-shell');
+  if (rouletteShell) {
+    gsap.to(rouletteShell, {
+      y: 34,
+      rotation: 2,
+      ease: 'none',
+      scrollTrigger: { trigger: '.review-hero', start: 'top top', end: 'bottom top', scrub: 1 }
+    });
+  }
 
   const heroSide = document.querySelector<HTMLElement>('.review-hero-side');
   if (heroSide && finePointer) {
