@@ -1,11 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-<defs><radialGradient id="bg"><stop stop-color="#252044"/><stop offset="1" stop-color="#080a12"/></radialGradient><radialGradient id="sphere" cx="35%" cy="25%"><stop stop-color="#f0e8ff"/><stop offset=".16" stop-color="#a88aff"/><stop offset=".65" stop-color="#38276b"/><stop offset="1" stop-color="#080a12"/></radialGradient></defs>
+<defs>
+  <radialGradient id="bg"><stop stop-color="#1b4934"/><stop offset=".55" stop-color="#0d1a12"/><stop offset="1" stop-color="#070c0a"/></radialGradient>
+  <radialGradient id="hub" cx="32%" cy="24%"><stop stop-color="#55784e"/><stop offset=".55" stop-color="#183622"/><stop offset="1" stop-color="#07100a"/></radialGradient>
+  <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f3daa0"/><stop offset=".5" stop-color="#b58c4a"/><stop offset="1" stop-color="#f3daa0"/></linearGradient>
+</defs>
 <rect width="1200" height="630" fill="url(#bg)"/>
-<g fill="none" stroke="#c9f36a" opacity=".45"><circle cx="900" cy="300" r="220"/><ellipse cx="900" cy="300" rx="300" ry="100" transform="rotate(-28 900 300)"/><ellipse cx="900" cy="300" rx="300" ry="100" transform="rotate(58 900 300)"/></g>
-<circle cx="900" cy="300" r="145" fill="url(#sphere)" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
-<text x="900" y="324" fill="#f1edff" font-family="Georgia,serif" font-size="72" font-style="italic" text-anchor="middle">SR</text>
-<text x="92" y="115" fill="#c9f36a" font-family="monospace" font-size="18" letter-spacing="5">INDEPENDENT CASINO INTELLIGENCE</text>
-<text x="92" y="290" fill="#f2f0e9" font-family="Arial,sans-serif" font-size="94" font-weight="800" letter-spacing="-5">THE GAME IS</text>
-<text x="92" y="395" fill="#c9f36a" font-family="Georgia,serif" font-size="112" font-style="italic">in the details.</text>
-<text x="94" y="510" fill="#a3a6b4" font-family="monospace" font-size="18" letter-spacing="2">RESEARCH BEFORE RECOMMENDATION</text>
+<g opacity=".22" stroke="#d9b978" fill="none"><path d="M0 105H1200M0 525H1200M90 0V630M1110 0V630"/></g>
+<g transform="translate(910 310)">
+  <circle r="240" fill="#0b120d" stroke="url(#gold)" stroke-width="12"/>
+  <circle r="218" fill="#101b13" stroke="#d9b978" stroke-opacity=".65" stroke-width="2"/>
+  <circle r="194" fill="#8d3732" stroke="#d9b978" stroke-width="2"/>
+  <circle r="194" fill="none" stroke="#17251b" stroke-width="24" stroke-dasharray="16 16"/>
+  <circle r="143" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <circle r="112" fill="url(#hub)" stroke="url(#gold)" stroke-width="5"/>
+  <text y="25" fill="#e8ce91" font-family="Georgia,serif" font-style="italic" font-size="92" text-anchor="middle">SR</text>
+  <circle cx="-135" cy="-142" r="8" fill="#f4ead4"/>
+  <circle r="258" fill="none" stroke="#d9b978" stroke-opacity=".35" stroke-dasharray="4 10"/>
+</g>
+<g fill="#d9b978" font-family="monospace" font-size="16" letter-spacing="5"><text x="82" y="104">INDEPENDENT CASINO INTELLIGENCE</text></g>
+<text x="78" y="260" fill="#f0eee5" font-family="Arial,sans-serif" font-size="86" font-weight="800" letter-spacing="-5">BEHIND THE</text>
+<text x="78" y="370" fill="#e0bd7b" font-family="Georgia,serif" font-size="108" font-style="italic">bright lights.</text>
+<text x="82" y="475" fill="#c1c9bd" font-family="monospace" font-size="19" letter-spacing="3">FACTS FIRST. ALWAYS.</text>
 </svg>
