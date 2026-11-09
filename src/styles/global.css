@@ -2770,3 +2770,99 @@ a:focus-visible,button:focus-visible{
 .review-compare-panel,.review-guide-grid>a,.review-hero-side{backdrop-filter:blur(18px) saturate(1.12)}
 @media(max-width:760px){.review-casino-stage{perspective:none}.roulette-wheel-shell{filter:drop-shadow(0 18px 22px #0008)}.experience-card{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.roulette-wheel-shell,.review-casino-card,.experience-card{transform:none!important;will-change:auto}}
+
+
+/* Interior pages — a coherent 3D editorial system */
+.inner-hero{perspective:1400px;transform-style:preserve-3d}
+.inner-hero .wrap{transform:translateZ(24px)}
+.inner-hero:after{transform:rotateY(-16deg) rotateX(8deg);filter:drop-shadow(0 24px 32px #0005)}
+.casino-profile-hero{perspective:1500px}
+.casino-art-scene{transform-style:preserve-3d}
+.casino-art-scene .casino-profile-photo{transform:translateZ(-24px) scale(1.1);filter:saturate(.78) contrast(1.08)}
+.casino-art-888-number,.casino-art-888-card,.casino-art-888-chip,
+.casino-art-stake-diamond,.casino-art-stake-cube,.casino-art-stake-chip,
+.casino-art-betway-card,.casino-art-betway-die,.casino-art-betway-token{
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 20px 22px #0008);
+}
+.casino-profile-snapshot{perspective:1200px}
+.casino-profile-snapshot>article{
+  position:relative;transform:translateZ(0);transform-style:preserve-3d;
+  background:linear-gradient(145deg,#fff 0%,#f0eee5 62%,#e5e4d9 100%);
+  box-shadow:0 12px 26px #17251b12,inset 0 1px #fff;
+  transition:transform .25s ease,box-shadow .3s;
+}
+.casino-profile-snapshot>article:after{
+  content:"";position:absolute;right:14px;top:14px;width:28px;height:28px;
+  border:1px solid #b58c4a66;border-radius:50%;box-shadow:0 0 0 5px #b58c4a0d;
+  pointer-events:none;
+}
+.casino-review-lead{perspective:1200px}
+.review-status-card,.review-warning,.review-sources{
+  transform-style:preserve-3d;
+  box-shadow:0 18px 34px #14201814,inset 0 1px #ffffffa8;
+}
+.review-status-card{background:linear-gradient(145deg,#f6f4ec,#e8e7dd)}
+.profile-contents{
+  background:linear-gradient(145deg,#fffefa,#eeece2);
+  box-shadow:0 18px 38px #14201815,inset 0 1px #fff;
+  transform:translateZ(0);
+}
+.profile-contents a{transition:padding .25s,color .25s,transform .25s}
+.profile-contents a:hover{transform:translateX(4px)}
+.comparison-table-wrap{
+  perspective:1400px;
+  background:linear-gradient(145deg,#f8f7f0,#e6e6dc);
+  box-shadow:0 28px 60px #16251a20,inset 0 1px #fff;
+}
+.comparison-table{transform:translateZ(8px);transform-style:preserve-3d}
+.comparison-table thead th{background:linear-gradient(180deg,#202b25,#111a16);box-shadow:inset 0 1px #ffffff24}
+.comparison-table tbody tr{transition:background .25s,transform .25s}
+.comparison-table tbody tr:hover{background:#d9dfd0;transform:translateZ(5px)}
+.review-guide-grid{perspective:1400px}
+.review-guide-grid>a{
+  transform-style:preserve-3d;
+  background:linear-gradient(145deg,#f5f3eb 0%,#e7e6dd 70%,#dedfd4 100%);
+  box-shadow:0 15px 30px #17251b12,inset 0 1px #fff;
+}
+.review-guide-grid>a h3,.review-guide-grid>a p,.review-guide-grid>a b{transform:translateZ(14px)}
+.review-guide-grid>a:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:linear-gradient(125deg,#fff8,transparent 32%,transparent 68%,#b58c4a0b);
+}
+.method-layout{perspective:1400px}
+.method-sidebar{
+  transform:translateZ(10px);
+  background:linear-gradient(155deg,#f8f7f0,#e9e8de);
+  box-shadow:0 18px 36px #17251b14,inset 0 1px #fff;
+  padding:20px;height:max-content;
+}
+.method-block{
+  position:relative;transform-style:preserve-3d;
+  transition:transform .3s,background .3s,box-shadow .3s;
+}
+.method-block:hover{
+  transform:translateX(5px) translateZ(8px);
+  background:linear-gradient(90deg,#ffffff80,transparent 82%);
+  box-shadow:-4px 0 #b58c4a;
+}
+.method-block>span,.method-block h3,.method-block p,.method-block small{transform:translateZ(8px)}
+.method-callout{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(145deg,#182b20,#101a16 70%,#0b120f);
+  box-shadow:0 24px 50px #0d1b1240,inset 0 1px #ffffff25;
+}
+.method-callout:after{
+  content:"";position:absolute;z-index:-1;width:270px;height:270px;right:-90px;top:-105px;
+  border:1px solid #d9b97855;border-radius:50%;
+  box-shadow:0 0 0 22px #d9b9780d,0 0 0 45px #d9b97808,0 0 65px #d9b97812;
+}
+@media(max-width:760px){
+  .inner-hero .wrap{transform:none}
+  .method-sidebar{padding:15px}
+  .method-block:hover{transform:none;box-shadow:none}
+  .comparison-table-wrap{perspective:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .casino-profile-snapshot>article,.review-guide-grid>a,.method-block{transform:none!important;transition:none!important}
+}
