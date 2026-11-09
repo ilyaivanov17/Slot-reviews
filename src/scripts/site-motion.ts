@@ -391,7 +391,7 @@ if (!reduceMotion && !saveData) {
 
 
 /* Cinematic homepage choreography: layered entrances, depth and gentle idle motion */
-if (!reduceMotion && !saveData && homeHero) {
+if (!reduceMotion && !saveData && document.querySelector('.review-hero')) {
   const featured = document.querySelector<HTMLElement>('.review-featured');
   const compare = document.querySelector<HTMLElement>('.review-compare');
   const guides = document.querySelector<HTMLElement>('.review-guides');
