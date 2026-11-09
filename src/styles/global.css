@@ -2596,3 +2596,6 @@ body{background:var(--night)}
   .review-card-grid-directory .review-card-art{height:155px}
   .review-card-grid-directory .review-casino-card h3{margin-top:70px}
 }
+/* Keep the homepage roulette clean: remove decorative orbit rings around the wheel. */
+.roulette-wheel-shell::before,
+.roulette-wheel-shell::after{content:none;display:none}
