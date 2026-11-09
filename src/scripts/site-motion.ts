@@ -388,3 +388,91 @@ if (!reduceMotion && !saveData) {
     if (finePointer) window.addEventListener('pointermove', pointerGlow, { passive: true });
   }
 }
+
+
+/* Cinematic homepage choreography: layered entrances, depth and gentle idle motion */
+if (!reduceMotion && !saveData && homeHero) {
+  const featured = document.querySelector<HTMLElement>('.review-featured');
+  const compare = document.querySelector<HTMLElement>('.review-compare');
+  const guides = document.querySelector<HTMLElement>('.review-guides');
+  const global = document.querySelector<HTMLElement>('.review-global');
+
+  const revealScene = (section: HTMLElement | null, selector: string, start = 'top 80%') => {
+    if (!section) return;
+    const items = gsap.utils.toArray<HTMLElement>(selector, section);
+    if (!items.length) return;
+    gsap.fromTo(items,
+      { y: 46, z: -35, rotateX: 5, autoAlpha: 0, scale: 0.975, transformPerspective: 1300 },
+      {
+        y: 0, z: 0, rotateX: 0, autoAlpha: 1, scale: 1,
+        duration: 1.05, stagger: 0.12, ease: 'power3.out',
+        scrollTrigger: { trigger: section, start, once: true }
+      }
+    );
+  };
+
+  revealScene(featured, '.review-section-heading > div, .review-casino-card, .review-integrity-note');
+  revealScene(compare, '.review-compare-layout > div, .review-compare-line');
+  revealScene(guides, '.review-section-heading > div, .review-guide-grid > a');
+  revealScene(global, '.review-global-layout > div, .language-roadmap span');
+
+  gsap.fromTo('.review-marquee',
+    { y: 28, autoAlpha: 0, scaleY: .82, transformOrigin: '50% 50%' },
+    { y: 0, autoAlpha: 1, scaleY: 1, duration: .9, ease: 'power3.out',
+      scrollTrigger: { trigger: '.review-marquee', start: 'top 92%', once: true } }
+  );
+
+  const stageObjects = gsap.utils.toArray<HTMLElement>(
+    '.casino-slot-machine, .casino-chip-stack, .casino-dice, .casino-floating-suits span, .review-casino-chip, .review-casino-stamp'
+  );
+  stageObjects.forEach((item, index) => {
+    gsap.to(item, {
+      y: index % 2 ? -10 : 9,
+      rotateZ: index % 2 ? 2 : -2,
+      duration: 3.1 + (index % 4) * .45,
+      repeat: -1, yoyo: true, ease: 'sine.inOut',
+      delay: index * .11
+    });
+  });
+
+  gsap.fromTo('.casino-dice',
+    { x: 110, y: 70, rotation: 42, scale: .45, autoAlpha: 0 },
+    { x: 0, y: 0, rotation: -9, scale: 1, autoAlpha: 1, duration: 1.35,
+      ease: 'back.out(1.35)', delay: .28, clearProps: 'x,y,scale' }
+  );
+
+  gsap.fromTo('.casino-slot-machine',
+    { y: 65, rotationY: -28, rotationX: 18, scale: .7, autoAlpha: 0 },
+    { y: 0, rotationY: 0, rotationX: 0, scale: 1, autoAlpha: 1,
+      duration: 1.25, ease: 'power3.out', delay: .16, clearProps: 'y,rotationY,rotationX,scale' }
+  );
+
+  gsap.utils.toArray<HTMLElement>('.review-hero .casino-playing-card').forEach((card, index) => {
+    gsap.to(card, {
+      y: index === 1 ? -12 : 8,
+      rotationZ: index === 1 ? 2 : (index === 0 ? -2 : 2.5),
+      duration: 3.8 + index * .35, repeat: -1, yoyo: true,
+      ease: 'sine.inOut', delay: 1.1 + index * .16
+    });
+  });
+
+  gsap.utils.toArray<HTMLElement>('.experience-art').forEach((art, index) => {
+    gsap.fromTo(art,
+      { rotateY: index % 2 ? 7 : -7, rotateX: 4, scale: .94, autoAlpha: .7 },
+      {
+        rotateY: 0, rotateX: 0, scale: 1, autoAlpha: 1, duration: 1.1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: art, start: 'top 86%', once: true }
+      }
+    );
+  });
+
+  gsap.utils.toArray<HTMLElement>('.review-featured .review-casino-card, .review-guide-grid > a').forEach((card) => {
+    card.addEventListener('pointerenter', () => {
+      gsap.to(card, { y: -9, z: 18, duration: .35, ease: 'power2.out', overwrite: 'auto' });
+    });
+    card.addEventListener('pointerleave', () => {
+      gsap.to(card, { y: 0, z: 0, duration: .7, ease: 'elastic.out(1,.55)', overwrite: 'auto' });
+    });
+  });
+}
