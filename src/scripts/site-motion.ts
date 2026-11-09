@@ -58,6 +58,8 @@ if (!reduceMotion && !saveData) {
       .from('.review-hero-copy .eyebrow', { y: 18, opacity: 0, duration: 0.6 })
       .from('.review-hero-copy h1', { y: 42, opacity: 0, duration: 1.0 }, '-=0.28')
       .from('.roulette-wheel-shell', { scale: 0.78, rotation: -28, opacity: 0, duration: 1.45, ease: 'power3.out' }, '-=0.9')
+      .from('.casino-card-fan .casino-playing-card', { y: 36, rotation: 0, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'back.out(1.5)' }, '-=1.15')
+      .from('.casino-slot-machine, .casino-dice, .casino-chip-stack', { y: 22, scale: 0.7, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'back.out(1.5)' }, '-=0.8')
       .from('.review-casino-chip, .review-casino-stamp', { y: 20, scale: 0.85, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'back.out(1.4)' }, '-=0.8')
       .from('.review-hero-lede', { y: 20, opacity: 0, duration: 0.65 }, '-=0.55')
       .from('.review-hero-actions', { y: 16, opacity: 0, duration: 0.6 }, '-=0.4')
@@ -104,6 +106,10 @@ if (!reduceMotion && !saveData) {
       x: 0, autoAlpha: 1, duration: 0.55, delay: index * 0.035, ease: 'power2.out',
       scrollTrigger: { trigger: line, start: 'top 92%', once: true }
     });
+  });
+
+  gsap.utils.toArray<HTMLElement>('.casino-floating-suits span').forEach((suit, index) => {
+    gsap.to(suit, { y: index % 2 === 0 ? -18 : 15, rotation: index % 2 === 0 ? 12 : -10, duration: 3.4 + index * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   });
 
   const rouletteShell = document.querySelector<HTMLElement>('.roulette-wheel-shell');
