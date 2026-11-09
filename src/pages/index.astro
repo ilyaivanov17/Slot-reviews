@@ -24,14 +24,14 @@ import { casinos } from '../data/casinos';
           </div>
           <div class="review-hero-meta"><span>GLOBAL EDITORIAL COVERAGE</span><i></i><span>MARKET-SPECIFIC FACT CHECKS</span><i></i><span>NO INVENTED RATINGS</span></div>
         </div>
-        <div class="review-casino-stage" aria-label="Decorative roulette-inspired editorial illustration">
+        <div class="review-casino-stage" aria-label="Three-dimensional European roulette wheel with numbered red, black and green pockets">
           <img class="review-hero-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
           <div class="roulette-wheel-shell" aria-hidden="true">
             <div class="roulette-wheel">
               <div class="roulette-number-ring">
-                {["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"].map((number, index) => <span style={`--pocket-index:${index}`}>{number}</span>)}
+                {["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"].map((number, index) => <span class={number === "0" ? "pocket-green" : ["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"].includes(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
               </div>
-              <div class="roulette-hub"><span>SR</span><small>THE REVIEW<br/>DESK</small></div>
+              <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
             </div>
             <span class="roulette-ball"></span>
           </div>
