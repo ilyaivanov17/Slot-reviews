@@ -2,186 +2,88 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { casinos } from '../data/casinos';
 ---
-<BaseLayout>
+<BaseLayout
+  title="Online Casino Reviews, Ratings & Comparisons | Slot Reviews"
+  description="Independent online casino reviews. Research operators, licensing, bonus terms, payments, games, support and player protection before making a decision."
+>
   <div id="top"></div>
   <SiteHeader active="home" />
-  <main>
-    <section class="hero-scene">
-      <div class="hero-noise"></div>
-      <div class="hero-grid"></div>
-      <div class="hero-ambient ambient-one"></div>
-      <div class="hero-ambient ambient-two"></div>
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <div class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> THE PLAYER'S RESEARCH DESK <span class="eyebrow-index">001 — 012</span></div>
-          <h1>THE GAME<br/>IS IN THE<br/><em>DETAILS.</em></h1>
-          <p class="hero-lede">Beyond the bright lights and welcome offers. Independent casino research that brings the important details into focus.</p>
-          <div class="hero-buttons">
-            <a class="button button-lime" href="/casinos/">Explore the research <span>↗</span></a>
-            <a class="button-link" href="/methodology/">See how we review <span>↗</span></a>
+  <main class="review-portal">
+    <section class="review-hero">
+      <div class="review-hero-grid"></div>
+      <div class="wrap review-hero-layout">
+        <div class="review-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT ONLINE CASINO REVIEWS</p>
+          <h1>Find the facts<br/>behind the <em>casino.</em></h1>
+          <p class="review-hero-lede">We review online casino websites as products: who operates them, what the terms say, how payments work, what the platform offers and what players should know before signing up.</p>
+          <div class="review-hero-actions">
+            <a class="button button-lime" href="/casinos/">Explore casino reviews <span>↗</span></a>
+            <a class="button button-outline" href="/compare/">Compare websites <span>↗</span></a>
           </div>
-          <div class="hero-proof">
-            <span class="proof-icon">✳</span>
-            <span>Clear sources. Real terms.<br/><b>No made-up scores.</b></span>
-          </div>
+          <div class="review-hero-meta"><span>GLOBAL EDITORIAL COVERAGE</span><i></i><span>MARKET-SPECIFIC FACT CHECKS</span><i></i><span>NO INVENTED RATINGS</span></div>
         </div>
-        <div class="hero-stage" data-hero-stage aria-label="Abstract three-dimensional orbital illustration">
-          <div class="stage-coordinate coord-top">51°30'26.4"N <span>/</span> 00°07'39.6"W</div>
-          <div class="stage-ring ring-a"></div>
-          <div class="stage-ring ring-b"></div>
-          <div class="stage-ring ring-c"></div>
-          <div class="stage-orbit orbit-x"></div>
-          <div class="stage-orbit orbit-y"></div>
-          <div class="stage-core">
-            <div class="core-light"></div>
-            <div class="core-glass"><span>SR</span><i></i></div>
-            <div class="core-rim"></div>
-          </div>
-          <div class="stage-dash dash-one"></div>
-          <div class="stage-dash dash-two"></div>
-          <div class="stage-tag tag-top"><span class="tag-dot"></span> TERMS / VERIFIED</div>
-          <div class="stage-tag tag-bottom"><span class="tag-dot purple"></span> SIGNAL OVER NOISE</div>
-          <div class="stage-side-note">RESEARCH<br/>IS THE EDGE.</div>
-          <div class="stage-coordinate coord-bottom">FIG. 001 <span>—</span> EDITORIAL SYSTEM</div>
+        <div class="review-hero-side">
+          <div class="hero-side-head"><span>WHAT A REVIEW SHOULD ANSWER</span><span>01 — 06</span></div>
+          <div class="hero-question"><b>01</b><span>Who actually operates this website?</span></div>
+          <div class="hero-question"><b>02</b><span>Which licence applies to this version?</span></div>
+          <div class="hero-question"><b>03</b><span>What do the bonus and withdrawal terms say?</span></div>
+          <div class="hero-question"><b>04</b><span>Which games, payments and currencies are offered?</span></div>
+          <div class="hero-question"><b>05</b><span>What is tested — and what is still unverified?</span></div>
+          <div class="hero-side-foot">A BRAND NAME IS NOT A REVIEW.</div>
         </div>
       </div>
-      <div class="hero-bottom wrap">
-        <span>01 / INDEPENDENT THINKING</span>
-        <span class="hero-scroll"><i></i> SCROLL TO EXPLORE</span>
-        <span>EST. 2026</span>
-      </div>
+      <div class="wrap review-hero-bottom"><span>CASINO REVIEWS / COMPARISONS / PLAYER GUIDES</span><span>18+ · GAMBLE RESPONSIBLY</span></div>
     </section>
 
-    <section class="signal-band" aria-label="Editorial principles">
-      <div class="signal-track">
-        {Array.from({ length: 2 }).map(() => <div class="signal-run"><span>BEYOND THE BONUS</span><b>✳</b><span>TERMS THAT MATTER</span><b>✳</b><span>PLAYER-FIRST RESEARCH</span><b>✳</b><span>NO SHORTCUTS</span><b>✳</b><span>BEYOND THE BONUS</span><b>✳</b></div>)}
-      </div>
-    </section>
-
-    <section class="manifesto-section section-light">
-      <div class="wrap manifesto-grid">
-        <div class="section-marker reveal"><span>01</span><i></i> THE POINT OF VIEW</div>
-        <div class="manifesto-copy reveal">
-          <p class="eyebrow light-eyebrow">LOOK CLOSER. CHOOSE CLEARER.</p>
-          <h2>Less noise.<br/><em>More to know.</em></h2>
-          <p class="body-lede">A polished bonus can hide complicated terms. A big rating can leave important questions unanswered. We make the details easier to compare — and explain what we know, what we don't, and why it matters.</p>
-          <a class="underlined-link" href="/methodology/">The thinking behind our reviews <span>↗</span></a>
-        </div>
-        <div class="manifesto-art reveal">
-          <div class="editorial-card">
-            <div class="editorial-card-top"><span>FIELD NOTE / 01</span><span>SR—26</span></div>
-            <div class="editorial-card-symbol">✳</div>
-            <div class="editorial-card-title">THE<br/><em>FINE</em><br/>PRINT.</div>
-            <div class="editorial-card-bottom"><span>READ BETWEEN THE LINES</span><span>↗</span></div>
-          </div>
-          <div class="art-caption">A DIFFERENT POINT OF VIEW <span>— 2026</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pillars-section section-light">
+    <section class="review-featured section-light">
       <div class="wrap">
-        <div class="section-heading-row reveal">
-          <div><p class="eyebrow light-eyebrow">02 / WHAT WE LOOK AT</p><h2>The details<br/><em>behind the decision.</em></h2></div>
-          <p>We don't reduce a complex product to a single shiny score. We look at the parts that actually shape the experience.</p>
+        <div class="review-section-heading">
+          <div><p class="eyebrow light-eyebrow">01 / WEBSITES IN THE DATABASE</p><h2>Casino profiles.<br/><em>Facts first.</em></h2></div>
+          <div><p>These are initial operator profiles based on public company, licensing and terms information. They are research entries — not paid rankings or completed hands-on reviews.</p><a class="underlined-link" href="/casinos/">All casino profiles <span>↗</span></a></div>
         </div>
-        <div class="pillar-grid">
-          <a class="pillar-card pillar-licence reveal" href="/methodology/">
-            <div class="pillar-top"><span>01 / OPERATOR</span><span class="pillar-arrow">↗</span></div>
-            <div class="pillar-visual licence-visual"><div class="licence-orbit"></div><div class="licence-seal">ID<span>✓</span></div></div>
-            <h3>Know who's<br/>behind the name.</h3><p>Ownership, company identity and regulatory information — checked against primary sources.</p>
-            <span class="pillar-bottom">IDENTITY & OVERSIGHT <i>↗</i></span>
-          </a>
-          <a class="pillar-card pillar-terms reveal" href="/methodology/">
-            <div class="pillar-top"><span>02 / TERMS</span><span class="pillar-arrow">↗</span></div>
-            <div class="pillar-visual terms-visual"><div class="terms-sheet"><i></i><i></i><i></i><i></i><b>WAGERING<br/>RULES</b></div><div class="terms-lens"></div></div>
-            <h3>Read the small<br/>print. All of it.</h3><p>Wagering, expiry, caps, eligible games and restrictions — explained without the spin.</p>
-            <span class="pillar-bottom">BONUS CONDITIONS <i>↗</i></span>
-          </a>
-          <a class="pillar-card pillar-payments reveal" href="/methodology/">
-            <div class="pillar-top"><span>03 / PAYMENTS</span><span class="pillar-arrow">↗</span></div>
-            <div class="pillar-visual payments-visual"><div class="payment-card"><span>PAYMENT</span><b>↗</b><i></i><small>DETAILS MATTER</small></div><div class="payment-orbit"></div></div>
-            <h3>Follow the<br/>money clearly.</h3><p>Methods, currencies, fees, limits and withdrawal terms — with dates and source links.</p>
-            <span class="pillar-bottom">BANKING & WITHDRAWALS <i>↗</i></span>
-          </a>
+        <div class="review-card-grid">
+          {casinos.map((casino, index) => <article class="review-casino-card">
+            <div class="review-card-top"><span>OPERATOR PROFILE</span><span>0{index + 1}</span></div>
+            <h3>{casino.name}</h3>
+            <p>{casino.shortDescription}</p>
+            <div class="review-card-status">DESK RESEARCH · NOT YET RATED</div>
+            <div class="review-card-bottom"><span>{casino.lastChecked}</span><a href={`/casinos/${casino.slug}/`}>Read profile ↗</a></div>
+          </article>)}
+        </div>
+        <p class="review-integrity-note">A licence or company record is not a quality rating. We do not publish a score until the product review has enough current, documented evidence.</p>
+      </div>
+    </section>
+
+    <section class="review-compare">
+      <div class="wrap review-compare-layout">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> 02 / SIDE-BY-SIDE COMPARISON</p><h2>Don't compare<br/>only the <em>offer.</em></h2><p>Compare the actual websites: operating companies, licensing entities, game selection, payment rules, withdrawal conditions, support and safer-play tools. Where a brand changes by location, we show that distinction.</p><a class="button button-lime" href="/compare/">Open casino comparison <span>↗</span></a></div>
+        <div class="review-compare-panel">
+          <div class="review-compare-head"><span>REVIEW FRAMEWORK</span><span>7 DIMENSIONS</span></div>
+          {['Operator & licence','Bonus terms','Deposits & withdrawals','Games & providers','Website & mobile','Customer support','Player protection'].map((item,index) => <div class="review-compare-line"><span>0{index + 1}</span><b>{item}</b><i>CHECKED PER REVIEW</i></div>)}
         </div>
       </div>
     </section>
 
-    <section class="feature-scene">
-      <div class="feature-glow"></div>
-      <div class="wrap feature-layout">
-        <div class="feature-visual reveal">
-          <div class="feature-orbit orbit-one"></div><div class="feature-orbit orbit-two"></div>
-          <div class="feature-prism"><span>SR</span></div>
-          <div class="feature-index">ANALYSIS / NOT ADVERTISING</div>
-        </div>
-        <div class="feature-copy reveal">
-          <p class="eyebrow"><span class="eyebrow-line"></span> 03 / OUR PROMISE</p>
-          <h2>Clarity is<br/>not a <em>marketing<br/>angle.</em></h2>
-          <p>It's the standard every review should meet. We show our sources, mark what needs a second look, and keep commercial relationships separate from editorial judgement.</p>
-          <a class="button button-outline" href="/methodology/">Inside our methodology <span>↗</span></a>
-          <div class="feature-footnote"><span>01</span><i></i> INDEPENDENT BY DESIGN</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="market-section section-light">
+    <section class="review-guides section-light">
       <div class="wrap">
-        <div class="section-heading-row market-heading reveal">
-          <div><p class="eyebrow light-eyebrow">04 / A WIDER VIEW</p><h2>One standard.<br/><em>Local context.</em></h2></div>
-          <p>Casino rules, products and availability can change from one country to another. Our market research is built around local evidence — never assumptions.</p>
+        <div class="review-section-heading">
+          <div><p class="eyebrow light-eyebrow">03 / KNOW WHAT TO LOOK FOR</p><h2>Useful guides.<br/><em>Real questions.</em></h2></div>
+          <div><p>Practical explanations that help readers understand the information inside a casino website and its terms — without pretending one legal setup works everywhere.</p><a class="underlined-link" href="/guides/">Visit the guides <span>↗</span></a></div>
         </div>
-        <div class="market-panel reveal">
-          <div class="market-map">
-            <div class="map-grid"></div>
-            <svg class="europe-map" viewBox="0 0 560 390" fill="none" aria-hidden="true">
-              <path d="M104 95L133 72L157 81L173 57L207 64L219 91L249 83L267 104L293 94L309 119L340 108L359 127L386 116L409 138L440 136L459 163L438 182L452 206L430 227L409 223L395 252L369 246L357 278L331 270L316 295L289 282L272 311L248 290L221 296L204 271L183 275L168 252L145 257L140 231L118 223L129 199L108 182L125 158L111 137L126 117L104 95Z" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
-              <path d="M171 58L178 23L198 16L212 41L207 64M293 94L302 67L326 60L342 78L340 108M409 138L435 111L459 119L470 146L459 163M145 257L132 286L147 309L170 307L183 275M248 290L254 332L278 345L289 282" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
-              <path d="M219 91L249 83L267 104L293 94L309 119L293 145L270 151L250 131L229 142L207 122L219 91Z" fill="#c8f36a" fill-opacity=".12" stroke="#c8f36a" stroke-opacity=".65"/>
-              <path d="M309 119L340 108L359 127L386 116L409 138L395 164L367 172L342 154L316 164L293 145L309 119Z" fill="#a98aff" fill-opacity=".12" stroke="#a98aff" stroke-opacity=".65"/>
-              <circle cx="259" cy="118" r="4" fill="#c8f36a"/><circle cx="359" cy="145" r="4" fill="#a98aff"/>
-              <circle cx="259" cy="118" r="12" stroke="#c8f36a" stroke-opacity=".35"/><circle cx="359" cy="145" r="12" stroke="#a98aff" stroke-opacity=".35"/>
-            </svg>
-            <div class="map-label map-label-one"><i></i> CENTRAL EUROPE</div>
-            <div class="map-label map-label-two"><i></i> NORDIC REGION</div>
-            <span class="map-coordinate">RESEARCH MAP / 001</span>
-          </div>
-          <div class="market-copy">
-            <div class="market-topline"><span>THE MARKET ATLAS</span><span>12 GEO TARGETS</span></div>
-            <h3>Local knowledge<br/><em>takes more work.</em></h3>
-            <p>We're building country-specific research in stages. A market becomes publishable only when local requirements, operator availability, source checks and editorial review are complete.</p>
-            <div class="market-tags"><span>GERMANY</span><span>SWITZERLAND</span><span>NORDICS</span><span>BENELUX</span><span>CANADA</span></div>
-            <a class="underlined-link" href="/markets/">Explore the market roadmap <span>↗</span></a>
-          </div>
+        <div class="review-guide-grid">
+          <a href="/guides/how-to-read-a-casino-review/"><span>01 / REVIEW BASICS</span><h3>How to read an online casino review</h3><p>Understand the difference between an operator claim, a source-checked fact and a hands-on test.</p><b>READ GUIDE ↗</b></a>
+          <a href="/guides/check-casino-licence/"><span>02 / LICENSING</span><h3>How to check who operates a casino website</h3><p>Find the legal company, regulator, licence scope and exact website domain.</p><b>READ GUIDE ↗</b></a>
+          <a href="/guides/withdrawal-terms/"><span>03 / PAYMENTS</span><h3>How to understand withdrawal conditions</h3><p>Look beyond “fast payouts”: verification, limits, fees, processing stages and exclusions.</p><b>READ GUIDE ↗</b></a>
         </div>
       </div>
     </section>
 
-    <section class="journal-section section-light">
-      <div class="wrap journal-layout">
-        <div class="journal-intro reveal">
-          <p class="eyebrow light-eyebrow">05 / THE EDITORIAL DESK</p>
-          <h2>Read beyond<br/><em>the headline.</em></h2>
-          <p>Practical explainers and research notes that make the complicated parts easier to understand.</p>
-          <a class="underlined-link" href="/methodology/">Our editorial standards <span>↗</span></a>
-        </div>
-        <div class="journal-stack">
-          <a class="journal-row reveal" href="/methodology/#bonus-terms"><span class="journal-number">01</span><span class="journal-type">BONUS INTELLIGENCE</span><strong>How wagering requirements really work</strong><span class="journal-arrow">↗</span></a>
-          <a class="journal-row reveal" href="/methodology/#payments"><span class="journal-number">02</span><span class="journal-type">PAYMENTS</span><strong>What to check before making a deposit</strong><span class="journal-arrow">↗</span></a>
-          <a class="journal-row reveal" href="/methodology/#licensing"><span class="journal-number">03</span><span class="journal-type">REGULATION</span><strong>How to verify an operator's licence</strong><span class="journal-arrow">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing-scene">
-      <div class="closing-lines"></div>
-      <div class="wrap closing-content reveal">
-        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT MOVE STARTS WITH A BETTER QUESTION</p>
-        <h2>Look closer.<br/><em>Know more.</em></h2>
-        <a class="button button-lime" href="/casinos/">Enter the research desk <span>↗</span></a>
-        <span class="closing-orbit orbit-one"></span><span class="closing-orbit orbit-two"></span>
+    <section class="review-global">
+      <div class="wrap review-global-layout">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> 04 / BUILT FOR READERS WORLDWIDE</p><h2>One review desk.<br/><em>Many languages.</em></h2></div>
+        <div><p>Slot Reviews is an international editorial publication, not a directory for one country. Articles and casino profiles are designed to be published in separate language editions. Language and location are different: a translated page does not mean a casino is available or legal in every country.</p><div class="language-roadmap"><span>ENGLISH</span><span>DEUTSCH</span><span>ESPAÑOL</span><span>FRANÇAIS</span><span>РУССКИЙ</span></div><small>Language editions are released only when their content has been translated and checked — not as automatic machine-translated copies.</small></div>
       </div>
     </section>
   </main>
