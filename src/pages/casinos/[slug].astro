@@ -16,6 +16,7 @@ const { profile } = Astro.props;
     <section class={`inner-hero casino-profile-hero casino-profile-hero--${profile.slug}`}>
       <div class={`casino-profile-art casino-profile-art--${profile.slug}`} aria-hidden="true">
         {profile.slug === '888casino' && <div class="casino-art-scene casino-art-scene--888">
+          <img class="casino-profile-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
           <div class="casino-art-888-halo casino-art-reveal"></div>
           <div class="casino-art-888-number casino-art-reveal">8</div>
           <div class="casino-art-888-card casino-art-reveal"><span>8</span><b>♠</b><small>888</small></div>
@@ -24,6 +25,7 @@ const { profile } = Astro.props;
           <div class="casino-art-caption">THE CLASSIC TABLE / 01</div>
         </div>}
         {profile.slug === 'stake' && <div class="casino-art-scene casino-art-scene--stake">
+          <img class="casino-profile-photo" src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&amp;dl=pexels-shvetsa-6664144.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
           <div class="casino-art-stake-grid"></div>
           <div class="casino-art-stake-orbit casino-art-reveal"></div>
           <div class="casino-art-stake-diamond casino-art-reveal"><span>S</span></div>
@@ -32,6 +34,7 @@ const { profile } = Astro.props;
           <div class="casino-art-caption">DIGITAL TABLE / 02</div>
         </div>}
         {profile.slug === 'betway' && <div class="casino-art-scene casino-art-scene--betway">
+          <img class="casino-profile-photo" src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&amp;dl=pexels-siarhei-nester-318033361-28827841.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
           <div class="casino-art-betway-glow"></div>
           <div class="casino-art-betway-ring casino-art-reveal"></div>
           <div class="casino-art-betway-card casino-art-reveal"><span>K</span><b>♥</b><small>K</small></div>
