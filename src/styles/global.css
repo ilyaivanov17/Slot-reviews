@@ -3369,3 +3369,19 @@ a:focus-visible,button:focus-visible{
   .casino-die:first-child,.casino-die.die-red,.banana-mascot{animation:none!important}
   .casino-die,.casino-die:hover{transition:none!important}
 }
+
+
+/* Correct, conventional dice faces: five and three */
+.casino-die i{display:block}
+.casino-die i:nth-child(1){top:15%;left:15%;right:auto;bottom:auto}
+.casino-die i:nth-child(2){top:15%;right:15%;left:auto;bottom:auto}
+.casino-die i:nth-child(3){top:calc(50% - 4.5px);left:calc(50% - 4.5px);right:auto;bottom:auto}
+.casino-die i:nth-child(4){top:auto;left:15%;right:auto;bottom:15%}
+.casino-die i:nth-child(5){top:auto;right:15%;left:auto;bottom:15%}
+.casino-die i:nth-child(6){display:none}
+.casino-die.face-five i:nth-child(3){display:block}
+.casino-die.face-three i:nth-child(2),
+.casino-die.face-three i:nth-child(4){display:none}
+.casino-die.face-three i:nth-child(3){display:block}
+.casino-die.face-three i:nth-child(1){top:15%;left:15%}
+.casino-die.face-three i:nth-child(5){right:15%;bottom:15%;left:auto;top:auto}
