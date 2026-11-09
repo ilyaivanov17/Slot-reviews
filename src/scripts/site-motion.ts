@@ -301,7 +301,7 @@ if (!reduceMotion && !saveData && finePointer) {
 /* Subtle depth reveal for editorial interior sections */
 if (!reduceMotion && !saveData) {
   const interiorCards = document.querySelectorAll<HTMLElement>(
-    '.casino-profile-snapshot > article, .review-guide-grid > a, .method-callout, .review-status-card'
+    '.casino-profile-snapshot > article, .review-guide-grid > a, .method-block, .method-callout, .review-status-card'
   );
   if (interiorCards.length) {
     gsap.fromTo(interiorCards,
