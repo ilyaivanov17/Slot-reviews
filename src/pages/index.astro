@@ -16,7 +16,7 @@ import { casinos } from '../data/casinos';
       <div class="wrap review-hero-layout">
         <div class="review-hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT ONLINE CASINO REVIEWS</p>
-          <h1>Find the facts<br/>behind the <em>casino.</em></h1>
+          <h1>Behind the<br/>bright lights. <em>Facts first.</em></h1>
           <p class="review-hero-lede">We review online casino websites as products: who operates them, what the terms say, how payments work, what the platform offers and what players should know before signing up.</p>
           <div class="review-hero-actions">
             <a class="button button-lime" href="/casinos/">Explore casino reviews <span>↗</span></a>
@@ -24,6 +24,19 @@ import { casinos } from '../data/casinos';
           </div>
           <div class="review-hero-meta"><span>GLOBAL EDITORIAL COVERAGE</span><i></i><span>MARKET-SPECIFIC FACT CHECKS</span><i></i><span>NO INVENTED RATINGS</span></div>
         </div>
+        <div class="review-casino-stage" aria-label="Decorative roulette-inspired editorial illustration">
+          <div class="roulette-wheel-shell" aria-hidden="true">
+            <div class="roulette-wheel">
+              <div class="roulette-number-ring">
+                {["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"].map((number, index) => <span style={`--pocket-index:${index}`}>{number}</span>)}
+              </div>
+              <div class="roulette-hub"><span>SR</span><small>THE REVIEW<br/>DESK</small></div>
+            </div>
+            <span class="roulette-ball"></span>
+          </div>
+          <div class="review-casino-chip chip-gold" aria-hidden="true"><b>18+</b><small>PLAY RESPONSIBLY</small></div>
+          <div class="review-casino-chip chip-green" aria-hidden="true"><b>01</b><small>FACTS FIRST</small></div>
+          <div class="review-casino-stamp" aria-hidden="true"><span>THE HOUSE IS IN THE DETAILS</span><b>✳</b></div>
         <div class="review-hero-side">
           <div class="hero-side-head"><span>WHAT A REVIEW SHOULD ANSWER</span><span>01 — 05</span></div>
           <div class="hero-question"><b>01</b><span>Who actually operates this website?</span></div>
@@ -33,12 +46,13 @@ import { casinos } from '../data/casinos';
           <div class="hero-question"><b>05</b><span>What is tested — and what is still unverified?</span></div>
           <div class="hero-side-foot">A BRAND NAME IS NOT A REVIEW.</div>
         </div>
+        </div>
       </div>
       <div class="wrap review-hero-bottom"><span>CASINO REVIEWS / COMPARISONS / PLAYER GUIDES</span><span>18+ · GAMBLE RESPONSIBLY</span></div>
     </section>
     <div class="review-marquee" aria-label="Review categories">
       <div class="review-marquee-track">
-        {Array.from({ length: 2 }).map(() => <div class="review-marquee-run"><span>OPERATOR & LICENCE</span><i>✳</i><span>BONUS CONDITIONS</span><i>✳</i><span>PAYMENTS & WITHDRAWALS</span><i>✳</i><span>GAMES & PROVIDERS</span><i>✳</i><span>PLAYER PROTECTION</span><i>✳</i></div>)}
+        {Array.from({ length: 2 }).map(() => <div class="review-marquee-run"><span>OPERATOR & LICENCE</span><i>✦</i><span>TERMS BEHIND THE BONUS</span><i>✦</i><span>CASHIER & WITHDRAWALS</span><i>✦</i><span>GAMES & PROVIDERS</span><i>✦</i><span>PLAYER PROTECTION</span><i>✳</i></div>)}
       </div>
     </div>
 
