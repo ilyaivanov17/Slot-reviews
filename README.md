@@ -8,7 +8,7 @@ International editorial publication reviewing online casino websites, operating 
 - Comparison: side-by-side comparison of casino websites and review evidence.
 - Guides: practical explanations about operator identity, licences, bonus terms and withdrawals.
 - Methodology: transparent review criteria, testing requirements and commercial disclosure.
-- Language editions are separate editorial translations, not country landing pages. English is the initial edition; German, Spanish, French and Russian are planned.
+- Language editions are separate editorial translations, not country landing pages. English is the initial edition; German, Spanish and French are planned.
 - Country-specific availability and legal restrictions are checked within each casino profile. They do not define the site's main navigation or content architecture.
 
 ## Editorial rules
