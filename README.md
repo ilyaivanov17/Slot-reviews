@@ -1,41 +1,49 @@
 # Slot Reviews
 
-International editorial casino research portal. Built with Astro 7, TypeScript and GSAP, deployed as static assets on Cloudflare Workers.
+International editorial publication reviewing online casino websites, operating companies, product terms and player-facing features.
+
+## Product structure
+
+- Casino reviews: one profile per brand / website, with exact operator, source links and review status.
+- Comparison: side-by-side comparison of casino websites and review evidence.
+- Guides: practical explanations about operator identity, licences, bonus terms and withdrawals.
+- Methodology: transparent review criteria, testing requirements and commercial disclosure.
+- Language editions are separate editorial translations, not country landing pages. English is the initial edition; German, Spanish, French and Russian are planned.
+- Country-specific availability and legal restrictions are checked within each casino profile. They do not define the site's main navigation or content architecture.
+
+## Editorial rules
+
+- Never describe one licence as global permission.
+- Never imply a brand is available worldwide.
+- Distinguish operator claims, regulator-verified facts and hands-on testing.
+- Do not publish ratings, bonuses, payout speeds, user testimonials or test claims without evidence.
+- A product score is withheld until adequate testing is complete. Location / legal eligibility is a separate check, not a score.
+- Disclose affiliate relationships next to relevant commercial links.
 
 ## Stack
-- Astro 7.4.7 / TypeScript
-- GSAP 3.15.1 + ScrollTrigger for restrained motion
-- Static HTML generation
-- Cloudflare Workers Static Assets
+
+- Astro 7.4.7
+- TypeScript 5.9.3
+- GSAP 3.15.1
+- Wrangler 4.158.0
 - Node.js 22.23.4 or newer
+- Cloudflare Workers Static Assets
 
 ## Development
+
 ```sh
 npm install
 npm run dev
 npm run check
 npm run build
-npm run preview
 ```
 
 ## Deployment
+
 Cloudflare Workers Builds:
 - Build command: `npm run build`
 - Production deploy command: `npx wrangler deploy`
 - Preview command for non-production branches: `npx wrangler preview`
 - Root directory: `/`
 
-The primary domain is configured as `https://slot-reviews.com`. Do not attach or switch the production custom domain until the redesigned preview is reviewed and approved.
-
-## Editorial policy
-- Never invent casino ratings, bonuses, licences, authors, testimonials or player statistics.
-- Check material claims against primary sources wherever possible.
-- Distinguish published operator terms from directly observed product experience.
-- Keep commercial arrangements separate from editorial conclusions.
-- Disclose affiliate relationships near relevant commercial links.
-- Country-level research requires its own local legal, operator-availability, partner, language and source checks.
-- Do not publish placeholder market pages or submit unready routes to the sitemap.
-- Complete and review the privacy notice before enabling optional analytics or data collection.
-
-## Design system
-The first redesign direction is cinematic editorial: midnight navy, acid-lime accents, ultraviolet light, dimensional CSS/SVG compositions, expressive typography and motion that respects reduced-motion preferences.
+The custom domain remains attached to the approved production environment only. Review branch previews before merging or changing production routing.
