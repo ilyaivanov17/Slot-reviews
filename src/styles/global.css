@@ -1729,13 +1729,6 @@ body{background:var(--night)}
 
 /* Photorealistic casino floor photography */
 .review-casino-stage{isolation:isolate;overflow:hidden}
-.review-hero-photo{
-  position:absolute;z-index:-1;inset:2% -8% 5% -8%;width:116%;height:93%;
-  object-fit:cover;object-position:center;
-  opacity:.3;filter:saturate(1.12) contrast(1.12);
-  mask-image:radial-gradient(ellipse at 56% 48%,#000 18%,#0008 58%,transparent 86%);
-  pointer-events:none;
-}
 .experience-art{isolation:isolate;background:#070e09}
 .experience-photo{
   position:absolute;z-index:0;inset:0;display:block;width:100%;height:100%;
@@ -1807,4 +1800,37 @@ body{background:var(--night)}
 }
 @media(prefers-reduced-motion:reduce){
   .experience-photo{transition:none!important}
+}
+
+
+/* Keep the four photographic scenes crisp at desktop sizes */
+.experience-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.experience-slots,.experience-live,.experience-sports,.experience-crash{
+  grid-column:span 1;min-height:390px
+}
+.experience-card-copy{max-width:none}
+.experience-card-copy h3{font-size:clamp(18px,1.65vw,22px)}
+.experience-card-copy p{font-size:8px;line-height:1.7}
+.experience-photo{object-position:center}
+.live-art .experience-photo{object-position:center 38%}
+.sports-art .experience-photo{object-position:center 52%}
+.crash-art .experience-photo{object-position:center 53%}
+@media(max-width:1050px){
+  .experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .experience-slots,.experience-live,.experience-sports,.experience-crash{
+    grid-column:span 1;min-height:390px
+  }
+  .experience-card-copy h3{font-size:22px}
+  .experience-card-copy p{font-size:9px}
+}
+@media(max-width:760px){
+  .experience-grid{grid-template-columns:1fr}
+  .experience-slots,.experience-live,.experience-sports,.experience-crash{
+    grid-column:span 1;min-height:370px
+  }
+  .experience-card-copy h3{font-size:21px}
+  .experience-card-copy p{font-size:9px}
+}
+@media(max-width:430px){
+  .experience-slots,.experience-live,.experience-sports,.experience-crash{min-height:350px}
 }
