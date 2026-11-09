@@ -1857,3 +1857,517 @@ body{background:var(--night)}
 @media(max-width:760px){
   .review-hero-photo{inset:0 -10% 4%;width:120%;height:92%;opacity:.34;object-position:54% 50%}
 }
+
+
+/* SITE-WIDE EDITORIAL REDESIGN — directory, comparison, guides, profiles and policy pages */
+
+/* Shared navigation and footer: warmer brass, cleaner rhythm, sharper interaction */
+.site-header{
+  box-shadow:0 10px 34px #0003;
+  border-bottom:1px solid #d9b97828;
+}
+.site-header:after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,#d9b9786b 22%,#d9b97815 50%,#d9b9786b 78%,transparent);
+  pointer-events:none;
+}
+.header-inner{gap:28px}
+.brand{min-width:205px}
+.primary-nav{gap:clamp(18px,2.4vw,34px)}
+.primary-nav a{font-size:10px;letter-spacing:.015em}
+.header-cta{
+  border-color:#d9b97888;border-radius:2px;
+  background:linear-gradient(135deg,#d9b97812,#d9b97805);
+  color:#ead7ad;letter-spacing:.03em;
+}
+.header-cta:hover{box-shadow:0 7px 22px #d9b9782a}
+.menu-toggle{border:1px solid #d9b97844;border-radius:2px}
+.mobile-panel{background:linear-gradient(145deg,#0d1911,#070c09)}
+.mobile-panel a{font-size:12px;letter-spacing:.01em}
+.site-footer{
+  padding-top:76px;
+  background:
+    radial-gradient(ellipse at 14% 0%,#173625 0%,transparent 42%),
+    linear-gradient(145deg,#050a07,#080d0a 58%,#050805);
+  border-top:1px solid #d9b97835;
+}
+.site-footer:after{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#d9b97888 22%,#d9b97818 50%,#d9b97888 78%,transparent);
+}
+.footer-suit-mark{
+  position:absolute;right:4%;top:13%;color:#d9b9780b;
+  font:italic clamp(80px,13vw,170px)/1 Georgia,serif;letter-spacing:.05em;
+  transform:rotate(-11deg);pointer-events:none;white-space:nowrap;
+}
+.footer-suit-mark span{color:#9e403a22}
+.footer-main{gap:clamp(24px,4vw,52px);padding-bottom:64px}
+.footer-brand-block>p{font-size:30px}
+.footer-column>a,.footer-note p{font-size:11px}
+.footer-column>a{padding:2px 0}
+.footer-column>a:hover{transform:translateX(4px)}
+.footer-bottom{border-color:#d9b9782b;color:#9a9d91}
+.footer-bottom a{color:#e0c486}
+.footer-bottom a:hover{color:#fff}
+
+/* Inner-page heroes are designed as editorial covers, not plain text banners */
+.inner-hero{
+  min-height:330px;
+  padding:clamp(76px,8vw,112px) 0 72px;
+  background:
+    radial-gradient(ellipse at 85% 24%,#1e5135 0%,transparent 43%),
+    radial-gradient(ellipse at 7% 90%,#392d1b 0%,transparent 36%),
+    linear-gradient(128deg,#070d09 0%,#0d1911 56%,#070d09 100%);
+  border-bottom:1px solid #d9b9782d;
+}
+.inner-hero:before{
+  z-index:0;right:12%;top:-245px;width:360px;height:360px;
+  border-color:#d9b97822;box-shadow:0 0 0 25px #d9b97807,0 0 0 52px #78a88b08,0 0 0 82px #d9b97804;
+}
+.inner-hero:after{
+  right:-180px;top:-230px;width:570px;height:570px;
+  border-color:#78a88b2b;box-shadow:0 0 0 32px #d9b97808,0 0 0 70px #78a88b06;
+}
+.inner-hero .wrap{z-index:2}
+.inner-hero .eyebrow{color:#c4b58f}
+.inner-hero .eyebrow-line{width:34px;background:linear-gradient(90deg,#e5c980,#a17b43)}
+.inner-hero h1{
+  max-width:850px;margin:24px 0 22px;
+  font-size:clamp(56px,7.2vw,94px);line-height:.88;
+  letter-spacing:-.09em;text-wrap:balance;
+  text-shadow:0 10px 38px #0006;
+}
+.inner-hero h1 em{color:#e3c17b}
+.inner-lede{max-width:650px;color:#c4cbbf;font-size:13px;line-height:1.95}
+.inner-hero-meta{gap:12px 27px;margin-top:32px;color:#b4a98d}
+.inner-hero-meta span{padding:7px 0}
+.inner-hero-meta span+span:before{
+  content:"";display:inline-block;width:18px;height:1px;margin:0 12px 3px 0;
+  background:#d9b97855;
+}
+.review-directory-page .inner-hero:before{content:"♠";display:grid;place-items:center;color:#d9b9780b;font:italic 300 360px/1 Georgia,serif;border:0;box-shadow:none;transform:rotate(-14deg)}
+.compare-page .inner-hero:before{content:"⇄";display:grid;place-items:center;color:#d9b9780b;font:300 270px/1 var(--serif);border:0;box-shadow:none;transform:rotate(-12deg)}
+.guides-page .inner-hero:before{content:"✧";display:grid;place-items:center;color:#d9b97810;font:300 330px/1 Georgia,serif;border:0;box-shadow:none}
+.guide-article-page .inner-hero:before{content:"✦";display:grid;place-items:center;color:#d9b9780a;font:300 290px/1 Georgia,serif;border:0;box-shadow:none}
+.method-page .inner-hero:before{content:"01";display:grid;place-items:center;color:#d9b9780a;font:300 240px/1 var(--display);border:0;box-shadow:none}
+.privacy-page .inner-hero:before{content:"§";display:grid;place-items:center;color:#d9b9780b;font:300 330px/1 var(--serif);border:0;box-shadow:none}
+.casino-review-page .inner-hero:before{display:none}
+.casino-profile-hero{min-height:560px}
+.casino-profile-hero .inner-hero-meta span+span:before{display:none}
+
+/* Directory: branded dossier cards, individual metallic accents and clear evidence states */
+.review-directory-body{padding:clamp(64px,8vw,100px) 0 112px}
+.review-directory-intro{margin-bottom:48px;gap:clamp(26px,6vw,76px)}
+.review-directory-intro h2{font-size:clamp(42px,5vw,65px);line-height:.9}
+.review-directory-intro>p{max-width:450px;font-size:11px;line-height:2}
+.review-card-grid-directory{gap:16px}
+.review-card-grid-directory .review-casino-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:405px;padding:23px 24px 21px;
+  border:1px solid #d4b87557;border-radius:4px;
+  background:
+    radial-gradient(ellipse at 92% 18%,#d9b97820,transparent 42%),
+    linear-gradient(145deg,#1b2d21 0%,#101a14 62%,#090f0b 100%);
+  box-shadow:0 20px 50px #10170f1a,inset 0 0 0 5px #d9b97807;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;
+}
+.review-card-grid-directory .review-casino-card:before{
+  content:"";position:absolute;z-index:-1;right:-55px;top:45px;width:210px;height:210px;
+  border:1px solid #d9b97830;border-radius:50%;
+  box-shadow:0 0 0 15px #d9b97809,0 0 0 34px #d9b97806,0 0 70px #d9b9780a;
+}
+.review-card-grid-directory .review-casino-card:after{
+  position:absolute;z-index:-1;right:17px;top:69px;color:#e1c17c12;
+  font:italic 110px/.95 var(--serif);letter-spacing:-.08em;pointer-events:none;
+}
+.review-card-grid-directory .review-casino-card:nth-child(1):after{content:"888"}
+.review-card-grid-directory .review-casino-card:nth-child(2):after{content:"S"}
+.review-card-grid-directory .review-casino-card:nth-child(3):after{content:"B"}
+.review-card-grid-directory .review-casino-card:hover{
+  transform:translateY(-7px);border-color:#ebcc86;
+  box-shadow:0 28px 68px #10170f35,inset 0 0 0 5px #d9b97810;
+}
+.review-card-grid-directory .review-casino-card[data-suit="♥"]{background:radial-gradient(ellipse at 90% 18%,#a43c3828,transparent 44%),linear-gradient(145deg,#35201d,#191310 66%,#0d0b09)}
+.review-card-grid-directory .review-casino-card[data-suit="♦"]{background:radial-gradient(ellipse at 90% 18%,#427db02b,transparent 44%),linear-gradient(145deg,#172a35,#111921 66%,#090d11)}
+.review-card-grid-directory .review-card-top{padding-bottom:14px;border-bottom:1px solid #d9b97835;font-size:7px}
+.review-card-grid-directory .review-casino-card h3{
+  position:relative;z-index:2;margin:40px 0 11px;
+  font:600 clamp(30px,3vw,39px)/1 var(--display);letter-spacing:-.07em;color:#f3e9d4;
+}
+.review-card-grid-directory .review-casino-card>p{position:relative;z-index:2;max-width:310px;min-height:52px;color:#c2c9be;font-size:10px;line-height:1.85}
+.review-card-grid-directory .directory-facts{position:relative;z-index:2;margin-top:auto}
+.review-card-grid-directory .directory-facts div{grid-template-columns:82px 1fr;border-color:#d9b97825}
+.review-card-grid-directory .directory-facts dt{color:#c2b38e;font-size:7px}
+.review-card-grid-directory .directory-facts dd{color:#d1d6ca;font-size:9px}
+.review-card-grid-directory .review-card-bottom{border-color:#d9b97836;color:#bdb394;font-size:7px}
+.review-card-grid-directory .review-card-bottom a{color:#edce89}
+.directory-disclaimer{
+  max-width:880px;margin:32px auto 0;padding:17px 20px;
+  border:1px solid #c8c4b6;background:#e7e3d8;color:#72766d;
+}
+.review-directory-page .section-light{background:linear-gradient(180deg,#ede9df,#e7e3d8)}
+
+/* Comparison: high-contrast data room with scrollable table and legible hierarchy */
+.compare-body{
+  padding:clamp(55px,7vw,85px) 0 105px;
+  background:
+    radial-gradient(ellipse at 100% 0%,#d9b9780a,transparent 42%),
+    linear-gradient(180deg,#f0eee5,#e8e4d9);
+}
+.comparison-table-wrap{
+  position:relative;overflow-x:auto;
+  border:1px solid #c7b78d;border-radius:4px;
+  background:#f8f6ee;
+  box-shadow:0 22px 55px #1d281c16,0 0 0 6px #d9b97812;
+  scrollbar-color:#ab8a50 #e8e4d9;
+}
+.comparison-table-wrap:before{
+  content:"COMPARISON / PRIMARY-SOURCE SNAPSHOT";
+  position:sticky;left:0;display:block;width:max-content;
+  padding:17px 20px 12px;color:#7c704f;font:8px var(--mono);letter-spacing:.14em;
+}
+.global-comparison{width:100%;min-width:980px;border-collapse:separate;border-spacing:0}
+.global-comparison thead th{
+  position:sticky;top:0;padding:17px 18px;
+  border-block:1px solid #d7c89f;background:linear-gradient(180deg,#22382a,#14251b);
+  color:#f0dfb9;text-align:left;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase;
+}
+.global-comparison tbody td{
+  padding:20px 18px;border-bottom:1px solid #ded8c8;
+  color:#556257;font-size:10px;line-height:1.8;background:#f8f6ee;
+}
+.global-comparison tbody tr:nth-child(even) td{background:#f0eee5}
+.global-comparison tbody tr:hover td{background:#e9e3d4}
+.global-comparison tbody tr:last-child td{border-bottom:0}
+.global-comparison tbody td:first-child{min-width:155px;color:#14271a;font:700 15px var(--display)}
+.global-comparison tbody td:first-child a{color:#203d2b;text-decoration:underline;text-decoration-color:#c3a567;text-underline-offset:4px}
+.global-comparison tbody td:first-child a:hover{color:#9a7137}
+.global-comparison th:first-child,.global-comparison td:first-child{position:sticky;left:0;z-index:2}
+.global-comparison thead th:first-child{z-index:4;background:#1a3022}
+.global-comparison tbody tr:nth-child(odd) td:first-child{background:#f8f6ee}
+.global-comparison tbody tr:nth-child(even) td:first-child{background:#f0eee5}
+.table-status{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 9px;
+  border:1px solid #c8b47e;background:#f0ead9;color:#816839;
+  font:7px var(--mono);letter-spacing:.07em;white-space:nowrap;
+}
+.table-status:before{content:"";width:5px;height:5px;border-radius:50%;background:#b99550;box-shadow:0 0 7px #b9955080}
+.comparison-source{
+  max-width:900px;margin:26px 0 20px;padding:16px 19px;
+  border-left:2px solid #b58c4a;background:#e6e1d4;color:#667064;font-size:10px;line-height:1.9;
+}
+.compare-body .button{margin-top:8px;border-radius:2px;box-shadow:0 8px 22px #19231a12}
+
+/* Guides landing: art-directed editorial cards with a real visual hierarchy */
+.guides-body{
+  padding:clamp(60px,7vw,92px) 0 110px;
+  background:linear-gradient(180deg,#eeeae0,#e6e2d7);
+}
+.guides-page .review-guide-grid{gap:15px}
+.guides-page .review-guide-grid>a{
+  position:relative;isolation:isolate;overflow:hidden;min-height:325px;
+  padding:24px 25px 22px;border:1px solid #b99a5e66;border-radius:3px;
+  background:
+    radial-gradient(ellipse at 90% 17%,#d9b97822,transparent 45%),
+    linear-gradient(145deg,#1a2b20,#0d1711 76%);
+  box-shadow:0 18px 40px #15201816,inset 0 0 0 5px #d9b97808;
+}
+.guides-page .review-guide-grid>a:before{
+  position:absolute;z-index:-1;right:13px;top:21px;
+  display:grid;place-items:center;width:88px;height:88px;
+  border:1px solid #d9b97850;border-radius:50%;
+  color:#e4c47c;background:radial-gradient(circle,#d9b97818,transparent 69%);
+  font:italic 43px var(--serif);box-shadow:0 0 0 12px #d9b97808,0 0 0 25px #d9b97805;
+}
+.guides-page .review-guide-grid>a:nth-child(1):before{content:"A"}
+.guides-page .review-guide-grid>a:nth-child(2):before{content:"§"}
+.guides-page .review-guide-grid>a:nth-child(3):before{content:"↗"}
+.guides-page .review-guide-grid>a>span{position:relative;z-index:1;color:#d7bd85;font-size:7px}
+.guides-page .review-guide-grid h3{
+  position:relative;z-index:1;max-width:290px;margin:68px 0 12px;
+  font:600 clamp(21px,2.15vw,27px)/1.04 var(--display);letter-spacing:-.055em;color:#f2ecde;
+}
+.guides-page .review-guide-grid p{position:relative;z-index:1;color:#c0c9be;font-size:10px;line-height:1.9}
+.guides-page .review-guide-grid b{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;
+  padding-top:17px;border-top:1px solid #d9b97834;color:#e0c17e;font-size:7px;
+}
+.guides-page .review-guide-grid b:after{content:"↗";font-size:16px}
+.guides-page .review-guide-grid>a:hover{
+  transform:translateY(-7px);border-color:#e3c17c;
+  box-shadow:0 27px 60px #1423192c,inset 0 0 0 5px #d9b97811;
+}
+.guide-disclaimer{
+  max-width:900px;margin:27px auto 0;padding:16px 19px;
+  border:1px solid #cfc8b6;background:#e9e5d9;color:#747a70;
+}
+
+/* Long-form guide articles: book-like measure, section numbers and reading rhythm */
+.guide-article-body{
+  padding:clamp(55px,7vw,88px) 0 120px;
+  background:
+    radial-gradient(ellipse at 0% 0%,#d9b9780b,transparent 40%),
+    linear-gradient(180deg,#f2f0e8,#eae6db);
+}
+.guide-article-content{
+  position:relative;max-width:850px;padding:clamp(27px,5vw,58px);
+  border:1px solid #d5cbb1;background:#f8f6ee;
+  box-shadow:0 25px 65px #15201712,0 0 0 7px #d9b9780b;
+}
+.guide-article-content:before{
+  content:"FIELD NOTES / SLOT REVIEWS";
+  display:block;margin-bottom:25px;padding-bottom:14px;border-bottom:1px solid #d8cba9;
+  color:#92764a;font:8px var(--mono);letter-spacing:.16em;
+}
+.guide-article-content .article-intro{
+  margin:0 0 38px;padding:0 0 32px;border-bottom:1px solid #d8d4c8;
+  color:#303d33!important;font:italic 400 clamp(17px,2vw,21px)/1.8 var(--serif)!important;
+}
+.guide-article-content{counter-reset:guide-section}
+.guide-article-content h2{
+  display:flex;align-items:baseline;gap:13px;
+  margin:39px 0 12px;padding-top:18px;border-top:1px solid #e0dccf;
+  color:#15271b;font:600 clamp(21px,2.4vw,27px)/1.08 var(--display);
+}
+.guide-article-content h2:before{
+  counter-increment:guide-section;content:"0" counter(guide-section);
+  flex:none;color:#a5814b;font:8px var(--mono);letter-spacing:.08em;
+}
+.guide-article-content p,.guide-article-content li{color:#5d685f;font-size:12px;line-height:2}
+.guide-article-content p{margin:0 0 15px}
+.article-callout{
+  position:relative;margin:42px 0 0;padding:26px 28px 24px 30px;
+  border:1px solid #d1bd8e;border-left:3px solid #b58c4a;
+  background:linear-gradient(135deg,#ece5d3,#f5f1e6);
+  box-shadow:inset 0 0 0 4px #fff8;
+}
+.article-callout:before{
+  content:"EDITOR'S NOTE";display:block;margin-bottom:10px;
+  color:#92764a;font:7px var(--mono);letter-spacing:.15em;
+}
+.article-callout strong{display:block;margin-bottom:8px;color:#203425;font:600 17px var(--display)}
+.article-callout p{color:#667067;font-size:11px;line-height:1.85}
+
+/* Methodology: transparent process timeline with a stronger evidence-led visual */
+.method-body{
+  padding:clamp(56px,7vw,92px) 0 120px;
+  background:linear-gradient(180deg,#eeeae0,#e5e1d6);
+}
+.method-layout{grid-template-columns:220px minmax(0,820px);gap:clamp(35px,7vw,94px)}
+.method-sidebar{
+  padding:21px 18px;border:1px solid #d4c6a4;background:#f5f2e9;
+  box-shadow:0 14px 35px #1723180d;
+}
+.method-sidebar .eyebrow{padding-bottom:13px;border-bottom:1px solid #ded5c1;color:#9a7c4c;font-size:7px}
+.method-sidebar a{
+  display:flex;align-items:center;gap:8px;padding:8px 0;
+  border-bottom:1px solid #e5e0d4;color:#5e6a60;font-size:8px;
+}
+.method-sidebar a:before{content:"";width:5px;height:5px;border:1px solid #b58c4a;border-radius:50%}
+.method-sidebar a:hover{color:#9b7139}
+.method-intro{
+  position:relative;overflow:hidden;padding:31px 33px 33px;
+  border:1px solid #c8b78d;background:
+    radial-gradient(ellipse at 100% 0%,#e4d7b6 0%,transparent 48%),
+    linear-gradient(140deg,#f8f6ee,#eee9dc);
+  box-shadow:0 18px 40px #14201810;
+}
+.method-intro:after{
+  content:"EVIDENCE / 01";position:absolute;right:22px;top:25px;
+  color:#ad9667;font:7px var(--mono);letter-spacing:.13em;
+}
+.method-intro h2{font-size:clamp(38px,4.3vw,54px);color:#1a2c20}
+.method-intro>p:last-child{color:#5e6c61}
+.method-block{
+  position:relative;grid-template-columns:48px 1fr;gap:18px;
+  padding:32px 24px;border-bottom:1px solid #c9c7bb;
+}
+.method-block>span{
+  width:35px;height:35px;display:grid;place-items:center;
+  border:1px solid #b99a5e;border-radius:50%;background:#f5f0e2;color:#8e6e3d;
+  font:9px var(--mono);
+}
+.method-block h3{color:#17291d;font-size:23px}
+.method-block p{color:#5e6b61}
+.method-block small{display:inline-block;padding:7px 9px;border:1px solid #d6c9aa;background:#f1eee4;color:#8d7956;font-size:6px}
+.review-score-table{
+  border:1px solid #d5c9ad;background:#f9f7f0;
+  box-shadow:0 10px 24px #101c100a;
+}
+.review-score-table th{background:#203629;color:#e5d2a3}
+.review-score-table td{border-color:#e2ddcf;color:#526156}
+.review-score-table td:last-child{color:#8b6b38}
+.method-callout{
+  padding:37px;border:1px solid #cbb88c;border-left:3px solid #b58c4a;
+  background:linear-gradient(135deg,#f4efe2,#e8e1d0);
+  box-shadow:0 18px 40px #14201812;
+}
+.method-callout .eyebrow{color:#8c754a}
+.method-callout h3{color:#1a2d20}
+.method-callout p{color:#5e6c61}
+
+/* Casino profile details — turn dense facts into layered dossier panels */
+.casino-review-body{
+  padding:64px 0 110px;
+  background:linear-gradient(180deg,#f0eee5,#e8e4d9);
+}
+.casino-profile-index{
+  position:relative;overflow:hidden;padding:17px 21px;
+  border:1px solid #d4c49e;background:linear-gradient(110deg,#f8f5eb,#e7e0d0);
+  box-shadow:0 10px 25px #1420180c;
+}
+.casino-profile-index:before{
+  content:"RESEARCH FILE / CONFIDENTIAL EDITORIAL COPY";
+  position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  color:#ad976a;font:6px var(--mono);letter-spacing:.12em;
+}
+.casino-profile-index b{font:600 12px var(--display);letter-spacing:.08em}
+.casino-review-lead{padding:43px 0 47px;gap:55px}
+.casino-review-lead h2{color:#15271b}
+.casino-review-lead>div>p:last-child{color:#59675d}
+.review-status-card{
+  position:relative;overflow:hidden;padding:23px;
+  border:1px solid #b99a5e;background:
+    radial-gradient(ellipse at 100% 0%,#31543b 0%,transparent 54%),
+    linear-gradient(145deg,#1b3022,#0d1911);
+  box-shadow:0 19px 40px #111c1419,inset 0 0 0 5px #d9b97809;
+}
+.review-status-card:after{
+  content:"SR";position:absolute;right:9px;top:20px;z-index:0;
+  color:#d9b97813;font:italic 90px/.9 var(--serif);
+}
+.review-status-card>*{position:relative;z-index:1}
+.review-status-card>span{color:#d2c096}
+.review-status-card strong{color:#e9c982}
+.review-status-card small{color:#c8d0c4}
+.review-status-card a{color:#f0d694}
+.casino-review-grid{gap:clamp(30px,5vw,62px)}
+.casino-review-main{
+  padding:5px 28px 24px;border:1px solid #d5c8ac;background:#f8f6ee;
+  box-shadow:0 18px 46px #1420180e;
+}
+.review-info-block{
+  position:relative;grid-template-columns:170px 1fr;gap:18px;
+  padding:24px 0;border-color:#e0d9ca;
+}
+.review-info-block>span{color:#987746;font-size:7px}
+.review-info-block h3{color:#1b3022}
+.review-info-block p,.review-info-block li{color:#5d6a60}
+.review-info-block:hover{padding-left:8px;background:linear-gradient(90deg,#d9b97812,transparent)}
+.casino-review-aside{position:relative}
+.review-warning{
+  border:1px solid #d0bd91;border-left:3px solid #b58c4a;
+  background:linear-gradient(145deg,#f4eddb,#e7dec9);
+  box-shadow:0 12px 30px #1520180b;
+}
+.review-warning strong{color:#28382b}
+.review-warning p{color:#667066}
+.review-sources{
+  border:1px solid #cfc5ac;background:#f8f6ee;
+  box-shadow:0 12px 30px #1520180b;
+}
+.review-sources h3{color:#192d20}
+.review-sources a{border-color:#e0d9ca;color:#657b50}
+.review-sources a:hover{color:#9b7139;padding-left:5px}
+.review-date{padding:13px;border-top:1px solid #d0c5a9;color:#8b8064}
+.casino-review-bottom{
+  border:1px solid #d2bf94;border-left:3px solid #b58c4a;
+  background:linear-gradient(130deg,#f4efe3,#e6dfcf);
+  box-shadow:0 16px 35px #15201810;
+}
+.casino-review-bottom h2{color:#1b3022}
+.casino-review-bottom p{color:#5d6a60}
+.casino-review-bottom .underlined-link{border-color:#baa274;color:#657a4a}
+
+/* Legal / privacy page remains calm, but uses the same considered document system */
+.privacy-body{
+  padding:clamp(55px,7vw,90px) 0 110px;
+  background:linear-gradient(180deg,#efede4,#e6e2d7);
+}
+.privacy-content{
+  max-width:900px;padding:clamp(26px,5vw,52px);
+  border:1px solid #d4c8ac;background:#f8f6ee;
+  box-shadow:0 22px 55px #14201810;
+}
+.privacy-warning{
+  align-items:flex-start;padding:21px 23px;
+  border:1px solid #cfbb8d;border-left:3px solid #b58c4a;
+  background:linear-gradient(135deg,#f2e9d5,#e8dfcc);
+}
+.privacy-warning b{color:#263629}
+.privacy-warning p{color:#667066}
+.privacy-content h2{padding-top:20px;border-top:1px solid #e1dacb;color:#1b3022}
+.privacy-content>p{color:#5f6c62;line-height:2}
+.privacy-updated{border-color:#ddd3be}
+
+/* 404 page gets a proper wayfinding card rather than a plain empty hero */
+.inner-page:not([class*="review-"]):not([class*="guide-"]):not([class*="compare-"]):not([class*="method-"]):not([class*="privacy-"]) .inner-hero .button{
+  margin-top:22px;box-shadow:0 13px 30px #d9b97820;
+}
+
+/* Editorial section spacing, anchor offsets and responsive adjustments */
+.comparison-source,.directory-disclaimer,.guide-disclaimer{border-radius:2px}
+@media(max-width:1050px){
+  .review-card-grid-directory .review-casino-card{min-height:390px}
+  .method-layout{grid-template-columns:190px minmax(0,1fr);gap:38px}
+}
+@media(max-width:760px){
+  .header-inner{gap:12px}
+  .brand{min-width:0;gap:8px}
+  .brand-emblem{width:35px;height:35px}
+  .brand-word{font-size:11px}
+  .brand-word small{font-size:6px}
+  .site-footer{padding-top:58px}
+  .footer-suit-mark{top:16%;right:-25%;font-size:90px}
+  .inner-hero{min-height:0;padding:64px 0 52px}
+  .inner-hero h1{font-size:clamp(48px,11vw,70px);max-width:100%}
+  .inner-lede{font-size:11px}
+  .inner-hero-meta{margin-top:24px;gap:6px 12px}
+  .inner-hero-meta span+span:before{width:9px;margin-right:6px}
+  .review-directory-body,.guides-body,.method-body,.privacy-body,.compare-body,.guide-article-body{padding:54px 0 75px}
+  .review-directory-intro{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
+  .review-directory-intro h2{font-size:48px}
+  .review-card-grid-directory{grid-template-columns:1fr}
+  .review-card-grid-directory .review-casino-card{min-height:350px}
+  .compare-body .wrap{width:min(100% - 30px,600px)}
+  .comparison-table-wrap{border-radius:3px}
+  .global-comparison{min-width:940px}
+  .guides-page .review-guide-grid{grid-template-columns:1fr}
+  .guides-page .review-guide-grid>a{min-height:275px}
+  .guide-article-content{padding:24px 20px}
+  .guide-article-content .article-intro{font-size:17px!important}
+  .guide-article-content h2{font-size:22px;margin-top:29px}
+  .method-layout{grid-template-columns:1fr;gap:27px}
+  .method-sidebar{position:relative;top:auto;grid-template-columns:1fr 1fr;padding:16px;gap:9px}
+  .method-sidebar .eyebrow{grid-column:1/-1}
+  .method-intro{padding:24px 20px}
+  .method-intro:after{display:none}
+  .method-intro h2{font-size:41px}
+  .method-block{grid-template-columns:35px 1fr;padding:24px 5px;gap:12px}
+  .method-block>span{width:30px;height:30px}
+  .method-callout{padding:25px 21px}
+  .casino-profile-index{padding:14px}
+  .casino-profile-index:before{display:none}
+  .casino-review-body{padding:42px 0 72px}
+  .casino-review-lead{grid-template-columns:1fr;gap:22px;padding:29px 0 32px}
+  .review-status-card{max-width:100%}
+  .casino-review-grid{grid-template-columns:1fr;gap:25px}
+  .casino-review-main{padding:4px 18px 18px}
+  .review-info-block{grid-template-columns:1fr;gap:7px;padding:20px 0}
+  .casino-review-aside{display:grid;grid-template-columns:1fr}
+  .casino-review-bottom{padding:24px 21px}
+  .privacy-content{padding:23px 18px}
+}
+@media(max-width:430px){
+  .review-card-grid-directory .review-casino-card{min-height:330px;padding:19px}
+  .review-directory-intro h2{font-size:43px}
+  .guides-page .review-guide-grid h3{font-size:23px}
+  .global-comparison{min-width:900px}
+  .method-sidebar{grid-template-columns:1fr 1fr}
+  .method-sidebar a{font-size:7px}
+  .review-profile-index i{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .review-directory-page .review-casino-card,.guides-page .review-guide-grid>a,
+  .footer-column>a,.review-sources a{transition:none!important}
+}
