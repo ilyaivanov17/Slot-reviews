@@ -1471,3 +1471,257 @@ body{background:var(--night)}
 @media(prefers-reduced-motion:reduce){
   .review-hero-side,.review-casino-card,.review-guide-grid>a,.language-roadmap span{transition:none}
 }
+
+
+/* The casino floor — four distinct entertainment worlds, built as original vector artwork */
+.review-experience{
+  position:relative;isolation:isolate;overflow:hidden;padding:118px 0 110px;
+  color:#f2efe4;
+  background:
+    radial-gradient(ellipse at 14% 4%,#293c2c 0%,transparent 42%),
+    radial-gradient(ellipse at 92% 83%,#3c2a19 0%,transparent 37%),
+    linear-gradient(132deg,#080d0a 0%,#101a13 48%,#090e0b 100%);
+  border-block:1px solid #d9b9782b;
+}
+.review-experience:before{
+  content:"";position:absolute;z-index:-1;inset:0;opacity:.18;pointer-events:none;
+  background-image:linear-gradient(#d9b97816 1px,transparent 1px),linear-gradient(90deg,#d9b97816 1px,transparent 1px);
+  background-size:74px 74px;mask-image:radial-gradient(ellipse at 54% 45%,#000 0%,transparent 78%);
+}
+.review-experience:after{
+  content:"♠     ♦     ♣     ♥";position:absolute;z-index:-1;right:-65px;top:38%;
+  color:#d9b9780a;font:italic clamp(65px,12vw,170px) Georgia,serif;letter-spacing:.12em;white-space:nowrap;
+  transform:rotate(-12deg);pointer-events:none;
+}
+.review-experience>.wrap{position:relative;z-index:1}
+.experience-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.experience-orbit{position:absolute;display:block;border:1px solid #d9b9781b;border-radius:50%;aspect-ratio:1}
+.experience-orbit-a{width:620px;right:-210px;top:-280px;box-shadow:0 0 0 24px #d9b97806,0 0 0 54px #d9b97804}
+.experience-orbit-b{width:440px;left:-300px;bottom:-245px;box-shadow:0 0 0 25px #78a88b08}
+.experience-spark{position:absolute;color:#e2c17a;text-shadow:0 0 20px #e2c17a88}
+.experience-spark-a{top:18%;right:12%;font-size:26px}
+.experience-spark-b{bottom:17%;left:7%;font-size:40px;color:#83be9a}
+.experience-heading{
+  display:grid;grid-template-columns:1fr minmax(300px,.68fr);align-items:end;
+  gap:clamp(38px,7vw,100px);margin-bottom:46px;
+}
+.experience-heading h2{margin:19px 0 0;font:700 clamp(52px,6.2vw,82px)/.9 var(--display);letter-spacing:-.09em}
+.experience-heading h2 em{font:italic 400 1.04em var(--serif);color:#e3c17d;letter-spacing:-.045em}
+.experience-heading>div:last-child{max-width:480px;padding-bottom:4px}
+.experience-heading>div:last-child p{margin:0 0 21px;color:#bdc6b9;font-size:12px;line-height:2}
+.experience-heading-stamp{display:inline-flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #d9b97845;background:#d9b9780b;color:#d8c391;font:7px var(--mono);letter-spacing:.15em}
+.experience-heading-stamp i{color:#d9b978;font-size:11px;font-style:normal}
+.experience-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:17px;perspective:1300px}
+.experience-card{
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:380px;
+  border:1px solid #d9b97855;border-radius:5px;
+  background:
+    radial-gradient(ellipse at 80% 8%,#31513a70 0%,transparent 48%),
+    linear-gradient(145deg,#17241b 0%,#0d1711 67%,#11150f 100%);
+  box-shadow:0 23px 60px #0005,inset 0 0 0 5px #d9b97808,inset 0 1px #fff1;
+  transform:perspective(1200px) rotateX(var(--experience-tilt-x,0deg)) rotateY(var(--experience-tilt-y,0deg));
+  transition:transform .38s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;
+}
+.experience-card:before{
+  content:"";position:absolute;z-index:6;inset:0;pointer-events:none;opacity:.7;
+  background:radial-gradient(430px circle at var(--experience-x,50%) var(--experience-y,50%),#e5c47b1c,transparent 62%);
+}
+.experience-card:after{
+  content:"";position:absolute;z-index:0;inset:7px;border:1px solid #d9b97816;border-radius:2px;pointer-events:none;
+}
+.experience-card:hover{
+  border-color:#e4c47f;transform:perspective(1200px) translateY(-7px) rotateX(var(--experience-tilt-x,0deg)) rotateY(var(--experience-tilt-y,0deg));
+  box-shadow:0 32px 75px #0008,0 0 32px #d9b97812,inset 0 0 0 5px #d9b9780d;
+}
+.experience-slots,.experience-crash{grid-column:span 7;min-height:410px}
+.experience-live,.experience-sports{grid-column:span 5;min-height:410px}
+.experience-card-top{
+  position:absolute;z-index:8;left:25px;right:25px;top:23px;display:flex;justify-content:space-between;gap:12px;
+  padding-bottom:13px;border-bottom:1px solid #d9b9782c;color:#bdb69c;font:7px var(--mono);letter-spacing:.16em;
+}
+.experience-card-top span:last-child{color:#8eaa91;text-align:right}
+.experience-art{position:absolute;z-index:2;inset:65px 14px 72px;overflow:hidden;pointer-events:none}
+.experience-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#d9b9780c,transparent 68%)}
+.experience-card-copy{position:absolute;z-index:9;left:26px;bottom:23px;max-width:330px}
+.experience-card-copy h3{margin:0 0 7px;color:#f5efdc;font:600 clamp(19px,2vw,25px)/1.08 var(--display);letter-spacing:-.045em}
+.experience-card-copy p{max-width:330px;margin:0;color:#aebbac;font-size:9px;line-height:1.75}
+.experience-footnote{display:flex;align-items:flex-start;gap:10px;margin:22px 0 0;color:#9da998;font-size:9px;line-height:1.8}
+.experience-footnote span{color:#d9b978;font-size:13px;line-height:1.2}
+
+/* Slot arcade: polished cabinet, spinning fruit reels and an original banana mascot */
+.slot-art{inset:66px 12px 69px}
+.slot-art-orbit{position:absolute;display:block;border:1px solid #d9b97827;border-radius:50%;aspect-ratio:1}
+.slot-art-orbit-a{width:310px;right:4%;top:-24px;box-shadow:0 0 0 15px #d9b97808,0 0 0 31px #d9b97805}
+.slot-art-orbit-b{width:230px;right:13%;top:18px;border-style:dashed;opacity:.6}
+.slot-machine-illustration{
+  position:absolute;z-index:4;right:17%;top:3%;width:clamp(175px,21vw,245px);height:236px;
+  padding:12px 12px 0;border:2px solid #e1c17b;border-radius:19px 19px 11px 11px;
+  background:linear-gradient(145deg,#7e4330 0%,#3a201b 42%,#171a14 100%);
+  box-shadow:0 22px 38px #0009,inset 0 0 0 5px #f1d18a12,inset 0 0 23px #ffcf6a17;
+  transform:perspective(850px) rotateY(-9deg) rotateZ(2deg);
+}
+.slot-machine-illustration:before{content:"";position:absolute;inset:-7px;border:1px solid #f2d99b66;border-radius:22px 22px 14px 14px;pointer-events:none}
+.slot-machine-crown{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;color:#f3dcaa;font:7px var(--mono);letter-spacing:.1em}
+.slot-machine-crown i{color:#ffdc79;font-style:normal;letter-spacing:.18em}
+.slot-machine-window{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;height:59px;padding:5px;
+  overflow:hidden;border:2px solid #c89f55;border-radius:5px;background:linear-gradient(180deg,#080d09,#1a271b);
+  box-shadow:inset 0 3px 15px #000c,0 0 18px #f5d88b24;
+}
+.slot-reel-window{height:47px;overflow:hidden;border:1px solid #c7a66b55;border-radius:3px;background:linear-gradient(90deg,#f0e4c4,#fff9e8 45%,#c5ae79)}
+.slot-reel-strip{display:flex;flex-direction:column;align-items:center;will-change:transform}
+.slot-reel-strip span{flex:0 0 47px;width:100%;display:grid;place-items:center;color:#1b2a1d;font:700 31px/1 var(--display);text-shadow:0 1px #fff}
+.slot-reel-strip span:nth-child(2){font-size:25px}
+.slot-reel-strip span:nth-child(3){color:#a13d34}
+.slot-machine-controls{height:36px;display:flex;align-items:center;justify-content:center;gap:13px}
+.slot-machine-controls span{width:13px;height:13px;border-radius:50%;border:2px solid #d6b16d;background:radial-gradient(circle at 30% 30%,#ffe8a1,#96672e);box-shadow:0 2px 5px #0009}
+.slot-machine-controls i{width:37px;height:5px;border-radius:4px;background:#d9b978;box-shadow:0 0 9px #d9b97877}
+.slot-machine-base{height:72px;margin:0 -12px;border-top:1px solid #e7c57c77;border-radius:0 0 9px 9px;background:linear-gradient(145deg,#35271c,#101710 70%);box-shadow:inset 0 8px 18px #0006}
+.slot-machine-base:after{content:"✦   SLOT REVIEWS   ✦";display:block;padding-top:18px;color:#c6a86e;text-align:center;font:6px var(--mono);letter-spacing:.18em}
+.banana-mascot{position:absolute;z-index:5;left:33%;bottom:0;width:clamp(96px,13vw,147px);filter:drop-shadow(0 15px 18px #0009);transform:rotate(-17deg)}
+.banana-mascot svg{display:block;width:100%;height:auto;overflow:visible}
+.banana-sparkle{position:absolute;color:#ffe29a;text-shadow:0 0 13px #ffd46b; font-size:19px}
+.banana-sparkle-one{right:2%;top:5%}.banana-sparkle-two{left:-5%;top:36%;font-size:15px}
+.banana-caption{position:absolute;z-index:4;left:5%;top:24%;display:flex;flex-direction:column;gap:5px;transform:rotate(-7deg)}
+.banana-caption b{color:#f2d17d;font:700 11px var(--display);letter-spacing:.1em;text-shadow:0 2px 9px #000}
+.banana-caption span{color:#a7b49e;font:6px var(--mono);letter-spacing:.1em}
+.slot-coin{position:absolute;z-index:3;display:grid;place-items:center;width:34px;height:34px;border:2px dashed #f0d08a;border-radius:50%;background:linear-gradient(145deg,#e0bd70,#76522a);color:#292015;font:700 12px var(--display);box-shadow:0 8px 18px #0008}
+.slot-coin-one{right:6%;bottom:7%;width:26px;height:26px}
+.slot-coin-two{right:4%;top:22%;width:42px;height:42px}
+
+/* Live casino: felt table, edge lighting, cards and stacked chips */
+.live-art{inset:70px 12px 75px}
+.live-studio-glow{position:absolute;left:50%;top:39%;width:94%;height:82%;transform:translate(-50%,-50%);border-radius:50%;background:#4ba87622;filter:blur(22px)}
+.live-table-oval{
+  position:absolute;left:50%;top:51%;width:88%;height:72%;transform:translate(-50%,-50%) rotate(-8deg);
+  border:9px solid #7a532c;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,#27764e 0%,#125034 52%,#09291b 100%);
+  box-shadow:0 20px 28px #0009,inset 0 0 0 3px #e2c17c,inset 0 0 35px #0009,0 0 0 2px #d8b97866;
+}
+.live-table-inner{position:absolute;inset:13px;border:1px solid #d9bd7d88;border-radius:50%}
+.live-table-line{position:absolute;left:50%;top:10%;height:80%;border-left:1px solid #d9bd7d42;transform:rotate(90deg)}
+.live-table-mark{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);color:#d2b7767a;font:italic 400 35px var(--serif);letter-spacing:.08em}
+.live-card{position:absolute;z-index:4;width:58px;height:83px;border:1px solid #dbc58c;border-radius:5px;background:linear-gradient(145deg,#fff9e9,#dcd1b5);color:#a33f38;box-shadow:0 13px 18px #0009,inset 0 0 0 3px #fff9;display:flex;flex-direction:column;justify-content:space-between;padding:7px;font:700 13px var(--display)}
+.live-card span{font:24px Georgia,serif;align-self:center}
+.live-card-a{left:28%;top:8%;transform:rotate(-17deg)}
+.live-card-b{left:43%;top:1%;transform:rotate(10deg);color:#a43f38}
+.live-chip{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;gap:3px;width:54px;height:54px;border:5px dashed #eee2c0;border-radius:50%;background:#9c3e36;box-shadow:0 8px 14px #0009,inset 0 0 0 3px #c98c5c}
+.live-chip i{width:5px;height:5px;border-radius:50%;background:#f2d9a0}
+.live-chip-a{right:9%;bottom:5%;transform:rotate(18deg)}
+.live-chip-b{left:7%;bottom:18%;width:42px;height:42px;background:#244f82;border-color:#e6d9b4;transform:rotate(-12deg)}
+.live-orbit-chip{position:absolute;right:11%;top:5%;color:#e2c27f;font:36px Georgia,serif;text-shadow:0 0 18px #e3bf6b66}
+.live-studio-light{position:absolute;left:5%;top:6%;color:#9cc9a6;font:7px var(--mono);letter-spacing:.2em}
+
+/* Sportsbook: a clearly illustrative match-centre interface, not live odds */
+.sports-art{inset:72px 12px 72px}
+.sports-scoreboard{
+  position:absolute;z-index:3;left:5%;right:5%;top:20%;padding:14px 13px 11px;
+  border:1px solid #8ac69b66;border-radius:5px;
+  background:linear-gradient(145deg,#132d21f5,#0a1711f8);
+  box-shadow:0 19px 35px #0009,inset 0 0 0 4px #9fd9a10b,inset 0 1px #fff2;
+  transform:perspective(900px) rotateY(-7deg) rotateZ(1deg);
+}
+.sports-board-top,.sports-board-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#9db6a1;font:6px var(--mono);letter-spacing:.1em}
+.sports-board-top{padding-bottom:10px;border-bottom:1px solid #8ac69b28}
+.sports-board-top b{display:flex;align-items:center;gap:5px;color:#e6c983;font-size:6px}
+.sports-board-top b i{width:5px;height:5px;border-radius:50%;background:#dfb85f;box-shadow:0 0 8px #dfb85f}
+.sports-match-row{display:grid;grid-template-columns:27px 1fr auto 1fr 27px;align-items:center;gap:7px;padding:14px 0 12px}
+.sports-team-badge{display:grid;place-items:center;width:26px;height:26px;border:1px solid #d9b97877;border-radius:50%;background:#d9b97816;color:#ebce8c;font:700 10px var(--display)}
+.sports-team-name{color:#d5dace;font:7px var(--mono);letter-spacing:.09em}
+.sports-match-row strong{color:#f2e8d1;font:700 25px var(--display);letter-spacing:.04em}
+.sports-match-row strong i{color:#b69b65;font-style:normal;font-size:15px}
+.sports-away-name{text-align:right}
+.sports-team-away{border-color:#87b9a077;background:#78a88b16;color:#a9d0ae}
+.sports-board-foot{padding:8px 0;border-top:1px solid #8ac69b28}
+.sports-board-foot span:first-child{color:#e4c681}
+.sports-board-foot i{font-style:normal;color:#708c78}
+.sports-market-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}
+.sports-market-row span{padding:7px 3px;border:1px solid #9ac5a02b;background:#8ac69b0a;color:#9fb8a2;text-align:center;font:5px var(--mono);letter-spacing:.08em}
+.sports-ball{
+  position:absolute;z-index:4;right:2%;bottom:0;width:67px;height:67px;border:2px solid #f4edda;border-radius:50%;
+  background:radial-gradient(circle at 33% 28%,#fffdf3,#d6d1c3 73%,#6e756a);
+  box-shadow:0 12px 22px #000b;transform:rotate(-17deg);
+}
+.sports-ball:before{content:"";position:absolute;inset:17px;border:2px solid #26332a;border-radius:50%;clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%)}
+.sports-ball:after{content:"";position:absolute;inset:4px;border:1px dashed #28372c;border-radius:50%}
+.sports-ball span{position:absolute;left:25px;top:24px;width:15px;height:15px;background:#25352b;clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%)}
+.sports-motion-line{position:absolute;right:12%;border-top:1px solid #d9b97866;transform:rotate(-20deg)}
+.sports-motion-line-a{top:13%;width:62px}.sports-motion-line-b{top:19%;right:17%;width:38px}
+.sports-board-tag{position:absolute;left:3%;bottom:5%;color:#a4ba9e;font:6px var(--mono);letter-spacing:.15em}
+
+/* Crash / arcade: vector flight path and a rocket moving through the scene */
+.crash-art{inset:68px 15px 68px}
+.crash-screen{
+  position:absolute;left:8%;right:9%;top:8%;height:78%;padding:12px 14px;
+  border:1px solid #8cc79d55;border-radius:6px;
+  background:linear-gradient(145deg,#0a1a12ef,#111d16ee);
+  box-shadow:0 20px 38px #0009,inset 0 0 0 4px #91c79e0b;
+  transform:perspective(900px) rotateY(7deg) rotateZ(-1deg);
+}
+.crash-screen:before{content:"";position:absolute;inset:8px;border:1px solid #8cc79d1b;pointer-events:none}
+.crash-screen-top{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;color:#9ab89d;font:6px var(--mono);letter-spacing:.13em}
+.crash-screen-top b{color:#d9b978;font-weight:400}
+.crash-screen svg{position:absolute;left:6%;top:18%;width:88%;height:68%;overflow:visible}
+.crash-screen-caption{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;gap:8px;color:#8fad92;font:6px var(--mono);letter-spacing:.11em}
+.crash-screen-caption b{color:#dec181;font-weight:400}
+.crash-rocket{position:absolute;z-index:5;right:14%;top:4%;width:80px;height:80px;filter:drop-shadow(0 10px 16px #000b);transform:rotate(26deg)}
+.crash-rocket svg{width:100%;height:100%;overflow:visible}
+.crash-orbit{position:absolute;z-index:1;right:3%;top:4%;width:112px;height:112px;border:1px solid #d9b97844;border-radius:50%;box-shadow:0 0 0 12px #d9b97808}
+.crash-orbit-b{right:7%;top:8%;width:94px;height:94px;border-style:dashed;border-color:#7ab08a66}
+.crash-coordinate{position:absolute;right:2%;bottom:5%;color:#a7b9a4;font:6px var(--mono);letter-spacing:.12em}
+
+.experience-footnote{position:relative;z-index:2}
+@media(hover:hover) and (pointer:fine){
+  .experience-card{cursor:default}
+}
+@media(max-width:1050px){
+  .experience-slots,.experience-crash{grid-column:span 7}
+  .experience-live,.experience-sports{grid-column:span 5}
+  .slot-machine-illustration{right:12%;width:195px}
+  .banana-mascot{left:28%;width:115px}
+  .experience-card-copy{max-width:285px}
+}
+@media(max-width:760px){
+  .review-experience{padding:78px 0 76px}
+  .experience-heading{grid-template-columns:1fr;gap:17px;margin-bottom:30px}
+  .experience-heading h2{font-size:clamp(47px,11vw,65px)}
+  .experience-heading>div:last-child p{font-size:11px}
+  .experience-grid{grid-template-columns:1fr;gap:13px}
+  .experience-slots,.experience-live,.experience-sports,.experience-crash{grid-column:1;min-height:370px}
+  .experience-slots,.experience-crash{min-height:405px}
+  .experience-art{inset:64px 10px 70px}
+  .slot-machine-illustration{right:13%;top:1%;width:190px;height:216px}
+  .banana-mascot{left:29%;bottom:-1%;width:118px}
+  .banana-caption{left:5%;top:22%}
+  .live-art{inset:66px 12px 71px}
+  .sports-art{inset:70px 12px 70px}
+  .crash-art{inset:67px 12px 68px}
+}
+@media(max-width:430px){
+  .experience-card{min-height:365px}
+  .experience-slots,.experience-crash{min-height:388px}
+  .experience-card-top{left:19px;right:19px;font-size:6px}
+  .experience-card-copy{left:20px;right:18px;bottom:19px}
+  .experience-card-copy h3{font-size:20px}
+  .experience-card-copy p{font-size:8px;max-width:300px}
+  .slot-machine-illustration{right:7%;top:0;width:158px;height:195px}
+  .slot-machine-crown{font-size:6px}
+  .slot-machine-window{height:51px;gap:3px;padding:4px}
+  .slot-reel-window{height:41px}
+  .slot-reel-strip span{flex-basis:41px;font-size:27px}
+  .slot-machine-base{height:64px}
+  .banana-mascot{left:23%;bottom:2%;width:103px}
+  .banana-caption{top:18%;font-size:8px}
+  .slot-coin-two{right:3%;top:18%;width:32px;height:32px}
+  .sports-scoreboard{left:2%;right:2%;padding:10px 8px}
+  .sports-match-row{grid-template-columns:23px 1fr auto 1fr 23px;gap:4px}
+  .sports-team-badge{width:22px;height:22px}
+  .sports-team-name{font-size:6px}
+  .sports-match-row strong{font-size:21px}
+  .crash-screen{left:2%;right:4%}
+  .crash-rocket{right:8%;width:65px;height:65px}
+}
+@media(prefers-reduced-motion:reduce){
+  .experience-card,.experience-heading-stamp{transition:none!important}
+  .experience-orbit,.experience-spark,.slot-reel-strip,.banana-mascot,.live-orbit-chip,.crash-rocket,.sports-ball{animation:none!important}
+}
