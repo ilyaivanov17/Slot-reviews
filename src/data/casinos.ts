@@ -333,6 +333,60 @@ export const casinos: CasinoProfile[] = [
     ],
     editorialStatus: 'desk-research',
     caveat: 'This profile covers the Unibet UK domain and Platinum Gaming Limited’s Great Britain record only. The £10 million sanction and associated findings apply to that legal entity; they should not be attributed to every Unibet entity or market.'
+  },
+  {
+    slug: 'grosvenor',
+    name: 'Grosvenor Casinos',
+    scopeLabel: 'UK ONLINE LICENCE / GIBRALTAR DISCLOSURE',
+    homepage: 'https://www.grosvenorcasinos.com/',
+    shortDescription: 'A UK online-casino profile tied to Rank Interactive (Gibraltar) Limited, with the UKGC licence and active domain record separated from the operator’s Gibraltar licence disclosures.',
+    operator: 'The Grosvenor Casinos online terms identify Rank Interactive (Gibraltar) Limited as the contracting company for grosvenorcasinos.com, registered in Gibraltar under company number 120385. The operator is part of The Rank Group Plc. This profile covers the online Grosvenor website and the named UK licence record, not every land-based Grosvenor company or other Rank Group brand.',
+    licenceSummary: 'The UK Gambling Commission register lists active Casino Remote and Bingo Remote activities for Rank Interactive (Gibraltar) Limited under account 57924. The related domain record lists grosvenorcasinos.com as Active. The operator’s terms separately publish Gibraltar remote gaming licences RGL 133 and RGL 134 for customers outside Great Britain; those Gibraltar disclosures are labelled operator-published here and have not been independently rechecked.',
+    availabilitySummary: 'The operator’s terms define permitted jurisdictions as the United Kingdom, Republic of Ireland, Channel Islands, Isle of Man and Gibraltar. The terms also state that customers must not use the services outside those jurisdictions or attempt to bypass location controls. This is an operator-published statement, not a legal opinion about every visitor’s circumstances.',
+    productSummary: 'The operator describes the online website as offering casino, slots, arcade games and progressive jackpots. The product catalogue and account journey have not been independently tested.',
+    gamesSummary: 'The terms direct customers to individual game rules and in-game information screens for pay tables and theoretical RTP. Game titles, providers, version availability and RTP values have not been independently checked.',
+    paymentsSummary: 'The site publishes payment and withdrawal terms, but available cashier methods, limits, fees and actual processing times have not been tested for this profile.',
+    bonusSummary: 'Promotions are governed by offer-specific terms. No current bonus amount is recorded because eligibility and conditions can change and have not been checked through an account.',
+    supportSummary: 'The operator publishes customer-service and complaints routes. Response quality and resolution times have not been independently tested.',
+    saferPlaySummary: 'The terms describe account controls, safer-gambling measures and GAMSTOP registration for Great Britain customers. The live behaviour of the tools and the exclusion journey have not been independently tested.',
+    languagesSummary: 'The reviewed terms state that they are available in English. This profile does not assess other possible Rank Group or Grosvenor regional services.',
+    lastChecked: '10 November 2026',
+    sources: [
+      { label: 'Grosvenor online terms — entity, licence and permitted jurisdictions (last updated 16 December 2025)', url: 'https://www.grosvenorcasinos.com/terms-and-conditions' },
+      { label: 'Grosvenor About Us — online operator and regulatory disclosure', url: 'https://www.grosvenorcasinos.com/about-us' },
+      { label: 'UKGC register — Rank Interactive (Gibraltar) Limited, account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/57924' },
+      { label: 'UKGC domain names — account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/57924' }
+    ],
+    regulatoryCheck: {
+      authority: 'UK Gambling Commission public register',
+      statusLabel: 'Active — Rank Interactive (Gibraltar) Limited / Great Britain',
+      summary: 'The UKGC public register lists Casino Remote and Bingo Remote activities as Active for Rank Interactive (Gibraltar) Limited (account 57924), from 11 March 2022. The operator’s terms identify account 57924 for Grosvenor online customers in Great Britain.',
+      scopeNote: 'The register record is for Rank Interactive (Gibraltar) Limited and the stated UK licence activities. Its domain record lists grosvenorcasinos.com as Active. This online record must not be conflated with separate licences held by other Rank Group entities for land-based venues.',
+      checkedOn: '10 November 2026',
+      sources: [
+        { label: 'UKGC licence summary — Rank Interactive (Gibraltar) Limited, account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/57924' },
+        { label: 'UKGC domain names — account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/57924' },
+        { label: 'UKGC regulatory actions — account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/57924' }
+      ],
+      enforcementSummary: 'The UKGC public register states that no regulatory actions have been recorded for Rank Interactive (Gibraltar) Limited (account 57924) at the time of this check. This statement applies only to the online licensee’s UKGC record. It does not cover other Rank Group companies or separate land-based casino licences.',
+      enforcementSources: [
+        { label: 'UKGC regulatory actions — Rank Interactive (Gibraltar) Limited', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/57924' }
+      ]
+    },
+    entities: [
+      { id: 'grosvenor-rank-interactive', name: 'Rank Interactive (Gibraltar) Limited', jurisdiction: 'Gibraltar / Great Britain licensing scope', role: 'Contracting entity identified in the Grosvenor online terms for grosvenorcasinos.com and named by the UKGC under account 57924.', companyNumber: '120385', sources: [{ label: 'Grosvenor online terms — company number and registered office', url: 'https://www.grosvenorcasinos.com/terms-and-conditions' }, { label: 'UKGC business register — account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/57924' }] }
+    ],
+    licenceRecords: [
+      { id: 'grosvenor-ukgc-57924', entityId: 'grosvenor-rank-interactive', authority: 'UK Gambling Commission', jurisdiction: 'Great Britain', licenceNumber: 'Account 57924 / 057924-R-334666-006', productScope: 'Casino Remote; Bingo Remote', statusLabel: 'Active — regulator register', evidenceLevel: 'regulator-register', checkedOn: '10 November 2026', summary: 'The public register lists Casino Remote and Bingo Remote activities as Active from 11 March 2022 for Rank Interactive (Gibraltar) Limited.', domains: [{ domain: 'grosvenorcasinos.com', statusLabel: 'Active in UKGC domain record' }], sources: [{ label: 'UKGC licence summary', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/57924' }, { label: 'UKGC domain names', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/57924' }] },
+      { id: 'grosvenor-gibraltar-rgl-133', entityId: 'grosvenor-rank-interactive', authority: 'Gibraltar Gambling Commissioner', jurisdiction: 'Gibraltar', licenceNumber: 'RGL 133', productScope: 'Services offered to customers outside Great Britain, as stated by the operator; exact product mapping not independently checked', statusLabel: 'Operator-published — not independently rechecked', evidenceLevel: 'operator-published', checkedOn: '10 November 2026', summary: 'The operator’s terms identify Gibraltar Remote Gaming Licence 133 for customers outside Great Britain. This disclosure is not presented as an independently verified certificate or a statement of worldwide availability.', domains: [], sources: [{ label: 'Grosvenor online terms — Gibraltar licence disclosure', url: 'https://www.grosvenorcasinos.com/terms-and-conditions' }] },
+      { id: 'grosvenor-gibraltar-rgl-134', entityId: 'grosvenor-rank-interactive', authority: 'Gibraltar Gambling Commissioner', jurisdiction: 'Gibraltar', licenceNumber: 'RGL 134', productScope: 'Services offered to customers outside Great Britain, as stated by the operator; exact product mapping not independently checked', statusLabel: 'Operator-published — not independently rechecked', evidenceLevel: 'operator-published', checkedOn: '10 November 2026', summary: 'The operator’s terms identify Gibraltar Remote Gaming Licence 134 for customers outside Great Britain. This disclosure is not presented as an independently verified certificate or a statement of worldwide availability.', domains: [], sources: [{ label: 'Grosvenor online terms — Gibraltar licence disclosure', url: 'https://www.grosvenorcasinos.com/terms-and-conditions' }] }
+    ],
+    marketNotes: [
+      { market: 'Great Britain', statusLabel: 'Active UKGC record and active website domain', summary: 'The UKGC register lists Casino Remote and Bingo Remote activities as Active for Rank Interactive (Gibraltar) Limited. The related domain record lists grosvenorcasinos.com as Active. The UKGC actions page states that no regulatory actions have been recorded for this account at the time checked.', sources: [{ label: 'UKGC licence summary — account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/57924' }, { label: 'UKGC domain names — account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/57924' }, { label: 'UKGC actions — account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/57924' }] },
+      { market: 'Republic of Ireland, Channel Islands, Isle of Man and Gibraltar', statusLabel: 'Permitted jurisdictions named in operator terms', summary: 'The operator’s terms list these locations and the United Kingdom as Permitted Jurisdictions. The same terms identify Gibraltar RGL 133 and RGL 134 for customers outside Great Britain. The Gibraltar licence disclosures remain operator-published in this profile.', sources: [{ label: 'Grosvenor online terms — permitted jurisdictions and Gibraltar licences', url: 'https://www.grosvenorcasinos.com/terms-and-conditions' }] }
+    ],
+    editorialStatus: 'desk-research',
+    caveat: 'This profile covers the online brand website and Rank Interactive (Gibraltar) Limited. It does not use land-based Grosvenor licence accounts as evidence for the online operator. UKGC account 57924 is scoped to Great Britain; Gibraltar licence details are recorded as operator-published pending separate regulator confirmation.'
   }
 
 ];
