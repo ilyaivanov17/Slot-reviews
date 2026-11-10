@@ -80,7 +80,7 @@
 .roulette-cell>span{position:relative;z-index:1}
 .roulette-cell small{position:absolute;right:3px;bottom:3px;left:3px;display:flex;justify-content:center;pointer-events:none}
 .roulette-zero{grid-column:1;grid-row:1/span 12;min-height:0;background:linear-gradient(145deg,#178252,#07502e);font-size:18px}
-.roulette-number-grid{grid-column:2;grid-row:1/span 12;display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(12,minmax(30px,1fr));gap:4px;min-width:0}
+.roulette-number-grid{grid-column:2;grid-row:1/span 12;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(12,minmax(30px,1fr));gap:4px;min-width:0}
 .roulette-number-legend{grid-column:2;grid-row:13;display:flex;justify-content:space-around;padding:5px 0 0;color:#c8b992;font:7px var(--mono);letter-spacing:.1em}
 .roulette-number-legend span{width:33.333%;text-align:center}
 .roulette-table-chip{position:relative;display:grid;place-items:center;width:22px;height:22px;border:2px dashed #f5e5bc;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff4d5,#d5aa65 47%,#80552c);box-shadow:0 2px 5px #0009;color:#1b1c14;font:700 8px var(--mono);text-shadow:0 1px #fff8}
