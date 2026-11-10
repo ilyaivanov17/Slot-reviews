@@ -337,6 +337,91 @@ export const casinos: CasinoProfile[] = [
 
 ];
 
+function assertCasinoDataIntegrity(profiles: CasinoProfile[]) {
+  const slugs = new Set<string>();
+
+  const assertSecureSource = (source: CasinoSource, context: string) => {
+    let parsed: URL;
+    try {
+      parsed = new URL(source.url);
+    } catch {
+      throw new Error(`Invalid source URL in ${context}: ${source.url}`);
+    }
+    if (parsed.protocol !== 'https:' || !source.label.trim()) {
+      throw new Error(`Source must have an HTTPS URL and a label in ${context}.`);
+    }
+  };
+
+  for (const profile of profiles) {
+    if (!profile.slug.trim() || slugs.has(profile.slug)) {
+      throw new Error(`Missing or duplicate casino profile slug: ${profile.slug}`);
+    }
+    slugs.add(profile.slug);
+
+    if (!profile.entities.length || !profile.licenceRecords.length || !profile.marketNotes.length) {
+      throw new Error(`Incomplete entity, licence or market data for ${profile.slug}.`);
+    }
+
+    const entityIds = new Set<string>();
+    for (const entity of profile.entities) {
+      if (!entity.id.trim() || entityIds.has(entity.id)) {
+        throw new Error(`Missing or duplicate entity ID in ${profile.slug}: ${entity.id}`);
+      }
+      entityIds.add(entity.id);
+      if (!entity.name.trim() || !entity.jurisdiction.trim() || !entity.role.trim() || !entity.sources.length) {
+        throw new Error(`Incomplete legal-entity record in ${profile.slug}: ${entity.id}`);
+      }
+      entity.sources.forEach((source) => assertSecureSource(source, `${profile.slug}/entity/${entity.id}`));
+    }
+
+    const licenceIds = new Set<string>();
+    for (const record of profile.licenceRecords) {
+      if (!record.id.trim() || licenceIds.has(record.id)) {
+        throw new Error(`Missing or duplicate licence record ID in ${profile.slug}: ${record.id}`);
+      }
+      licenceIds.add(record.id);
+
+      if (!entityIds.has(record.entityId)) {
+        throw new Error(`Licence ${record.id} in ${profile.slug} references an unknown entity: ${record.entityId}`);
+      }
+      if (
+        !record.authority.trim() ||
+        !record.jurisdiction.trim() ||
+        !record.licenceNumber.trim() ||
+        !record.productScope.trim() ||
+        !record.statusLabel.trim() ||
+        !record.checkedOn.trim() ||
+        !record.summary.trim() ||
+        !record.sources.length
+      ) {
+        throw new Error(`Incomplete licence record in ${profile.slug}: ${record.id}`);
+      }
+      record.sources.forEach((source) => assertSecureSource(source, `${profile.slug}/licence/${record.id}`));
+      record.domains.forEach((domain) => {
+        if (!domain.domain.trim() || !domain.statusLabel.trim()) {
+          throw new Error(`Incomplete domain status in ${profile.slug}/licence/${record.id}`);
+        }
+      });
+    }
+
+    for (const note of profile.marketNotes) {
+      if (!note.market.trim() || !note.statusLabel.trim() || !note.summary.trim() || !note.sources.length) {
+        throw new Error(`Incomplete market note in ${profile.slug}: ${note.market}`);
+      }
+      note.sources.forEach((source) => assertSecureSource(source, `${profile.slug}/market/${note.market}`));
+    }
+
+    const allProfileSources = [
+      ...profile.sources,
+      ...profile.regulatoryCheck.sources,
+      ...(profile.regulatoryCheck.enforcementSources ?? [])
+    ];
+    allProfileSources.forEach((source) => assertSecureSource(source, `${profile.slug}/profile`));
+  }
+}
+
+assertCasinoDataIntegrity(casinos);
+
 export function getCasino(slug: string) {
   return casinos.find((casino) => casino.slug === slug);
 }
