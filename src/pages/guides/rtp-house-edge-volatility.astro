@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import '../../styles/glossary-links.css';
 ---
 <BaseLayout title="RTP, House Edge and Volatility Explained | Slot Reviews" description="Learn what return to player, house edge and game volatility mean — and why long-run percentages do not predict an individual session.">
   <div id="top"></div><SiteHeader active="guides" />
@@ -38,6 +39,17 @@ import SiteFooter from '../../components/SiteFooter.astro';
       <h2>Explore the game format</h2>
       <p>Our <a href="/roulette/">European roulette tool</a> illustrates the layout and rules of a single-zero wheel using virtual credits only. It is an educational demonstration, not a predictor of results or a real-money gambling service.</p>
       <p><a class="underlined-link" href="/guides/">Back to all guides <span>↗</span></a></p>
+
+      <section class="article-glossary-links" aria-label="Related glossary terms">
+        <div><span>QUICK DEFINITIONS</span><strong>Look up the terms used here.</strong><p>Open the glossary for a plain-language explanation and related reading.</p></div>
+        <nav aria-label="Related glossary terms">
+          <a href="/glossary/#return-to-player">Return to player (RTP)</a>
+          <a href="/glossary/#house-edge">House edge</a>
+          <a href="/glossary/#volatility">Volatility</a>
+          <a href="/glossary/#paytable">Paytable</a>
+          <a class="article-glossary-links__all" href="/glossary/">All glossary terms ↗</a>
+        </nav>
+      </section>
     </div></section>
   </main><SiteFooter />
 </BaseLayout>
