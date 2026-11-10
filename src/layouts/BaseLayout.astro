@@ -42,7 +42,7 @@ const organizationDescription: Record<string, string> = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {localeAlternates.map((edition) => <link rel="alternate" hreflang={edition.code === 'en' ? 'en' : edition.code === 'de' ? 'de' : edition.code === 'es' ? 'es' : 'fr'} href={new URL(edition.code === 'en' ? cleanPath : cleanPath === '/' ? \`/\${edition.code}/\` : \`/\${edition.code}\${cleanPath}\`, 'https://slot-reviews.com').toString()} />)}
+    {localeAlternates.map((edition) => <link rel="alternate" hreflang={edition.code === 'en' ? 'en' : edition.code === 'de' ? 'de' : edition.code === 'es' ? 'es' : 'fr'} href={new URL(edition.code === 'en' ? cleanPath : cleanPath === '/' ? `/${edition.code}/` : `/${edition.code}${cleanPath}`, 'https://slot-reviews.com').toString()} />)}
     {localeAlternates.length > 0 && <link rel="alternate" hreflang="x-default" href={englishAlternate} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
