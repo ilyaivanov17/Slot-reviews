@@ -1,8 +1,8 @@
 export interface CasinoSource {
   label: string;
   url: string;
-  /** Date this exact source was checked; omit rather than infer from a profile-level date. */
-  checkedOn?: string;
+  /** Date this exact source was checked; never infer it from a profile-level date. */
+  checkedOn: string;
 }
 
 export interface RegulatoryCheck {
@@ -412,6 +412,9 @@ function assertCasinoDataIntegrity(profiles: CasinoProfile[]) {
     }
     if (parsed.protocol !== 'https:' || !source.label.trim()) {
       throw new Error(`Source must have an HTTPS URL and a label in ${context}.`);
+    }
+    if (!source.checkedOn.trim() || Number.isNaN(Date.parse(source.checkedOn))) {
+      throw new Error(`Source must include a valid source-specific checked date in ${context}: ${source.url}`);
     }
   };
 
