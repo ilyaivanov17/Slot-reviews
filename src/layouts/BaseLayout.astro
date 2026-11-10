@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { getLocaleFromPath, hasLocaleRoute, stripLocalePrefix, languageEditions } from '../i18n/locales';
 
 interface Props {
   title?: string;
@@ -13,13 +14,26 @@ const {
   description = 'Independent online casino website reviews, comparisons and practical guides. Research the operator, terms, payments and player protections.',
   image = '/social-card.svg',
   noindex = false,
-  lang = 'en'
+  lang = getLocaleFromPath(Astro.url.pathname)
 } = Astro.props;
+const cleanPath = stripLocalePrefix(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, 'https://slot-reviews.com').toString();
 const socialImage = new URL(image, 'https://slot-reviews.com').toString();
+const pageLocale = ['de', 'es', 'fr'].includes(lang) ? lang : 'en';
+const localeAlternates = hasLocaleRoute(cleanPath)
+  ? languageEditions.filter((edition) => edition.status === 'published')
+  : [];
+const englishAlternate = new URL(cleanPath, 'https://slot-reviews.com').toString();
+const ogLocale: Record<string, string> = { en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' };
+const organizationDescription: Record<string, string> = {
+  en: 'Independent online casino website reviews and comparisons.',
+  de: 'Unabhängige Recherche und Einordnung von Online-Casino-Websites.',
+  es: 'Investigación independiente y análisis de sitios web de casinos en línea.',
+  fr: 'Recherche indépendante et analyse de sites de casino en ligne.'
+};
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={pageLocale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,6 +42,8 @@ const socialImage = new URL(image, 'https://slot-reviews.com').toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {localeAlternates.map((edition) => <link rel="alternate" hreflang={edition.code === 'en' ? 'en' : edition.code === 'de' ? 'de' : edition.code === 'es' ? 'es' : 'fr'} href={new URL(edition.code === 'en' ? cleanPath : cleanPath === '/' ? `/${edition.code}/` : `/${edition.code}${cleanPath}`, 'https://slot-reviews.com').toString()} />)}
+    {localeAlternates.length > 0 && <link rel="alternate" hreflang="x-default" href={englishAlternate} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,6 +51,7 @@ const socialImage = new URL(image, 'https://slot-reviews.com').toString();
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Slot Reviews" />
+    <meta property="og:locale" content={ogLocale[pageLocale] ?? 'en_GB'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -48,7 +65,7 @@ const socialImage = new URL(image, 'https://slot-reviews.com').toString();
       '@type': 'Organization',
       name: 'Slot Reviews',
       url: 'https://slot-reviews.com',
-      description: 'Independent online casino website reviews and comparisons.'
+      description: organizationDescription[pageLocale] ?? organizationDescription.en
     })} />
   </head>
   <body>

@@ -1,0 +1,22 @@
+---
+import { getLocaleFromPath } from '../i18n/locales';
+const locale = getLocaleFromPath(Astro.url.pathname);
+const c = {
+  en: { aria:'Guide authorship and review status', by:'WRITTEN BY', status:'GENERAL EXPLAINER · NO PAGE-SPECIFIC FACT-CHECK DATE RECORDED', note:'This guide explains general concepts. It is not a current verification of a particular operator, licence, offer or website. See individual casino profiles for dated source and regulatory checks.', link:'/editorial-standards/' },
+  de: { aria:'Autorenschaft und Prüfstatus des Ratgebers', by:'VERFASST VON', status:'ALLGEMEINER RATGEBER · KEIN SEITENSPEZIFISCHES FAKTENCHECK-DATUM HINTERLEGT', note:'Dieser Ratgeber erläutert allgemeine Zusammenhänge. Er ist keine aktuelle Prüfung eines bestimmten Betreibers, einer Lizenz, eines Angebots oder einer Website. Datierte Quellen- und Registerprüfungen finden Sie in den einzelnen Casino-Profilen.', link:'/de/editorial-standards/' },
+  es: { aria:'Autoría y estado de revisión de la guía', by:'ESCRITO POR', status:'GUÍA GENERAL · NO CONSTA UNA FECHA DE VERIFICACIÓN ESPECÍFICA PARA ESTA PÁGINA', note:'Esta guía explica conceptos generales. No constituye una verificación actual de un operador, licencia, oferta o sitio web concreto. Consulte los perfiles de casino para ver las comprobaciones de fuentes y registros con fecha.', link:'/es/editorial-standards/' },
+  fr: { aria:'Auteur et statut de vérification du guide', by:'RÉDIGÉ PAR', status:'GUIDE GÉNÉRAL · AUCUNE DATE DE VÉRIFICATION SPÉCIFIQUE À CETTE PAGE', note:'Ce guide explique des notions générales. Il ne constitue pas une vérification actuelle d’un opérateur, d’une licence, d’une offre ou d’un site précis. Consultez les fiches de casino pour les vérifications datées des sources et des registres.', link:'/fr/editorial-standards/' }
+}[locale];
+---
+<aside class="guide-editorial-meta" aria-label={c.aria}>
+  <span class="guide-editorial-meta__author">{c.by} <a href={c.link}>MARK AVELI</a></span>
+  <span class="guide-editorial-meta__status">{c.status}</span>
+  <p>{c.note}</p>
+</aside>
+<style>
+  .guide-editorial-meta{margin:1.5rem 0 2.25rem;padding:1rem 1.2rem;border-left:2px solid #9b8050;background:rgba(20,35,27,.055);font-size:.78rem;letter-spacing:.045em}
+  .guide-editorial-meta__author,.guide-editorial-meta__status{display:block;font-weight:700}
+  .guide-editorial-meta__author a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  .guide-editorial-meta__status{margin-top:.35rem;opacity:.72}
+  .guide-editorial-meta p{margin:.65rem 0 0;font-size:.9rem;line-height:1.6;letter-spacing:0;font-weight:400}
+</style>

@@ -8,8 +8,9 @@ International editorial publication reviewing online casino websites, operating 
 - Comparison: side-by-side comparison of casino websites and review evidence.
 - Guides: practical explanations about operator identity, licences, bonus terms and withdrawals.
 - Methodology: transparent review criteria, testing requirements and commercial disclosure.
-- Language editions are separate editorial translations, not country landing pages. English is the initial edition; German, Spanish and French are planned.
-- Country-specific availability and legal restrictions are checked within each casino profile. They do not define the site's main navigation or content architecture.
+- Language editions are separate editorial publications, not country landing pages. English remains at the existing root URLs; the authored German edition lives under `/de/`. Spanish (`/es/`) and French (`/fr/`) are planned and must not be exposed as published until their content is translated and reviewed.
+- Each published translation has its own canonical URL and reciprocal `hreflang` metadata. The language switcher is only enabled for editions and pages that actually exist.
+- Casino operator, regulator, licensing, availability and safer-play details remain market-specific within each language edition. Translation does not imply local authorisation or availability.
 
 ## Editorial rules
 

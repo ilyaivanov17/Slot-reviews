@@ -1,18 +1,67 @@
 export const defaultLocale = 'en' as const;
 
 export const languageEditions = [
-  { code: 'en', label: 'English', status: 'published' },
-  { code: 'de', label: 'Deutsch', status: 'planned' },
-  { code: 'es', label: 'Español', status: 'planned' },
-  { code: 'fr', label: 'Français', status: 'planned' }
+  { code: 'en', label: 'English', nativeLabel: 'English', status: 'published' },
+  { code: 'de', label: 'German', nativeLabel: 'Deutsch', status: 'published' },
+  { code: 'es', label: 'Spanish', nativeLabel: 'Español', status: 'planned' },
+  { code: 'fr', label: 'French', nativeLabel: 'Français', status: 'planned' }
 ] as const;
 
 export type LocaleCode = (typeof languageEditions)[number]['code'];
+export type PublishedLocaleCode = Extract<LocaleCode, 'en' | 'de'>;
 
-/**
- * Locale routes are language editions, not country landing pages.
- * Location-specific legal and availability details belong inside each casino review.
- */
-export function isPublishedLocale(code: string): code is 'en' {
-  return languageEditions.some((edition) => edition.code === code && edition.status === 'published');
+export const translatedRoutes = [
+  '/',
+  '/casinos/',
+  '/compare/',
+  '/methodology/',
+  '/editorial-standards/',
+  '/editorial-updates/',
+  '/guides/',
+  '/guides/how-to-read-a-casino-review/',
+  '/guides/check-casino-licence/',
+  '/guides/withdrawal-terms/',
+  '/guides/bonus-terms/',
+  '/guides/rtp-house-edge-volatility/',
+  '/guides/player-protection-tools/',
+  '/casinos/888casino/',
+  '/casinos/stake/',
+  '/casinos/betway/',
+  '/casinos/leovegas/',
+  '/casinos/unibet/',
+  '/casinos/grosvenor/',
+  '/roulette/',
+  '/privacy/'
+] as const;
+
+const availableRoutes = new Set<string>(translatedRoutes);
+
+export function stripLocalePrefix(pathname: string): string {
+  const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  const withoutLocale = cleanPath.replace(/^\/(?:en|de|es|fr)(?=\/|$)/, '');
+  if (!withoutLocale || withoutLocale === '') return '/';
+  return withoutLocale.endsWith('/') ? withoutLocale : `${withoutLocale}/`;
+}
+
+export function getLocaleFromPath(pathname: string): PublishedLocaleCode {
+  const match = pathname.match(/^\/(de)(?:\/|$)/);
+  return (match?.[1] as PublishedLocaleCode | undefined) ?? 'en';
+}
+
+export function isPublishedLocale(code: string): code is PublishedLocaleCode {
+  return code === 'en' || code === 'de';
+}
+
+export function hasLocaleRoute(pathname: string, _locale?: PublishedLocaleCode): boolean {
+  return availableRoutes.has(stripLocalePrefix(pathname));
+}
+
+export function hasGermanRoute(pathname: string): boolean {
+  return hasLocaleRoute(pathname, 'de');
+}
+
+export function localePath(pathname: string, locale: PublishedLocaleCode): string {
+  const cleanPath = stripLocalePrefix(pathname);
+  if (locale === 'en') return cleanPath;
+  return cleanPath === '/' ? `/${locale}/` : `/${locale}${cleanPath}`;
 }

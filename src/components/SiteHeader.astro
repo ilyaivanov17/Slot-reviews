@@ -1,36 +1,50 @@
 ---
+import { getLocaleFromPath, hasLocaleRoute, localePath, stripLocalePrefix, type PublishedLocaleCode } from '../i18n/locales';
+
 const { active = 'home' } = Astro.props;
-const links = [
-  { href: '/casinos/', label: 'Casino reviews', key: 'casinos' },
-  { href: '/compare/', label: 'Compare', key: 'compare' },
-  { href: '/roulette/', label: 'Roulette', key: 'roulette' },
-  { href: '/guides/', label: 'Guides', key: 'guides' },
-  { href: '/methodology/', label: 'How we rate', key: 'methodology' }
+const locale = getLocaleFromPath(Astro.url.pathname);
+const currentPath = stripLocalePrefix(Astro.url.pathname);
+const copy = {
+  en: { links: ['Casino reviews','Compare','Roulette','Guides','How we rate'], topline: 'INDEPENDENT CASINO WEBSITE REVIEWS', global: 'GLOBAL EDITORIAL COVERAGE', method: 'Our review method', browse: 'Browse reviews', nav: 'Main navigation', choose: 'Choose language', home: 'Slot Reviews home', menu: 'Open navigation', more: 'More languages coming soon', langs: ['English','Deutsch','Español','Français'] },
+  de: { links: ['Casino-Profile','Vergleichen','Roulette','Ratgeber','Methodik'], topline: 'UNABHÄNGIGE CASINO-WEBSITE-RECHERCHE', global: 'INTERNATIONALE REDAKTION', method: 'Unsere Prüfmethode', browse: 'Profile ansehen', nav: 'Hauptnavigation', choose: 'Sprache auswählen', home: 'Slot Reviews Startseite', menu: 'Navigation öffnen', more: 'Weitere Sprachen folgen', langs: ['English','Deutsch','Español','Français'] },
+  es: { links: ['Perfiles de casinos','Comparar','Ruleta','Guías','Metodología'], topline: 'INVESTIGACIÓN INDEPENDIENTE DE CASINOS', global: 'EDICIÓN INTERNACIONAL', method: 'Nuestra metodología', browse: 'Ver perfiles', nav: 'Navegación principal', choose: 'Elegir idioma', home: 'Inicio de Slot Reviews', menu: 'Abrir navegación', more: 'Más idiomas próximamente', langs: ['English','Deutsch','Español','Français'] },
+  fr: { links: ['Fiches de casinos','Comparer','Roulette','Guides','Méthodologie'], topline: 'RECHERCHE INDÉPENDANTE SUR LES CASINOS', global: 'ÉDITION INTERNATIONALE', method: 'Notre méthode', browse: 'Voir les fiches', nav: 'Navigation principale', choose: 'Choisir la langue', home: 'Accueil Slot Reviews', menu: 'Ouvrir la navigation', more: 'Autres langues bientôt disponibles', langs: ['English','Deutsch','Español','Français'] }
+}[locale];
+const keys = ['casinos','compare','roulette','guides','methodology'];
+const links = keys.map((key, index) => ({ path: ['casinos','compare','roulette','guides','methodology'][index] === 'casinos' ? '/casinos/' : `/${keys[index]}/`, label: copy.links[index], key }));
+const languagePath = hasLocaleRoute(currentPath, locale) ? currentPath : '/';
+const languages: { code: PublishedLocaleCode; label: string; short: string }[] = [
+  { code: 'en', label: 'English', short: 'EN' },
+  { code: 'de', label: 'Deutsch', short: 'DE' }
 ];
 ---
 <div class="topline">
   <span class="topline-pulse"></span>
-  <span>INDEPENDENT CASINO WEBSITE REVIEWS</span>
+  <span>{copy.topline}</span>
   <span class="topline-divider">/</span>
-  <span>GLOBAL EDITORIAL COVERAGE</span>
+  <span>{copy.global}</span>
   <span class="topline-suits" aria-hidden="true">♠ ♦ ♣ ♥</span>
-  <a href="/methodology/" class="topline-link">Our review method <span>↗</span></a>
+  <a href={localePath('/methodology/', locale)} class="topline-link">{copy.method} <span>↗</span></a>
 </div>
 <header class="site-header" data-header>
   <div class="header-inner wrap">
-    <a class="brand" href="/" aria-label="Slot Reviews home">
+    <a class="brand" href={localePath('/', locale)} aria-label={copy.home}>
       <span class="brand-emblem"><span>SR</span><i></i></span>
       <span class="brand-word">SLOT<span>REVIEWS</span><small>CASINO WEBSITE REVIEWS</small></span>
     </a>
-    <nav class="primary-nav" aria-label="Main navigation">
-      {links.map((link) => <a class:list={{ active: active === link.key }} href={link.href}>{link.label}</a>)}
+    <nav class="primary-nav" aria-label={copy.nav}>
+      {links.map((link) => <a class:list={{ active: active === link.key }} href={localePath(link.path, locale)}>{link.label}</a>)}
     </nav>
     <div class="header-actions">
-      <a class="header-cta" href="/casinos/">Browse reviews <span>↗</span></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+      <a class="header-cta" href={localePath('/casinos/', locale)}>{copy.browse} <span>↗</span></a>
+      <nav class="language-switcher" aria-label={copy.choose}>
+        {languages.map((language) => <a href={localePath(languagePath, language.code)} lang={language.code} aria-current={locale === language.code ? 'page' : undefined} title={language.label}>{language.short}</a>)}
+      </nav>
+      <button class="menu-toggle" type="button" aria-label={copy.menu} aria-expanded="false" data-menu-toggle><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-panel" data-mobile-panel>
-    {links.map((link) => <a href={link.href}>{link.label}<span>↗</span></a>)}
+    {links.map((link) => <a href={localePath(link.path, locale)}>{link.label}<span>↗</span></a>)}
+    <div class="mobile-language-links">{languages.map((language) => <a href={localePath(languagePath, language.code)} lang={language.code}>{language.label}</a>)}</div>
   </div>
 </header>

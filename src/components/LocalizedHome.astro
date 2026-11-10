@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { casinos } from '../data/casinos';
+import { translations } from '../i18n/es-fr-content';
+import type { PublishedLocaleCode } from '../i18n/locales';
+
+interface Props { locale: 'es' | 'fr'; }
+const { locale } = Astro.props;
+const c = translations[locale].home;
+const words = translations[locale];
+const guideCards = words.guideIndex.cards;
+const descriptions: Record<string, Record<string,string>> = {
+  es: {
+    '888casino':'Marca internacional con varias sociedades operadoras y licencias que dependen del mercado.',
+    stake:'Marca internacional de casino y apuestas con restricciones territoriales importantes.',
+    betway:'Marca de apuestas y juegos con empresas y autorizaciones específicas por país.',
+    leovegas:'Ficha centrada en el Reino Unido que separa sociedad, dominio y licencia.',
+    unibet:'Sitio británico con titular de licencia identificado y antecedentes regulatorios documentados.',
+    grosvenor:'Casino en línea británico, separado de las sociedades que gestionan establecimientos físicos.'
+  },
+  fr: {
+    '888casino':'Marque internationale avec plusieurs sociétés exploitantes et licences selon les marchés.',
+    stake:'Marque internationale de casino et de paris soumise à d’importantes restrictions territoriales.',
+    betway:'Marque de paris et de jeux avec des sociétés et autorisations propres à chaque pays.',
+    leovegas:'Fiche britannique distinguant société, domaine et licence.',
+    unibet:'Site britannique avec titulaire de licence identifié et historique réglementaire documenté.',
+    grosvenor:'Casino en ligne britannique, distinct des sociétés exploitant les établissements physiques.'
+  }
+}[locale];
+---
+<BaseLayout title={c.title} description={c.description} lang={locale}>
+  <div id="top"></div><SiteHeader active="home" />
+  <main class="review-portal">
+    <section class="review-hero">
+      <div class="review-hero-grid"></div>
+      <div class="wrap review-hero-layout">
+        <div class="review-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> {c.eyebrow}</p>
+          <h1>{c.heading}<br/><em>{c.italic}</em></h1>
+          <p class="review-hero-lede">{c.intro}</p>
+          <div class="review-hero-actions">
+            <a class="button button-lime" href={`/${locale}/casinos/`}>{c.cta} <span>↗</span></a>
+            <a class="button button-outline" href={`/${locale}/compare/`}>{c.compare} <span>↗</span></a>
+          </div>
+          <div class="review-hero-meta"><span>MARQUES INTERNATIONALES</span><i></i><span>VÉRIFICATIONS PAR MARCHÉ</span><i></i><span>SANS NOTES INVENTÉES</span></div>
+        </div>
+        <div class="review-casino-stage" aria-label={c.questionsTitle}>
+          <div class="roulette-wheel-shell">
+            <div class="roulette-wheel" aria-hidden="true"><div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div></div>
+            <span class="review-casino-chip chip-gold" aria-hidden="true"><b>18+</b><small>RESPONSIBLE</small></span>
+          </div>
+          <div class="review-hero-side">
+            <div class="hero-side-head"><span>{c.questionsTitle}</span><span>01 — 05</span></div>
+            {c.questions.map((question,index) => <div class="hero-question"><b>0{index+1}</b><span>{question}</span></div>)}
+            <div class="hero-side-foot">{c.noRank}</div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap review-hero-bottom"><span>FICHES / COMPARAISONS / GUIDES</span><span>18+ · JEU RESPONSABLE</span></div>
+    </section>
+    <div class="review-marquee"><div class="review-marquee-track"><div class="review-marquee-run"><span>OPERADOR Y LICENCIA</span><i>✦</i><span>CONDICIONES DE BONOS</span><i>✦</i><span>DEPÓSITOS Y RETIRADAS</span><i>✦</i><span>JUEGOS Y PROVEEDORES</span><i>✦</i><span>PROTECCIÓN DEL JUGADOR</span></div></div></div>
+    <section class="review-experience"><div class="wrap">
+      <div class="review-section-heading"><div><p class="eyebrow">01 / {c.sectionOne}</p><h2>{c.sectionOneTitle}<br/><em>{c.sectionOneItalic}</em></h2></div><p>{c.sectionOneText}</p></div>
+      <div class="experience-grid">
+        <article class="experience-card experience-slots"><div class="experience-card-top"><span>01 / SLOTS</span><span>REELS & BONUS</span></div><div class="experience-art slots-art"></div><div class="experience-card-copy"><h3>Slots y juegos instantáneos</h3><p>La mecánica, las funciones de bonificación y la volatilidad, sin convertirlas en promesas de ganancias.</p><a class="experience-card-open" href={`/${locale}/guides/rtp-house-edge-volatility/`}>LEER LA GUÍA <b>↗</b></a></div></article>
+        <article class="experience-card experience-live"><div class="experience-card-top"><span>02 / CASINO EN VIVO</span><span>MESAS</span></div><div class="experience-art live-art"></div><div class="experience-card-copy"><h3>Casino en vivo y mesas</h3><p>Reglas, formatos de crupier, estudios y detalles que definen una oferta en directo.</p><a class="experience-card-open" href={`/${locale}/casinos/`}>VER PERFILES <b>↗</b></a></div></article>
+        <article class="experience-card experience-sports"><div class="experience-card-top"><span>03 / APUESTAS</span><span>MERCADOS EN VIVO</span></div><div class="experience-art sports-art"></div><div class="experience-card-copy"><h3>Apuestas deportivas</h3><p>Deportes, mercados, funciones en directo y reglas de liquidación y límites.</p><a class="experience-card-open" href={`/${locale}/casinos/`}>VER PERFILES <b>↗</b></a></div></article>
+        <article class="experience-card experience-crash"><div class="experience-card-top"><span>04 / ARCADE</span><span>PARTIDAS RÁPIDAS</span></div><div class="experience-art crash-art"></div><div class="experience-card-copy"><h3>Arcade y juegos rápidos</h3><p>Las rondas rápidas necesitan reglas claras, historiales comprensibles y límites útiles.</p><a class="experience-card-open" href={`/${locale}/guides/player-protection-tools/`}>LEER LA GUÍA <b>↗</b></a></div></article>
+      </div>
+      <p class="experience-footnote"><span>✳</span> {c.disclaimer}</p>
+    </div></section>
+    <section class="review-featured section-light"><div class="wrap">
+      <div class="review-section-heading"><div><p class="eyebrow light-eyebrow">02 / {c.sectionTwo}</p><h2>{c.sectionTwoTitle}<br/><em>{c.sectionTwoItalic}</em></h2></div><p>{c.sectionTwoText}</p></div>
+      <div class="review-card-grid">
+        {casinos.map((casino,index) => <a class="review-casino-card" href={`/${locale}/casinos/${casino.slug}/`}><span class="review-card-index">FICHA DE OPERADOR · 0{index+1}</span><span class="review-card-monogram">{casino.name.slice(0,1).toUpperCase()}</span><h3>{casino.name}</h3><p>{descriptions[casino.slug]}</p><span class="review-card-status">INVESTIGACIÓN DOCUMENTAL · SIN PUNTUACIÓN</span><div class="review-card-bottom"><span>COMPROBADO: {casino.lastChecked}</span><span>ABRIR FICHA</span></div></a>)}
+      </div>
+      <p class="directory-disclaimer">Una licencia o inscripción empresarial no es una valoración de calidad. No asignamos puntuaciones hasta disponer de pruebas actuales y documentadas suficientes.</p>
+    </div></section>
+    <section class="review-guides section-light"><div class="wrap">
+      <div class="review-section-heading"><div><p class="eyebrow light-eyebrow">03 / {c.sectionThree}</p><h2>{c.sectionThreeTitle}<br/><em>{c.sectionThreeItalic}</em></h2></div><p>{c.sectionThreeText}</p></div>
+      <div class="review-guide-grid">{guideCards.slice(0,3).map((card) => <a href={`/${locale}/guides/${card[0]}/`}><span>{card[1]}</span><h3>{card[2]}</h3><p>{card[3]}</p><b>{locale==='es'?'LEER LA GUÍA':'LIRE LE GUIDE'} ↗</b></a>)}</div>
+      <a class="button button-outline" href={`/${locale}/guides/`}>{locale==='es'?'Ver todas las guías':'Voir tous les guides'} <span>↗</span></a>
+    </div></section>
+    <section class="review-global"><div class="wrap review-global-inner">
+      <p class="eyebrow">EDICIÓN INTERNACIONAL</p><h2>{c.languageTitle}<br/><em>{c.languageItalic}</em></h2><p>{c.languageText}</p>
+      <div class="language-edition-list"><a href="/">ENGLISH</a><a href="/de/">DEUTSCH</a><span class="active">ESPAÑOL</span><a href="/fr/">FRANÇAIS</a></div>
+      <p class="language-edition-note">{c.languageNote}</p>
+    </div></section>
+    <section class="review-roulette-callout"><div class="wrap"><div><p class="eyebrow">{c.sectionFour}</p><h2>{c.rouletteTitle}<br/><em>{c.rouletteItalic}</em></h2><p>{c.rouletteText}</p><a class="button button-lime" href={`/${locale}/roulette/`}>{c.rouletteCta} <span>↗</span></a></div></div></section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { casinos } from '../../data/casinos';
+const operators: Record<string,string> = {
+  '888casino': 'Mehrere Gesellschaften je nach Markt',
+  'stake': 'Medium Rare N.V. (laut Anbieterbedingungen)',
+  'betway': 'Betway Limited (marktbezogene Ausnahmen möglich)',
+  'leovegas': 'LeoVegas Gaming PLC (Großbritannien)',
+  'unibet': 'Platinum Gaming Limited (Großbritannien)',
+  'grosvenor': 'Rank Interactive (Gibraltar) Limited'
+};
+const notes: Record<string,string> = {
+  '888casino': 'Mehrere Regulierungsbehörden; Einträge müssen der jeweiligen Gesellschaft und Region zugeordnet werden.',
+  'stake': 'Curaçao: Live-Zertifikat zeigt „Active“, Register vom 5. November 2026 führt „Assessment in progress“ und ein Ablaufdatum 9. Juni 2026.',
+  'betway': 'Britischer Registereintrag für Betway Limited; irische Wettberechtigung und MGA-Angaben separat dokumentiert.',
+  'leovegas': 'UKGC-Konto 39198; aktiver Domain-Eintrag für leovegas.co.uk, .com-Domains im geprüften Register inaktiv.',
+  'unibet': 'UKGC-Konto 45322 für Platinum Gaming Limited und unibet.co.uk; regionale Unibet-Websites sind nicht automatisch eingeschlossen.',
+  'grosvenor': 'Online-Gesellschaft getrennt von landbasierten Rank-Gesellschaften und deren Aufsichtsakten.'
+};
+---
+<BaseLayout title="Online-Casinos vergleichen: Betreiber & Lizenzen | Slot Reviews" description="Vergleich von Betreibergesellschaften, Lizenzangaben, Aufsichtsregister und regionalen Einschränkungen." lang="de" noindex={true}>
+  <div id="top"></div><SiteHeader active="compare" />
+  <main class="inner-page compare-page">
+    <section class="inner-hero"><div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span> CASINO-VERGLEICH</p>
+      <h1>Vergleichen Sie<br/><em>die ganze Website.</em></h1>
+      <p class="inner-lede">Wir vergleichen die Gesellschaft hinter einer Marke, die veröffentlichten Lizenzangaben des Anbieters, die Einträge in Aufsichtsregistern und regionale Einschränkungen. Das ist ein Vergleich der Nachweise – keine Qualitätsrangliste.</p>
+      <div class="inner-hero-meta"><span><i></i> ÖFFENTLICHE INFORMATIONEN</span><span>KEINE BEZAHLTE RANGFOLGE</span><span>KEINE ERFUNDENEN PUNKTE</span></div>
+    </div></section>
+    <section class="compare-body section-light"><div class="wrap">
+      <div class="comparison-tool__intro"><div><p class="eyebrow light-eyebrow">DIE DATENBANK</p><h2>Nachweise finden.<br/><em>Kontext behalten.</em></h2></div><p>Die Tabelle fasst den dokumentierten Rechercheumfang zusammen. Ein Registereintrag für ein Unternehmen oder eine Domain wird nicht auf andere Gesellschaften, Länder oder Produkte übertragen.</p></div>
+      <div class="comparison-table-wrap"><table class="comparison-table global-comparison">
+        <caption class="comparison-sr-only">Vergleich der recherchierten Casino-Websites und ihrer Nachweise</caption>
+        <thead><tr><th scope="col">Website</th><th scope="col">Betreibergesellschaft</th><th scope="col">Aufsichts- / Registerhinweis</th><th scope="col">Recherchephase</th></tr></thead>
+        <tbody>{casinos.map((casino) => <tr><th scope="row"><a href={`/de/casinos/${casino.slug}/`}>{casino.name}</a><small>{new URL(casino.homepage).hostname}</small></th><td>{operators[casino.slug]}</td><td>{notes[casino.slug]}</td><td>Öffentliche Quellenrecherche · nicht bewertet</td></tr>)}</tbody>
+      </table></div>
+      <p class="directory-disclaimer">Lizenzstatus ist kein Gütesiegel. Verfügbarkeit und rechtliche Zulässigkeit müssen für die konkrete Website-Version und den jeweiligen Standort gesondert geprüft werden.</p>
+    </div></section>
+  </main><SiteFooter />
+</BaseLayout>

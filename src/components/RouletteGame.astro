@@ -1,140 +1,141 @@
 ---
 import '../styles/roulette-game.css';
+const isGerman = Astro.url.pathname.startsWith('/de/');
 ---
 
-<section class="roulette-suite" id="roulette-table" data-roulette-game aria-labelledby="roulette-heading">
+<section class="roulette-suite" id="roulette-table" data-roulette-game data-locale={isGerman ? "de" : "en"} aria-labelledby="roulette-heading">
   <div class="roulette-suite-inner">
     <div class="roulette-intro">
       <div>
-        <p class="roulette-eyebrow"><span></span> THE PRIVATE TABLE / EUROPEAN EDITION</p>
-        <h2 id="roulette-heading">The art of the <em>spin.</em></h2>
-        <p class="roulette-intro-copy">A single-zero wheel. Thirty-seven pockets. A little theatre, a lot of detail. Place virtual chips and watch the wheel decide.</p>
+        <p class="roulette-eyebrow"><span></span> {isGerman ? "DER PRIVATE TISCH / EUROPÄISCHE VERSION" : "THE PRIVATE TABLE / EUROPEAN EDITION"}</p>
+        <h2 id="roulette-heading">{isGerman ? <>Die Kunst des <em>Drehens.</em></> : <>The art of the <em>spin.</em></>}</h2>
+        <p class="roulette-intro-copy">{isGerman ? "Ein Rad mit einer Null und 37 Feldern. Ein wenig Inszenierung, viele Details. Setzen Sie virtuelle Jetons und verfolgen Sie die Drehung." : "A single-zero wheel. Thirty-seven pockets. A little theatre, a lot of detail. Place virtual chips and watch the wheel decide."}</p>
       </div>
-      <div class="roulette-edition-stamp"><b>37</b><span>POCKETS<br/>ONE ZERO</span></div>
+      <div class="roulette-edition-stamp"><b>37</b><span>{isGerman ? "FELDER" : "POCKETS"}<br/>{isGerman ? "EINE NULL" : "ONE ZERO"}</span></div>
     </div>
 
     <div class="roulette-game-shell">
       <div class="roulette-machine">
         <div class="roulette-machine-top">
-          <div class="roulette-machine-id"><span class="roulette-live-dot"></span> LIVE TABLE <i></i> ROULETTE NO. 01</div>
-          <div class="roulette-table-limit">VIRTUAL TABLE <span>€1 — €500</span></div>
+          <div class="roulette-machine-id"><span class="roulette-live-dot"></span> {isGerman ? "LIVE-TISCH" : "LIVE TABLE"} <i></i> {isGerman ? "ROULETTE NR. 01" : "ROULETTE NO. 01"}</div>
+          <div class="roulette-table-limit">{isGerman ? "VIRTUELLER TISCH" : "VIRTUAL TABLE"} <span>€1 — €500</span></div>
         </div>
 
         <div class="roulette-stage-wrap">
           <div class="roulette-stage" data-roulette-stage>
             <div class="roulette-stage-vignette"></div>
-            <div class="roulette-stage-caption"><span>EUROPEAN ROULETTE</span><span>MONTE CARLO SERIES</span></div>
+            <div class="roulette-stage-caption"><span>{isGerman ? "EUROPÄISCHES ROULETTE" : "EUROPEAN ROULETTE"}</span><span>{isGerman ? "MONTE-CARLO-SERIE" : "MONTE CARLO SERIES"}</span></div>
             <div class="roulette-stage-fallback" data-roulette-fallback>
-              <span>37</span><b>EUROPEAN ROULETTE</b><small>3D TABLE LOADING</small>
+              <span>37</span><b>{isGerman ? "EUROPÄISCHES ROULETTE" : "EUROPEAN ROULETTE"}</b><small>{isGerman ? "3D-TISCH WIRD GELADEN" : "3D TABLE LOADING"}</small>
             </div>
-            <div class="roulette-stage-loader" data-roulette-loader><i></i><span>PREPARING THE TABLE</span></div>
+            <div class="roulette-stage-loader" data-roulette-loader><i></i><span>{isGerman ? "TISCH WIRD VORBEREITET" : "PREPARING THE TABLE"}</span></div>
           </div>
           <div class="roulette-result-panel" aria-live="polite">
             <div class="roulette-result-number" data-result-number>—</div>
-            <div class="roulette-result-copy"><span data-result-label>TABLE OPEN</span><b data-result-detail>Place your bets</b></div>
-            <div class="roulette-wheel-state" data-wheel-state><i></i> READY</div>
+            <div class="roulette-result-copy"><span data-result-label>{isGerman ? "TISCH BEREIT" : "TABLE OPEN"}</span><b data-result-detail>{isGerman ? "Ihre Einsätze platzieren" : "Place your bets"}</b></div>
+            <div class="roulette-wheel-state" data-wheel-state><i></i> {isGerman ? "BEREIT" : "READY"}</div>
           </div>
         </div>
 
         <div class="roulette-control-bar">
           <div class="roulette-stat">
-            <span>AVAILABLE BALANCE</span>
-            <strong data-balance>€1,000</strong>
+            <span>{isGerman ? "VERFÜGBARES GUTHABEN" : "AVAILABLE BALANCE"}</span>
+            <strong data-balance>{isGerman ? "€1.000" : "€1,000"}</strong>
           </div>
           <div class="roulette-stat">
-            <span>TOTAL WAGERED</span>
+            <span>{isGerman ? "GESAMTEINSATZ" : "TOTAL WAGERED"}</span>
             <strong data-total-bet>€0</strong>
           </div>
           <div class="roulette-stat">
-            <span>LAST PAYOUT</span>
+            <span>{isGerman ? "LETZTE AUSZAHLUNG" : "LAST PAYOUT"}</span>
             <strong data-last-win>€0</strong>
           </div>
           <div class="roulette-actions">
-            <button class="roulette-clear" type="button" data-clear-bets>CLEAR BETS</button>
-            <button class="roulette-spin" type="button" data-spin><span>SPIN</span><i>↗</i></button>
+            <button class="roulette-clear" type="button" data-clear-bets>{isGerman ? "EINSÄTZE LÖSCHEN" : "CLEAR BETS"}</button>
+            <button class="roulette-spin" type="button" data-spin><span>{isGerman ? "DREHEN" : "SPIN"}</span><i>↗</i></button>
           </div>
         </div>
 
         <div class="roulette-table-area">
           <div class="roulette-table-heading">
-            <div><span class="roulette-section-index">01</span><b>THE BETTING LAYOUT</b><small>SELECT A POSITION TO PLACE A CHIP</small></div>
-            <div class="roulette-table-key"><span class="key-red"></span> RED <span class="key-black"></span> BLACK <span class="key-green"></span> ZERO</div>
+            <div><span class="roulette-section-index">01</span><b>{isGerman ? "DAS SPIELFELD" : "THE BETTING LAYOUT"}</b><small>{isGerman ? "WÄHLEN SIE EIN FELD FÜR EINEN JETON" : "SELECT A POSITION TO PLACE A CHIP"}</small></div>
+            <div class="roulette-table-key"><span class="key-red"></span> {isGerman ? "ROT" : "RED"} <span class="key-black"></span> {isGerman ? "SCHWARZ" : "BLACK"} <span class="key-green"></span> {isGerman ? "NULL" : "ZERO"}</div>
           </div>
 
           <div class="roulette-felt">
             <div class="roulette-number-layout" data-bet-board>
-              <button class="roulette-cell roulette-zero" type="button" data-kind="straight" data-selection="0" aria-label="Bet on zero"><span>0</span><small data-chip-stack></small></button>
+              <button class="roulette-cell roulette-zero" type="button" data-kind="straight" data-selection="0" aria-label={isGerman ? "Auf Null setzen" : "Bet on zero"}><span>0</span><small data-chip-stack></small></button>
               <div class="roulette-number-grid">
                 {Array.from({ length: 36 }, (_, index) => index + 1).map((number) => (
-                  <button class:list={["roulette-cell", [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(number) ? "red" : "black"]} type="button" data-kind="straight" data-selection={number} aria-label={"Bet on " + number}>
+                  <button class:list={["roulette-cell", [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(number) ? "red" : "black"]} type="button" data-kind="straight" data-selection={number} aria-label={(isGerman ? "Auf " : "Bet on ") + number + (isGerman ? " setzen" : "")}>
                     <span>{number}</span><small data-chip-stack></small>
                   </button>
                 ))}
               </div>
-              <div class="roulette-number-legend"><span>1ST</span><span>2ND</span><span>3RD</span></div>
+              <div class="roulette-number-legend"><span>1.</span><span>2.</span><span>3.</span></div>
             </div>
 
             <div class="roulette-column-bets" data-bet-board>
-              {["1", "2", "3"].map((column) => <button type="button" data-kind="column" data-selection={column} data-bet-label={"COLUMN " + column}><span>2 TO 1</span><small data-chip-stack></small></button>)}
+              {["1", "2", "3"].map((column) => <button type="button" data-kind="column" data-selection={column} data-bet-label={(isGerman ? "SPALTE " : "COLUMN ") + column}><span>{isGerman ? "2 ZU 1" : "2 TO 1"}</span><small data-chip-stack></small></button>)}
             </div>
 
             <div class="roulette-dozen-bets" data-bet-board>
-              {["1", "2", "3"].map((dozen) => <button type="button" data-kind="dozen" data-selection={dozen} data-bet-label={(dozen === "1" ? "1ST" : dozen === "2" ? "2ND" : "3RD") + " DOZEN"}><span>{dozen === "1" ? "1ST" : dozen === "2" ? "2ND" : "3RD"} DOZEN</span><small data-chip-stack></small></button>)}
+              {["1", "2", "3"].map((dozen) => <button type="button" data-kind="dozen" data-selection={dozen} data-bet-label={isGerman ? (dozen + ". DUTZEND") : ((dozen === "1" ? "1ST" : dozen === "2" ? "2ND" : "3RD") + " DOZEN")}><span>{isGerman ? (dozen + ". DUTZEND") : ((dozen === "1" ? "1ST" : dozen === "2" ? "2ND" : "3RD") + " DOZEN")}</span><small data-chip-stack></small></button>)}
             </div>
 
             <div class="roulette-even-money-bets" data-bet-board>
               <button type="button" data-kind="low" data-selection="low"><span>1 — 18</span><small data-chip-stack></small></button>
-              <button class="roulette-outside-red" type="button" data-kind="red" data-selection="red"><span>RED</span><small data-chip-stack></small></button>
-              <button class="roulette-outside-black" type="button" data-kind="black" data-selection="black"><span>BLACK</span><small data-chip-stack></small></button>
-              <button type="button" data-kind="even" data-selection="even"><span>EVEN</span><small data-chip-stack></small></button>
-              <button type="button" data-kind="odd" data-selection="odd"><span>ODD</span><small data-chip-stack></small></button>
+              <button class="roulette-outside-red" type="button" data-kind="red" data-selection="red"><span>{isGerman ? "ROT" : "RED"}</span><small data-chip-stack></small></button>
+              <button class="roulette-outside-black" type="button" data-kind="black" data-selection="black"><span>{isGerman ? "SCHWARZ" : "BLACK"}</span><small data-chip-stack></small></button>
+              <button type="button" data-kind="even" data-selection="even"><span>{isGerman ? "GERADE" : "EVEN"}</span><small data-chip-stack></small></button>
+              <button type="button" data-kind="odd" data-selection="odd"><span>{isGerman ? "UNGERADE" : "ODD"}</span><small data-chip-stack></small></button>
               <button type="button" data-kind="high" data-selection="high"><span>19 — 36</span><small data-chip-stack></small></button>
             </div>
           </div>
 
           <div class="roulette-bet-footer">
-            <div class="roulette-bet-guide"><span class="roulette-guide-mark">i</span><span>Choose a chip, then select any number or outside bet. Your balance and total wager update instantly.</span></div>
-            <div class="roulette-payout-note">SINGLE ZERO <b>2.70%</b> HOUSE EDGE</div>
+            <div class="roulette-bet-guide"><span class="roulette-guide-mark">i</span><span>{isGerman ? "Wählen Sie einen Jeton und anschließend eine Zahl oder Außenwette. Guthaben und Gesamteinsatz werden sofort aktualisiert." : "Choose a chip, then select any number or outside bet. Your balance and total wager update instantly."}</span></div>
+            <div class="roulette-payout-note">{isGerman ? <>EINFACHE NULL <b>2,70 %</b> HAUSVORTEIL</> : <>SINGLE ZERO <b>2.70%</b> HOUSE EDGE</>}</div>
           </div>
         </div>
       </div>
 
       <aside class="roulette-side-panel">
-        <div class="roulette-side-heading"><span>02 / YOUR POSITION</span><b>TABLE ACCOUNT</b></div>
+        <div class="roulette-side-heading"><span>02 / {isGerman ? "IHRE POSITION" : "YOUR POSITION"}</span><b>{isGerman ? "TISCHKONTO" : "TABLE ACCOUNT"}</b></div>
         <div class="roulette-wallet">
-          <span>PLAY BALANCE</span>
+          <span>{isGerman ? "SPIELGUTHABEN" : "PLAY BALANCE"}</span>
           <strong data-balance-side>€1,000</strong>
-          <small>VIRTUAL CREDITS · NO CASH VALUE</small>
+          <small>{isGerman ? "VIRTUELLE CREDITS · OHNE GELDWERT" : "VIRTUAL CREDITS · NO CASH VALUE"}</small>
         </div>
 
         <div class="roulette-chip-selector">
-          <div class="roulette-subheading"><span>SELECT CHIP VALUE</span><b data-selected-chip-label>€5</b></div>
+          <div class="roulette-subheading"><span>{isGerman ? "JETONWERT WÄHLEN" : "SELECT CHIP VALUE"}</span><b data-selected-chip-label>€5</b></div>
           <div class="roulette-chip-grid" data-chip-selector>
             {["1", "5", "10", "25", "50", "100", "500"].map((value) => <button type="button" class={"roulette-denomination chip-" + value} data-chip-value={value} aria-pressed={value === "5" ? "true" : "false"}><span>{value}</span></button>)}
           </div>
-          <p>Selected chip is added with each table selection.</p>
+          <p>{isGerman ? "Der ausgewählte Jeton wird bei jeder Feldwahl eingesetzt." : "Selected chip is added with each table selection."}</p>
         </div>
 
         <div class="roulette-bet-slip">
-          <div class="roulette-subheading"><span>BET SLIP</span><b data-bet-count>0 BETS</b></div>
-          <div class="roulette-slip-empty" data-slip-empty>No chips on the table yet.<br/>Choose a value and place your first bet.</div>
+          <div class="roulette-subheading"><span>{isGerman ? "EINSATZÜBERSICHT" : "BET SLIP"}</span><b data-bet-count>{isGerman ? "0 WETTEN" : "0 BETS"}</b></div>
+          <div class="roulette-slip-empty" data-slip-empty>{isGerman ? <>Noch keine Jetons auf dem Tisch.<br/>Wählen Sie einen Wert und platzieren Sie Ihren ersten Einsatz.</> : <>No chips on the table yet.<br/>Choose a value and place your first bet.</>}</div>
           <div class="roulette-slip-list" data-slip-list></div>
-          <div class="roulette-slip-total"><span>STAKE ON TABLE</span><b data-slip-total>€0</b></div>
+          <div class="roulette-slip-total"><span>{isGerman ? "EINSATZ AUF DEM TISCH" : "STAKE ON TABLE"}</span><b data-slip-total>€0</b></div>
         </div>
 
         <div class="roulette-history">
-          <div class="roulette-subheading"><span>RECENT RESULTS</span><b>LAST 10</b></div>
-          <div class="roulette-history-list" data-history><span class="roulette-history-empty">THE FIRST SPIN IS YOURS</span></div>
+          <div class="roulette-subheading"><span>{isGerman ? "LETZTE ERGEBNISSE" : "RECENT RESULTS"}</span><b>{isGerman ? "LETZTE 10" : "LAST 10"}</b></div>
+          <div class="roulette-history-list" data-history><span class="roulette-history-empty">{isGerman ? "DIE ERSTE RUNDE WARTET AUF SIE" : "THE FIRST SPIN IS YOURS"}</span></div>
         </div>
 
         <div class="roulette-sound-row">
-          <div><b>TABLE SOUNDS</b><span>Subtle wheel & result cues</span></div>
+          <div><b>{isGerman ? "TISCHGERÄUSCHE" : "TABLE SOUNDS"}</b><span>{isGerman ? "Leise Rad- und Ergebnisklänge" : "Subtle wheel & result cues"}</span></div>
           <button type="button" data-sound-toggle aria-pressed="false"><span></span><b data-sound-label>OFF</b></button>
         </div>
-        <p class="roulette-responsible">18+ · PLAY FOR ENTERTAINMENT ONLY. No real-money deposits, withdrawals or prizes.</p>
+        <p class="roulette-responsible">18+ · {isGerman ? "NUR ZUR UNTERHALTUNG. Keine Einzahlungen, Auszahlungen oder Gewinne mit Echtgeld." : "PLAY FOR ENTERTAINMENT ONLY. No real-money deposits, withdrawals or prizes."}</p>
       </aside>
     </div>
-    <div class="roulette-suite-foot"><span>THE PRIVATE TABLE <i>✦</i> EUROPEAN SINGLE ZERO</span><span>DESIGNED FOR PLAY. BUILT ON THE RULES.</span></div>
+    <div class="roulette-suite-foot"><span>{isGerman ? "DER PRIVATE TISCH" : "THE PRIVATE TABLE"} <i>✦</i> {isGerman ? "EUROPÄISCHE EINFACHE NULL" : "EUROPEAN SINGLE ZERO"}</span><span>{isGerman ? "FÜR DAS SPIEL GESTALTET. NACH DEN REGELN ENTWICKELT." : "DESIGNED FOR PLAY. BUILT ON THE RULES."}</span></div>
   </div>
 </section>
 

@@ -3,12 +3,40 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
-<BaseLayout title="Privacy Notice | Slot Reviews" description="Preliminary privacy information for visitors to Slot Reviews." noindex={true}>
+<BaseLayout title="Privacy Notice | Slot Reviews" description="Preliminary information about the technical operation and external resources used by Slot Reviews." noindex={true}>
   <div id="top"></div>
   <SiteHeader />
   <main class="inner-page privacy-page">
-    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> SITE POLICY / 03</p><h1>Privacy<br/><em>matters.</em></h1><p class="inner-lede">Privacy information for visitors to Slot Reviews. This page must be completed and legally reviewed before analytics, contact forms, advertising or other optional data collection features are enabled.</p><div class="inner-hero-meta"><span><i></i> PRELIMINARY DRAFT</span><span>NOT A FINAL LEGAL NOTICE</span></div></div></section>
-    <section class="privacy-body section-light"><div class="wrap privacy-content"><div class="privacy-warning"><b>Draft notice</b><p>This is a preliminary template, not a final legal privacy policy. Controller details, legal bases, retention periods, processors, international transfers and jurisdiction-specific disclosures must be added and reviewed before launch.</p></div><h2>Information we may process</h2><p>Basic server logs may include technical information such as IP address, browser type, requested page and timestamp. If optional analytics or interactive features are introduced, the information collected and the choices available to visitors will be explained here before activation.</p><h2>Cookies and analytics</h2><p>No analytics or advertising cookies should be enabled until the relevant consent and disclosure requirements have been assessed. Essential technical storage, if used, will be described in the final notice.</p><h2>Contact and your rights</h2><p>A verified privacy contact and the applicable process for data access, correction or deletion requests will be published before launch. Do not send sensitive personal information through this website.</p><p class="privacy-updated">Last updated: November 2026 · Preliminary draft.</p></div></section>
+    <section class="inner-hero"><div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span> SITE POLICY / 03</p>
+      <h1>Privacy<br/><em>matters.</em></h1>
+      <p class="inner-lede">This preliminary notice describes the website functionality and external resources identified in a source-code review. It is not a complete legal privacy notice.</p>
+      <div class="inner-hero-meta"><span><i></i> PRELIMINARY DRAFT</span><span>NOT A FINAL LEGAL NOTICE</span></div>
+    </div></section>
+    <section class="privacy-body section-light"><div class="wrap privacy-content">
+      <div class="privacy-warning"><b>Draft notice — not ready for publication</b><p>The data controller's verified legal identity and contact details, legal bases, retention periods, processor arrangements, international transfers and visitor-rights process have not yet been confirmed. This page remains excluded from search indexing until those details have been completed and legally reviewed.</p></div>
+
+      <h2>How the site currently works</h2>
+      <p>Slot Reviews currently presents static editorial pages, casino research profiles and practical guides. The interactive European roulette uses virtual credits only. The reviewed roulette code does not implement real-money deposits, withdrawals or an account connection.</p>
+      <p>The current public page set does not provide user registration, a contact-submission form, newsletter signup or a payment form. The reviewed browser scripts use GSAP for interface animation and menu behaviour. A source-code review found no explicit analytics SDK, advertising SDK, cookie access, browser storage, or calls that send roulette actions to a website API in those scripts. This is a code review, not a live network audit, and does not prove that hosting or third-party providers do not process technical data.</p>
+
+      <h2>Hosting and technical connection data</h2>
+      <p>The website's current deployment configuration serves its generated static assets through Cloudflare Workers. The hosting and security infrastructure may process technical connection information to deliver and protect the website. The exact log fields, purposes, storage locations, retention periods and contractual roles have not yet been verified for the production account and must be added before this notice is final.</p>
+
+      <h2>External fonts and images</h2>
+      <p>Page templates request font stylesheets from Google Fonts and load selected photographs from Pexels image hosting. When a browser requests these resources, the relevant provider receives a network request and may process technical connection data under its own terms. The final notice must link the applicable provider privacy information and explain any required legal basis or consent choices.</p>
+
+      <h2>Cookies, analytics and browser storage</h2>
+      <p>No analytics or advertising SDK was identified in the reviewed package manifest and shared client scripts. Those scripts do not explicitly read or set browser cookies or use localStorage or sessionStorage. This does not rule out cookies or other technical processing by the hosting, security layer, third-party resource providers or future integrations. A live audit of the production website is still required before making a definitive statement about cookies or consent.</p>
+
+      <h2>Links to casino operators and regulators</h2>
+      <p>Casino profiles and guides may link directly to operator websites, public regulator registers and other external sources. Once a visitor leaves Slot Reviews, the destination's own privacy terms and data practices apply. Slot Reviews does not control those external websites.</p>
+
+      <h2>Information still required</h2>
+      <p>Before this notice can be finalised, the publisher must confirm the data controller's legal name and address, a working privacy contact, the purposes and legal bases for processing, recipients and processors, retention periods, international transfer arrangements and the process for exercising applicable data-protection rights. Those details must not be guessed or replaced with generic promises.</p>
+
+      <p class="privacy-updated">Technical source review: 10 November 2026 · Preliminary draft, not a final legal notice.</p>
+    </div></section>
   </main>
   <SiteFooter />
 </BaseLayout>

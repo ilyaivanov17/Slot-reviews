@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { casinos } from '../../../data/casinos';
+
+const descriptions: Record<string, string> = {
+  '888casino': 'Eine internationale Casino-Marke mit mehreren Betreibergesellschaften und unterschiedlichen behördlichen Zuständigkeiten je nach Markt.',
+  'stake': 'Eine internationale Casino- und Sportwettenmarke. Der Lizenzstatus in Curaçao weist derzeit widersprüchliche Angaben der Aufsicht auf.',
+  'betway': 'Eine in mehreren Märkten aktive Wett- und Glücksspielmarke mit gesonderten Gesellschafts- und Lizenzangaben.',
+  'leovegas': 'Ein auf Großbritannien bezogenes Profil mit getrennten Nachweisen zu Unternehmen, Domain und Lizenzstatus.',
+  'unibet': 'Ein britisches Website-Profil mit dokumentiertem Lizenzinhaber und behördlichen Maßnahmen.',
+  'grosvenor': 'Ein britisches Online-Casino-Profil mit getrennter Betrachtung der Online- und landbasierten Gesellschaften.'
+};
+---
+<BaseLayout title="Online-Casino-Profile & Anbieter | Slot Reviews" description="Rechercheprofile zu Online-Casino-Websites mit Angaben zu Betreibergesellschaften, Lizenzen, Domains und regionaler Verfügbarkeit." lang="de">
+  <div id="top"></div><SiteHeader active="casinos" />
+  <main class="inner-page review-directory-page">
+    <section class="inner-hero"><div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span> VERZEICHNIS VON CASINO-WEBSITES</p>
+      <h1>Casino-Profile.<br/><em>Website für Website.</em></h1>
+      <p class="inner-lede">Ein wachsendes Verzeichnis von Online-Casino-Websites. Jedes Profil benennt den Betreiber hinter der Marke, veröffentlichte Lizenzinformationen, Zugangsbeschränkungen und den Umfang unserer tatsächlichen Prüfungen.</p>
+      <div class="inner-hero-meta"><span><i></i> INTERNATIONALE MARKEN</span><span>{casinos.length} ERSTE PROFILE</span></div>
+    </div></section>
+    <section class="review-directory-body section-light"><div class="wrap">
+      <div class="review-directory-intro"><div><p class="eyebrow light-eyebrow">DIE DATENBANK</p><h2>Erst die Website.<br/><em>Dann das Versprechen.</em></h2></div><p>Die Profile sind nach Marke und Website geordnet, nicht nach einem einzelnen Land. Unternehmen, Lizenzen, Vertragsbedingungen und Verfügbarkeit können sich jedoch je nach Standort unterscheiden. Diese Unterschiede dokumentieren wir im jeweiligen Profil.</p></div>
+      <div class="review-card-grid review-card-grid-directory">
+        {casinos.map((casino,index) => <a class="review-casino-card" href={`/de/casinos/${casino.slug}/`} aria-label={`Deutsches Profil von ${casino.name} lesen`}>
+          <div class="review-card-art" aria-hidden="true"><span>ANBIETERPROFIL · 0{index+1}</span></div>
+          <div class="review-card-identity"><span class="review-card-monogram" aria-hidden="true">{casino.name.slice(0,1).toUpperCase()}</span><span class="review-card-domain"><span>ERFASSTE DOMAIN</span><span class="review-card-domain-link">{new URL(casino.homepage).hostname}</span></span></div>
+          <h3>{casino.name}</h3><p>{descriptions[casino.slug]}</p>
+          <span class="review-card-status">QUELLENRECHERCHE · NOCH NICHT BEWERTET</span>
+          <div class="review-card-bottom"><span>GEPRÜFT: {casino.lastChecked}</span><span>PROFIL ÖFFNEN</span></div>
+        </a>)}
+      </div>
+      <p class="directory-disclaimer">Wir bezeichnen keine Marke als „weltweit verfügbar“. Prüfen Sie die aktuellen Bedingungen und örtlichen Vorschriften für Ihren Standort. Geografische Sperren dürfen nicht umgangen werden. Eine Lizenz ist weder eine Qualitätsbewertung noch ein Nachweis der Verfügbarkeit in jedem Land.</p>
+    </div></section>
+  </main><SiteFooter />
+</BaseLayout>

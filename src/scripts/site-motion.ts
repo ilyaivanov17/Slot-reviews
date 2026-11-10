@@ -372,9 +372,9 @@ if (!reduceMotion && !saveData && document.querySelector('.review-hero')) {
   });
 
   gsap.fromTo('.casino-dice',
-    { x: 110, y: 70, rotation: 42, scale: .45, autoAlpha: 0 },
-    { x: 0, y: 0, rotation: -9, scale: 1, autoAlpha: 1, duration: 1.35,
-      ease: 'back.out(1.35)', delay: .28, clearProps: 'x,y,scale',
+    { x: 72, y: -24, rotation: 24, scale: .62, autoAlpha: 0 },
+    { x: 0, y: 0, rotation: -9, scale: 1, autoAlpha: 1, duration: 1.1,
+      ease: 'power3.out', delay: .28, clearProps: 'x,y,scale',
       onComplete: () => gsap.to('.casino-dice', { y: -8, rotation: -5, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' }) }
   );
 

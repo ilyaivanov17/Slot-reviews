@@ -17,6 +17,7 @@ type Result = { number: number; colour: 'red' | 'black' | 'green' };
 const root = document.querySelector<HTMLElement>('[data-roulette-game]');
 
 if (root) {
+  const isGerman = root.dataset.locale === 'de';
   const WHEEL_ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
   const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
   const TAU = Math.PI * 2;
@@ -61,7 +62,7 @@ if (root) {
     let ball: THREE.Mesh | null = null;
     let resizeObserver: ResizeObserver | null = null;
 
-    const money = (value: number) => '€' + Math.round(value).toLocaleString('en-US');
+    const money = (value: number) => '€' + Math.round(value).toLocaleString(isGerman ? 'de-DE' : 'en-US');
     const colourOf = (number: number): Result['colour'] => number === 0 ? 'green' : RED_NUMBERS.has(number) ? 'red' : 'black';
     const positiveAngle = (angle: number) => ((angle % TAU) + TAU) % TAU;
     const randomInt = (max: number) => {
@@ -81,10 +82,10 @@ if (root) {
     const totalStake = () => Array.from(bets.values()).reduce((sum, bet) => sum + bet.amount, 0);
 
     const betLabel = (bet: Bet) => {
-      if (bet.kind === 'straight') return 'NUMBER ' + bet.selection;
-      if (bet.kind === 'dozen') return bet.selection + (bet.selection === '1' ? 'ST' : bet.selection === '2' ? 'ND' : 'RD') + ' DOZEN';
-      if (bet.kind === 'column') return 'COLUMN ' + bet.selection;
-      return ({ red: 'RED', black: 'BLACK', even: 'EVEN', odd: 'ODD', low: '1 — 18', high: '19 — 36' } as Record<string, string>)[bet.kind] ?? bet.kind.toUpperCase();
+      if (bet.kind === 'straight') return (isGerman ? 'ZAHL ' : 'NUMBER ') + bet.selection;
+      if (bet.kind === 'dozen') return isGerman ? bet.selection + '. DUTZEND' : bet.selection + (bet.selection === '1' ? 'ST' : bet.selection === '2' ? 'ND' : 'RD') + ' DOZEN';
+      if (bet.kind === 'column') return (isGerman ? 'KOLONNE ' : 'COLUMN ') + bet.selection;
+      return (isGerman ? { red: 'ROT', black: 'SCHWARZ', even: 'GERADE', odd: 'UNGERADE', low: '1 — 18', high: '19 — 36' } : { red: 'RED', black: 'BLACK', even: 'EVEN', odd: 'ODD', low: '1 — 18', high: '19 — 36' })[bet.kind] ?? bet.kind.toUpperCase();
     };
 
     const renderBetOnButton = (button: HTMLElement, bet: Bet | undefined) => {
@@ -104,7 +105,7 @@ if (root) {
       const stake = totalStake();
       totalBetNode.textContent = money(stake);
       if (slipTotalNode) slipTotalNode.textContent = money(stake);
-      if (betCountNode) betCountNode.textContent = bets.size + (bets.size === 1 ? ' BET' : ' BETS');
+      if (betCountNode) betCountNode.textContent = bets.size + (isGerman ? (bets.size === 1 ? ' WETTE' : ' WETTEN') : (bets.size === 1 ? ' BET' : ' BETS'));
       if (slipEmptyNode) slipEmptyNode.hidden = bets.size > 0;
       slipListNode.replaceChildren();
 
@@ -134,7 +135,7 @@ if (root) {
       resultLabelNode.textContent = label;
       resultDetailNode.textContent = detail;
       wheelStateNode.innerHTML = '<i></i> ' + state;
-      wheelStateNode.classList.toggle('is-spinning', state === 'SPINNING');
+      wheelStateNode.classList.toggle('is-spinning', state === (isGerman ? 'DREHT' : 'SPINNING'));
     };
 
     const unlockAudio = () => {
@@ -169,7 +170,7 @@ if (root) {
       balance += totalStake();
       bets.clear();
       refreshBets();
-      setStatus('BETS CLEARED', 'Your virtual chips have been returned', 'READY');
+      setStatus(isGerman ? 'EINSÄTZE GELÖSCHT' : 'BETS CLEARED', isGerman ? 'Ihre virtuellen Jetons wurden zurückgegeben' : 'Your virtual chips have been returned', isGerman ? 'BEREIT' : 'READY');
     };
 
     const addBet = (button: HTMLButtonElement) => {
@@ -178,7 +179,7 @@ if (root) {
       const selection = button.dataset.selection;
       if (!kind || !selection || !['straight', 'red', 'black', 'even', 'odd', 'low', 'high', 'dozen', 'column'].includes(kind)) return;
       if (balance < selectedChip) {
-        setStatus('INSUFFICIENT BALANCE', 'Choose a smaller chip or clear your bets', 'LOW BALANCE');
+        setStatus(isGerman ? 'GUTHABEN REICHT NICHT' : 'INSUFFICIENT BALANCE', isGerman ? 'Wählen Sie einen kleineren Jeton oder löschen Sie Ihre Einsätze' : 'Choose a smaller chip or clear your bets', isGerman ? 'NIEDRIGES GUTHABEN' : 'LOW BALANCE');
         return;
       }
       const key = kind + ':' + selection;
@@ -187,7 +188,7 @@ if (root) {
       balance -= selectedChip;
       tickSound();
       refreshBets();
-      setStatus('BET PLACED', betLabel(bets.get(key) as Bet) + ' · ' + money(bets.get(key)?.amount ?? 0), 'BETTING');
+      setStatus(isGerman ? 'EINSATZ PLATZIERT' : 'BET PLACED', betLabel(bets.get(key) as Bet) + ' · ' + money(bets.get(key)?.amount ?? 0), isGerman ? 'EINSÄTZE' : 'BETTING');
     };
 
     const qualifies = (bet: Bet, number: number) => {
@@ -212,7 +213,7 @@ if (root) {
       if (!history.length) {
         const empty = document.createElement('span');
         empty.className = 'roulette-history-empty';
-        empty.textContent = 'THE FIRST SPIN IS YOURS';
+        empty.textContent = isGerman ? 'DIE ERSTE RUNDE WARTET AUF SIE' : 'THE FIRST SPIN IS YOURS';
         historyNode.append(empty);
         return;
       }
@@ -220,7 +221,7 @@ if (root) {
         const pill = document.createElement('span');
         pill.className = 'roulette-history-number ' + item.colour;
         pill.textContent = String(item.number);
-        pill.title = item.number + ' · ' + item.colour.toUpperCase();
+        pill.title = item.number + ' · ' + (isGerman ? ({ red: 'ROT', black: 'SCHWARZ', green: 'GRÜN' } as Record<string, string>)[item.colour] : item.colour.toUpperCase());
         historyNode.append(pill);
       });
     };
@@ -246,13 +247,13 @@ if (root) {
       drawHistory();
       refreshBets();
       if (payout > 0) {
-        setStatus('WINNING NUMBER', 'You receive ' + money(payout) + ' in virtual credits', 'RESULT');
+        setStatus(isGerman ? 'GEWINNZAHL' : 'WINNING NUMBER', (isGerman ? 'Sie erhalten ' : 'You receive ') + money(payout) + (isGerman ? ' in virtuellen Credits' : ' in virtual credits'), isGerman ? 'ERGEBNIS' : 'RESULT');
         tone(880, 0.22, 'sine', 0.05);
         window.setTimeout(() => tone(1175, 0.32, 'sine', 0.035), 130);
         root.classList.add('roulette-has-win');
         window.setTimeout(() => root.classList.remove('roulette-has-win'), 1600);
       } else {
-        setStatus('WINNING NUMBER', hadBets ? 'No winning positions this round' : 'Place a bet for the next spin', 'RESULT');
+        setStatus(isGerman ? 'GEWINNZAHL' : 'WINNING NUMBER', hadBets ? (isGerman ? 'Diesmal hat keine Ihrer Positionen gewonnen' : 'No winning positions this round') : (isGerman ? 'Setzen Sie für die nächste Runde' : 'Place a bet for the next spin'), isGerman ? 'ERGEBNIS' : 'RESULT');
         tone(330, 0.2, 'triangle', 0.025);
       }
       spinButton.disabled = false;
@@ -272,7 +273,7 @@ if (root) {
         resultNumberNode.dataset.colour = '';
         resultNumberNode.classList.remove('is-red', 'is-black', 'is-green');
       }
-      setStatus('THE WHEEL IS IN MOTION', 'The ball is travelling against the wheel', 'SPINNING');
+      setStatus(isGerman ? 'DAS RAD DREHT SICH' : 'THE WHEEL IS IN MOTION', isGerman ? 'Die Kugel läuft entgegen der Drehrichtung des Rades' : 'The ball is travelling against the wheel', isGerman ? 'DREHT' : 'SPINNING');
       tone(120, 0.28, 'sawtooth', 0.018);
 
       if (!wheel || !ball) {
@@ -389,7 +390,7 @@ if (root) {
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.15;
         renderer.domElement.className = 'roulette-three-canvas';
-        renderer.domElement.setAttribute('aria-label', 'Interactive three-dimensional European roulette wheel');
+        renderer.domElement.setAttribute('aria-label', (isGerman ? 'Interaktives dreidimensionales europäisches Roulette-Rad' : 'Interactive three-dimensional European roulette wheel'));
         stage.insertBefore(renderer.domElement, stage.firstChild);
 
         const hemisphere = new THREE.HemisphereLight(0xffe9c7, 0x102019, 2.05);
@@ -580,8 +581,8 @@ if (root) {
         ball = null;
         stage.classList.add('roulette-webgl-fallback');
         if (fallback) {
-          fallback.querySelector('b')!.textContent = 'EUROPEAN ROULETTE';
-          fallback.querySelector('small')!.textContent = '3D VIEW UNAVAILABLE IN THIS BROWSER';
+          fallback.querySelector('b')!.textContent = isGerman ? 'EUROPÄISCHES ROULETTE' : 'EUROPEAN ROULETTE';
+          fallback.querySelector('small')!.textContent = isGerman ? '3D-ANSICHT IN DIESEM BROWSER NICHT VERFÜGBAR' : '3D VIEW UNAVAILABLE IN THIS BROWSER';
         }
         if (loader) loader.hidden = true;
         return false;
@@ -669,7 +670,7 @@ if (root) {
     } else {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       spinButton.dataset.fallback = 'true';
-      if (reducedMotion) spinButton.title = 'Spin the virtual wheel';
+      if (reducedMotion) spinButton.title = isGerman ? 'Das virtuelle Rad drehen' : 'Spin the virtual wheel';
     }
 
     updateBalance();
