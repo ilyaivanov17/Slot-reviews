@@ -216,9 +216,11 @@ export const casinos: CasinoProfile[] = [
         { label: 'UKGC register — Betway Limited, account 39372', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39372/', checkedOn: '10 November 2026' },
         { label: 'UKGC register — domains associated with account 39372', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39372', checkedOn: '10 November 2026' }
       ],
-      enforcementSummary: 'The UK Gambling Commission public register stated that no regulatory actions had been recorded for Betway Limited (account 39372) at the time of this check. This is a statement about that register entry only, not a general certification of the company or its products.',
+      enforcementSummary: 'The current UKGC regulatory-actions page for account 39372 shows no actions recorded. This is not a complete lifetime history: the Commission says sanctions and settlements remain on the public register for three years. A historical UKGC action dated 12 March 2020 required Betway to pay £11.6 million for social-responsibility and anti-money-laundering failings involving seven high-spending customers. The historic finding is not presented as a current sanction or as proof of present-day non-compliance.',
       enforcementSources: [
-        { label: 'UKGC regulatory actions — Betway Limited, account 39372', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/39372', checkedOn: '10 November 2026' }
+        { label: 'UKGC current regulatory-actions register — Betway Limited, account 39372', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/39372', checkedOn: '10 November 2026' },
+        { label: 'UKGC historical action — Betway to pay £11.6m, 12 March 2020', url: 'https://www.gamblingcommission.gov.uk/news/article/betway-to-pay-gbp11-6m-for-failings-linked-to-vip-customers', checkedOn: '10 November 2026' },
+        { label: 'UKGC public-register retention policy — sanctions and settlements remain for three years', url: 'https://www.gamblingcommission.gov.uk/licensees-and-businesses/page/public-register', checkedOn: '10 November 2026' }
       ]
     },
     entities: [
@@ -267,9 +269,12 @@ export const casinos: CasinoProfile[] = [
         { label: 'UKGC domain names — account 39198', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39198', checkedOn: '10 November 2026' },
         { label: 'UKGC regulatory actions — account 39198', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/39198', checkedOn: '10 November 2026' }
       ],
-      enforcementSummary: 'The UKGC public register stated that no regulatory actions had been recorded for LeoVegas Gaming PLC (account 39198) at the time of this check. This statement applies only to that register entry.',
+      enforcementSummary: 'The current UKGC regulatory-actions page for account 39198 shows no actions recorded. This is not a complete lifetime history: the Commission says sanctions and settlements remain on the public register for three years. Historical UKGC actions include a £1.32 million penalty on 3 August 2022 for social-responsibility and anti-money-laundering failures, and a £600,000 penalty on 2 May 2018 for misleading advertising and failures involving self-excluded customers. These are historical outcomes, not current sanctions.',
       enforcementSources: [
-        { label: 'UKGC regulatory actions — LeoVegas Gaming PLC', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/39198', checkedOn: '10 November 2026' }
+        { label: 'UKGC current regulatory-actions register — LeoVegas Gaming PLC, account 39198', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/39198', checkedOn: '10 November 2026' },
+        { label: 'UKGC historical action — LeoVegas £1.32m penalty, 3 August 2022', url: 'https://www.gamblingcommission.gov.uk/news/article/online-operator-leovegas-fined-gbp1-2-million', checkedOn: '10 November 2026' },
+        { label: 'UKGC historical action — LeoVegas £600,000 penalty, 2 May 2018', url: 'https://www.gamblingcommission.gov.uk/news/article/leovegas-penalised-for-advertising-and-marketing-failings', checkedOn: '10 November 2026' },
+        { label: 'UKGC public-register retention policy — sanctions and settlements remain for three years', url: 'https://www.gamblingcommission.gov.uk/licensees-and-businesses/page/public-register', checkedOn: '10 November 2026' }
       ]
     },
     entities: [
