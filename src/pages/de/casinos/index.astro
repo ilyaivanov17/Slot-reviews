@@ -25,7 +25,7 @@ const descriptions: Record<string, string> = {
     <section class="review-directory-body section-light"><div class="wrap">
       <div class="review-directory-intro"><div><p class="eyebrow light-eyebrow">DIE DATENBANK</p><h2>Erst die Website.<br/><em>Dann das Versprechen.</em></h2></div><p>Die Profile sind nach Marke und Website geordnet, nicht nach einem einzelnen Land. Unternehmen, Lizenzen, Vertragsbedingungen und Verfügbarkeit können sich jedoch je nach Standort unterscheiden. Diese Unterschiede dokumentieren wir im jeweiligen Profil.</p></div>
       <div class="review-card-grid review-card-grid-directory">
-        {casinos.map((casino,index) => <a class="review-casino-card" href={\`/de/casinos/\${casino.slug}/\`} aria-label={\`Deutsches Profil von \${casino.name} lesen\`}>
+        {casinos.map((casino,index) => <a class="review-casino-card" href={`/de/casinos/${casino.slug}/`} aria-label={`Deutsches Profil von ${casino.name} lesen`}>
           <div class="review-card-art" aria-hidden="true"><span>ANBIETERPROFIL · 0{index+1}</span></div>
           <div class="review-card-identity"><span class="review-card-monogram" aria-hidden="true">{casino.name.slice(0,1).toUpperCase()}</span><span class="review-card-domain"><span>ERFASSTE DOMAIN</span><span class="review-card-domain-link">{new URL(casino.homepage).hostname}</span></span></div>
           <h3>{casino.name}</h3><p>{descriptions[casino.slug]}</p>
