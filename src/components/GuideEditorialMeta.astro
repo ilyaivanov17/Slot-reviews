@@ -1,7 +1,13 @@
-<aside class="guide-editorial-meta" aria-label="Guide authorship and review status">
-  <span class="guide-editorial-meta__author">WRITTEN BY <a href="/editorial-standards/">MARK AVELI</a></span>
-  <span class="guide-editorial-meta__status">GENERAL EXPLAINER · NO PAGE-SPECIFIC FACT-CHECK DATE RECORDED</span>
-  <p>This guide explains general concepts. It is not a current verification of a particular operator, licence, offer or website. See individual casino profiles for dated source and regulatory checks.</p>
+---
+import { getLocaleFromPath } from '../i18n/locales';
+const isGerman = getLocaleFromPath(Astro.url.pathname) === 'de';
+---
+<aside class="guide-editorial-meta" aria-label={isGerman ? 'Autorenschaft und Prüfstatus des Ratgebers' : 'Guide authorship and review status'}>
+  <span class="guide-editorial-meta__author">{isGerman ? 'VERFASST VON' : 'WRITTEN BY'} <a href={isGerman ? '/de/editorial-standards/' : '/editorial-standards/'}>MARK AVELI</a></span>
+  <span class="guide-editorial-meta__status">{isGerman ? 'ALLGEMEINER RATGEBER · KEIN SEITENSPEZIFISCHES FAKTENCHECK-DATUM HINTERLEGT' : 'GENERAL EXPLAINER · NO PAGE-SPECIFIC FACT-CHECK DATE RECORDED'}</span>
+  <p>{isGerman
+    ? 'Dieser Ratgeber erläutert allgemeine Zusammenhänge. Er ist keine aktuelle Prüfung eines bestimmten Betreibers, einer Lizenz, eines Angebots oder einer Website. Datierte Quellen- und Registerprüfungen finden Sie in den einzelnen Casino-Profilen.'
+    : 'This guide explains general concepts. It is not a current verification of a particular operator, licence, offer or website. See individual casino profiles for dated source and regulatory checks.'}</p>
 </aside>
 <style>
   .guide-editorial-meta{margin:1.5rem 0 2.25rem;padding:1rem 1.2rem;border-left:2px solid #9b8050;background:rgba(20,35,27,.055);font-size:.78rem;letter-spacing:.045em}
