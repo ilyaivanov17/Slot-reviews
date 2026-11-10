@@ -115,7 +115,10 @@ export const casinos: CasinoProfile[] = [
       ],
       enforcementSummary: 'The UKGC register records three financial penalties for 888 UK Limited: £23,000 on 19 August 2024 concerning credit-card rules; £33,075 on 7 August 2025 concerning customer-identification controls across group accounts; and £86,843 on 18 November 2025 concerning a remote self-exclusion reporting/control requirement. The Commission noted self-reporting and remedial action in the published decisions. These are findings against the UK licensee, not a score for every 888 entity or market.',
       enforcementSources: [
-        { label: 'UKGC regulatory actions — 888 UK Limited, account 39028', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/settlements/39028', checkedOn: '10 November 2026' }
+        { label: 'UKGC current regulatory-actions register — 888 UK Limited, account 39028', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/39028', checkedOn: '10 November 2026' },
+        { label: 'UKGC decision — £23,000 credit-card rules penalty, 19 August 2024', url: 'https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/229', checkedOn: '10 November 2026' },
+        { label: 'UKGC decision — £33,075 customer-identification penalty, 7 August 2025', url: 'https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/272', checkedOn: '10 November 2026' },
+        { label: 'UKGC decision — £86,843 self-exclusion penalty, 18 November 2025', url: 'https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/299', checkedOn: '10 November 2026' }
       ]
     },
     entities: [
