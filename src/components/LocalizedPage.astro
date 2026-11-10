@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import GuideEditorialMeta from './GuideEditorialMeta.astro';
+import RouletteGame from './RouletteGame.astro';
+import { casinos } from '../data/casinos';
+import { translations } from '../i18n/es-fr-content';
+import type { LocalizedProfile, LocalizedGuide } from '../i18n/es-fr-content';
+
+interface Props { locale: 'es' | 'fr'; slug: string; }
+const { locale, slug } = Astro.props;
+const c = translations[locale];
+const parts = slug.split('/').filter(Boolean);
+const isProfile = parts[0] === 'casinos' && parts.length === 2;
+const isGuide = parts[0] === 'guides' && parts.length === 2;
+const profileSlug = isProfile ? parts[1] : '';
+const guideSlug = isGuide ? parts[1] : '';
+const profile = casinos.find((item) => item.slug === profileSlug);
+const profileCopy = (c.profiles as Record<string, LocalizedProfile>)[profileSlug];
+const guide = (c.guides as Record<string, LocalizedGuide>)[guideSlug];
+const pageType =
+  slug === 'casinos' ? 'directory' :
+  slug === 'compare' ? 'compare' :
+  slug === 'methodology' ? 'methodology' :
+  slug === 'editorial-standards' ? 'standards' :
+  slug === 'editorial-updates' ? 'updates' :
+  slug === 'guides' ? 'guide-index' :
+  slug === 'roulette' ? 'roulette' :
+  slug === 'privacy' ? 'privacy' :
+  isProfile && profile && profileCopy ? 'profile' :
+  isGuide && guide ? 'guide' : 'not-found';
+const active = pageType === 'directory' || pageType === 'profile' ? 'casinos' :
+  pageType === 'compare' ? 'compare' :
+  pageType === 'roulette' ? 'roulette' :
+  pageType === 'guide' || pageType === 'guide-index' ? 'guides' :
+  pageType === 'methodology' ? 'methodology' : 'home';
+const noindex = pageType === 'compare' || pageType === 'profile' || pageType === 'privacy' || pageType === 'not-found';
+const profileTitle = profile ? \`\${profile.name}: \${locale === 'es' ? 'operador y licencia' : 'opérateur et licence'} | Slot Reviews\` : '';
+const profileDescription = profile ? \`\${locale === 'es' ? 'Ficha de investigación sobre' : 'Dossier de recherche sur'} \${profile.name}: \${locale === 'es' ? 'sociedad operadora, registros de licencias, dominio y alcance del producto.' : 'société exploitante, registres de licences, domaine et périmètre du produit.'}\` : '';
+const pageTitle =
+  pageType === 'directory' ? c.directory.title :
+  pageType === 'compare' ? c.compare.title :
+  pageType === 'methodology' ? c.methodology.title :
+  pageType === 'standards' ? c.standards.title :
+  pageType === 'updates' ? c.updates.title :
+  pageType === 'guide-index' ? c.guideIndex.title :
+  pageType === 'guide' ? \`\${guide?.title} | Slot Reviews\` :
+  pageType === 'profile' ? profileTitle :
+  pageType === 'roulette' ? c.roulette.title :
+  pageType === 'privacy' ? c.privacy.title : 'Slot Reviews';
+const pageDescription =
+  pageType === 'directory' ? c.directory.description :
+  pageType === 'compare' ? c.compare.description :
+  pageType === 'methodology' ? c.methodology.description :
+  pageType === 'standards' ? c.standards.description :
+  pageType === 'updates' ? c.updates.description :
+  pageType === 'guide-index' ? c.guideIndex.description :
+  pageType === 'guide' ? (guide?.intro ?? '') :
+  pageType === 'profile' ? profileDescription :
+  pageType === 'roulette' ? c.roulette.description :
+  pageType === 'privacy' ? c.privacy.description : '';
+const formatDate = (value: string) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'fr-FR', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }).format(date);
+};
+const jurisdiction = (value: string) => ({
+  'Great Britain': locale === 'es' ? 'Gran Bretaña' : 'Grande-Bretagne',
+  'United Kingdom': locale === 'es' ? 'Reino Unido' : 'Royaume-Uni',
+  'Malta':'Malta',
+  'Gibraltar':'Gibraltar',
+  'Ireland': locale === 'es' ? 'Irlanda' : 'Irlande',
+  'Curaçao':'Curaçao'
+}[value] ?? value);
+const evidenceLabel = (level: string) => ({
+  'regulator-register': locale === 'es' ? 'Inscripción en el registro del regulador' : 'Inscription au registre du régulateur',
+  'operator-published': locale === 'es' ? 'Información publicada por el operador' : 'Information publiée par l’opérateur',
+  'mixed-regulator-and-operator': locale === 'es' ? 'Prueba mixta: registro + declaración del operador' : 'Preuve mixte : registre + déclaration de l’opérateur'
+}[level] ?? level);
+const localizedStatus = (label: string) => {
+  const normalized = label.toLowerCase();
+  if (normalized.includes('assessment in progress')) return locale === 'es' ? 'Evaluación en curso, según el registro' : 'Évaluation en cours selon le registre';
+  if (normalized.startsWith('active')) return locale === 'es' ? 'Activo — registro del regulador' : 'Actif — registre du régulateur';
+  if (normalized.startsWith('licensed')) return locale === 'es' ? 'Con licencia — inscripción registral' : 'Titulaire d’une licence — inscription au registre';
+  if (normalized.startsWith('listed')) return locale === 'es' ? 'Incluido en el registro' : 'Répertorié au registre';
+  if (normalized.startsWith('operator-published')) return locale === 'es' ? 'Publicado por el operador; alcance no confirmado de forma independiente' : 'Publié par l’opérateur ; périmètre non confirmé indépendamment';
+  if (normalized.startsWith('licensee listed')) return locale === 'es' ? 'Titular incluido en el registro; número y actividad declarados por el operador' : 'Titulaire inscrit au registre ; numéro et activité déclarés par l’opérateur';
+  return label;
+};
+const licenceHolder = (record: { entityId: string }) => profile?.entities.find((entity) => entity.id === record.entityId)?.name ?? (locale === 'es' ? 'No identificado en la ficha' : 'Non identifié dans la fiche');
+const allSources = profile ? [
+  ...profile.sources,
+  ...profile.regulatoryCheck.sources,
+  ...(profile.regulatoryCheck.enforcementSources ?? []),
+  ...profile.licenceRecords.flatMap((record) => record.sources),
+  ...profile.entities.flatMap((entity) => entity.sources)
+] : [];
+const uniqueSources = [...new Map(allSources.map((source) => [source.url, source])).values()];
+const operators = c.comparisonOperators as Record<string,string>;
+const comparisonNotes = c.comparisonNotes as Record<string,string>;
+---
+<BaseLayout title={pageTitle} description={pageDescription} noindex={noindex} lang={locale}>
+  <div id="top"></div><SiteHeader active={active} />
+  {pageType === 'directory' && <main class="inner-page review-directory-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> {c.directory.eyebrow}</p><h1>{c.directory.heading}<br/><em>{c.directory.italic}</em></h1><p class="inner-lede">{c.directory.intro}</p><div class="inner-hero-meta"><span><i></i> MARCAS INTERNACIONALES</span><span>{casinos.length} FICHAS INICIALES</span></div></div></section>
+    <section class="review-directory-body section-light"><div class="wrap">
+      <div class="review-directory-intro"><div><p class="eyebrow light-eyebrow">{c.directory.section}</p><h2>{c.directory.sectionTitle}<br/><em>{c.directory.sectionItalic}</em></h2></div><p>{c.directory.sectionText}</p></div>
+      <div class="review-card-grid review-card-grid-directory">
+        {casinos.map((casino,index) => <a class="review-casino-card" href={\`/\${locale}/casinos/\${casino.slug}/\`}><div class="review-card-art"><span>PERFIL DEL OPERADOR · 0{index+1}</span></div><div class="review-card-identity"><span class="review-card-monogram">{casino.name.slice(0,1)}</span><span class="review-card-domain"><span>DOMINIO REGISTRADO</span><span class="review-card-domain-link">{new URL(casino.homepage).hostname}</span></span></div><h3>{casino.name}</h3><p>{(c.profiles as Record<string,LocalizedProfile>)[casino.slug]?.intro}</p><span class="review-card-status">{c.directory.status}</span><div class="review-card-bottom"><span>COMPROBADO: {casino.lastChecked}</span><span>ABRIR FICHA</span></div></a>)}
+      </div>
+      <p class="directory-disclaimer">{c.directory.disclaimer}</p>
+    </div></section>
+  </main>}
+  {pageType === 'compare' && <main class="inner-page compare-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> {c.compare.eyebrow}</p><h1>{c.compare.heading}<br/><em>{c.compare.italic}</em></h1><p class="inner-lede">{c.compare.intro}</p><div class="inner-hero-meta"><span><i></i> INFORMACIÓN PÚBLICA</span><span>SIN CLASIFICACIONES PAGADAS</span><span>SIN PUNTUACIONES INVENTADAS</span></div></div></section>
+    <section class="compare-body section-light"><div class="wrap"><div class="comparison-tool__intro"><div><p class="eyebrow light-eyebrow">{c.compare.section}</p><h2>{c.compare.sectionTitle}<br/><em>{c.compare.sectionItalic}</em></h2></div><p>{c.compare.sectionText}</p></div>
+      <div class="comparison-table-wrap"><table class="comparison-table global-comparison"><caption class="comparison-sr-only">{c.compare.title}</caption><thead><tr><th>{c.compare.website}</th><th>{c.compare.operator}</th><th>{c.compare.regulator}</th><th>{c.compare.phase}</th></tr></thead><tbody>{casinos.map((casino) => <tr><th scope="row"><a href={\`/\${locale}/casinos/\${casino.slug}/\`}>{casino.name}</a><small>{new URL(casino.homepage).hostname}</small></th><td>{operators[casino.slug]}</td><td>{comparisonNotes[casino.slug]}</td><td>{c.compare.status}</td></tr>)}</tbody></table></div>
+      <p class="directory-disclaimer">{c.compare.disclaimer}</p>
+    </div></section>
+  </main>}
+  {pageType === 'methodology' && <main class="inner-page method-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> {c.methodology.eyebrow}</p><h1>{c.methodology.heading}<br/><em>{c.methodology.italic}</em></h1><p class="inner-lede">{c.methodology.intro}</p><div class="inner-hero-meta"><span><i></i> MARCO EDITORIAL</span><span>VERSIÓN 1.3 · NOVIEMBRE DE 2026</span></div></div></section>
+    <section class="method-body section-light"><div class="wrap method-layout"><aside class="method-sidebar"><span class="eyebrow light-eyebrow">EN ESTA PÁGINA</span>{c.methodology.sections.map((item,index) => <a href={\`#method-\${index+1}\`}>{item[0]} / {item[1]}</a>)}<a href="#disclosure">06 / {locale==='es'?'Relaciones comerciales':'Relations commerciales'}</a></aside>
+      <div class="method-article"><div class="method-intro"><p class="eyebrow light-eyebrow">EL MARCO DE REVISIÓN</p><h2>{locale==='es'?'Un marco.':'Un cadre.'}<br/><em>{locale==='es'?'Categorías de pruebas claras.':'Des catégories de preuves claires.'}</em></h2><p>{locale==='es'?'Cada página distingue las declaraciones del operador, las inscripciones en registros públicos independientes, otras fuentes primarias y las observaciones de pruebas propias. No presentamos una categoría de prueba como si fuera otra: una afirmación del operador no es una confirmación del regulador y una licencia no es una nota de calidad. Las marcas, sociedades, licencias, dominios e información de mercado se registran por separado.':'Chaque page distingue les déclarations de l’opérateur, les inscriptions dans les registres publics indépendants, les autres sources primaires et les observations issues de tests propres. Nous ne présentons pas une catégorie de preuve comme une autre : une déclaration de l’opérateur n’est pas une confirmation du régulateur et une licence n’est pas une note de qualité. Les marques, sociétés, licences, domaines et informations de marché sont enregistrés séparément.'}</p><p class="method-author-line">{locale==='es'?'AUTORÍA Y RESPONSABILIDAD EDITORIAL':'AUTEUR ET RESPONSABILITÉ ÉDITORIALE'}: <a href={\`/\${locale}/editorial-standards/\`}>MARK AVELI</a></p></div>
+        {c.methodology.sections.slice(0,5).map((item,index) => <article class="method-block" id={\`method-\${index+1}\`}><span>{item[0]}</span><div><h3>{item[1]}</h3><p>{item[2]}</p><small>{['CONDICIONES DEL OPERADOR · FUENTES PRIMARIAS · FECHAS','REGISTRO DEL REGULADOR · SOCIEDAD · ALCANCE · DOMINIO','SIN ESTRELLAS INVENTADAS · SIN CLASIFICACIONES PAGADAS','INVESTIGACIÓN DOCUMENTAL ≠ PRUEBA PRÁCTICA','FECHAS DE CONSULTA · CORRECCIONES · HISTORIAL'][index]}</small></div></article>)}
+        <article class="method-block" id="disclosure"><span>06</span><div><h3>{c.methodology.sections[5][1]}</h3><p>{c.methodology.sections[5][2]}</p><small>TRANSPARENCIA ANTES QUE INTERÉS COMERCIAL</small></div></article>
+        <p>{locale==='es'?'Más información sobre autoría y normas editoriales en':'Pour en savoir plus sur l’auteur et les normes éditoriales, consultez'} <a href={\`/\${locale}/editorial-standards/\`}>{locale==='es'?'las normas editoriales':'les normes éditoriales'}</a> {locale==='es'?'y el':'et le'} <a href={\`/\${locale}/editorial-updates/\`}>{locale==='es'?'registro de cambios':'journal des modifications'}</a>.</p>
+      </div>
+    </div></section>
+  </main>}
+  {pageType === 'standards' && <main class="inner-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> {c.standards.eyebrow}</p><h1>{c.standards.heading}<br/><em>{c.standards.italic}</em></h1><p class="inner-lede">{c.standards.intro}</p><div class="inner-hero-meta"><span><i></i> AUTOR Y NORMAS EDITORIALES</span><span>ACTUALIZADO: NOVIEMBRE DE 2026</span></div></div></section>
+    <section class="section-light" style="padding:clamp(3rem,7vw,6rem) 0"><div class="wrap" style="max-width:900px">
+      <article style="padding:clamp(1.5rem,4vw,3rem);background:#fff;border:1px solid rgba(20,35,27,.14);margin-bottom:2rem"><p class="eyebrow light-eyebrow">{c.standards.author}</p><h2 style="margin:.4rem 0 1rem">Mark Aveli</h2><p>{c.standards.authorText}</p><p>{c.standards.authorCaveat}</p></article>
+      <div style="display:grid;gap:1.5rem">{c.standards.sections.map((item) => <article><h2>{item[0]}</h2><p>{item[1]}</p></article>)}<p>{locale==='es'?'Consulta':'Consultez'} <a href={\`/\${locale}/methodology/\`}>{locale==='es'?'nuestra metodología':'notre méthodologie'}</a>.</p></div>
+    </div></section>
+  </main>}
+  {pageType === 'updates' && <main class="inner-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> {c.updates.eyebrow}</p><h1>{c.updates.heading}<br/><em>{c.updates.italic}</em></h1><p class="inner-lede">{c.updates.intro}</p><div class="inner-hero-meta"><span><i></i> REGISTRO DE CAMBIOS</span><span>INICIADO: NOVIEMBRE DE 2026</span></div></div></section>
+    <section class="section-light" style="padding:clamp(3rem,7vw,6rem) 0"><div class="wrap" style="max-width:900px">
+      {c.updates.entries.map((entry,index) => <article style="padding:clamp(1.5rem,4vw,3rem);background:#fff;border:1px solid rgba(20,35,27,.14);margin-bottom:2rem"><p class="eyebrow light-eyebrow">{entry[0]}</p><h2>{entry[1]}</h2>{entry.slice(2).map((paragraph) => <p>{paragraph}</p>)}</article>)}
+      <div style="padding:1.5rem;border-left:3px solid #9b8050;background:rgba(20,35,27,.05)"><h2>{locale==='es'?'Comunicar una corrección':'Signaler une correction'}</h2><p>{locale==='es'?'Indique la página, cite la afirmación concreta, explique el error y aporte una fuente fiable cuando sea posible. Revisaremos las pruebas; una comunicación no se acepta automáticamente como corrección.':'Indiquez la page, citez l’affirmation concernée, expliquez l’erreur et joignez si possible une source fiable. Nous examinerons les éléments ; un signalement n’est pas automatiquement accepté comme correction.'}</p></div>
+    </div></section>
+  </main>}
+  {pageType === 'guide-index' && <main class="inner-page guides-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> {c.guideIndex.eyebrow}</p><h1>{c.guideIndex.heading}<br/><em>{c.guideIndex.italic}</em></h1><p class="inner-lede">{c.guideIndex.intro}</p></div></section>
+    <section class="guides-body section-light"><div class="wrap"><div class="review-guide-grid">{c.guideIndex.cards.map((card) => <a href={\`/\${locale}/guides/\${card[0]}/\`}><span>{card[1]}</span><h3>{card[2]}</h3><p>{card[3]}</p><b>{locale==='es'?'LEER LA GUÍA':'LIRE LE GUIDE'} ↗</b></a>)}</div><p class="guide-disclaimer">{locale==='es'?'Estas guías son información general y no sustituyen el asesoramiento jurídico, financiero o médico. Las normas y la disponibilidad varían según el país.':'Ces guides sont fournis à titre d’information générale et ne remplacent pas un conseil juridique, financier ou médical. Les règles et la disponibilité varient selon le pays.'}</p></div></section>
+  </main>}
+  {pageType === 'guide' && guide && <main class="inner-page guide-article-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> {guide.eyebrow}</p><h1>{guide.title}</h1><p class="inner-lede">{guide.intro}</p></div></section>
+    <section class="guide-article-body section-light"><div class="wrap guide-article-content"><p class="article-intro">{guide.intro}</p><GuideEditorialMeta />{guide.sections.map((section) => <><h2>{section.title}</h2><p>{section.body}</p></>)}<div class="article-callout"><strong>{guide.calloutTitle}</strong><p>{guide.callout}</p></div><p><a href={\`/\${locale}/guides/\`}>← {locale==='es'?'Volver a las guías':'Retour aux guides'}</a></p></div></section>
+  </main>}
+  {pageType === 'profile' && profile && profileCopy && <main class="inner-page casino-review-page">
+    <section class={\`inner-hero casino-profile-hero casino-profile-hero--\${profile.slug}\`}><div class={\`casino-profile-art casino-profile-art--\${profile.slug}\`} aria-hidden="true"><div class="casino-art-scene casino-art-scene--legal"><div class="casino-art-legal-grid"></div><div class="casino-art-legal-seal"><span>{profile.name.slice(0,1)}</span><small>ENTIDAD / LICENCIA / DOMINIO</small></div><div class="casino-art-caption">FICHA DEL OPERADOR / {profile.slug.toUpperCase()}</div></div></div><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> {locale==='es'?'FICHA DEL OPERADOR':'FICHE DE L’OPÉRATEUR'}</p><h1>{profile.name}.<br/><em>{locale==='es'?'Lo que muestran las fuentes.':'Ce que montrent les sources.'}</em></h1><p class="inner-lede">{profileCopy.intro}</p><div class="inner-hero-meta"><span><i></i> {locale==='es'?'INVESTIGACIÓN EN FUENTES PÚBLICAS':'RECHERCHE À PARTIR DE SOURCES PUBLIQUES'}</span><span>{locale==='es'?'COMPROBADO':'VÉRIFIÉ'}: {formatDate(profile.lastChecked)}</span><span>{locale==='es'?'AÚN SIN PUNTUACIÓN':'PAS ENCORE NOTÉ'}</span></div></div></section>
+    <section class="casino-review-body section-light"><div class="wrap"><div class="casino-review-grid">
+      <aside class="casino-review-aside"><div class="profile-contents"><span>{locale==='es'?'CONTENIDO':'CONTENU'}</span><a href="#overview">{locale==='es'?'Resumen':'Aperçu'}</a><a href="#operator">{locale==='es'?'Operador':'Opérateur'}</a><a href="#regulator">{locale==='es'?'Regulador':'Régulateur'}</a><a href="#licences">{locale==='es'?'Registros de licencia':'Registres de licence'}</a><a href="#product">{locale==='es'?'Producto y pruebas':'Produit et tests'}</a><a href="#sources">{locale==='es'?'Fuentes':'Sources'}</a></div></aside>
+      <article class="guide-article-content">
+        <section id="overview"><p class="eyebrow light-eyebrow">01 / {locale==='es'?'RESUMEN':'APERÇU'}</p><h2>{locale==='es'?'Investigación, no clasificación':'Recherche, pas classement'}</h2><p>{profileCopy.intro}</p><p>{locale==='es'?'Esta ficha se basa en información pública. No es una prueba completa del producto con dinero real y, por tanto, no incluye una puntuación por estrellas.':'Cette fiche repose sur des informations publiques. Il ne s’agit pas d’un test complet du produit en argent réel ; aucune note en étoiles n’est donc attribuée.'}</p><div class="article-callout"><strong>{locale==='es'?'Estado de la revisión':'État de la recherche'}</strong><p>{locale==='es'?'Investigación en fuentes públicas · sin puntuación. Las pruebas prácticas no realizadas no se presentan como observaciones propias.':'Recherche à partir de sources publiques · non notée. Les tests pratiques non effectués ne sont pas présentés comme des observations directes.'}</p></div></section>
+        <section id="operator"><p class="eyebrow light-eyebrow">02 / {locale==='es'?'OPERADOR Y PARTE CONTRACTUAL':'OPÉRATEUR ET PARTIE CONTRACTANTE'}</p><h2>{locale==='es'?'¿Qué sociedad está detrás del sitio?':'Quelle société se trouve derrière le site ?'}</h2><p>{profileCopy.operator}</p><p><strong>{locale==='es'?'Sitio oficial':'Site officiel'}:</strong> <a href={profile.homepage} rel="nofollow noopener" target="_blank">{new URL(profile.homepage).hostname}</a></p><div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>{locale==='es'?'Persona jurídica':'Personne morale'}</th><th>{locale==='es'?'Jurisdicción':'Juridiction'}</th><th>{locale==='es'?'Función en los datos':'Rôle dans le dossier'}</th></tr></thead><tbody>{profile.entities.map((entity) => <tr><th>{entity.name}</th><td>{jurisdiction(entity.jurisdiction)}</td><td>{locale==='es'?'Sociedad identificada en las fuentes asignadas a esta ficha.':'Société identifiée dans les sources associées à cette fiche.'}</td></tr>)}</tbody></table></div></section>
+        <section id="regulator"><p class="eyebrow light-eyebrow">03 / {locale==='es'?'ESTADO REGULATORIO':'SITUATION RÉGLEMENTAIRE'}</p><h2>{profileCopy.regulatorStatus}</h2><p>{profileCopy.regulatorySummary}</p><p>{profileCopy.scopeNote}</p>{profileCopy.enforcement && <><h3>{locale==='es'?'Medidas regulatorias e historial':'Mesures réglementaires et historique'}</h3><p>{profileCopy.enforcement}</p></>}</section>
+        <section id="licences"><p class="eyebrow light-eyebrow">04 / {locale==='es'?'REGISTROS DE LICENCIA':'REGISTRES DE LICENCE'}</p><h2>{locale==='es'?'Separar sociedad, licencia y alcance':'Distinguer société, licence et périmètre'}</h2><p>{locale==='es'?'La tabla conserva los nombres de las autoridades, los números de licencia y las categorías de producto en su forma oficial cuando así aparecen en los registros.':'Le tableau conserve les noms des autorités, numéros de licence et catégories de produits dans leur forme officielle lorsqu’ils sont publiés ainsi dans les registres.'}</p><div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>{locale==='es'?'Regulador / registro':'Régulateur / registre'}</th><th>{locale==='es'?'Licencia o cuenta':'Licence ou compte'}</th><th>{locale==='es'?'Titular':'Titulaire'}</th><th>{locale==='es'?'Categoría / alcance (original)':'Catégorie / périmètre (original)'}</th><th>{locale==='es'?'Tipo de prueba':'Type de preuve'}</th></tr></thead><tbody>{profile.licenceRecords.map((record) => <tr><th>{record.authority}<small>· {jurisdiction(record.jurisdiction)}</small></th><td>{record.licenceNumber}<small>· {formatDate(record.checkedOn)}</small></td><td>{licenceHolder(record)}</td><td>{record.productScope}</td><td>{evidenceLabel(record.evidenceLevel)}<small>· {localizedStatus(record.statusLabel)}</small></td></tr>)}</tbody></table></div></section>
+        <section id="product"><p class="eyebrow light-eyebrow">05 / {locale==='es'?'OFERTA Y ESTADO DE LAS PRUEBAS':'OFFRE ET ÉTAT DES TESTS'}</p><h2>{locale==='es'?'Qué está documentado públicamente':'Ce qui est documenté publiquement'}</h2><h3>{locale==='es'?'Productos':'Produits'}</h3><p>{profileCopy.product}</p><h3>{locale==='es'?'Juegos y proveedores':'Jeux et fournisseurs'}</h3><p>{profileCopy.games}</p><h3>{locale==='es'?'Depósitos y retiradas':'Dépôts et retraits'}</h3><p>{profileCopy.payments}</p><h3>{locale==='es'?'Bonos y condiciones':'Bonus et conditions'}</h3><p>{profileCopy.bonuses}</p><h3>{locale==='es'?'Atención al cliente':'Service client'}</h3><p>{profileCopy.support}</p><h3>{locale==='es'?'Protección del jugador':'Protection des joueurs'}</h3><p>{profileCopy.saferPlay}</p><h3>{locale==='es'?'Idiomas':'Langues'}</h3><p>{profileCopy.languages}</p></section>
+        <section id="sources"><p class="eyebrow light-eyebrow">06 / {locale==='es'?'FUENTES Y FECHAS':'SOURCES ET DATES'}</p><h2>{locale==='es'?'Pruebas públicas':'Sources publiques'}</h2><p>{locale==='es'?'Las fuentes enlazan a los documentos originales del operador y de las autoridades. Sus denominaciones y contenido son los que cuentan; un enlace no amplía el alcance de una licencia ni la disponibilidad legal de un producto.':'Les sources renvoient aux documents originaux de l’opérateur et des autorités. Leurs intitulés et leur contenu font foi ; un lien n’élargit ni le périmètre d’une licence ni la disponibilité légale d’un produit.'}</p><ul>{uniqueSources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> <small>— {locale==='es'?'consultado el':'consulté le'} {formatDate(source.checkedOn)}</small></li>)}</ul></section>
+        <p><a href={\`/\${locale}/casinos/\`}>← {locale==='es'?'Volver al directorio':'Retour à l’annuaire'}</a> · <a href={\`/\${locale}/methodology/\`}>{locale==='es'?'Nuestra metodología':'Notre méthodologie'}</a></p>
+      </article>
+    </div></div></section>
+  </main>}
+  {pageType === 'roulette' && <main class="roulette-page"><div class="wrap roulette-page-context"><a href={\`/\${locale}/\`} class="roulette-back-link">{c.roulette.back}</a><span>{c.roulette.label} <i></i> {c.roulette.virtual}</span></div><RouletteGame /></main>}
+  {pageType === 'privacy' && <main class="inner-page privacy-page"><section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> {c.privacy.eyebrow}</p><h1>{c.privacy.heading}<br/><em>{c.privacy.italic}</em></h1><p class="inner-lede">{c.privacy.intro}</p><div class="inner-hero-meta"><span><i></i> {c.privacy.draft}</span><span>{locale==='es'?'NO ES UNA POLÍTICA DEFINITIVA':'POLITIQUE NON DÉFINITIVE'}</span></div></div></section><section class="privacy-body section-light"><div class="wrap privacy-content"><div class="privacy-warning"><b>{c.privacy.warning}</b><p>{c.privacy.warningText}</p></div>{c.privacy.sections.map((section) => <><h2>{section[0]}</h2><p>{section[1]}</p></>)}<p class="privacy-updated">{locale==='es'?'Última actualización: noviembre de 2026 · Borrador preliminar.':'Dernière mise à jour : novembre 2026 · Projet préliminaire.'}</p></div></section></main>}
+  {pageType === 'not-found' && <main class="inner-page"><section class="inner-hero"><div class="wrap"><p class="eyebrow">404 / {locale==='es'?'PÁGINA NO DISPONIBLE':'PAGE INDISPONIBLE'}</p><h1>{locale==='es'?'Esta página aún no está publicada.':'Cette page n’est pas encore publiée.'}</h1><a class="button button-lime" href={\`/\${locale}/\`}>{locale==='es'?'Ir al inicio':'Retour à l’accueil'}</a></div></section></main>}
+  <SiteFooter />
+</BaseLayout>
