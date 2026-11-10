@@ -95,7 +95,7 @@ export const casinos: CasinoProfile[] = [
     supportSummary: 'The brand About page claims 24/7 customer support and live chat. This is an operator statement; response times and service quality have not been independently tested.',
     saferPlaySummary: 'The brand publishes responsible-gambling and player-support information. The availability and operation of specific account limits and exclusion tools have not been tested.',
     languagesSummary: 'The brand states that its service is available in 18 languages. This is an operator-published claim, not an independent usability test.',
-    lastChecked: '9 November 2026',
+    lastChecked: '10 November 2026',
     sources: [
       { label: 'Official licensing and regional operating-entity details', url: 'https://www.888casino.com/security-and-privacy/licensing/', checkedOn: '10 November 2026' },
       { label: 'Official brand information and language claim', url: 'https://www.888casino.com/about/', checkedOn: '10 November 2026' },
@@ -144,7 +144,7 @@ export const casinos: CasinoProfile[] = [
     homepage: 'https://stake.com/',
     shortDescription: 'An international casino and sportsbook brand whose own terms contain a substantial list of prohibited jurisdictions.',
     operator: 'Medium Rare N.V., according to the current Stake.com terms of service. The operator identifies company number 145353 and a Curaçao registered address. Payment processing may involve separate group companies.',
-    licenceSummary: 'The Curaçao Gaming Authority certificate currently identifies Medium Rare N.V. (company number 145353) as licensed under OGL/2024/1451/0918 and names stake.com as an approved domain. The live certificate displays the licence status as Active. This is a Curaçao regulatory record, not permission to serve customers in every country.',
+    licenceSummary: 'The live Curaçao Gaming Authority certificate identifies Medium Rare N.V. (company number 145353) under licence OGL/2024/1451/0918 and names stake.com as an approved domain, displaying the licence status as Active. However, the Authority’s 1 April 2026 online-gaming register snapshot lists the same licence with an expiry date of 9 June 2026. These regulator publications conflict, so this profile does not present the status as unambiguously current. Neither record establishes permission to serve customers in every country.',
     availabilitySummary: 'Stake’s current terms list the Netherlands, United Kingdom, Germany, France, Spain, Australia and the United States among its Prohibited Jurisdictions, along with other locations. The terms prohibit real-money play from people located in those jurisdictions and prohibit attempts to bypass location controls. The current full list must be checked in the operator’s terms.',
     productSummary: 'The website combines a casino product with a sportsbook. The actual offer, payment methods and access conditions require a separate location-aware review.',
     gamesSummary: 'The public navigation lists slots, live casino, roulette, blackjack and poker, as well as game publishers and promotional sections. The live catalogue and provider mix were not tested.',
@@ -199,7 +199,7 @@ export const casinos: CasinoProfile[] = [
     supportSummary: 'The British casino FAQ describes browser and app access on mobile. Support channels and service quality have not been independently tested in this review.',
     saferPlaySummary: 'The British product page includes responsible-play tools and limits information. The functionality of account controls has not been tested.',
     languagesSummary: 'Language and product versions vary across the brand’s market-specific websites; not independently tested for this profile.',
-    lastChecked: '9 November 2026',
+    lastChecked: '10 November 2026',
     sources: [
       { label: 'Official terms and company information', url: 'https://betway.com/terms-and-conditions/en?promoid=1092365', checkedOn: '10 November 2026' },
       { label: 'Official Betway website and country versions', url: 'https://betway.com/' },
@@ -306,7 +306,7 @@ export const casinos: CasinoProfile[] = [
       { label: 'UK Gambling Commission — Platinum Gaming Limited, account 45322', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/45322', checkedOn: '10 November 2026' },
       { label: 'UKGC domain names — account 45322', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/45322', checkedOn: '10 November 2026' },
       { label: 'UKGC regulatory decision — Platinum Gaming Limited, 22 September 2025', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/45322', checkedOn: '10 November 2026' },
-      { label: 'UKGC announcement naming unibet.co.uk as an operated domain', url: 'https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/291' }
+      { label: 'UKGC announcement naming unibet.co.uk as an operated domain', url: 'https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/291', checkedOn: '10 November 2026' }
     ],
     regulatoryCheck: {
       authority: 'UK Gambling Commission public register',
@@ -321,11 +321,11 @@ export const casinos: CasinoProfile[] = [
       enforcementSummary: 'The UKGC imposed a £10,000,000 financial penalty, a warning and an additional licence condition on Platinum Gaming Limited by decision dated 22 September 2025. The findings concerned anti-money-laundering controls and customer-interaction / social-responsibility requirements during January 2023 to May 2024. The Commission also noted that the licensee cooperated. The finding is against Platinum Gaming Limited, not every Unibet-branded business or market.',
       enforcementSources: [
         { label: 'UKGC regulatory sanction — Platinum Gaming Limited, account 45322', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/actions/45322', checkedOn: '10 November 2026' },
-        { label: 'UKGC press notice — Platinum Gaming Limited / unibet.co.uk', url: 'https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/291' }
+        { label: 'UKGC press notice — Platinum Gaming Limited / unibet.co.uk', url: 'https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/291', checkedOn: '10 November 2026' }
       ]
     },
     entities: [
-      { id: 'unibet-platinum', name: 'Platinum Gaming Limited', jurisdiction: 'Great Britain licensing scope', role: 'UKGC licensee and operator identified by the Gambling Commission for unibet.co.uk.', sources: [{ label: 'UKGC business register — account 45322', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/45322', checkedOn: '10 November 2026' }, { label: 'UKGC announcement identifying unibet.co.uk', url: 'https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/291' }] }
+      { id: 'unibet-platinum', name: 'Platinum Gaming Limited', jurisdiction: 'Great Britain licensing scope', role: 'UKGC licensee and operator identified by the Gambling Commission for unibet.co.uk.', sources: [{ label: 'UKGC business register — account 45322', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/45322', checkedOn: '10 November 2026' }, { label: 'UKGC announcement identifying unibet.co.uk', url: 'https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/291', checkedOn: '10 November 2026' }] }
     ],
     licenceRecords: [
       { id: 'unibet-ukgc-45322', entityId: 'unibet-platinum', authority: 'UK Gambling Commission', jurisdiction: 'Great Britain', licenceNumber: 'Account 45322 / 045322-R-324275-020', productScope: 'Remote Casino, Bingo Remote, General Betting Standard — Real Event Remote and Virtual Event Remote, Pool Betting Remote', statusLabel: 'Active — regulator register', evidenceLevel: 'regulator-register', checkedOn: '10 November 2026', summary: 'The register lists the remote licence activities for Platinum Gaming Limited as Active. Regulatory action is recorded separately and is not erased by the current active status.', domains: [{ domain: 'www.unibet.co.uk', statusLabel: 'Active in UKGC domain record' }], sources: [{ label: 'UKGC licence summary', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/45322', checkedOn: '10 November 2026' }, { label: 'UKGC domain names', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/45322', checkedOn: '10 November 2026' }] }
