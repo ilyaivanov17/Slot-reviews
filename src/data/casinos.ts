@@ -1,6 +1,8 @@
 export interface CasinoSource {
   label: string;
   url: string;
+  /** Date this exact source was checked; omit rather than infer from a profile-level date. */
+  checkedOn?: string;
 }
 
 export interface RegulatoryCheck {
