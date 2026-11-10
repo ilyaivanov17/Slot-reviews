@@ -21,12 +21,9 @@ async function findPageFiles(directory) {
 }
 
 function getAttribute(tag, attributeName) {
-  const pattern = new RegExp(
-    '\\b' + attributeName + '\\s*=\\s*(?:"([^"]*)"|\\'([^\\']*)\\'|([^\\s>]+))',
-    'i'
-  );
+  const pattern = new RegExp('\\b' + attributeName + '\\s*=\\s*"([^"]*)"', 'i');
   const match = tag.match(pattern);
-  return match ? (match[1] ?? match[2] ?? match[3] ?? '') : null;
+  return match ? match[1] : null;
 }
 
 function escapeXml(value) {
