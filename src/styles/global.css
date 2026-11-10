@@ -4163,3 +4163,200 @@ a:focus-visible,button:focus-visible{
   .review-card-grid-directory .review-card-art{height:172px;margin-inline:-20px!important}
   .review-card-grid-directory .review-card-art>span{left:20px}
 }
+
+
+/* HOMEPAGE CARD REFINEMENT — clear image, copy and action zones */
+.review-experience .experience-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;gap:18px;perspective:none!important;
+}
+.review-experience .experience-grid>.experience-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch;
+  min-width:0;min-height:438px;padding:0!important;overflow:hidden;
+  border:1px solid #bca16c;border-radius:9px;
+  background:linear-gradient(160deg,#1a2d21 0%,#101b14 78%);
+  box-shadow:0 12px 30px #0003,inset 0 1px #ffffff12;
+  transform:none!important;transform-style:flat!important;backface-visibility:visible!important;
+  transition:border-color .18s ease,box-shadow .18s ease!important;
+}
+.review-experience .experience-grid>.experience-card:before,
+.review-experience .experience-grid>.experience-card:after{display:none!important}
+.review-experience .experience-grid>.experience-card:hover,
+.review-experience .experience-grid>.experience-card:focus-visible{
+  transform:none!important;border-color:#e0c17f;
+  box-shadow:0 18px 38px #0005,inset 0 0 0 1px #e0c17f44!important;
+}
+.review-experience .experience-card-top{
+  position:relative;inset:auto;z-index:2;order:0;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:48px;margin:0;padding:13px 16px;
+  border:0;border-bottom:1px solid #d9b97835;border-radius:0;
+  background:#0e1913;color:#e1d2ad;
+  font:8px var(--mono);letter-spacing:.085em;
+  backdrop-filter:none;transform:none!important;
+}
+.review-experience .experience-card-top span:last-child{
+  color:#9eae9a;text-align:right;font-size:7px;
+}
+.review-experience .experience-art{
+  position:relative;inset:auto;z-index:1;order:1;
+  display:block;flex:none;width:100%;height:158px;margin:0;
+  overflow:hidden;background:#17251b;
+  box-shadow:none!important;transform:none!important;
+  transform-style:flat!important;perspective:none!important;
+}
+.review-experience .experience-art:before{
+  z-index:1;content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#07100a05 30%,#101b1460 100%);
+}
+.review-experience .experience-art:after{display:none!important}
+.review-experience .experience-art .experience-photo{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:cover;opacity:.82!important;
+  filter:brightness(.82) saturate(.82) contrast(1.05)!important;
+  transform:none!important;transition:opacity .18s ease!important;
+}
+.review-experience .experience-card:hover .experience-art .experience-photo,
+.review-experience .experience-card:focus-visible .experience-art .experience-photo{
+  opacity:.94!important;filter:brightness(.86) saturate(.88) contrast(1.04)!important;
+  transform:none!important;
+}
+.review-experience .banana-mascot,
+.review-experience .banana-caption{display:none!important}
+.review-experience .experience-card-copy{
+  position:relative;inset:auto;z-index:2;order:2;
+  display:flex;flex:1;flex-direction:column;align-items:stretch;
+  min-width:0;margin:0;padding:19px 18px 17px;
+  border:0;border-radius:0;background:transparent;
+  box-shadow:none;backdrop-filter:none;
+  transform:none!important;transform-style:flat!important;
+}
+.review-experience .experience-card-copy h3{
+  min-height:2.25em;margin:0 0 10px;
+  color:#f5f0e5;font:650 clamp(18px,1.5vw,21px)/1.12 var(--display);
+  letter-spacing:-.04em;text-shadow:none;
+}
+.review-experience .experience-card-copy p{
+  min-height:5.1em;max-width:none;margin:0;
+  color:#c2cbbf;font:400 11px/1.7 var(--sans);
+}
+.review-experience .experience-card-open{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;margin:20px 0 0;padding:13px 0 0;
+  border-top:1px solid #d9b97835;
+  color:#e8ce93;font:800 8px var(--sans);letter-spacing:.07em;
+  opacity:1!important;transform:none!important;
+}
+.review-experience .experience-card-open b{
+  display:grid;place-items:center;flex:none;width:25px;height:25px;
+  border:1px solid #d9b97870;border-radius:50%;
+  color:#f1dba7;font:14px var(--sans);
+}
+.review-experience .experience-card:hover .experience-card-open,
+.review-experience .experience-card:focus-visible .experience-card-open{color:#f7e3b7}
+.review-experience .experience-card:hover .experience-card-open b,
+.review-experience .experience-card:focus-visible .experience-card-open b{transform:none}
+@media(max-width:1050px){
+  .review-experience .experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .review-experience .experience-grid>.experience-card{min-height:420px}
+  .review-experience .experience-card-copy h3{font-size:22px}
+  .review-experience .experience-card-copy p{font-size:11px}
+}
+@media(max-width:620px){
+  .review-experience .experience-grid{grid-template-columns:1fr;gap:15px}
+  .review-experience .experience-grid>.experience-card{min-height:0}
+  .review-experience .experience-art{height:185px}
+  .review-experience .experience-card-copy{padding:18px 19px 17px}
+  .review-experience .experience-card-copy h3{min-height:0;font-size:22px}
+  .review-experience .experience-card-copy p{min-height:0;font-size:12px}
+  .review-experience .experience-card-open{margin-top:18px}
+}
+
+/* Featured casino profiles on the homepage use the same clear card anatomy. */
+.review-featured .review-card-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:18px;
+  perspective:none!important;
+}
+.review-featured .review-card-grid>.review-casino-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch;
+  min-width:0;min-height:420px;padding:24px!important;
+  border:1px solid #bca16c!important;border-top:2px solid #b58c4a!important;
+  border-radius:9px;background:linear-gradient(160deg,#1b3024 0%,#101b14 78%)!important;
+  color:#f4efdf!important;box-shadow:0 12px 28px #14211618!important;
+  transform:none!important;transform-style:flat!important;backface-visibility:visible!important;
+  transition:border-color .18s ease,box-shadow .18s ease!important;
+}
+.review-featured .review-card-grid>.review-casino-card:before,
+.review-featured .review-card-grid>.review-casino-card:after{display:none!important}
+.review-featured .review-card-grid>.review-casino-card:hover,
+.review-featured .review-card-grid>.review-casino-card:focus-visible{
+  transform:none!important;border-color:#e0c17f!important;
+  box-shadow:0 18px 36px #14211628,inset 0 0 0 1px #d9b97830!important;
+}
+.review-featured .review-card-top,
+.review-featured .review-card-identity,
+.review-featured .review-casino-card h3,
+.review-featured .review-casino-card>p,
+.review-featured .review-card-status,
+.review-featured .review-card-bottom{
+  position:relative;z-index:1;transform:none!important;
+}
+.review-featured .review-card-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:30px;padding:0 0 13px;border-bottom:1px solid #d9b97835;
+  color:#c9bea1;font:8px var(--mono);letter-spacing:.1em;
+}
+.review-featured .review-card-top span:last-child{color:#e5c987}
+.review-featured .review-card-identity{display:flex;align-items:center;gap:13px;margin:21px 0 0}
+.review-featured .review-card-monogram{
+  display:grid;place-items:center;flex:none;width:45px;height:45px;
+  border:1px solid #c4a76d;border-radius:50%;background:#263d2c;
+  color:#f0d79d;font:700 17px var(--display);box-shadow:none;
+  transform:none!important;
+}
+.review-featured .review-card-domain{display:flex;flex-direction:column;gap:5px;min-width:0}
+.review-featured .review-card-domain span:first-child{
+  color:#bdb293;font:8px var(--mono);letter-spacing:.11em;
+}
+.review-featured .review-card-domain .review-card-domain-link{
+  color:#efcf88;font:600 11px var(--sans);letter-spacing:0;overflow-wrap:anywhere;
+}
+.review-featured .review-casino-card h3{
+  margin:18px 0 9px;color:#f7f2e7;
+  font:650 clamp(28px,2.4vw,34px)/1.04 var(--display);letter-spacing:-.055em;
+}
+.review-featured .review-casino-card>p{
+  max-width:42ch;margin:0 0 19px;color:#d0d5ca;font:400 12px/1.75 var(--sans);
+}
+.review-featured .review-card-status{
+  align-self:flex-start;margin: auto 0 17px;padding:8px 10px;
+  border:1px solid #d9b97850;border-radius:4px;background:#d9b97812;
+  color:#ecd59f;font:8px var(--mono);letter-spacing:.045em;line-height:1.45;
+}
+.review-featured .review-card-status:before{display:none}
+.review-featured .review-card-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0;padding:15px 0 0;border-top:1px solid #d9b97835;
+  color:#c6c1ad;font:8px var(--mono);letter-spacing:.04em;
+}
+.review-featured .review-card-bottom>span:first-child{line-height:1.6;color:#c6c1ad}
+.review-featured .review-card-bottom>span:last-child{
+  display:inline-flex;align-items:center;gap:8px;flex:none;padding:10px 12px;
+  border:1px solid #d9b978;border-radius:4px;background:#d9b978;color:#142016;
+  font:800 8px var(--sans);letter-spacing:.08em;
+}
+.review-featured .review-card-bottom>span:last-child:after{content:"↗";font:14px var(--sans)}
+@media(max-width:900px){
+  .review-featured .review-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .review-featured .review-card-grid{grid-template-columns:1fr;gap:15px}
+  .review-featured .review-card-grid>.review-casino-card{min-height:0;padding:21px!important}
+  .review-featured .review-card-status{margin-top:0}
+  .review-featured .review-casino-card>p{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .review-experience .experience-card,
+  .review-experience .experience-art .experience-photo,
+  .review-featured .review-casino-card{transition:none!important}
+}
