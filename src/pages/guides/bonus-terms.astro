@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+---
+<BaseLayout title="How Online Casino Bonuses Work | Slot Reviews" description="Understand wagering requirements, eligible games, contribution rates, expiry dates and the conditions behind online casino promotions.">
+  <div id="top"></div><SiteHeader active="guides" />
+  <main class="inner-page guide-article-page">
+    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> BONUS TERMS</p><h1>Read beyond<br/><em>the bonus headline.</em></h1><p class="inner-lede">A practical guide to wagering requirements, game restrictions, expiry rules and the conditions that determine whether a promotion is usable.</p></div></section>
+    <section class="guide-article-body section-light"><div class="wrap guide-article-content">
+      <p class="article-intro">A promotional amount is only one part of an offer. The full terms determine who can claim it, what activity qualifies, how long the offer lasts and when related funds may become withdrawable. A large headline figure does not tell you the value or suitability of a promotion.</p>
+
+      <section class="bonus-calculator" data-bonus-calculator aria-labelledby="bonus-calculator-title">
+        <p class="eyebrow light-eyebrow">INTERACTIVE EXPLAINER</p>
+        <h2 id="bonus-calculator-title">Estimate the wagering requirement</h2>
+        <p class="bonus-calculator__intro">Use the figures and calculation basis stated in an offer to estimate its qualifying turnover. This is arithmetic only, not a recommendation to place bets.</p>
+        <div class="bonus-calculator__fields">
+          <label for="bonus-calc-bonus">Bonus amount
+            <input id="bonus-calc-bonus" type="number" min="0" step="any" value="100" inputmode="decimal">
+          </label>
+          <label for="bonus-calc-deposit">Deposit amount
+            <input id="bonus-calc-deposit" type="number" min="0" step="any" value="100" inputmode="decimal">
+          </label>
+          <label for="bonus-calc-multiplier">Wagering multiplier
+            <input id="bonus-calc-multiplier" type="number" min="0" step="any" value="30" inputmode="decimal">
+          </label>
+          <label for="bonus-calc-basis">Requirement applies to
+            <select id="bonus-calc-basis">
+              <option value="bonus">Bonus amount only</option>
+              <option value="combined">Deposit plus bonus</option>
+            </select>
+          </label>
+        </div>
+        <div class="bonus-calculator__result" aria-live="polite" aria-atomic="true">
+          <span>Qualifying turnover described by the offer</span>
+          <strong id="bonus-calc-result">3,000 units</strong>
+          <p id="bonus-calc-explanation">30× the 100-unit bonus amount.</p>
+        </div>
+        <p class="bonus-calculator__note">This estimate does not account for contribution rates, excluded games, maximum stakes, expiry rules or other conditions. Read the complete offer terms.</p>
+      </section>
+
+      <h2>Start with eligibility</h2>
+      <p>Check whether the offer is limited to new customers, selected account holders, a particular country, a specific website version or a particular payment method. Look for minimum deposits, promo-code requirements, opt-in steps and the date by which the offer must be claimed. An offer visible on one regional site may not apply to another.</p>
+
+      <h2>Understand the wagering requirement</h2>
+      <p>A wagering requirement describes how much qualifying stake must be placed before bonus-related funds or winnings can be withdrawn. It is commonly expressed as a multiplier. The terms must also say which amount the multiplier applies to: the bonus, the deposit, or the combined deposit and bonus.</p>
+      <p>For illustration only, a 30× requirement on a bonus of 100 currency units represents 3,000 units of qualifying turnover. If the same 30× multiplier applies to a 100-unit deposit plus a 100-unit bonus, the qualifying turnover would be 6,000 units. The wording of the specific offer decides which calculation applies.</p>
+
+      <h2>Check which games count</h2>
+      <p>Different game categories may contribute at different rates, and some titles may be excluded altogether. If the terms say that a game contributes 10% towards wagering, 100 units staked on that game would count as 10 units of qualifying turnover. A 0% contribution means that the game does not help meet the requirement.</p>
+      <p>Contribution rates can differ between titles and promotions. Do not assume that every slot, table game, live game or sports market counts equally. A promotion should be assessed against the exact eligible-game list and contribution table that apply to it.</p>
+
+      <h2>Look for the restrictions that change the outcome</h2>
+      <p>Read the maximum stake while a bonus is active, the expiry date, the maximum cashout, excluded payment methods, withdrawal restrictions and any rules about cancelling an offer. Also check whether a withdrawal request automatically forfeits bonus funds or associated winnings. These conditions can matter more than the headline amount.</p>
+
+      <h2>Separate bonus funds from withdrawable cash</h2>
+      <p>Promotions may use separate real-money and bonus balances, or may combine them under a specific balance order. The terms should explain how stakes are deducted, how winnings are allocated and what happens when the promotion expires or is cancelled. Do not assume that a displayed balance is fully withdrawable.</p>
+
+      <h2>Record the exact terms you reviewed</h2>
+      <p>Promotions change. Save or note the offer name, date, regional website, eligibility rules and the full terms version. A review should not describe a bonus as current unless its availability and conditions have been checked for the relevant market. If the terms are incomplete or unclear, that limitation should be stated rather than guessed.</p>
+
+      <div class="article-callout"><strong>Our editorial test</strong><p>We describe a promotion only when its material conditions can be documented. We do not treat a bonus as cash, a guaranteed benefit or a reason to increase gambling activity. An illustrative wagering calculation is not a recommendation to place bets.</p></div>
+
+      <h2>Related reading</h2>
+      <p>For the wider review framework, see <a href="/guides/how-to-read-a-casino-review/">how to read a casino review</a> and <a href="/guides/withdrawal-terms/">how to understand withdrawal terms</a>. A promotional balance and a withdrawal policy are separate parts of the product.</p>
+      <p><a class="underlined-link" href="/guides/">Back to all guides <span>↗</span></a></p>
+    </div></section>
+  </main><SiteFooter />
+  <script>
+    const calculator = document.querySelector('[data-bonus-calculator]');
+    if (calculator) {
+      const bonusInput = calculator.querySelector('#bonus-calc-bonus');
+      const depositInput = calculator.querySelector('#bonus-calc-deposit');
+      const multiplierInput = calculator.querySelector('#bonus-calc-multiplier');
+      const basisInput = calculator.querySelector('#bonus-calc-basis');
+      const result = calculator.querySelector('#bonus-calc-result');
+      const explanation = calculator.querySelector('#bonus-calc-explanation');
+      const numberFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+
+      const calculate = () => {
+        const bonus = bonusInput.valueAsNumber;
+        const deposit = depositInput.valueAsNumber;
+        const multiplier = multiplierInput.valueAsNumber;
+        depositInput.disabled = basisInput.value === 'bonus';
+
+        if (![bonus, deposit, multiplier].every((value) => Number.isFinite(value) && value >= 0)) {
+          result.textContent = 'Check the values';
+          explanation.textContent = 'Enter zero or a positive number in each field.';
+          return;
+        }
+
+        const base = basisInput.value === 'combined' ? bonus + deposit : bonus;
+        const turnover = base * multiplier;
+        if (!Number.isFinite(turnover)) {
+          result.textContent = 'Value too large';
+          explanation.textContent = 'Use smaller values to calculate this example.';
+          return;
+        }
+
+        result.textContent = numberFormat.format(turnover) + ' units';
+        const basisLabel = basisInput.value === 'combined'
+          ? 'the deposit plus bonus (' + numberFormat.format(base) + ' units)'
+          : 'the bonus amount (' + numberFormat.format(base) + ' units)';
+        explanation.textContent = numberFormat.format(multiplier) + '× ' + basisLabel + '.';
+      };
+
+      [bonusInput, depositInput, multiplierInput, basisInput].forEach((field) => {
+        field.addEventListener('input', calculate);
+        field.addEventListener('change', calculate);
+      });
+      calculate();
+    }
+  </script>
+  <style>
+    .bonus-calculator{margin:38px 0;padding:26px;border:1px solid #bda879;border-radius:8px;background:#f8f6ee;box-shadow:0 10px 28px #151a2b0b}
+    .bonus-calculator .eyebrow{margin:0 0 12px}
+    .bonus-calculator h2{margin:0 0 10px;font:600 clamp(25px,3.2vw,34px)/1 var(--display);letter-spacing:-.055em;color:var(--ink)}
+    .bonus-calculator__intro{margin:0 0 22px!important;max-width:68ch;color:#626a68!important}
+    .bonus-calculator__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .bonus-calculator__fields label{display:flex;flex-direction:column;gap:8px;color:#666c65;font:700 9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .bonus-calculator__fields input,.bonus-calculator__fields select{width:100%;min-width:0;padding:13px 12px;border:1px solid #c7c3b7;border-radius:4px;background:#fffefa;color:#171b19;font:600 15px var(--sans);letter-spacing:0;text-transform:none}
+    .bonus-calculator__fields input:focus,.bonus-calculator__fields select:focus{outline:2px solid #8a9d5b;outline-offset:2px}
+    .bonus-calculator__fields input:disabled{background:#ebe9e1;color:#8a8d85}
+    .bonus-calculator__result{margin-top:19px;padding:20px 22px;border-radius:5px;background:#101b14;color:#f4efdf}
+    .bonus-calculator__result span{display:block;color:#c4b791;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .bonus-calculator__result strong{display:block;margin:10px 0 5px;color:#f0d79d;font:600 clamp(28px,4vw,40px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    .bonus-calculator__result p{margin:0!important;color:#cbd2c5!important;font:11px/1.6 var(--sans)}
+    .bonus-calculator__note{margin:13px 0 0!important;color:#777d75!important;font-size:10px!important;line-height:1.65!important}
+    @media(max-width:560px){.bonus-calculator{padding:19px}.bonus-calculator__fields{grid-template-columns:1fr;gap:12px}.bonus-calculator__result{padding:18px}}
+  </style>
+</BaseLayout>

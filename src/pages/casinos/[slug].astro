@@ -33,6 +33,7 @@ const { profile } = Astro.props;
           <div class="casino-art-stake-chip casino-art-reveal">S</div>
           <div class="casino-art-caption">DIGITAL TABLE / 02</div>
         </div>}
+        {(profile.slug === 'leovegas' || profile.slug === 'unibet' || profile.slug === 'grosvenor') && <div class="casino-art-scene casino-art-scene--legal"><div class="casino-art-legal-grid"></div><div class="casino-art-legal-seal"><span>{profile.name.slice(0, 1)}</span><small>ENTITY / LICENCE / DOMAIN</small></div><div class="casino-art-caption">THE LEGAL FILE / {profile.slug === 'leovegas' ? '04' : profile.slug === 'unibet' ? '05' : '06'}</div></div>}
         {profile.slug === 'betway' && <div class="casino-art-scene casino-art-scene--betway">
           <img class="casino-profile-photo" src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&amp;dl=pexels-siarhei-nester-318033361-28827841.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
           <div class="casino-art-betway-glow"></div>
@@ -44,73 +45,595 @@ const { profile } = Astro.props;
         </div>}
       </div>
       <div class="wrap">
-      <p class="eyebrow"><span class="eyebrow-line"></span> INTERNATIONAL CASINO PROFILE / {profile.slug.toUpperCase()}</p>
-      <h1>{profile.name}<br/><em>website review.</em></h1>
-      <p class="inner-lede">{profile.shortDescription}</p>
-      <div class="inner-hero-meta"><span><i></i> DESK RESEARCH</span><span>LAST CHECKED {profile.lastChecked.toUpperCase()}</span><span>NOT YET RATED</span></div>
-      <div class="casino-profile-hero-foot"><span>OPERATOR / TERMS / PRODUCT / PLAYER PROTECTION</span><span>18+ · {profile.name.toUpperCase()}</span></div>
-    </div></section>
-    <section class="casino-review-body section-light"><div class="wrap">
-      <div class="casino-profile-index"><span>THE REVIEW FILE</span><b>{profile.name.toUpperCase()}</b><i>♠ &nbsp; ♦ &nbsp; ♣ &nbsp; ♥</i></div>
-      <div class="casino-profile-snapshot" aria-label="Profile snapshot">
-        <article><span>EDITORIAL STATUS</span><strong>DESK RESEARCH</strong><small>Public-source review only</small></article>
-        <article><span>SOURCE REGISTER</span><strong>{String(profile.sources.length).padStart(2, '0')} LINKS</strong><small>Operator-published material</small></article>
-        <article><span>LAST CHECKED</span><strong>{profile.lastChecked}</strong><small>Terms may change at any time</small></article>
-        <article><span>PRODUCT SCORE</span><strong>NOT RATED</strong><small>Hands-on testing pending</small></article>
+        <p class="eyebrow"><span class="eyebrow-line"></span> {profile.scopeLabel ?? 'INTERNATIONAL CASINO PROFILE'} / {profile.slug.toUpperCase()}</p>
+        <h1>{profile.name}<br/><em>website review.</em></h1>
+        <p class="inner-lede">{profile.shortDescription}</p>
+        <div class="inner-hero-meta"><span><i></i> DESK RESEARCH</span><span>LAST CHECKED {profile.lastChecked.toUpperCase()}</span><span>NOT YET RATED</span></div>
+        <div class="casino-profile-hero-foot"><span>OPERATOR / TERMS / PRODUCT / PLAYER PROTECTION</span><span>18+ · {profile.name.toUpperCase()}</span></div>
       </div>
-      <div class="casino-review-lead">
-        <div><p class="eyebrow light-eyebrow">EDITORIAL STATUS</p><h2>Public-source profile.<br/><em>Not a hands-on verdict.</em></h2><p>We have reviewed the operator’s public legal, product and help information linked on this page. We have not completed account creation, deposits, withdrawals, gameplay, device testing or customer-support tests. For that reason, this profile has no star rating and is not a recommendation.</p></div>
-        <aside class="review-status-card"><span>REVIEW STATUS</span><strong>IN PROGRESS</strong><small>No product score published</small><a href={profile.homepage} target="_blank" rel="noopener noreferrer">Visit official website ↗</a></aside>
-      </div>
-      <div class="casino-review-grid">
-        <article class="casino-review-main">
-          <div class="profile-reading-guide">
-            <span>IN THIS PROFILE</span>
-            <p>Move directly to the information you need. Legal access and product quality are assessed separately.</p>
+    </section>
+    <section class="casino-review-body section-light">
+      <div class="wrap">
+        <div class="casino-profile-index"><span>THE REVIEW FILE</span><b>{profile.name.toUpperCase()}</b><i>♠ &nbsp; ♦ &nbsp; ♣ &nbsp; ♥</i></div>
+        <div class="casino-profile-snapshot" aria-label="Profile snapshot">
+          <article><span>EDITORIAL STATUS</span><strong>DESK RESEARCH</strong><small>Public-source review only</small></article>
+          <article><span>OPERATOR SOURCES</span><strong>{String(profile.sources.length).padStart(2, '0')} LINKS</strong><small>Operator-published material</small></article>
+          <article><span>PROFILE LAST CHECKED</span><strong>{profile.lastChecked}</strong><small>Terms may change at any time</small></article>
+          <article><span>PRODUCT SCORE</span><strong>NOT RATED</strong><small>Hands-on testing pending</small></article>
+        </div>
+
+        <section class="regulator-evidence" aria-labelledby="regulator-evidence-title">
+          <div class="regulator-evidence-head">
+            <div class="regulator-evidence-copy">
+              <span class="regulator-evidence-kicker">INDEPENDENT PUBLIC RECORD / {profile.regulatoryCheck.authority.toUpperCase()}</span>
+              <h2 id="regulator-evidence-title">What the regulator <em>records.</em></h2>
+              <p>{profile.regulatoryCheck.summary}</p>
+            </div>
+            <aside class="regulator-evidence-status">
+              <span>REGISTER STATUS</span>
+              <strong>{profile.regulatoryCheck.statusLabel}</strong>
+              <small>CHECKED {profile.regulatoryCheck.checkedOn.toUpperCase()}</small>
+            </aside>
           </div>
-          <section class="review-info-block" id="operator"><span>01 / OPERATOR</span><div><h3>Who runs the website?</h3><p>{profile.operator}</p></div></section>
-          <section class="review-info-block" id="licensing"><span>02 / LICENSING</span><div><h3>What licence information is published?</h3><p>{profile.licenceSummary}</p></div></section>
-          <section class="review-info-block" id="location"><span>03 / LOCATION & ACCESS</span><div><h3>Is the website available everywhere?</h3><p>{profile.availabilitySummary}</p></div></section>
-          <section class="review-info-block" id="product"><span>04 / PRODUCT</span><div><h3>What does the brand offer?</h3><p>{profile.productSummary}</p></div></section>
-          <section class="review-info-block" id="games"><span>05 / GAMES</span><div><h3>Casino games and providers</h3><p>{profile.gamesSummary}</p></div></section>
-          <section class="review-info-block" id="payments"><span>06 / PAYMENTS</span><div><h3>Deposits and withdrawals</h3><p>{profile.paymentsSummary}</p></div></section>
-          <section class="review-info-block" id="promotions"><span>07 / PROMOTIONS</span><div><h3>Bonuses and offer conditions</h3><p>{profile.bonusSummary}</p></div></section>
-          <section class="review-info-block" id="support"><span>08 / SUPPORT & MOBILE</span><div><h3>Customer service and mobile access</h3><p>{profile.supportSummary}</p></div></section>
-          <section class="review-info-block" id="player-protection"><span>09 / PLAYER PROTECTION</span><div><h3>Responsible-play tools</h3><p>{profile.saferPlaySummary}</p></div></section>
-          <section class="review-info-block" id="languages"><span>10 / LANGUAGES</span><div><h3>Language support</h3><p>{profile.languagesSummary}</p></div></section>
-          <section class="review-info-block" id="testing"><span>11 / WHAT WE STILL NEED TO TEST</span><div><h3>Independent testing not yet complete</h3><ul><li>Registration and identity-verification journey</li><li>Live cashier, deposits, fees and minimums</li><li>Withdrawal process, limits and actual processing time</li><li>Current welcome offers and complete bonus terms</li><li>Game catalogue, providers and game functionality</li><li>Mobile performance and customer-support response</li><li>Responsible-gambling controls and complaint process</li></ul></div></section>
-        </article>
-        <aside class="casino-review-aside">
-          <nav class="profile-contents" aria-label="Profile sections">
-            <span>JUMP TO SECTION</span>
-            <a href="#operator"><i>01</i> Operator</a>
-            <a href="#licensing"><i>02</i> Licensing</a>
-            <a href="#location"><i>03</i> Location & access</a>
-            <a href="#product"><i>04</i> Product</a>
-            <a href="#games"><i>05</i> Games</a>
-            <a href="#payments"><i>06</i> Payments</a>
-            <a href="#promotions"><i>07</i> Promotions</a>
-            <a href="#support"><i>08</i> Support & mobile</a>
-            <a href="#player-protection"><i>09</i> Player protection</a>
-            <a href="#languages"><i>10</i> Languages</a>
-            <a href="#testing"><i>11</i> Testing still needed</a>
-          </nav>
-          <div class="review-warning"><strong>Location matters</strong><p>{profile.caveat}</p><a href="/guides/check-casino-licence/">How to verify a licence ↗</a></div>
-          <div class="review-sources">
-            <div class="review-sources-heading"><div><span>DOCUMENTATION</span><h3>Sources cited</h3></div><b>{String(profile.sources.length).padStart(2, '0')}</b></div>
-            {profile.sources.map((source, index) => <a class="review-source-link" href={source.url} target="_blank" rel="noopener noreferrer"><i>{String(index + 1).padStart(2, '0')}</i><span><b>{source.label}</b><small>OPERATOR-PUBLISHED SOURCE</small></span><em>↗</em></a>)}
-            <p class="source-caution">Operator material is not the same as independent confirmation by a regulator. Check the regulator’s register for the relevant company, domain and product.</p>
+          <div class="regulator-evidence-sources" aria-label="Regulator sources">
+            {profile.regulatoryCheck.sources.map((source, index) => <div class="regulator-source-note"><i>{String(index + 1).padStart(2, '0')}</i><span>{source.label}<small>{new URL(source.url).hostname}</small></span><b aria-hidden="true">REFERENCE</b></div>)}
           </div>
-          <div class="review-date">EDITORIAL CHECK: {profile.lastChecked.toUpperCase()}<br/>Official terms can change without notice.</div>
-        </aside>
+          {profile.regulatoryCheck.enforcementSummary && <div class="regulator-enforcement">
+            <div><span>PUBLIC REGULATORY HISTORY</span><p>{profile.regulatoryCheck.enforcementSummary}</p></div>
+            {profile.regulatoryCheck.enforcementSources?.map((source) => <span class="regulator-enforcement-reference">{source.label} · {new URL(source.url).hostname}</span>)}
+          </div>}
+          <p class="regulator-evidence-scope">{profile.regulatoryCheck.scopeNote}</p>
+        </section>
+
+        <section class="licence-ledger" id="entity-licence-ledger" aria-labelledby="licence-ledger-title">
+          <div class="licence-ledger-heading">
+            <div><span>ENTITY & LICENCE LEDGER</span><h2 id="licence-ledger-title">Follow the <em>legal record.</em></h2></div>
+            <p>Brands, companies, licences and domains are separate records. A licence applies only to the legal entity, activity, domain and territory shown in its source.</p>
+          </div>
+          <div class="licence-ledger-entities">
+            {profile.entities.map((entity) => <article class="licence-entity-card">
+              <div class="licence-entity-card__top"><span>LEGAL ENTITY</span><small>{entity.jurisdiction}</small></div>
+              <h3>{entity.name}</h3>
+              <p>{entity.role}</p>
+              {entity.companyNumber && <div class="licence-company-id">COMPANY IDENTIFIER <strong>{entity.companyNumber}</strong></div>}
+              <div class="licence-reference-list">
+                {entity.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname}</small></span>)}
+              </div>
+            </article>)}
+          </div>
+          <div class="licence-ledger-records" aria-label="Licence records">
+            {profile.licenceRecords.map((record) => {
+              const entity = profile.entities.find((item) => item.id === record.entityId);
+              return <article class="licence-record-card">
+                <div class="licence-record-card__top"><span>{record.authority} · {record.jurisdiction}</span><b>{record.statusLabel}</b></div>
+                <h3>{record.licenceNumber}</h3>
+                <p class="licence-record-entity">ENTITY / {entity?.name ?? 'Entity not matched'}</p>
+                <p class="licence-record-scope"><strong>Product scope</strong> {record.productScope}</p>
+                <p>{record.summary}</p>
+                {record.domains.length > 0 && <div class="licence-domain-list">
+                  <span>DOMAIN RECORD</span>
+                  {record.domains.map((domain) => <div><b>{domain.domain}</b><small>{domain.statusLabel}{domain.note ? ` · ${domain.note}` : ''}</small></div>)}
+                </div>}
+                <div class="licence-record-footer"><span>{record.evidenceLevel === 'regulator-register' ? 'INDEPENDENT REGULATOR REGISTER' : 'OPERATOR-PUBLISHED INFORMATION'}</span><small>CHECKED {record.checkedOn.toUpperCase()}</small></div>
+                <div class="licence-reference-list licence-reference-list--compact">
+                  {record.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname}</small></span>)}
+                </div>
+              </article>;
+            })}
+          </div>
+          <div class="licence-market-notes">
+            <div class="licence-market-notes__heading"><span>MARKET SCOPE</span><p>What the available records do — and do not — establish.</p></div>
+            {profile.marketNotes.map((note) => <article>
+              <div><h3>{note.market}</h3><b>{note.statusLabel}</b></div>
+              <p>{note.summary}</p>
+              <div class="licence-reference-list licence-reference-list--compact">
+                {note.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname}</small></span>)}
+              </div>
+            </article>)}
+          </div>
+        </section>
+
+        <div class="casino-review-lead">
+          <div><p class="eyebrow light-eyebrow">EDITORIAL STATUS</p><h2>Public-source profile.<br/><em>Not a hands-on verdict.</em></h2><p>We have reviewed the operator’s public legal, product and help information linked on this page. We have not completed account creation, deposits, withdrawals, gameplay, device testing or customer-support tests. For that reason, this profile has no star rating and is not a recommendation.</p></div>
+          <aside class="review-status-card"><span>REVIEW STATUS</span><strong>IN PROGRESS</strong><small>No product score published</small><a href="/compare/">Compare published information ↗</a></aside>
+        </div>
+        <div class="casino-review-grid">
+          <article class="casino-review-main">
+            <div class="profile-reading-guide">
+              <span>IN THIS PROFILE</span>
+              <p>Move directly to the information you need. Legal access and product quality are assessed separately.</p>
+            </div>
+            <section class="review-info-block" id="operator"><span>01 / OPERATOR</span><div><h3>Who runs the website?</h3><p>{profile.operator}</p></div></section>
+            <section class="review-info-block" id="licensing"><span>02 / LICENSING</span><div><h3>What licence information is published?</h3><p>{profile.licenceSummary}</p></div></section>
+            <section class="review-info-block" id="location"><span>03 / LOCATION & ACCESS</span><div><h3>Is the website available everywhere?</h3><p>{profile.availabilitySummary}</p></div></section>
+            <section class="review-info-block" id="product"><span>04 / PRODUCT</span><div><h3>What does the brand offer?</h3><p>{profile.productSummary}</p></div></section>
+            <section class="review-info-block" id="games"><span>05 / GAMES</span><div><h3>Casino games and providers</h3><p>{profile.gamesSummary}</p></div></section>
+            <section class="review-info-block" id="payments"><span>06 / PAYMENTS</span><div><h3>Deposits and withdrawals</h3><p>{profile.paymentsSummary}</p></div></section>
+            <section class="review-info-block" id="promotions"><span>07 / PROMOTIONS</span><div><h3>Bonuses and offer conditions</h3><p>{profile.bonusSummary}</p></div></section>
+            <section class="review-info-block" id="support"><span>08 / SUPPORT & MOBILE</span><div><h3>Customer service and mobile access</h3><p>{profile.supportSummary}</p></div></section>
+            <section class="review-info-block" id="player-protection"><span>09 / PLAYER PROTECTION</span><div><h3>Responsible-play tools</h3><p>{profile.saferPlaySummary}</p></div></section>
+            <section class="review-info-block" id="languages"><span>10 / LANGUAGES</span><div><h3>Language support</h3><p>{profile.languagesSummary}</p></div></section>
+            <section class="review-info-block" id="testing"><span>11 / WHAT WE STILL NEED TO TEST</span><div><h3>Independent testing not yet complete</h3><ul><li>Registration and identity-verification journey</li><li>Live cashier, deposits, fees and minimums</li><li>Withdrawal process, limits and actual processing time</li><li>Current welcome offers and complete bonus terms</li><li>Game catalogue, providers and game functionality</li><li>Mobile performance and customer-support response</li><li>Responsible-gambling controls and complaint process</li></ul></div></section>
+          </article>
+          <aside class="casino-review-aside">
+            <nav class="profile-contents" aria-label="Profile sections">
+              <span>JUMP TO SECTION</span>
+              <a href="#entity-licence-ledger"><i>00</i> Legal entities & licences</a>
+              <a href="#operator"><i>01</i> Operator</a>
+              <a href="#licensing"><i>02</i> Licensing</a>
+              <a href="#location"><i>03</i> Location & access</a>
+              <a href="#product"><i>04</i> Product</a>
+              <a href="#games"><i>05</i> Games</a>
+              <a href="#payments"><i>06</i> Payments</a>
+              <a href="#promotions"><i>07</i> Promotions</a>
+              <a href="#support"><i>08</i> Support & mobile</a>
+              <a href="#player-protection"><i>09</i> Player protection</a>
+              <a href="#languages"><i>10</i> Languages</a>
+              <a href="#testing"><i>11</i> Testing still needed</a>
+            </nav>
+            <div class="review-warning"><strong>Location matters</strong><p>{profile.caveat}</p><a href="/guides/check-casino-licence/">How to verify a licence ↗</a></div>
+            <div class="review-sources">
+              <div class="review-sources-heading"><div><span>EDITORIAL REFERENCE FILE</span><h3>Sources reviewed</h3></div><b>{String(profile.sources.length).padStart(2, '0')}</b></div>
+              {profile.sources.map((source, index) => <div class="review-source-link"><i>{String(index + 1).padStart(2, '0')}</i><span><b>{source.label}</b><small>{new URL(source.url).hostname} · OPERATOR-PUBLISHED</small></span><em>ON FILE</em></div>)}
+              <p class="source-caution">Operator material is not the same as independent confirmation by a regulator. Check the regulator’s register for the relevant company, domain and product.</p>
+            </div>
+            <div class="review-date">PROFILE LAST CHECKED: {profile.lastChecked.toUpperCase()}<br/>REGULATOR RECORD CHECKED: {profile.regulatoryCheck.checkedOn.toUpperCase()}<br/>Official terms can change without notice.</div>
+          </aside>
+        </div>
+        <div class="casino-review-bottom">
+          <span class="eyebrow light-eyebrow">THE NEXT EDITORIAL STEP</span>
+          <h2>Evidence first.<br/><em>Verdict when it is earned.</em></h2>
+          <p>Once hands-on testing is complete, we will publish a dated verdict, evidence-based category scores, meaningful pros and cons, current terms, product observations and the relevant location limitations. The overall verdict will not be inferred from licensing alone.</p>
+          <div class="profile-next-links"><a href="/methodology/">How we assess casino websites <span>↗</span></a><a href="/casinos/">Back to all casino profiles <span>↗</span></a><a href="/compare/">Compare published information <span>↗</span></a></div>
+        </div>
       </div>
-      <div class="casino-review-bottom">
-        <span class="eyebrow light-eyebrow">THE NEXT EDITORIAL STEP</span>
-        <h2>Evidence first.<br/><em>Verdict when it is earned.</em></h2>
-        <p>Once hands-on testing is complete, we will publish a dated verdict, evidence-based category scores, meaningful pros and cons, current terms, product observations and the relevant location limitations. The overall verdict will not be inferred from licensing alone.</p>
-        <div class="profile-next-links"><a href="/methodology/">How we assess casino websites <span>↗</span></a><a href="/casinos/">Back to all casino profiles <span>↗</span></a><a href="/compare/">Compare published information <span>↗</span></a></div>
-      </div>
-    </div></section>
+    </section>
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<style>
+  .casino-art-scene--legal {
+    position: relative;
+    display: grid;
+    min-height: 28rem;
+    place-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(190, 157, 94, .28), transparent 34%),
+      linear-gradient(135deg, #25372b 0%, #0d1711 68%, #080d0a 100%);
+  }
+  .casino-art-legal-grid {
+    position: absolute;
+    inset: 8% 12%;
+    border: 1px solid rgba(209, 179, 119, .24);
+    transform: rotate(45deg) scale(.78);
+    background-image: linear-gradient(rgba(216, 189, 129, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(216, 189, 129, .08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    box-shadow: 0 0 5rem rgba(191, 160, 96, .13);
+  }
+  .casino-art-legal-seal {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: clamp(10rem, 22vw, 16rem);
+    aspect-ratio: 1;
+    place-items: center;
+    align-content: center;
+    gap: .8rem;
+    border: 1px solid rgba(221, 190, 126, .7);
+    border-radius: 50%;
+    color: #f0dfb6;
+    background: radial-gradient(circle, rgba(33, 53, 39, .96), rgba(10, 18, 13, .96));
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .4), inset 0 0 0 .55rem rgba(209, 179, 119, .08), inset 0 0 0 .62rem rgba(209, 179, 119, .3);
+  }
+  .casino-art-legal-seal > span {
+    color: #e9d5a2;
+    font: 500 clamp(4rem, 10vw, 7.5rem)/.9 "Instrument Serif", serif;
+  }
+  .casino-art-legal-seal > small {
+    color: #c8b98e;
+    font: 500 .56rem "DM Mono", monospace;
+    letter-spacing: .12em;
+  }
+  .licence-ledger {
+    margin: 3rem 0 4rem;
+    padding: clamp(1.2rem, 3vw, 2.25rem);
+    border: 1px solid #c3af80;
+    border-radius: 1.1rem;
+    background: linear-gradient(145deg, #17271d, #0e1812);
+    color: #f0f0e8;
+    box-shadow: 0 1.2rem 3rem rgba(10, 18, 13, 0.12);
+  }
+  .licence-ledger-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, .8fr);
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 1.45rem;
+  }
+  .licence-ledger-heading > div > span,
+  .licence-entity-card__top > span,
+  .licence-company-id,
+  .licence-record-entity,
+  .licence-domain-list > span,
+  .licence-record-footer,
+  .licence-market-notes__heading > span {
+    color: #c7ad74;
+    font: 500 .62rem/1.5 "DM Mono", monospace;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  .licence-ledger-heading h2 {
+    margin: .65rem 0 0;
+    font: 600 clamp(1.8rem, 3.2vw, 2.65rem)/1.02 "Space Grotesk", sans-serif;
+    letter-spacing: -.055em;
+  }
+  .licence-ledger-heading h2 em {
+    color: #d8bd81;
+    font: 400 1.08em "Instrument Serif", serif;
+  }
+  .licence-ledger-heading > p {
+    margin: 0 0 .2rem;
+    color: #c0cbbf;
+    font-size: .82rem;
+    line-height: 1.8;
+  }
+  .licence-ledger-entities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: .75rem;
+    margin-bottom: .8rem;
+  }
+  .licence-entity-card,
+  .licence-record-card,
+  .licence-market-notes > article {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid rgba(218, 226, 214, .15);
+    border-radius: .75rem;
+    background: rgba(255, 255, 255, .045);
+  }
+  .licence-entity-card__top,
+  .licence-record-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .45rem;
+  }
+  .licence-entity-card__top small {
+    color: #adb9ac;
+    font: 500 .61rem "DM Mono", monospace;
+  }
+  .licence-entity-card h3,
+  .licence-record-card h3,
+  .licence-market-notes h3 {
+    margin: .7rem 0 .4rem;
+    color: #f4f1e8;
+    font: 600 1.02rem/1.25 "Manrope", sans-serif;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  .licence-entity-card > p,
+  .licence-record-card > p,
+  .licence-market-notes > article > p {
+    margin: 0;
+    color: #c0cbbf;
+    font-size: .76rem;
+    line-height: 1.75;
+  }
+  .licence-company-id {
+    margin-top: .75rem;
+    padding-top: .65rem;
+    border-top: 1px solid rgba(218, 226, 214, .12);
+    font-size: .57rem;
+  }
+  .licence-company-id strong {
+    display: block;
+    margin-top: .2rem;
+    color: #f1e6cf;
+    font: 500 .8rem "DM Mono", monospace;
+  }
+  .licence-reference-list {
+    display: grid;
+    gap: .42rem;
+    margin-top: .8rem;
+  }
+  .licence-reference-list > span {
+    display: block;
+    min-width: 0;
+    padding: .55rem .6rem;
+    border: 1px solid rgba(218, 226, 214, .11);
+    border-radius: .45rem;
+    color: #e0e5db;
+    font-size: .66rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .licence-reference-list small {
+    display: block;
+    margin-top: .15rem;
+    color: #a5b4a7;
+    font: 500 .55rem/1.5 "DM Mono", monospace;
+  }
+  .licence-ledger-records {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: .75rem;
+    margin-top: .8rem;
+  }
+  .licence-record-card__top > span {
+    color: #c7ad74;
+    font: 500 .57rem/1.5 "DM Mono", monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .licence-record-card__top > b {
+    color: #e7d5a9;
+    font: 600 .62rem/1.5 "Manrope", sans-serif;
+    text-align: right;
+  }
+  .licence-record-card h3 {
+    font: 600 1.12rem/1.3 "Space Grotesk", sans-serif;
+  }
+  .licence-record-card > .licence-record-entity {
+    margin: .5rem 0;
+    color: #c7ad74;
+    font: 500 .59rem/1.5 "DM Mono", monospace;
+  }
+  .licence-record-card > .licence-record-scope {
+    margin: 0 0 .6rem;
+    color: #d4ddd2;
+    font-size: .7rem;
+    line-height: 1.65;
+  }
+  .licence-record-scope strong {
+    display: block;
+    color: #9eae9f;
+    font: 500 .56rem "DM Mono", monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .licence-domain-list {
+    margin-top: .85rem;
+    padding-top: .7rem;
+    border-top: 1px solid rgba(218, 226, 214, .12);
+  }
+  .licence-domain-list > span {
+    display: block;
+    margin-bottom: .45rem;
+    font-size: .56rem;
+  }
+  .licence-domain-list > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .35rem .75rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid rgba(218, 226, 214, .08);
+  }
+  .licence-domain-list b {
+    color: #e9eee6;
+    font: 500 .67rem "DM Mono", monospace;
+  }
+  .licence-domain-list small {
+    color: #b7c4b8;
+    font-size: .65rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+  .licence-record-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-top: .85rem;
+    padding-top: .7rem;
+    border-top: 1px solid rgba(218, 226, 214, .12);
+    font-size: .55rem;
+  }
+  .licence-record-footer small {
+    color: #a5b4a7;
+    font: 500 .55rem "DM Mono", monospace;
+  }
+  .licence-reference-list--compact > span {
+    background: rgba(0, 0, 0, .1);
+  }
+  .licence-market-notes {
+    display: grid;
+    grid-template-columns: minmax(12rem, .55fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: .75rem;
+    margin-top: .8rem;
+  }
+  .licence-market-notes__heading {
+    padding: .8rem 0;
+  }
+  .licence-market-notes__heading > p {
+    margin: .5rem 0 0;
+    color: #e9eee6;
+    font: 500 .9rem/1.5 "Manrope", sans-serif;
+  }
+  .licence-market-notes > article h3 {
+    margin: 0 0 .3rem;
+    font-size: .87rem;
+  }
+  .licence-market-notes > article > div:first-child > b {
+    color: #d6bf8e;
+    font: 500 .59rem/1.5 "DM Mono", monospace;
+  }
+  .licence-market-notes > article > p {
+    margin-top: .6rem;
+  }
+  @media (max-width: 760px) {
+    .licence-ledger-heading {
+      grid-template-columns: 1fr;
+      gap: .7rem;
+    }
+    .licence-market-notes {
+      grid-template-columns: 1fr;
+    }
+    .licence-record-card__top {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .licence-record-card__top > b {
+      text-align: left;
+    }
+    .licence-domain-list small {
+      text-align: left;
+    }
+  }
+
+  .regulator-evidence {
+    margin: 2.5rem 0 4rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    color: #edf3ed;
+    background: linear-gradient(135deg, #101c16 0%, #0b120f 100%);
+    border: 1px solid rgba(193, 161, 91, 0.34);
+    border-radius: 1.2rem;
+    box-shadow: 0 1.3rem 3rem rgba(10, 18, 13, 0.12);
+  }
+  .regulator-evidence-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+    gap: 2rem;
+    align-items: start;
+  }
+  .regulator-evidence-kicker,
+  .regulator-evidence-status > span,
+  .regulator-enforcement > div > span {
+    display: block;
+    color: #c5a66a;
+    font: 500 0.65rem/1.5 "DM Mono", monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .regulator-evidence-copy h2 {
+    margin: 0.8rem 0 0.7rem;
+    color: #f4f1e9;
+    font: 500 clamp(1.7rem, 3vw, 2.35rem)/1.05 "Space Grotesk", sans-serif;
+    letter-spacing: -0.045em;
+  }
+  .regulator-evidence-copy h2 em {
+    color: #d7bd83;
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+  }
+  .regulator-evidence-copy p,
+  .regulator-enforcement p {
+    max-width: 58rem;
+    margin: 0;
+    color: #d0d9d1;
+    font-size: 0.93rem;
+    line-height: 1.8;
+  }
+  .regulator-evidence-status {
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(219, 192, 130, 0.25);
+    border-radius: 0.8rem;
+    background: rgba(255, 255, 255, 0.035);
+  }
+  .regulator-evidence-status strong {
+    display: block;
+    margin: 0.55rem 0;
+    color: #f0e6cf;
+    font: 600 1rem/1.4 "Manrope", sans-serif;
+  }
+  .regulator-evidence-status small {
+    color: #a9b9ad;
+    font: 500 0.62rem/1.5 "DM Mono", monospace;
+    letter-spacing: 0.08em;
+  }
+  .regulator-evidence-sources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+  .regulator-source-note {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.7rem;
+    align-items: center;
+    min-height: 3.4rem;
+    padding: 0.75rem 0.85rem;
+    color: #e9eee8;
+    text-decoration: none;
+    border: 1px solid rgba(211, 224, 213, 0.14);
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.035);
+    transition: border-color 160ms ease, background 160ms ease;
+  }
+
+  .regulator-source-note span small {
+    display: block;
+    margin-top: 0.25rem;
+    color: #a9b9ad;
+    font: 500 0.58rem/1.5 "DM Mono", monospace;
+    letter-spacing: 0.06em;
+  }
+  .regulator-evidence-sources i {
+    color: #c5a66a;
+    font: 500 0.65rem "DM Mono", monospace;
+    font-style: normal;
+  }
+  .regulator-source-note span {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .regulator-source-note > b {
+    color: #d4bb82;
+    font-size: 0.9rem;
+  }
+  .regulator-enforcement {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem;
+    align-items: end;
+    margin-top: 1rem;
+    padding: 1.1rem 1.15rem;
+    border-left: 2px solid #b88b58;
+    background: rgba(177, 129, 78, 0.09);
+  }
+  .regulator-enforcement p {
+    margin-top: 0.45rem;
+    font-size: 0.83rem;
+  }
+  .regulator-enforcement-reference {
+    color: #e7d1a0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-decoration-color: rgba(231, 209, 160, 0.4);
+    text-underline-offset: 0.2em;
+  }
+  .regulator-evidence-scope {
+    margin: 1.1rem 0 0;
+    padding-top: 0.9rem;
+    color: #aab9ae;
+    font-size: 0.74rem;
+    line-height: 1.65;
+    border-top: 1px solid rgba(211, 224, 213, 0.13);
+  }
+  @media (max-width: 720px) {
+    .regulator-evidence-head {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .regulator-evidence-status {
+      max-width: none;
+    }
+    .regulator-evidence-sources {
+      grid-template-columns: 1fr;
+    }
+    .regulator-enforcement {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .regulator-source-note {
+      transition: none;
+    }
+  }
+</style>
