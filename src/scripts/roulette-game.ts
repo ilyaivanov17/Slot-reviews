@@ -60,7 +60,6 @@ if (root) {
     let wheel: THREE.Group | null = null;
     let ball: THREE.Mesh | null = null;
     let resizeObserver: ResizeObserver | null = null;
-    let rafFallback: number | null = null;
 
     const money = (value: number) => '€' + Math.round(value).toLocaleString('en-US');
     const colourOf = (number: number): Result['colour'] => number === 0 ? 'green' : RED_NUMBERS.has(number) ? 'red' : 'black';
@@ -227,6 +226,7 @@ if (root) {
     };
 
     const finishSpin = (winningIndex: number) => {
+      const hadBets = bets.size > 0;
       const number = WHEEL_ORDER[winningIndex];
       const resultColour = colourOf(number);
       const result: Result = { number, colour: resultColour };
@@ -252,7 +252,7 @@ if (root) {
         root.classList.add('roulette-has-win');
         window.setTimeout(() => root.classList.remove('roulette-has-win'), 1600);
       } else {
-        setStatus('WINNING NUMBER', bets.size === 0 ? 'Place a bet for the next spin' : 'No winning positions this round', 'RESULT');
+        setStatus('WINNING NUMBER', hadBets ? 'No winning positions this round' : 'Place a bet for the next spin', 'RESULT');
         tone(330, 0.2, 'triangle', 0.025);
       }
       spinButton.disabled = false;
@@ -573,6 +573,11 @@ if (root) {
         return true;
       } catch (error) {
         console.error('Roulette WebGL initialisation failed:', error);
+        resizeObserver?.disconnect();
+        renderer?.dispose();
+        renderer = null;
+        wheel = null;
+        ball = null;
         stage.classList.add('roulette-webgl-fallback');
         if (fallback) {
           fallback.querySelector('b')!.textContent = 'EUROPEAN ROULETTE';
@@ -676,14 +681,13 @@ if (root) {
       renderer?.setAnimationLoop(null);
       renderer?.dispose();
       scene?.traverse((object) => {
+        if (object instanceof THREE.Mesh) object.geometry.dispose();
         if (object instanceof THREE.Mesh || object instanceof THREE.Sprite) {
-          object.geometry?.dispose?.();
           const material = object.material;
           if (Array.isArray(material)) material.forEach((item) => item.dispose());
           else material?.dispose();
         }
       });
-      if (rafFallback !== null) cancelAnimationFrame(rafFallback);
       if (audioContext && audioContext.state !== 'closed') void audioContext.close();
     }, { once: true });
   }
