@@ -56,6 +56,7 @@ export interface CasinoProfile {
   name: string;
   homepage: string;
   shortDescription: string;
+  scopeLabel?: string;
   operator: string;
   licenceSummary: string;
   availabilitySummary: string;
@@ -232,6 +233,7 @@ export const casinos: CasinoProfile[] = [
   {
     slug: 'leovegas',
     name: 'LeoVegas',
+    scopeLabel: 'UK-SCOPED CASINO PROFILE',
     homepage: 'https://www.leovegas.co.uk/',
     shortDescription: 'A UK-scoped LeoVegas website profile with a specific contracting company, active UK remote licences and an important distinction between its active .co.uk and inactive .com domain entries.',
     operator: 'The UK terms dated 24 September 2026 identify LeoVegas Gaming PLC (company number C59314) as the contracting entity for leovegas.co.uk and state that UK customers are covered by UK Gambling Commission account 39198. The terms also name other brands operated by the same entity; those brand relationships do not extend this profile’s scope beyond the named UK website.',
@@ -282,6 +284,7 @@ export const casinos: CasinoProfile[] = [
   {
     slug: 'unibet',
     name: 'Unibet',
+    scopeLabel: 'UK-SCOPED CASINO PROFILE',
     homepage: 'https://www.unibet.co.uk/',
     shortDescription: 'A UK-scoped Unibet website profile that links the brand domain to its UK licensee and records the Gambling Commission’s enforcement findings.',
     operator: 'The UK Gambling Commission identifies Platinum Gaming Limited as the operator of unibet.co.uk. The company is recorded under UKGC account 45322. This profile covers the UK domain and regulator record only; it does not infer the operator or licence used by other Unibet regional websites.',
