@@ -65,20 +65,12 @@ if (!reduceMotion && !saveData) {
 
       const experienceCards = gsap.utils.toArray<HTMLElement>('.experience-card');
       gsap.fromTo(experienceCards,
-        { y: 42, autoAlpha: 0, rotateX: 3, scale: 0.98 },
+        { y: 18, autoAlpha: 0 },
         {
-          y: 0, autoAlpha: 1, rotateX: 0, scale: 1, duration: 0.95, stagger: 0.13, ease: 'power3.out',
-          scrollTrigger: { trigger: '.experience-grid', start: 'top 82%', once: true }
+          y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.08, ease: 'power2.out',
+          scrollTrigger: { trigger: '.experience-grid', start: 'top 86%', once: true }
         }
       );
-      gsap.utils.toArray<HTMLElement>('.experience-photo').forEach((photo) => {
-        const card = photo.closest<HTMLElement>('.experience-card');
-        if (!card) return;
-        gsap.fromTo(photo, { autoAlpha: 0.58, filter: 'brightness(0.78)' }, {
-          autoAlpha: 1, filter: 'brightness(1)', duration: 1.25, ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 82%', once: true }
-        });
-      });
 
       gsap.fromTo('.banana-mascot',
         { x: -60, y: 36, rotation: -45, scale: 0.62, autoAlpha: 0 },
@@ -99,31 +91,6 @@ if (!reduceMotion && !saveData) {
         repeat: -1, yoyo: true, stagger: 0.4, ease: 'sine.inOut'
       });
 
-      if (finePointer) {
-        experienceCards.forEach((card) => {
-          card.addEventListener('pointermove', (event: PointerEvent) => {
-            const rect = card.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-            card.style.setProperty('--experience-x', `${(x + 0.5) * 100}%`);
-            card.style.setProperty('--experience-y', `${(y + 0.5) * 100}%`);
-            card.style.setProperty('--image-shift-x', `${x * -12}px`);
-            card.style.setProperty('--image-shift-y', `${y * -10}px`);
-            gsap.to(card, {
-              '--experience-tilt-x': `${-y * 2.2}deg`,
-              '--experience-tilt-y': `${x * 2.8}deg`,
-              duration: 0.35, ease: 'power2.out'
-            });
-          });
-          card.addEventListener('pointerleave', () => {
-            gsap.to(card, {
-              '--experience-tilt-x': '0deg',
-              '--experience-tilt-y': '0deg',
-              duration: 0.7, ease: 'elastic.out(1, 0.55)'
-            });
-          });
-        });
-      }
     }
 
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -323,7 +290,7 @@ if (!reduceMotion && !saveData) {
   const portal = document.querySelector<HTMLElement>('.review-portal');
   if (portal) {
     const sceneSections = gsap.utils.toArray<HTMLElement>(
-      '.review-experience, .review-featured, .review-compare, .review-guides, .review-global'
+      '.review-featured, .review-compare, .review-guides, .review-global'
     );
     sceneSections.forEach((section, index) => {
       const surface = section.querySelector<HTMLElement>('.wrap');
@@ -450,17 +417,6 @@ if (!reduceMotion && !saveData && document.querySelector('.review-hero')) {
       duration: 3.8 + index * .35, repeat: -1, yoyo: true,
       ease: 'sine.inOut', delay: 1.1 + index * .16
     });
-  });
-
-  gsap.utils.toArray<HTMLElement>('.experience-art').forEach((art, index) => {
-    gsap.fromTo(art,
-      { rotateY: index % 2 ? 7 : -7, rotateX: 4, scale: .94, autoAlpha: .7 },
-      {
-        rotateY: 0, rotateX: 0, scale: 1, autoAlpha: 1, duration: 1.1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: art, start: 'top 86%', once: true }
-      }
-    );
   });
 
   gsap.utils.toArray<HTMLElement>('.review-featured .review-casino-card, .review-guide-grid > a').forEach((card) => {
