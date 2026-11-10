@@ -6,10 +6,10 @@ import { casinos } from '../../data/casinos';
 
 const rouletteNumbers = ["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"];
 const rouletteReds = new Set(["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"]);
-const roulettePocketGradient = \`conic-gradient(from -4.86486deg, \${rouletteNumbers.map((number, index) => {
+const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
   const colour = number === "0" ? "#08713d" : rouletteReds.has(number) ? "#b52d2b" : "#111713";
-  return \`\${colour} \${index * 360 / 37}deg \${(index + 1) * 360 / 37}deg\`;
-}).join(", ")})\`;
+  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
+}).join(", ")})`;
 const germanDescriptions: Record<string, string> = {
   '888casino': 'Eine internationale Marke mit unterschiedlichen Betreibergesellschaften und Genehmigungen je nach Markt.',
   'stake': 'Eine internationale Casino- und Sportwettenmarke mit umfangreichen standortbezogenen Einschränkungen.',
@@ -43,9 +43,9 @@ const germanDescriptions: Record<string, string> = {
         <div class="review-casino-stage" aria-label="Europäisches Roulette mit 37 Zahlenfeldern">
           <img class="review-hero-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
           <div class="roulette-wheel-shell">
-            <div class="roulette-wheel" aria-hidden="true" style={\`--roulette-pocket-surface:\${roulettePocketGradient}\`}>
+            <div class="roulette-wheel" aria-hidden="true" style={`--roulette-pocket-surface:${roulettePocketGradient}`}>
               <div class="roulette-number-ring">
-                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "pocket-green" : rouletteReds.has(number) ? "pocket-red" : "pocket-black"} data-number={number} style={\`--pocket-index:\${index}\`}>{number}</span>)}
+                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "pocket-green" : rouletteReds.has(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
               </div>
               <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
             </div>
@@ -93,7 +93,7 @@ const germanDescriptions: Record<string, string> = {
     <section class="review-featured section-light"><div class="wrap">
       <div class="review-section-heading"><div><p class="eyebrow light-eyebrow">02 / UNSERE DATENBANK</p><h2>Casino-Profile.<br/><em>Fakten zuerst.</em></h2></div><p>Die ersten Profile beruhen auf öffentlich zugänglichen Unternehmens-, Lizenz- und Vertragsinformationen. Es handelt sich um Rechercheeinträge – nicht um bezahlte Ranglisten oder abgeschlossene Praxistests.</p></div>
       <div class="review-card-grid">
-        {casinos.map((casino,index) => <a class="review-casino-card" href={\`/de/casinos/\${casino.slug}/\`}><span class="review-card-index">ANBIETERPROFIL · 0{index+1}</span><span class="review-card-monogram">{casino.name.slice(0,1).toUpperCase()}</span><h3>{casino.name}</h3><p>{germanDescriptions[casino.slug] ?? 'Öffentlich dokumentierte Angaben zu Unternehmen, Lizenz und Website.'}</p><span class="review-card-status">QUELLENRECHERCHE · NOCH NICHT BEWERTET</span><div class="review-card-bottom"><span>GEPRÜFT: {casino.lastChecked}</span><span>PROFIL ÖFFNEN</span></div></a>)}
+        {casinos.map((casino,index) => <a class="review-casino-card" href={`/de/casinos/${casino.slug}/`}><span class="review-card-index">ANBIETERPROFIL · 0{index+1}</span><span class="review-card-monogram">{casino.name.slice(0,1).toUpperCase()}</span><h3>{casino.name}</h3><p>{germanDescriptions[casino.slug] ?? 'Öffentlich dokumentierte Angaben zu Unternehmen, Lizenz und Website.'}</p><span class="review-card-status">QUELLENRECHERCHE · NOCH NICHT BEWERTET</span><div class="review-card-bottom"><span>GEPRÜFT: {casino.lastChecked}</span><span>PROFIL ÖFFNEN</span></div></a>)}
       </div>
       <p class="directory-disclaimer">Eine Lizenz oder ein Unternehmenseintrag ist keine Qualitätsbewertung. Wir vergeben keine Punktzahl, solange dafür nicht genügend aktuelle und dokumentierte Produkttests vorliegen.</p>
     </div></section>
