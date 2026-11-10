@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
-<BaseLayout title="Page not found | Slot Reviews" description="The page you're looking for could not be found.">
+<BaseLayout title="Page not found | Slot Reviews" description="The page you're looking for could not be found." noindex={true}>
   <div id="top"></div>
   <SiteHeader />
   <main class="inner-page"><section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> ERROR / 404</p><h1>Wrong turn.<br/><em>Right place.</em></h1><p class="inner-lede">That page doesn't exist or may have moved. Head back to the research desk to continue exploring.</p><a class="button button-lime" href="/">Return to Slot Reviews <span>↗</span></a></div></section></main>
