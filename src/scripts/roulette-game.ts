@@ -498,7 +498,7 @@ if (root) {
 
           const separator = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.085, 0.78), paleGold);
           separator.position.set(Math.cos(start) * 3.19, 0.43, -Math.sin(start) * 3.19);
-          separator.rotation.y = start;
+          separator.rotation.y = start + Math.PI / 2;
           separator.castShadow = true;
           wheel?.add(separator);
 
