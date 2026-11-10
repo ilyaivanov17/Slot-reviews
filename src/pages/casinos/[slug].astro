@@ -57,7 +57,7 @@ const { profile } = Astro.props;
         <div class="casino-profile-index"><span>THE REVIEW FILE</span><b>{profile.name.toUpperCase()}</b><i>♠ &nbsp; ♦ &nbsp; ♣ &nbsp; ♥</i></div>
         <div class="casino-profile-snapshot" aria-label="Profile snapshot">
           <article><span>EDITORIAL STATUS</span><strong>DESK RESEARCH</strong><small>Public-source review only</small></article>
-          <article><span>OPERATOR SOURCES</span><strong>{String(profile.sources.length).padStart(2, '0')} LINKS</strong><small>Operator-published material</small></article>
+          <article><span>PRIMARY SOURCES</span><strong>{String(profile.sources.length).padStart(2, '0')} REFERENCES</strong><small>Operator and regulator material</small></article>
           <article><span>PROFILE LAST CHECKED</span><strong>{profile.lastChecked}</strong><small>Terms may change at any time</small></article>
           <article><span>PRODUCT SCORE</span><strong>NOT RATED</strong><small>Hands-on testing pending</small></article>
         </div>
@@ -114,7 +114,7 @@ const { profile } = Astro.props;
                   <span>DOMAIN RECORD</span>
                   {record.domains.map((domain) => <div><b>{domain.domain}</b><small>{domain.statusLabel}{domain.note ? ` · ${domain.note}` : ''}</small></div>)}
                 </div>}
-                <div class="licence-record-footer"><span>{record.evidenceLevel === 'regulator-register' ? 'INDEPENDENT REGULATOR REGISTER' : 'OPERATOR-PUBLISHED INFORMATION'}</span><small>CHECKED {record.checkedOn.toUpperCase()}</small></div>
+                <div class="licence-record-footer"><span>{record.evidenceLevel === 'regulator-register' ? 'INDEPENDENT REGULATOR REGISTER' : record.evidenceLevel === 'operator-published' ? 'OPERATOR-PUBLISHED INFORMATION' : 'REGULATOR ENTITY LISTING + OPERATOR LICENCE DETAILS'}</span><small>CHECKED {record.checkedOn.toUpperCase()}</small></div>
                 <div class="licence-reference-list licence-reference-list--compact">
                   {record.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · {source.checkedOn ? `SOURCE CHECKED ${source.checkedOn.toUpperCase()}` : 'SOURCE CHECK DATE NOT RECORDED'}</small></span>)}
                 </div>
@@ -144,7 +144,7 @@ const { profile } = Astro.props;
               <p>Move directly to the information you need. Legal access and product quality are assessed separately.</p>
             </div>
             <section class="review-info-block" id="operator"><span>01 / OPERATOR</span><div><h3>Who runs the website?</h3><p>{profile.operator}</p></div></section>
-            <section class="review-info-block" id="licensing"><span>02 / LICENSING</span><div><h3>What licence information is published?</h3><p>{profile.licenceSummary}</p></div></section>
+            <section class="review-info-block" id="licensing"><span>02 / LICENSING</span><div><h3>What licence information is recorded?</h3><p>{profile.licenceSummary}</p></div></section>
             <section class="review-info-block" id="location"><span>03 / LOCATION & ACCESS</span><div><h3>Is the website available everywhere?</h3><p>{profile.availabilitySummary}</p></div></section>
             <section class="review-info-block" id="product"><span>04 / PRODUCT</span><div><h3>What does the brand offer?</h3><p>{profile.productSummary}</p></div></section>
             <section class="review-info-block" id="games"><span>05 / GAMES</span><div><h3>Casino games and providers</h3><p>{profile.gamesSummary}</p></div></section>
@@ -173,9 +173,9 @@ const { profile } = Astro.props;
             </nav>
             <div class="review-warning"><strong>Location matters</strong><p>{profile.caveat}</p><a href="/guides/check-casino-licence/">How to verify a licence ↗</a></div>
             <div class="review-sources">
-              <div class="review-sources-heading"><div><span>EDITORIAL REFERENCE FILE</span><h3>Sources reviewed</h3></div><b>{String(profile.sources.length).padStart(2, '0')}</b></div>
-              {profile.sources.map((source, index) => <div class="review-source-link"><i>{String(index + 1).padStart(2, '0')}</i><span><b>{source.label}</b><small>{new URL(source.url).hostname} · OPERATOR-PUBLISHED · {source.checkedOn ? `SOURCE CHECKED ${source.checkedOn.toUpperCase()}` : 'SOURCE CHECK DATE NOT RECORDED'}</small></span><em>ON FILE</em></div>)}
-              <p class="source-caution">Operator material is not the same as independent confirmation by a regulator. Check the regulator’s register for the relevant company, domain and product.</p>
+              <div class="review-sources-heading"><div><span>PRIMARY-SOURCE REFERENCE FILE</span><h3>Sources reviewed</h3></div><b>{String(profile.sources.length).padStart(2, '0')}</b></div>
+              {profile.sources.map((source, index) => <div class="review-source-link"><i>{String(index + 1).padStart(2, '0')}</i><span><b>{source.label}</b><small>{new URL(source.url).hostname} · SOURCE REFERENCE · {source.checkedOn ? `SOURCE CHECKED ${source.checkedOn.toUpperCase()}` : 'SOURCE CHECK DATE NOT RECORDED'}</small></span><em>ON FILE</em></div>)}
+              <p class="source-caution">This reference file includes source material used in the profile. Evidence classification is shown in the regulator and licence ledger above; an operator statement is not an independent regulator finding.</p>
             </div>
             <div class="review-date">PROFILE LAST CHECKED: {profile.lastChecked.toUpperCase()}<br/>REGULATOR RECORD CHECKED: {profile.regulatoryCheck.checkedOn.toUpperCase()}<br/>Official terms can change without notice.</div>
           </aside>
