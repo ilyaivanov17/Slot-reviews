@@ -4446,3 +4446,36 @@ a:focus-visible,button:focus-visible{
     transform:none;
   }
 }
+
+/* Keep decorative dice clear of editorial copy in the homepage hero */
+.review-casino-stage > .casino-dice{
+  left:2% !important;
+  right:auto !important;
+  top:36% !important;
+  bottom:auto !important;
+  z-index:2 !important;
+}
+.review-casino-stage > .review-hero-side{
+  position:relative !important;
+  z-index:30 !important;
+  isolation:isolate;
+  background:linear-gradient(145deg,#17251c 0%,#0a120d 100%);
+}
+@media(max-width:760px){
+  .review-casino-stage > .casino-dice{
+    left:2% !important;
+    right:auto !important;
+    top:28% !important;
+    bottom:auto !important;
+  }
+  .review-casino-stage > .review-hero-side{
+    z-index:30 !important;
+    background:linear-gradient(145deg,#17251c 0%,#0a120d 100%);
+  }
+}
+@media(max-width:420px){
+  .review-casino-stage > .casino-dice{
+    top:25% !important;
+    left:1% !important;
+  }
+}
