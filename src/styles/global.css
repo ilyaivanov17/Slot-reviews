@@ -4490,3 +4490,14 @@ a:focus-visible,button:focus-visible{
 .mobile-language-links a{color:#d9b978}
 @media(max-width:1100px){.language-switcher{margin-left:0}.header-actions{gap:10px}.primary-nav{gap:18px}}
 @media(max-width:760px){.language-switcher{display:none}.header-actions{gap:8px}.mobile-language-links{display:flex}}
+
+
+/* Keep German licence-register sublabels readable inside dense evidence tables */
+.comparison-table td small,
+.comparison-table th small{
+  display:block;
+  margin-top:5px;
+  font-size:.78em;
+  line-height:1.45;
+  white-space:normal;
+}
