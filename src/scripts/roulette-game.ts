@@ -213,7 +213,7 @@ if (root) {
       if (!history.length) {
         const empty = document.createElement('span');
         empty.className = 'roulette-history-empty';
-        empty.textContent = isGerman ? 'DER ERSTE DREH GEHÖRT DIR' : 'THE FIRST SPIN IS YOURS';
+        empty.textContent = isGerman ? 'DIE ERSTE RUNDE WARTET AUF SIE' : 'THE FIRST SPIN IS YOURS';
         historyNode.append(empty);
         return;
       }
