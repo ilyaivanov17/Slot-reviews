@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import '../../styles/glossary-links.css';
 ---
 <BaseLayout title="How to Read an Online Casino Review | Slot Reviews" description="Learn to distinguish operator claims, source-checked facts, hands-on tests and editorial opinion in an online casino review.">
   <div id="top"></div><SiteHeader active="guides" />
@@ -15,6 +16,19 @@ import SiteFooter from '../../components/SiteFooter.astro';
       <h2>Look for payment details</h2><p>Useful reviews distinguish deposit options from withdrawal options, and operator processing from payment-provider processing. Check currencies, minimums, maximums, fees, identity checks and pending periods.</p>
       <h2>Check whether the reviewer tested the product</h2><p>Good editorial practice labels desk research, operator-supplied information and hands-on tests separately. If a reviewer did not create an account, use the cashier or contact support, the review should not imply otherwise.</p>
       <div class="article-callout"><strong>Our rule</strong><p>No star score or “best” label is published until the evidence supports it. Unknown details remain unknown rather than being filled with guesses.</p></div>
+
+      <section class="article-glossary-links" aria-label="Related glossary terms">
+        <div><span>QUICK DEFINITIONS</span><strong>Look up the terms used here.</strong><p>Open the glossary for a plain-language explanation and related reading.</p></div>
+        <nav aria-label="Related glossary terms">
+          <a href="/glossary/#legal-entity">Legal entity</a>
+          <a href="/glossary/#licence-holder">Licence holder</a>
+          <a href="/glossary/#wagering-requirement">Wagering requirement</a>
+          <a href="/glossary/#return-to-player">RTP</a>
+          <a href="/glossary/#pending-period">Withdrawal pending period</a>
+          <a href="/glossary/#self-exclusion">Self-exclusion</a>
+          <a class="article-glossary-links__all" href="/glossary/">All glossary terms ↗</a>
+        </nav>
+      </section>
     </div></section>
   </main><SiteFooter />
 </BaseLayout>
