@@ -1,10 +1,10 @@
 ---
 const rouletteNumbers = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const rouletteReds = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
-const wheelGradient = \`conic-gradient(from -4.86486deg, \${rouletteNumbers.map((number, index) => {
+const wheelGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
   const colour = number === 0 ? '#08713d' : rouletteReds.has(number) ? '#b52d2b' : '#111713';
-  return \`\${colour} \${index * 360 / 37}deg \${(index + 1) * 360 / 37}deg\`;
-}).join(', ')})\`;
+  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
+}).join(', ')})`;
 ---
 
 <section class="roulette-preview-section" aria-labelledby="roulette-preview-title">
@@ -23,10 +23,10 @@ const wheelGradient = \`conic-gradient(from -4.86486deg, \${rouletteNumbers.map(
       <div class="roulette-preview-art" aria-hidden="true">
         <span class="roulette-preview-orbit roulette-preview-orbit-one"></span>
         <span class="roulette-preview-orbit roulette-preview-orbit-two"></span>
-        <div class="roulette-preview-wheel" style={\`--preview-wheel-surface:\${wheelGradient}\`}>
+        <div class="roulette-preview-wheel" style={`--preview-wheel-surface:${wheelGradient}`}>
           <div class="roulette-preview-wheel-rim">
             <div class="roulette-preview-number-ring">
-              {rouletteNumbers.map((number, index) => <span class:list={{ green: number === 0, red: rouletteReds.has(number) }} style={\`--preview-index:\${index}\`}>{number}</span>)}
+              {rouletteNumbers.map((number, index) => <span class:list={{ green: number === 0, red: rouletteReds.has(number) }} style={`--preview-index:${index}`}>{number}</span>)}
             </div>
             <div class="roulette-preview-hub"><b>SR</b><small>EUROPEAN<br/>ROULETTE</small></div>
           </div>
