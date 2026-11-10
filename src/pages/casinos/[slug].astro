@@ -76,7 +76,7 @@ const { profile } = Astro.props;
             </aside>
           </div>
           <div class="regulator-evidence-sources" aria-label="Regulator sources">
-            {profile.regulatoryCheck.sources.map((source, index) => <div class="regulator-source-note"><i>{String(index + 1).padStart(2, '0')}</i><span>{source.label}<small>{new URL(source.url).hostname}</small></span><b aria-hidden="true">REFERENCE</b></div>)}
+            {profile.regulatoryCheck.sources.map((source, index) => <div class="regulator-source-note"><i>{String(index + 1).padStart(2, '0')}</i><span>{source.label}<small>{new URL(source.url).hostname} · {source.checkedOn ? `SOURCE CHECKED ${source.checkedOn.toUpperCase()}` : 'SOURCE CHECK DATE NOT RECORDED'}</small></span><b aria-hidden="true">REFERENCE</b></div>)}
           </div>
           {profile.regulatoryCheck.enforcementSummary && <div class="regulator-enforcement">
             <div><span>PUBLIC REGULATORY HISTORY</span><p>{profile.regulatoryCheck.enforcementSummary}</p></div>
@@ -97,7 +97,7 @@ const { profile } = Astro.props;
               <p>{entity.role}</p>
               {entity.companyNumber && <div class="licence-company-id">COMPANY IDENTIFIER <strong>{entity.companyNumber}</strong></div>}
               <div class="licence-reference-list">
-                {entity.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname}</small></span>)}
+                {entity.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · {source.checkedOn ? `SOURCE CHECKED ${source.checkedOn.toUpperCase()}` : 'SOURCE CHECK DATE NOT RECORDED'}</small></span>)}
               </div>
             </article>)}
           </div>
@@ -116,7 +116,7 @@ const { profile } = Astro.props;
                 </div>}
                 <div class="licence-record-footer"><span>{record.evidenceLevel === 'regulator-register' ? 'INDEPENDENT REGULATOR REGISTER' : 'OPERATOR-PUBLISHED INFORMATION'}</span><small>CHECKED {record.checkedOn.toUpperCase()}</small></div>
                 <div class="licence-reference-list licence-reference-list--compact">
-                  {record.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname}</small></span>)}
+                  {record.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · {source.checkedOn ? `SOURCE CHECKED ${source.checkedOn.toUpperCase()}` : 'SOURCE CHECK DATE NOT RECORDED'}</small></span>)}
                 </div>
               </article>;
             })}
@@ -127,7 +127,7 @@ const { profile } = Astro.props;
               <div><h3>{note.market}</h3><b>{note.statusLabel}</b></div>
               <p>{note.summary}</p>
               <div class="licence-reference-list licence-reference-list--compact">
-                {note.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname}</small></span>)}
+                {note.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · {source.checkedOn ? `SOURCE CHECKED ${source.checkedOn.toUpperCase()}` : 'SOURCE CHECK DATE NOT RECORDED'}</small></span>)}
               </div>
             </article>)}
           </div>
