@@ -75,18 +75,18 @@ const { profile } = Astro.props;
             </aside>
           </div>
           <div class="regulator-evidence-sources" aria-label="Regulator sources">
-            {profile.regulatoryCheck.sources.map((source, index) => <a href={source.url} target="_blank" rel="noopener noreferrer"><i>{String(index + 1).padStart(2, '0')}</i><span>{source.label}</span><b aria-hidden="true">↗</b></a>)}
+            {profile.regulatoryCheck.sources.map((source, index) => <div class="regulator-source-note"><i>{String(index + 1).padStart(2, '0')}</i><span>{source.label}<small>{new URL(source.url).hostname}</small></span><b aria-hidden="true">REFERENCE</b></div>)}
           </div>
           {profile.regulatoryCheck.enforcementSummary && <div class="regulator-enforcement">
             <div><span>PUBLIC REGULATORY HISTORY</span><p>{profile.regulatoryCheck.enforcementSummary}</p></div>
-            {profile.regulatoryCheck.enforcementSources?.map((source) => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}
+            {profile.regulatoryCheck.enforcementSources?.map((source) => <span class="regulator-enforcement-reference">{source.label} · {new URL(source.url).hostname}</span>)}
           </div>}
           <p class="regulator-evidence-scope">{profile.regulatoryCheck.scopeNote}</p>
         </section>
 
         <div class="casino-review-lead">
           <div><p class="eyebrow light-eyebrow">EDITORIAL STATUS</p><h2>Public-source profile.<br/><em>Not a hands-on verdict.</em></h2><p>We have reviewed the operator’s public legal, product and help information linked on this page. We have not completed account creation, deposits, withdrawals, gameplay, device testing or customer-support tests. For that reason, this profile has no star rating and is not a recommendation.</p></div>
-          <aside class="review-status-card"><span>REVIEW STATUS</span><strong>IN PROGRESS</strong><small>No product score published</small><a href={profile.homepage} target="_blank" rel="noopener noreferrer">Visit official website ↗</a></aside>
+          <aside class="review-status-card"><span>REVIEW STATUS</span><strong>IN PROGRESS</strong><small>No product score published</small><a href="/compare/">Compare published information ↗</a></aside>
         </div>
         <div class="casino-review-grid">
           <article class="casino-review-main">
@@ -123,8 +123,8 @@ const { profile } = Astro.props;
             </nav>
             <div class="review-warning"><strong>Location matters</strong><p>{profile.caveat}</p><a href="/guides/check-casino-licence/">How to verify a licence ↗</a></div>
             <div class="review-sources">
-              <div class="review-sources-heading"><div><span>OPERATOR DOCUMENTATION</span><h3>Sources cited</h3></div><b>{String(profile.sources.length).padStart(2, '0')}</b></div>
-              {profile.sources.map((source, index) => <a class="review-source-link" href={source.url} target="_blank" rel="noopener noreferrer"><i>{String(index + 1).padStart(2, '0')}</i><span><b>{source.label}</b><small>OPERATOR-PUBLISHED SOURCE</small></span><em>↗</em></a>)}
+              <div class="review-sources-heading"><div><span>EDITORIAL REFERENCE FILE</span><h3>Sources reviewed</h3></div><b>{String(profile.sources.length).padStart(2, '0')}</b></div>
+              {profile.sources.map((source, index) => <div class="review-source-link"><i>{String(index + 1).padStart(2, '0')}</i><span><b>{source.label}</b><small>{new URL(source.url).hostname} · OPERATOR-PUBLISHED</small></span><em>ON FILE</em></div>)}
               <p class="source-caution">Operator material is not the same as independent confirmation by a regulator. Check the regulator’s register for the relevant company, domain and product.</p>
             </div>
             <div class="review-date">PROFILE LAST CHECKED: {profile.lastChecked.toUpperCase()}<br/>REGULATOR RECORD CHECKED: {profile.regulatoryCheck.checkedOn.toUpperCase()}<br/>Official terms can change without notice.</div>
@@ -209,7 +209,7 @@ const { profile } = Astro.props;
     gap: 0.65rem;
     margin-top: 1.5rem;
   }
-  .regulator-evidence-sources a {
+  .regulator-source-note {
     display: grid;
     grid-template-columns: 2rem minmax(0, 1fr) auto;
     gap: 0.7rem;
@@ -223,8 +223,7 @@ const { profile } = Astro.props;
     background: rgba(255, 255, 255, 0.035);
     transition: border-color 160ms ease, background 160ms ease;
   }
-  .regulator-evidence-sources a:hover,
-  .regulator-evidence-sources a:focus-visible {
+  .regulator-source-note {
     border-color: rgba(220, 190, 125, 0.58);
     background: rgba(255, 255, 255, 0.075);
   }
@@ -233,11 +232,11 @@ const { profile } = Astro.props;
     font: 500 0.65rem "DM Mono", monospace;
     font-style: normal;
   }
-  .regulator-evidence-sources span {
+  .regulator-source-note span {
     font-size: 0.8rem;
     line-height: 1.5;
   }
-  .regulator-evidence-sources b {
+  .regulator-source-note > b {
     color: #d4bb82;
     font-size: 0.9rem;
   }
@@ -255,7 +254,7 @@ const { profile } = Astro.props;
     margin-top: 0.45rem;
     font-size: 0.83rem;
   }
-  .regulator-enforcement a {
+  .regulator-enforcement-reference {
     color: #e7d1a0;
     font-size: 0.75rem;
     line-height: 1.5;
@@ -287,7 +286,7 @@ const { profile } = Astro.props;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .regulator-evidence-sources a {
+    .regulator-source-note {
       transition: none;
     }
   }
