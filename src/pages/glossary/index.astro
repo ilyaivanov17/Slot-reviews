@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+
+const groups = [
+  {
+    id: 'operator-regulation',
+    label: 'Operator & regulation',
+    intro: 'The company, permission and website records behind an online gambling service.',
+    terms: [
+      { id: 'legal-entity', term: 'Legal entity', category: 'Operator & regulation', definition: 'A company or other organisation recognised by law as having its own rights and obligations. A brand name is not necessarily the legal entity that contracts with a customer or holds a gambling licence.', relatedUrl: '/guides/check-casino-licence/', relatedLabel: 'How to identify the operator' },
+      { id: 'licence-holder', term: 'Licence holder', category: 'Operator & regulation', definition: 'The specific legal entity named on a regulator’s licence record. The licence belongs to that entity and applies only to the activities, products and territory stated in the relevant permission.', relatedUrl: '/guides/check-casino-licence/', relatedLabel: 'Check the licence holder' },
+      { id: 'gambling-licence', term: 'Gambling licence', category: 'Operator & regulation', definition: 'An authorisation issued by a gambling regulator to a named entity for specified gambling activities. A licence entry is not a product-quality rating and does not, by itself, establish permission in every country.', relatedUrl: '/guides/check-casino-licence/', relatedLabel: 'How to check a licence' },
+      { id: 'jurisdiction', term: 'Jurisdiction', category: 'Operator & regulation', definition: 'A country or other territory whose laws and regulatory rules may apply to an operator or customer. The relevant company, licence, products and restrictions can differ between jurisdictions.', relatedUrl: '/guides/check-casino-licence/', relatedLabel: 'Understand market scope' },
+      { id: 'domain-status', term: 'Domain status', category: 'Operator & regulation', definition: 'The status a regulator or other source records for a particular website address. It is separate from a company’s overall licence status: an active licence does not automatically mean every domain used by the brand is listed or authorised.', relatedUrl: '/guides/check-casino-licence/', relatedLabel: 'Match the licence to the domain' },
+      { id: 'geolocation-restriction', term: 'Location restriction', category: 'Operator & regulation', definition: 'A restriction that limits access to a service based on a customer’s location or other eligibility criteria. An operator’s permitted-market list is not a universal legal opinion; customers should follow the rules and controls that apply where they are.', relatedUrl: '/guides/check-casino-licence/', relatedLabel: 'Check location restrictions' }
+    ]
+  },
+  {
+    id: 'bonus-terms',
+    label: 'Bonus terms',
+    intro: 'Conditions that determine how a promotion works and what its headline amount leaves out.',
+    terms: [
+      { id: 'wagering-requirement', term: 'Wagering requirement', category: 'Bonus terms', definition: 'The amount of qualifying stake described in a promotion’s terms before bonus-related funds or winnings may become withdrawable. A multiplier may apply to the bonus alone, the deposit, or the combined amount; the exact wording decides the calculation.', relatedUrl: '/guides/bonus-terms/', relatedLabel: 'Read the bonus terms guide' },
+      { id: 'contribution-rate', term: 'Contribution rate', category: 'Bonus terms', definition: 'The percentage of a qualifying stake that counts towards a wagering requirement. A game with a 10% contribution rate adds only 10 units of qualifying turnover for every 100 units staked, subject to the promotion’s rules.', relatedUrl: '/guides/bonus-terms/', relatedLabel: 'Understand game contributions' },
+      { id: 'maximum-bonus-stake', term: 'Maximum bonus stake', category: 'Bonus terms', definition: 'The largest stake permitted while a promotion is active. Exceeding the stated limit may affect bonus eligibility or winnings under the offer rules. The amount and consequences must be checked in the specific promotion.', relatedUrl: '/guides/bonus-terms/', relatedLabel: 'Check bonus restrictions' },
+      { id: 'bonus-expiry', term: 'Bonus expiry', category: 'Bonus terms', definition: 'The date or time by which a bonus must be used or its conditions completed. Expiry rules may apply separately to claiming an offer, completing wagering and using bonus funds.', relatedUrl: '/guides/bonus-terms/', relatedLabel: 'Review expiry conditions' },
+      { id: 'maximum-cashout', term: 'Maximum cashout', category: 'Bonus terms', definition: 'A limit in some promotions on the amount that can be withdrawn from bonus-related winnings. It is not the same as a general withdrawal limit and applies only where the offer terms specify it.', relatedUrl: '/guides/bonus-terms/', relatedLabel: 'Review bonus cashout limits' }
+    ]
+  },
+  {
+    id: 'game-maths',
+    label: 'Game maths',
+    intro: 'Statistical terms describe game design over time; they do not predict an individual result.',
+    terms: [
+      { id: 'return-to-player', term: 'Return to player (RTP)', category: 'Game maths', definition: 'A theoretical percentage of stakes a game is designed to return to players over a very large number of plays. It is a long-run statistical figure, not a promise or forecast of what one person will receive in a session.', relatedUrl: '/guides/rtp-house-edge-volatility/', relatedLabel: 'Understand RTP' },
+      { id: 'house-edge', term: 'House edge', category: 'Game maths', definition: 'The theoretical share of stakes a game is designed to retain for the operator over the long run. In a simplified game model, house edge and RTP are complementary percentages, but rules and game mechanics matter.', relatedUrl: '/guides/rtp-house-edge-volatility/', relatedLabel: 'Understand house edge' },
+      { id: 'volatility', term: 'Volatility', category: 'Game maths', definition: 'A description of how widely game outcomes may vary. Higher-volatility games can have less frequent but larger swings; lower-volatility games may produce smaller changes more often. Volatility does not predict when a win will occur.', relatedUrl: '/guides/rtp-house-edge-volatility/', relatedLabel: 'Understand volatility' },
+      { id: 'paytable', term: 'Paytable', category: 'Game maths', definition: 'The game information that explains symbols, winning combinations, payouts and other mechanics. Paytables should be read alongside the game rules, version and any special feature conditions.' , relatedUrl: '/guides/rtp-house-edge-volatility/', relatedLabel: 'Read about game maths' }
+    ]
+  },
+  {
+    id: 'payments-protection',
+    label: 'Payments & player protection',
+    intro: 'Account checks, payout stages and tools that affect access to an account.',
+    terms: [
+      { id: 'kyc-verification', term: 'KYC / account verification', category: 'Payments & player protection', definition: 'KYC means “know your customer”. It refers to identity and eligibility checks an operator may perform, including requests for documents. The timing, accepted evidence and review process vary by operator and jurisdiction.', relatedUrl: '/guides/withdrawal-terms/', relatedLabel: 'Understand verification checks' },
+      { id: 'pending-period', term: 'Withdrawal pending period', category: 'Payments & player protection', definition: 'A period during which a withdrawal request has been received but has not yet been sent for payment processing. It is distinct from the time a bank or payment provider may need to complete a transfer.', relatedUrl: '/guides/withdrawal-terms/', relatedLabel: 'Understand withdrawal stages' },
+      { id: 'reverse-withdrawal', term: 'Reverse withdrawal', category: 'Payments & player protection', definition: 'A feature some operators may offer that lets a customer cancel a pending withdrawal and return the amount to their gambling balance. Availability and rules vary. A review should record whether the feature exists rather than assume it does.', relatedUrl: '/guides/withdrawal-terms/', relatedLabel: 'Review withdrawal conditions' },
+      { id: 'deposit-limit', term: 'Deposit limit', category: 'Payments & player protection', definition: 'A customer-selected or operator-applied cap on deposits over a defined period. The limit-setting process, reduction timing and rules for increases can differ by operator and jurisdiction.', relatedUrl: '/guides/player-protection-tools/', relatedLabel: 'Explore account limits' },
+      { id: 'time-out', term: 'Time-out', category: 'Payments & player protection', definition: 'A temporary break from access to a gambling account for a period set under the operator’s rules. It is different from permanent or longer-term self-exclusion, and its duration and effect should be checked.', relatedUrl: '/guides/player-protection-tools/', relatedLabel: 'Understand time-outs' },
+      { id: 'self-exclusion', term: 'Self-exclusion', category: 'Payments & player protection', definition: 'A process through which a person asks to be blocked from gambling with a specified operator or scheme for a defined period or longer. Coverage, minimum duration and participating operators depend on the relevant scheme and jurisdiction.', relatedUrl: '/guides/player-protection-tools/', relatedLabel: 'Understand self-exclusion' }
+    ]
+  }
+];
+
+const allTerms = groups.flatMap((group) => group.terms);
+const glossarySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'Online Casino Terms Glossary',
+  description: 'Plain-language explanations of online casino licensing, bonus terms, game maths, payments and player-protection terminology.',
+  url: 'https://slot-reviews.com/glossary/',
+  hasDefinedTerm: allTerms.map((item) => ({
+    '@type': 'DefinedTerm',
+    name: item.term,
+    description: item.definition,
+    url: `https://slot-reviews.com/glossary/#${item.id}`
+  }))
+};
+---
+<BaseLayout title="Online Casino Terms Glossary | Slot Reviews" description="Search clear explanations of casino licensing, bonus wagering, RTP, house edge, withdrawals, account verification and player-protection terms.">
+  <div id="top"></div><SiteHeader active="guides" />
+  <main class="inner-page glossary-page">
+    <section class="inner-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE SLOT REVIEWS GLOSSARY</p>
+        <h1>Know the language.<br/><em>Read the detail.</em></h1>
+        <p class="inner-lede">A practical reference to the terms used in online casino websites, licences, promotions, game information, payments and player-protection tools. Definitions are general; the wording of a particular operator or regulator may differ.</p>
+      </div>
+    </section>
+
+    <section class="glossary-body section-light">
+      <div class="wrap glossary-wrap">
+        <div class="glossary-search-panel">
+          <label for="glossary-search">SEARCH THE GLOSSARY</label>
+          <input id="glossary-search" type="search" placeholder="Try “wagering”, “RTP” or “self-exclusion”" autocomplete="off" />
+          <p id="glossary-count" aria-live="polite">${allTerms.length} terms in 4 categories</p>
+        </div>
+
+        <nav class="glossary-category-nav" aria-label="Glossary categories">
+          {groups.map((group) => <a href={`#${group.id}`}>{group.label}<span>{String(group.terms.length).padStart(2, '0')}</span></a>)}
+        </nav>
+
+        <p class="glossary-note">Use these definitions as a starting point, not a substitute for the current terms of a specific website or the rules of the relevant regulator. Similar words can have different effects in different markets.</p>
+
+        {groups.map((group) => (
+          <section class="glossary-group" id={group.id} data-glossary-group>
+            <div class="glossary-group-heading">
+              <div><span>REFERENCE CATEGORY</span><h2>{group.label}</h2></div>
+              <p>{group.intro}</p>
+            </div>
+            <div class="glossary-term-list">
+              {group.terms.map((item) => (
+                <article class="glossary-term" id={item.id} data-glossary-term>
+                  <div class="glossary-term-heading"><h3>{item.term}</h3><span>{item.category}</span></div>
+                  <p>{item.definition}</p>
+                  {item.relatedUrl && <a href={item.relatedUrl}>{item.relatedLabel} <span>↗</span></a>}
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <p class="glossary-empty" id="glossary-empty" hidden>No matching terms. Try another word or clear your search.</p>
+
+        <section class="glossary-next">
+          <span>GO DEEPER</span>
+          <h2>From definition<br/><em>to practical checks.</em></h2>
+          <p>Use the guides to see how these terms fit into a real website review — from identifying a licence holder to reading withdrawal and bonus conditions.</p>
+          <div><a href="/guides/">Browse all player guides <span>↗</span></a><a href="/methodology/">Read our review method <span>↗</span></a></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(glossarySchema)} />
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#glossary-search');
+  const terms = Array.from(document.querySelectorAll<HTMLElement>('[data-glossary-term]'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-glossary-group]'));
+  const count = document.querySelector<HTMLElement>('#glossary-count');
+  const empty = document.querySelector<HTMLElement>('#glossary-empty');
+
+  if (search && count && empty) {
+    const updateGlossary = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+
+      for (const term of terms) {
+        const matches = !query || (term.textContent ?? '').toLocaleLowerCase().includes(query);
+        term.hidden = !matches;
+        if (matches) visible += 1;
+      }
+
+      for (const group of groups) {
+        group.hidden = !group.querySelector('[data-glossary-term]:not([hidden])');
+      }
+
+      count.textContent = query
+        ? `${visible} of ${terms.length} terms shown`
+        : `${terms.length} terms in ${groups.length} categories`;
+      empty.hidden = visible > 0;
+    };
+
+    search.addEventListener('input', updateGlossary);
+  }
+</script>
+
+<style>
+  .glossary-body{
+    padding:clamp(45px,6vw,78px) 0 95px;
+    background:linear-gradient(180deg,#f0eee5,#e8e4d9);
+  }
+  .glossary-wrap{max-width:1080px}
+  .glossary-search-panel{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 22px;align-items:center;
+    padding:23px 25px;border:1px solid #c6b58d;border-radius:8px;
+    background:linear-gradient(135deg,#fbf9f2,#e9e4d7);box-shadow:0 14px 32px #1420180d;
+  }
+  .glossary-search-panel label{
+    grid-column:1/-1;color:#896f43;font:8px var(--mono);letter-spacing:.15em;
+  }
+  .glossary-search-panel input{
+    width:100%;min-width:0;min-height:50px;padding:13px 15px;
+    border:1px solid #c8c1b1;border-radius:4px;background:#fffefa;color:#1b2b20;
+    font:500 13px var(--sans);outline-offset:2px;
+  }
+  .glossary-search-panel input:focus{outline:2px solid #a88b56}
+  .glossary-search-panel>p{margin:0;color:#7b806f;font:8px var(--mono);white-space:nowrap}
+  .glossary-category-nav{
+    display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 18px;
+  }
+  .glossary-category-nav a{
+    display:inline-flex;align-items:center;gap:13px;padding:10px 12px;
+    border:1px solid #d0c5ad;border-radius:3px;background:#f8f6ee;
+    color:#344536;font-size:10px;font-weight:700;
+  }
+  .glossary-category-nav a span{color:#94784a;font:8px var(--mono)}
+  .glossary-category-nav a:hover{border-color:#a78a55;background:#fffdf7}
+  .glossary-note{
+    margin:0 0 40px;padding:14px 16px;border-left:3px solid #b58c4a;
+    background:#e4dfd1;color:#697367;font-size:10px;line-height:1.8;
+  }
+  .glossary-group{margin:0 0 44px;scroll-margin-top:120px}
+  .glossary-group-heading{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.75fr);
+    gap:28px;align-items:end;margin-bottom:15px;padding-bottom:14px;
+    border-bottom:1px solid #cfc5ae;
+  }
+  .glossary-group-heading>div>span{
+    color:#94784a;font:8px var(--mono);letter-spacing:.14em;
+  }
+  .glossary-group-heading h2{
+    margin:8px 0 0;color:#1b3022;font:600 clamp(26px,3.2vw,36px)/1 var(--display);
+    letter-spacing:-.055em;
+  }
+  .glossary-group-heading>p{margin:0;color:#6c766b;font-size:10px;line-height:1.8}
+  .glossary-term-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .glossary-term{
+    min-width:0;padding:18px 19px 16px;border:1px solid #d8cfba;border-radius:5px;
+    background:#faf8f1;box-shadow:0 8px 18px #13201708;
+  }
+  .glossary-term[hidden],.glossary-group[hidden]{display:none}
+  .glossary-term-heading{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:7px;
+  }
+  .glossary-term h3{margin:0;color:#1b3022;font:700 18px/1.2 var(--display);letter-spacing:-.035em}
+  .glossary-term-heading>span{
+    color:#917546;font:7px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  }
+  .glossary-term>p{margin:11px 0 0;color:#5f6b60;font-size:10px;line-height:1.85}
+  .glossary-term>a{
+    display:inline-flex;gap:7px;align-items:center;margin-top:14px;padding-top:10px;
+    border-top:1px solid #e1d9c8;color:#657b42;font-size:9px;font-weight:800;
+  }
+  .glossary-term>a span{color:#a27b42;font-size:13px}
+  .glossary-empty{
+    margin:15px 0 35px;padding:24px;border:1px dashed #bba983;
+    color:#697367;text-align:center;font-size:12px;
+  }
+  .glossary-next{
+    margin-top:55px;padding:clamp(24px,4vw,38px);
+    border:1px solid #b99a60;border-left:4px solid #b58c4a;border-radius:6px;
+    background:linear-gradient(145deg,#1b3023,#0d1912);box-shadow:0 16px 34px #1320171c;
+  }
+  .glossary-next>span{color:#dccb9d;font:8px var(--mono);letter-spacing:.15em}
+  .glossary-next h2{margin:12px 0;color:#f2eddd;font:600 clamp(28px,4vw,40px)/1.03 var(--display);letter-spacing:-.06em}
+  .glossary-next h2 em{color:#e2c17d;font:italic 400 1.08em var(--serif)}
+  .glossary-next>p{max-width:650px;color:#c3cbbf;font-size:11px;line-height:1.8}
+  .glossary-next>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .glossary-next>div a{
+    display:inline-flex;gap:15px;align-items:center;padding:12px 14px;
+    border:1px solid #d9b97855;background:#f8f4e8;color:#203326;
+    font-size:9px;font-weight:800;
+  }
+  .glossary-next>div a:hover{background:#fffdf7;border-color:#e7cc91}
+  @media(max-width:760px){
+    .glossary-search-panel{grid-template-columns:1fr;gap:9px;padding:18px}
+    .glossary-search-panel label{grid-column:auto}
+    .glossary-search-panel>p{white-space:normal}
+    .glossary-group-heading{grid-template-columns:1fr;gap:8px}
+    .glossary-term-list{grid-template-columns:1fr}
+    .glossary-category-nav{display:grid;grid-template-columns:1fr 1fr}
+    .glossary-category-nav a{justify-content:space-between}
+  }
+  @media(max-width:440px){
+    .glossary-category-nav{grid-template-columns:1fr}
+    .glossary-next>div{display:grid;grid-template-columns:1fr}
+    .glossary-next>div a{justify-content:space-between}
+  }
+</style>
