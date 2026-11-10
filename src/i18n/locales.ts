@@ -3,12 +3,12 @@ export const defaultLocale = 'en' as const;
 export const languageEditions = [
   { code: 'en', label: 'English', nativeLabel: 'English', status: 'published' },
   { code: 'de', label: 'German', nativeLabel: 'Deutsch', status: 'published' },
-  { code: 'es', label: 'Spanish', nativeLabel: 'Español', status: 'published' },
-  { code: 'fr', label: 'French', nativeLabel: 'Français', status: 'published' }
+  { code: 'es', label: 'Spanish', nativeLabel: 'Español', status: 'planned' },
+  { code: 'fr', label: 'French', nativeLabel: 'Français', status: 'planned' }
 ] as const;
 
 export type LocaleCode = (typeof languageEditions)[number]['code'];
-export type PublishedLocaleCode = 'en' | 'de' | 'es' | 'fr';
+export type PublishedLocaleCode = Extract<LocaleCode, 'en' | 'de'>;
 
 export const translatedRoutes = [
   '/',
@@ -37,19 +37,19 @@ export const translatedRoutes = [
 const availableRoutes = new Set<string>(translatedRoutes);
 
 export function stripLocalePrefix(pathname: string): string {
-  const cleanPath = pathname.startsWith('/') ? pathname : \`/\${pathname}\`;
+  const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
   const withoutLocale = cleanPath.replace(/^\/(?:en|de|es|fr)(?=\/|$)/, '');
   if (!withoutLocale || withoutLocale === '') return '/';
-  return withoutLocale.endsWith('/') ? withoutLocale : \`\${withoutLocale}/\`;
+  return withoutLocale.endsWith('/') ? withoutLocale : `${withoutLocale}/`;
 }
 
 export function getLocaleFromPath(pathname: string): PublishedLocaleCode {
-  const match = pathname.match(/^\/(de|es|fr)(?:\/|$)/);
+  const match = pathname.match(/^\/(de)(?:\/|$)/);
   return (match?.[1] as PublishedLocaleCode | undefined) ?? 'en';
 }
 
 export function isPublishedLocale(code: string): code is PublishedLocaleCode {
-  return code === 'en' || code === 'de' || code === 'es' || code === 'fr';
+  return code === 'en' || code === 'de';
 }
 
 export function hasLocaleRoute(pathname: string, _locale?: PublishedLocaleCode): boolean {
@@ -63,5 +63,5 @@ export function hasGermanRoute(pathname: string): boolean {
 export function localePath(pathname: string, locale: PublishedLocaleCode): string {
   const cleanPath = stripLocalePrefix(pathname);
   if (locale === 'en') return cleanPath;
-  return cleanPath === '/' ? \`/\${locale}/\` : \`/\${locale}\${cleanPath}\`;
+  return cleanPath === '/' ? `/${locale}/` : `/${locale}${cleanPath}`;
 }
