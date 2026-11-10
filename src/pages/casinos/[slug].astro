@@ -80,7 +80,7 @@ const { profile } = Astro.props;
           </div>
           {profile.regulatoryCheck.enforcementSummary && <div class="regulator-enforcement">
             <div><span>PUBLIC REGULATORY HISTORY</span><p>{profile.regulatoryCheck.enforcementSummary}</p></div>
-            {profile.regulatoryCheck.enforcementSources?.map((source) => <span class="regulator-enforcement-reference">{source.label} · {new URL(source.url).hostname}</span>)}
+            {profile.regulatoryCheck.enforcementSources?.map((source) => <span class="regulator-enforcement-reference">{source.label} · {new URL(source.url).hostname} · {source.checkedOn ? `SOURCE CHECKED ${source.checkedOn.toUpperCase()}` : 'SOURCE CHECK DATE NOT RECORDED'}</span>)}
           </div>}
           <p class="regulator-evidence-scope">{profile.regulatoryCheck.scopeNote}</p>
         </section>
@@ -174,7 +174,7 @@ const { profile } = Astro.props;
             <div class="review-warning"><strong>Location matters</strong><p>{profile.caveat}</p><a href="/guides/check-casino-licence/">How to verify a licence ↗</a></div>
             <div class="review-sources">
               <div class="review-sources-heading"><div><span>EDITORIAL REFERENCE FILE</span><h3>Sources reviewed</h3></div><b>{String(profile.sources.length).padStart(2, '0')}</b></div>
-              {profile.sources.map((source, index) => <div class="review-source-link"><i>{String(index + 1).padStart(2, '0')}</i><span><b>{source.label}</b><small>{new URL(source.url).hostname} · OPERATOR-PUBLISHED</small></span><em>ON FILE</em></div>)}
+              {profile.sources.map((source, index) => <div class="review-source-link"><i>{String(index + 1).padStart(2, '0')}</i><span><b>{source.label}</b><small>{new URL(source.url).hostname} · OPERATOR-PUBLISHED · {source.checkedOn ? `SOURCE CHECKED ${source.checkedOn.toUpperCase()}` : 'SOURCE CHECK DATE NOT RECORDED'}</small></span><em>ON FILE</em></div>)}
               <p class="source-caution">Operator material is not the same as independent confirmation by a regulator. Check the regulator’s register for the relevant company, domain and product.</p>
             </div>
             <div class="review-date">PROFILE LAST CHECKED: {profile.lastChecked.toUpperCase()}<br/>REGULATOR RECORD CHECKED: {profile.regulatoryCheck.checkedOn.toUpperCase()}<br/>Official terms can change without notice.</div>
