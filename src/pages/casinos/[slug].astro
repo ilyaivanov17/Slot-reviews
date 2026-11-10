@@ -223,9 +223,13 @@ const { profile } = Astro.props;
     background: rgba(255, 255, 255, 0.035);
     transition: border-color 160ms ease, background 160ms ease;
   }
-  .regulator-source-note {
-    border-color: rgba(220, 190, 125, 0.58);
-    background: rgba(255, 255, 255, 0.075);
+
+  .regulator-source-note span small {
+    display: block;
+    margin-top: 0.25rem;
+    color: #a9b9ad;
+    font: 500 0.58rem/1.5 "DM Mono", monospace;
+    letter-spacing: 0.06em;
   }
   .regulator-evidence-sources i {
     color: #c5a66a;
