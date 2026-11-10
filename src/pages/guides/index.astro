@@ -15,9 +15,34 @@ import SiteFooter from '../../components/SiteFooter.astro';
         <a href="/guides/bonus-terms/"><span>04 / PROMOTIONS</span><h3>How online casino bonuses work</h3><p>Wagering requirements, eligible games, expiry dates and restrictions behind the headline.</p><b>READ GUIDE ↗</b></a>
         <a href="/guides/rtp-house-edge-volatility/"><span>05 / GAME MATHS</span><h3>RTP, house edge and volatility explained</h3><p>Understand long-run return figures, game margins and the spread of results.</p><b>READ GUIDE ↗</b></a>
         <a href="/guides/player-protection-tools/"><span>06 / PLAYER PROTECTION</span><h3>Account limits and self-exclusion</h3><p>What deposit limits, time-outs and exclusion tools do — and what they do not cover.</p><b>READ GUIDE ↗</b></a>
-        <a href="/glossary/"><span>07 / QUICK REFERENCE</span><h3>Online casino terms glossary</h3><p>Search plain-language definitions of licensing, bonus, game maths, payment and player-protection terms.</p><b>SEARCH TERMS ↗</b></a>
+
       </div>
+      <a class="guides-glossary-promo" href="/glossary/">
+        <span>QUICK REFERENCE / 21 TERMS</span>
+        <strong>Search the casino terms glossary</strong>
+        <p>Clear definitions for licensing, bonuses, game maths, payments and player-protection terminology.</p>
+        <b>EXPLORE GLOSSARY ↗</b>
+      </a>
       <p class="guide-disclaimer">These guides are general information, not legal, financial or medical advice. Rules, player-protection schemes and product availability vary by jurisdiction.</p>
     </div></section>
   </main><SiteFooter />
 </BaseLayout>
+
+<style>
+  .guides-glossary-promo{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 24px;align-items:center;
+    margin-top:24px;padding:22px 25px;border:1px solid #b99a60;border-left:4px solid #b58c4a;
+    background:linear-gradient(110deg,#1b3023,#101b14);color:#f0eee5;
+    box-shadow:0 14px 30px #14201812;
+  }
+  .guides-glossary-promo>span{grid-column:1/-1;color:#dccb9d;font:8px var(--mono);letter-spacing:.14em}
+  .guides-glossary-promo>strong{font:600 23px/1.1 var(--display);letter-spacing:-.045em}
+  .guides-glossary-promo>p{margin:0;color:#c3cbbf;font-size:10px;line-height:1.7}
+  .guides-glossary-promo>b{color:#e2c17d;font:8px var(--mono);letter-spacing:.1em;white-space:nowrap}
+  .guides-glossary-promo:hover{border-color:#d9b978;background:linear-gradient(110deg,#223b2a,#121f17)}
+  @media(max-width:760px){
+    .guides-glossary-promo{grid-template-columns:1fr;gap:9px;padding:19px}
+    .guides-glossary-promo>strong{font-size:21px}
+    .guides-glossary-promo>span{grid-column:auto}
+  }
+</style>
