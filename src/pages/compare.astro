@@ -4,17 +4,148 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { casinos } from '../data/casinos';
 ---
-<BaseLayout title="Compare Online Casino Websites | Slot Reviews" description="Side-by-side comparison of casino brands, operating companies, published licence information and review status." noindex={true}>
+<BaseLayout title="Compare Online Casino Websites | Slot Reviews" description="Compare operating companies, operator-published licensing claims, regulator register checks and location restrictions side by side." noindex={true}>
   <div id="top"></div><SiteHeader active="compare" />
   <main class="inner-page compare-page">
-    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> CASINO COMPARISON</p><h1>Compare the<br/><em>whole website.</em></h1><p class="inner-lede">A side-by-side view of what operators publish about their companies, licences and location restrictions. This is not a quality ranking: product testing is still in progress.</p><div class="inner-hero-meta"><span><i></i> PUBLIC INFORMATION</span><span>NO SPONSORED RANK ORDER</span></div></div></section>
-    <section class="compare-body section-light"><div class="wrap">
-      <div class="comparison-table-wrap"><table class="comparison-table global-comparison">
-        <thead><tr><th>Website</th><th>Operating company</th><th>Published licensing information</th><th>Location note</th><th>Review status</th></tr></thead>
-        <tbody>{casinos.map((casino) => <tr><td><a href={`/casinos/${casino.slug}/`}>{casino.name} ↗</a></td><td>{casino.operator}</td><td>{casino.licenceSummary}</td><td>{casino.availabilitySummary}</td><td><span class="table-status">Desk research</span></td></tr>)}</tbody>
-      </table></div>
-      <p class="comparison-source">Information is based on each operator’s public materials linked in its profile. A licence mentioned by an operator should be independently confirmed with the relevant regulator before being relied on.</p>
-      <a class="button button-dark" href="/casinos/">Browse individual profiles ↗</a>
+    <section class="inner-hero"><div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span> CASINO COMPARISON</p>
+      <h1>Compare the<br/><em>whole website.</em></h1>
+      <p class="inner-lede">Compare the company behind a brand, what the operator publishes about its licences, what a regulator's register records and where restrictions apply. This is an evidence comparison — not a quality ranking.</p>
+      <div class="inner-hero-meta"><span><i></i> PUBLIC INFORMATION</span><span>NO SPONSORED RANK ORDER</span><span>NO INVENTED SCORES</span></div>
     </div></section>
-  </main><SiteFooter />
+    <section class="compare-body section-light"><div class="wrap">
+      <section class="comparison-tool" data-comparison-tool aria-label="Filter casino profiles">
+        <div class="comparison-tool__intro">
+          <div><p class="eyebrow light-eyebrow">THE DATABASE</p><h2>Find the evidence<br/><em>that matters.</em></h2></div>
+          <p>Search by brand, company or domain. Narrow the table to the regulator record shown in each profile. Filters change which profiles are visible; they do not create a ranking or determine legal availability.</p>
+        </div>
+        <div class="comparison-filters">
+          <label for="compare-search"><span>SEARCH PROFILES</span><input id="compare-search" type="search" placeholder="Brand, company or domain" autocomplete="off" /></label>
+          <label for="compare-authority"><span>REGULATOR RECORD</span>
+            <select id="compare-authority"><option value="all">All records</option><option value="ukgc">UK Gambling Commission</option><option value="curacao">Curaçao Gaming Authority</option></select>
+          </label>
+          <p class="comparison-count" data-comparison-count aria-live="polite">${casinos.length} of ${casinos.length} profiles shown</p>
+        </div>
+        <div class="comparison-table-wrap">
+          <table class="comparison-table global-comparison">
+            <caption class="comparison-sr-only">Side-by-side comparison of casino website profiles, operators, licensing information, regulator records, enforcement history and location notes.</caption>
+            <thead><tr><th scope="col">Website</th><th scope="col">Operating company</th><th scope="col">Operator-published licence</th><th scope="col">Regulator register check</th><th scope="col">Enforcement record</th><th scope="col">Location & availability</th><th scope="col">Review stage</th></tr></thead>
+            <tbody data-comparison-rows>
+              {casinos.map((casino) => {
+                const authorityKey = casino.regulatoryCheck.authority.includes('Curaçao') ? 'curacao' : 'ukgc';
+                const enforcementText = casino.regulatoryCheck.enforcementSummary;
+                const enforcementType = !enforcementText ? 'not-checked' : enforcementText.toLowerCase().includes('no regulatory actions') ? 'none-recorded' : 'actions-recorded';
+                const enforcementLabel = enforcementType === 'actions-recorded' ? 'Published enforcement history' : enforcementType === 'none-recorded' ? 'No actions recorded in this UKGC entry' : 'Not covered by this register check';
+                const operatorSummary = casino.operator.length > 115 ? casino.operator.slice(0, 115) + '…' : casino.operator;
+                return (
+                  <tr data-compare-row data-search={`${casino.name} ${casino.operator} ${new URL(casino.homepage).hostname} ${casino.regulatoryCheck.authority}`} data-authority={authorityKey}>
+                    <td class="comparison-brand"><a href={`/casinos/${casino.slug}/`}>{casino.name} <span aria-hidden="true">↗</span></a><small>{new URL(casino.homepage).hostname}</small><small class="comparison-profile-type">Desk-research profile</small></td>
+                    <td><p class="comparison-cell-lead">{operatorSummary}</p><details class="comparison-detail"><summary>Full company note</summary><p>{casino.operator}</p></details></td>
+                    <td><details class="comparison-detail"><summary>View operator's claim</summary><p>{casino.licenceSummary}</p><small>Operator-published information; not a substitute for the register check alongside it.</small></details></td>
+                    <td><strong class="comparison-regulator-status">{casino.regulatoryCheck.statusLabel}</strong><span class="comparison-regulator-name">{casino.regulatoryCheck.authority}</span><small class="comparison-checked">Checked {casino.regulatoryCheck.checkedOn}</small><details class="comparison-detail"><summary>Scope and limits</summary><p>{casino.regulatoryCheck.summary}</p><p>{casino.regulatoryCheck.scopeNote}</p></details></td>
+                    <td><span class:list={['comparison-enforcement-status', `is-${enforcementType}`]}>{enforcementLabel}</span>
+                      {enforcementText ? <details class="comparison-detail"><summary>Read the register note</summary><p>{enforcementText}</p></details> : <p class="comparison-muted">No enforcement conclusion is drawn from this check.</p>}
+                    </td>
+                    <td><p>{casino.availabilitySummary}</p><details class="comparison-detail"><summary>Important caveat</summary><p>{casino.caveat}</p></details></td>
+                    <td><span class="comparison-stage">Desk research</span><small>Not a completed hands-on review</small><a class="comparison-profile-link" href={`/casinos/${casino.slug}/`}>Open profile <span aria-hidden="true">↗</span></a></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p class="comparison-empty" data-comparison-empty hidden>No profiles match these filters. Clear the search or choose another regulator record.</p>
+        </div>
+        <p class="comparison-source">A regulator check confirms only the named register entry, legal entity, product and jurisdiction stated in the profile. An active licence is not a quality rating or universal permission. An absence of actions in one register is not a guarantee that no action exists elsewhere.</p>
+      </section>
+      <div class="comparison-next-step">
+        <div><span>GO DEEPER</span><h2>Read the full profile.</h2><p>Each operator page separates company details, operator statements, regulator records and editorial limitations.</p></div>
+        <a class="button button-dark" href="/casinos/">Browse all profiles <span>↗</span></a>
+      </div>
+    </div></section>
+  </main>
+  <SiteFooter />
+  <script>
+    const comparisonTool = document.querySelector('[data-comparison-tool]');
+    if (comparisonTool) {
+      const searchInput = comparisonTool.querySelector('#compare-search');
+      const authoritySelect = comparisonTool.querySelector('#compare-authority');
+      const rows = Array.from(comparisonTool.querySelectorAll('[data-compare-row]'));
+      const count = comparisonTool.querySelector('[data-comparison-count]');
+      const empty = comparisonTool.querySelector('[data-comparison-empty]');
+      const updateComparison = () => {
+        const query = searchInput.value.trim().toLocaleLowerCase();
+        const authority = authoritySelect.value;
+        let visible = 0;
+        rows.forEach((row) => {
+          const matchesSearch = !query || row.dataset.search.toLocaleLowerCase().includes(query);
+          const matchesAuthority = authority === 'all' || row.dataset.authority === authority;
+          const show = matchesSearch && matchesAuthority;
+          row.hidden = !show;
+          if (show) visible += 1;
+        });
+        count.textContent = `${visible} of ${rows.length} profiles shown`;
+        empty.hidden = visible !== 0;
+      };
+      searchInput.addEventListener('input', updateComparison);
+      authoritySelect.addEventListener('change', updateComparison);
+      updateComparison();
+    }
+  </script>
+  <style>
+    .comparison-tool__intro{display:grid;grid-template-columns:1fr minmax(270px,.75fr);gap:50px;align-items:end;margin-bottom:32px}
+    .comparison-tool__intro h2{margin:14px 0 0;font:600 clamp(36px,4.5vw,58px)/.94 var(--display);letter-spacing:-.07em;color:var(--ink)}
+    .comparison-tool__intro h2 em{font:italic 400 1.08em var(--serif);color:#8a9d5b}
+    .comparison-tool__intro>p{margin:0 0 4px;color:#667069;font-size:11px;line-height:1.9}
+    .comparison-filters{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,.7fr) auto;gap:14px;align-items:end;margin-bottom:18px;padding:18px;border:1px solid #d8cfba;border-radius:8px;background:#f8f6ee}
+    .comparison-filters label{display:flex;flex-direction:column;gap:8px;min-width:0;color:#747b70;font:8px var(--mono);letter-spacing:.1em}
+    .comparison-filters input,.comparison-filters select{width:100%;min-width:0;min-height:44px;padding:11px 13px;border:1px solid #c9c3b2;border-radius:4px;background:#fffefa;color:#1b2a20;font:500 12px var(--sans);letter-spacing:0}
+    .comparison-filters input:focus,.comparison-filters select:focus{outline:2px solid #8a9d5b;outline-offset:2px}
+    .comparison-count{margin:0 0 13px;color:#7c704f;font:8px var(--mono);letter-spacing:.06em;white-space:nowrap}
+    .comparison-table-wrap{overflow:auto;border:1px solid #c8b98f;border-radius:8px;background:#f8f6ee;box-shadow:0 14px 34px #18241810;scrollbar-color:#ab8a50 #e8e4d9}
+    .global-comparison{width:100%;min-width:1320px;border-collapse:separate;border-spacing:0}
+    .global-comparison caption{caption-side:top}
+    .global-comparison thead th{position:sticky;top:0;z-index:2;padding:16px 15px;border-bottom:1px solid #bca879;background:#1b2d21;color:#efdfbc;text-align:left;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .global-comparison tbody td{min-width:145px;padding:18px 15px;vertical-align:top;border-bottom:1px solid #e0dacb;background:#f8f6ee;color:#586359;font:10px/1.75 var(--sans)}
+    .global-comparison tbody tr:last-child td{border-bottom:0}
+    .global-comparison tbody tr[hidden]{display:none}
+    .global-comparison tbody tr:hover td{background:#f0eee5}
+    .global-comparison td p{margin:0 0 9px}
+    .global-comparison td small{display:block;margin-top:7px;color:#888b7d;font:8px/1.6 var(--mono)}
+    .comparison-brand a{display:block;color:#1e3525;font:700 17px/1.15 var(--display);letter-spacing:-.035em}
+    .comparison-brand a span,.comparison-profile-link span{color:#9a7a43}
+    .comparison-brand>small:first-of-type{color:#98794b}
+    .comparison-brand .comparison-profile-type{margin-top:13px;padding-top:10px;border-top:1px solid #ded8c8;color:#81877d}
+    .comparison-cell-lead{color:#293a2c!important;font-weight:700!important}
+    .comparison-detail{margin-top:9px}
+    .comparison-detail summary{cursor:pointer;color:#8a7043;font:700 8px var(--mono);letter-spacing:.04em;text-decoration:underline;text-decoration-color:#cbbd9b;text-underline-offset:3px}
+    .comparison-detail p{margin:9px 0 0!important;color:#697369;font-size:9px;line-height:1.75}
+    .comparison-detail small{margin-top:8px!important}
+    .comparison-regulator-status{display:block;color:#243a29;font:700 11px/1.45 var(--sans)}
+    .comparison-regulator-name{display:block;margin-top:6px;color:#7d714f;font:8px/1.5 var(--mono)}
+    .comparison-checked{margin-top:8px!important}
+    .comparison-enforcement-status{display:inline-block;padding:6px 8px;border:1px solid #d8cba9;border-radius:3px;color:#785d2d;background:#f1ead8;font:8px/1.5 var(--mono)}
+    .comparison-enforcement-status.is-none-recorded{border-color:#cbd5c7;color:#536c55;background:#edf1e9}
+    .comparison-enforcement-status.is-not-checked{border-color:#d6d4ca;color:#77796f;background:#f0efe9}
+    .comparison-muted{margin-top:10px!important;color:#85877d!important;font-size:9px!important}
+    .comparison-stage{display:block;color:#725a30;font:8px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    .comparison-profile-link{display:inline-block;margin-top:12px;color:#29412f;font:700 9px var(--sans);text-decoration:underline;text-decoration-color:#bca879;text-underline-offset:4px}
+    .comparison-empty{margin:0;padding:28px;text-align:center;color:#70776e;font-size:12px}
+    .comparison-empty[hidden]{display:none}
+    .comparison-source{margin:20px 0 0;max-width:none}
+    .comparison-next-step{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:52px;padding:27px 29px;border:1px solid #bca879;border-radius:8px;background:linear-gradient(135deg,#1a2d21,#101b14);color:#f2eee2}
+    .comparison-next-step>div>span{color:#d9b978;font:8px var(--mono);letter-spacing:.12em}
+    .comparison-next-step h2{margin:9px 0 5px;font:600 26px var(--display);letter-spacing:-.05em}
+    .comparison-next-step p{max-width:560px;margin:0;color:#c0c9bc;font-size:10px;line-height:1.75}
+    .comparison-next-step .button{flex:none;margin:0;background:#d9b978;color:#142016}
+    .comparison-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:760px){
+      .comparison-tool__intro{grid-template-columns:1fr;gap:12px}
+      .comparison-tool__intro h2{font-size:42px}
+      .comparison-filters{grid-template-columns:1fr;padding:15px}
+      .comparison-count{margin:0}
+      .comparison-table-wrap{margin-inline:-8px;border-radius:5px}
+      .global-comparison{min-width:1250px}
+      .comparison-next-step{align-items:flex-start;flex-direction:column;padding:22px}
+    }
+  </style>
 </BaseLayout>
