@@ -195,7 +195,7 @@ export const casinos: CasinoProfile[] = [
     availabilitySummary: 'The official site directs visitors to different country versions, including Great Britain, Canada, Ireland and Germany. The applicable domain, operator and product permissions need to be checked for each visitor location.',
     productSummary: 'The brand presents sports betting and gaming. Casino product availability and scope vary by market-specific website.',
     gamesSummary: 'The British casino page presents slots and other casino games. Game providers, live-casino selection and catalogue size have not been independently tested, and should not be generalised to other versions.',
-    paymentsSummary: 'The British casino FAQ lists debit cards, e-wallets and open-banking services among deposit and withdrawal options, and says using the same method for withdrawals can make the process smoother. This is a UK-version statement, not a global payment list.',
+    paymentsSummary: 'The /gb/en/casino page content lists debit cards, e-wallets and open-banking services among deposit and withdrawal options. However, the page metadata returned US request context despite the GB path, so this check does not confirm GB-local page delivery or availability. Treat these as operator-published page statements, not a globally applicable payment list.',
     bonusSummary: 'Promotions are published with offer-specific terms. Eligibility, opt-in, qualifying deposits, expiry and wagering conditions need to be checked on the exact regional site before any offer is described.',
     supportSummary: 'The British casino FAQ describes browser and app access on mobile. Support channels and service quality have not been independently tested in this review.',
     saferPlaySummary: 'The British product page includes responsible-play tools and limits information. The functionality of account controls has not been tested.',
@@ -204,12 +204,12 @@ export const casinos: CasinoProfile[] = [
     sources: [
       { label: 'Official terms and company information', url: 'https://betway.com/terms-and-conditions/en?promoid=1092365', checkedOn: '10 November 2026' },
       { label: 'Official Betway website and country versions', url: 'https://betway.com/', checkedOn: '10 November 2026' },
-      { label: 'Betway UK casino page and FAQ', url: 'https://betway.com/gb/en/casino', checkedOn: '10 November 2026' }
+      { label: 'Betway /gb/en/casino page — fetched with US request context; not proof of GB-local delivery', url: 'https://betway.com/gb/en/casino', checkedOn: '10 November 2026' }
     ],
     regulatoryCheck: {
       authority: 'UK Gambling Commission public register',
       statusLabel: 'Active — Remote Casino / Great Britain',
-      summary: 'The UK Gambling Commission register lists Betway Limited (account 39372) with an active Remote Casino licence. The register also lists betway.com among the domains associated with this account.',
+      summary: 'The UK Gambling Commission register lists Betway Limited (account 39372) with an active Remote Casino licence. The register also lists betway.com among the domains associated with this account. This regulator record—not the page’s geolocation response—is the evidence for the Great Britain licence and domain association.',
       scopeNote: 'This is a record for Betway Limited and its Great Britain permissions. It does not establish that every Betway-branded product or country version is authorised in every location.',
       checkedOn: '10 November 2026',
       sources: [
