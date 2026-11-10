@@ -76,11 +76,11 @@ const isGerman = Astro.url.pathname.startsWith('/de/');
             </div>
 
             <div class="roulette-column-bets" data-bet-board>
-              {["1", "2", "3"].map((column) => <button type="button" data-kind="column" data-selection={column} data-bet-label={"COLUMN " + column}><span>2 ZU 1</span><small data-chip-stack></small></button>)}
+              {["1", "2", "3"].map((column) => <button type="button" data-kind="column" data-selection={column} data-bet-label={(isGerman ? "SPALTE " : "COLUMN ") + column}><span>{isGerman ? "2 ZU 1" : "2 TO 1"}</span><small data-chip-stack></small></button>)}
             </div>
 
             <div class="roulette-dozen-bets" data-bet-board>
-              {["1", "2", "3"].map((dozen) => <button type="button" data-kind="dozen" data-selection={dozen} data-bet-label={(dozen === "1" ? "1ST" : dozen === "2" ? "2ND" : "3RD") + " DOZEN"}><span>{dozen === "1" ? "1ST" : dozen === "2" ? "2ND" : "3RD"} DOZEN</span><small data-chip-stack></small></button>)}
+              {["1", "2", "3"].map((dozen) => <button type="button" data-kind="dozen" data-selection={dozen} data-bet-label={isGerman ? (dozen + ". DUTZEND") : ((dozen === "1" ? "1ST" : dozen === "2" ? "2ND" : "3RD") + " DOZEN")}><span>{isGerman ? (dozen + ". DUTZEND") : ((dozen === "1" ? "1ST" : dozen === "2" ? "2ND" : "3RD") + " DOZEN")}</span><small data-chip-stack></small></button>)}
             </div>
 
             <div class="roulette-even-money-bets" data-bet-board>
@@ -95,13 +95,13 @@ const isGerman = Astro.url.pathname.startsWith('/de/');
 
           <div class="roulette-bet-footer">
             <div class="roulette-bet-guide"><span class="roulette-guide-mark">i</span><span>{isGerman ? "Wählen Sie einen Jeton und anschließend eine Zahl oder Außenwette. Guthaben und Gesamteinsatz werden sofort aktualisiert." : "Choose a chip, then select any number or outside bet. Your balance and total wager update instantly."}</span></div>
-            <div class="roulette-payout-note">{isGerman ? "EINFACHE NULL <b>2,70 %</b> HAUSVORTEIL" : "SINGLE ZERO <b>2.70%</b> HOUSE EDGE"}</div>
+            <div class="roulette-payout-note">{isGerman ? <>EINFACHE NULL <b>2,70 %</b> HAUSVORTEIL</> : <>SINGLE ZERO <b>2.70%</b> HOUSE EDGE</>}</div>
           </div>
         </div>
       </div>
 
       <aside class="roulette-side-panel">
-        <div class="roulette-side-heading"><span>02 / DEINE POSITION</span><b>{isGerman ? "TISCHKONTO" : "TABLE ACCOUNT"}</b></div>
+        <div class="roulette-side-heading"><span>02 / {isGerman ? "DEINE POSITION" : "YOUR POSITION"}</span><b>{isGerman ? "TISCHKONTO" : "TABLE ACCOUNT"}</b></div>
         <div class="roulette-wallet">
           <span>{isGerman ? "SPIELGUTHABEN" : "PLAY BALANCE"}</span>
           <strong data-balance-side>€1,000</strong>
