@@ -65,10 +65,10 @@ if (!reduceMotion && !saveData) {
 
       const experienceCards = gsap.utils.toArray<HTMLElement>('.experience-card');
       gsap.fromTo(experienceCards,
-        { y: 18, autoAlpha: 0 },
+        { autoAlpha: 0 },
         {
-          y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.08, ease: 'power2.out',
-          scrollTrigger: { trigger: '.experience-grid', start: 'top 86%', once: true }
+          autoAlpha: 1, duration: 0.42, stagger: 0.06, ease: 'power1.out',
+          scrollTrigger: { trigger: '.experience-grid', start: 'top 88%', once: true }
         }
       );
 
