@@ -157,8 +157,8 @@ export const casinos: CasinoProfile[] = [
     sources: [
       { label: 'Official terms of service — operator and prohibited jurisdictions', url: 'https://stake.com/policies/terms', checkedOn: '10 November 2026' },
       { label: 'Official licensing information', url: 'https://stake.bet/licenses', checkedOn: '10 November 2026' },
-      { label: 'Official casino and support navigation', url: 'https://stake.com/' },
-      { label: 'Official deposit and withdrawal information', url: 'https://stake.com/blog/deposit-withdrawal-methods-online-betting' }
+      { label: 'Official casino and support navigation', url: 'https://stake.com/', checkedOn: '10 November 2026' },
+      { label: 'Official deposit and withdrawal information', url: 'https://stake.com/blog/deposit-withdrawal-methods-online-betting', checkedOn: '10 November 2026' }
     ],
     regulatoryCheck: {
       authority: 'Curaçao Gaming Authority certificate and online-gaming register',
