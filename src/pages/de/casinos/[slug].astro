@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { casinos } from '../../../data/casinos';
+import { germanCasinoCopy } from '../../../i18n/german-casinos';
+
+export function getStaticPaths() {
+  return casinos.map((profile) => ({
+    params: { slug: profile.slug },
+    props: { profile, copy: germanCasinoCopy[profile.slug] }
+  }));
+}
+const { profile, copy } = Astro.props;
+const formatDate = (value: string) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? value
+    : new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
+};
+const jurisdiction = (value: string) => ({
+  'Great Britain': 'Großbritannien',
+  'United Kingdom': 'Vereinigtes Königreich',
+  'Malta': 'Malta',
+  'Gibraltar': 'Gibraltar',
+  'Ireland': 'Irland',
+  'Curaçao': 'Curaçao'
+}[value] ?? value);
+const evidenceLabel = (level: string) => ({
+  'regulator-register': 'Eintrag im Register der Aufsicht',
+  'operator-published': 'Angabe des Betreibers',
+  'mixed-regulator-and-operator': 'Gemischter Nachweis: Register + Anbieterangabe'
+}[level] ?? level);
+const statusForEvidence = (level: string) => ({
+  'regulator-register': 'Im Aufsichtsregister dokumentiert',
+  'operator-published': 'Vom Betreiber veröffentlicht',
+  'mixed-regulator-and-operator': 'Teilweise durch Register, teilweise durch Betreiber belegt'
+}[level] ?? 'Nachweisart nicht klassifiziert');
+const allSources = [
+  ...profile.sources,
+  ...profile.regulatoryCheck.sources,
+  ...(profile.regulatoryCheck.enforcementSources ?? []),
+  ...profile.licenceRecords.flatMap((record) => record.sources)
+];
+const uniqueSources = [...new Map(allSources.map((source) => [source.url, source])).values()];
+---
+<BaseLayout title={\`\${profile.name}: Casino-Betreiber & Lizenzprofil | Slot Reviews\`} description={\`Quellenbasiertes Rechercheprofil zu \${profile.name}: Betreibergesellschaft, Lizenzregister, Domain, Produktumfang und Prüfstatus.\`} noindex={true} lang="de">
+  <div id="top"></div><SiteHeader active="casinos" />
+  <main class="inner-page casino-review-page">
+    <section class={\`inner-hero casino-profile-hero casino-profile-hero--\${profile.slug}\`}>
+      <div class={\`casino-profile-art casino-profile-art--\${profile.slug}\`} aria-hidden="true"><div class="casino-art-scene casino-art-scene--legal"><div class="casino-art-legal-grid"></div><div class="casino-art-legal-seal"><span>{profile.name.slice(0,1)}</span><small>GESELLSCHAFT / LIZENZ / DOMAIN</small></div><div class="casino-art-caption">DAS ANBIETERDOSSIER / {profile.slug.toUpperCase()}</div></div></div>
+      <div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> CASINO-ANBIETERPROFIL</p><h1>{profile.name}.<br/><em>Was die Quellen zeigen.</em></h1><p class="inner-lede">{copy.intro}</p>
+        <div class="inner-hero-meta"><span><i></i> ÖFFENTLICHE QUELLENRECHERCHE</span><span>GEPRÜFT: {formatDate(profile.lastChecked)}</span><span>NOCH NICHT BEWERTET</span></div>
+      </div>
+    </section>
+    <section class="casino-review-body section-light"><div class="wrap">
+      <div class="casino-review-grid">
+        <aside class="casino-review-aside"><div class="profile-contents"><span>INHALT</span><a href="#overview">Kurzprofil</a><a href="#operator">Betreiber</a><a href="#regulator">Aufsichtsregister</a><a href="#licences">Lizenzdatensätze</a><a href="#product">Produkt & Praxis</a><a href="#sources">Quellen</a></div></aside>
+        <article class="guide-article-content">
+          <section id="overview"><p class="eyebrow light-eyebrow">01 / KURZPROFIL</p><h2>Recherche statt Rangliste</h2><p>{copy.intro}</p><p>Dieses Profil basiert auf öffentlich zugänglichen Informationen. Es ist kein abgeschlossener Echtgeld-Produkttest und enthält deshalb keine Sternebewertung.</p><div class="article-callout"><strong>Prüfstatus</strong><p>Öffentliche Quellenrecherche · noch nicht bewertet. Fehlende Praxistests werden nicht als eigene Beobachtungen ausgegeben.</p></div></section>
+          <section id="operator"><p class="eyebrow light-eyebrow">02 / BETREIBER & VERTRAGSPARTNER</p><h2>Welche Gesellschaft steht hinter der Website?</h2><p>{copy.operator}</p><p><strong>Offizielle Website:</strong> <a href={profile.homepage} rel="nofollow noopener" target="_blank">{new URL(profile.homepage).hostname}</a></p><div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Juristische Person</th><th>Jurisdiktion</th><th>Rolle im Datensatz</th></tr></thead><tbody>{profile.entities.map((entity) => <tr><th scope="row">{entity.name}</th><td>{jurisdiction(entity.jurisdiction)}</td><td>In den zugeordneten Quellen dokumentierte Gesellschaft. Die ausführlichen Rollenangaben und Quellen sind in den Originalregistern verlinkt.</td></tr>)}</tbody></table></div></section>
+          <section id="regulator"><p class="eyebrow light-eyebrow">03 / REGULATORISCHE EINORDNUNG</p><h2>{copy.regulatorStatus}</h2><p>{copy.regulatorySummary}</p><p>{copy.scopeNote}</p>{copy.enforcement && <><h3>Behördliche Maßnahmen und Historie</h3><p>{copy.enforcement}</p></>}</section>
+          <section id="licences"><p class="eyebrow light-eyebrow">04 / LIZENZDATENSÄTZE</p><h2>Gesellschaft, Lizenz und Produktumfang trennen</h2><p>Die folgende Tabelle übernimmt Behördennamen, Lizenznummern und Produktkategorien aus den zugrunde liegenden Datensätzen. Produktumfang und Lizenzbezeichnungen bleiben dort, wo sie amtlich so veröffentlicht wurden, in ihrer Originalsprache.</p>
+            <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Aufsicht / Register</th><th>Lizenz oder Konto</th><th>Produktumfang (Originalbezeichnung)</th><th>Nachweisart</th></tr></thead><tbody>{profile.licenceRecords.map((record) => <tr><th scope="row">{record.authority}<small>{jurisdiction(record.jurisdiction)}</small></th><td>{record.licenceNumber}<small>{formatDate(record.checkedOn)}</small></td><td>{record.productScope}</td><td>{evidenceLabel(record.evidenceLevel)}<small>{record.statusLabel}</small></td></tr>)}</tbody></table></div>
+          </section>
+          <section id="product"><p class="eyebrow light-eyebrow">05 / ANGEBOT & PRAXISSTATUS</p><h2>Was öffentlich dokumentiert ist</h2>
+            <h3>Produkte</h3><p>{copy.product}</p>
+            <h3>Spiele und Anbieter</h3><p>{copy.games}</p>
+            <h3>Einzahlungen und Auszahlungen</h3><p>{copy.payments}</p>
+            <h3>Boni und Bedingungen</h3><p>{copy.bonuses}</p>
+            <h3>Kundendienst</h3><p>{copy.support}</p>
+            <h3>Spielerschutz</h3><p>{copy.saferPlay}</p>
+            <h3>Sprachen</h3><p>{copy.languages}</p>
+          </section>
+          <section id="sources"><p class="eyebrow light-eyebrow">06 / QUELLEN & PRÜFDATEN</p><h2>Öffentliche Nachweise</h2><p>Die Quellenangaben führen zu den Originalseiten der Betreiber und Aufsichtsbehörden. Die dort veröffentlichten Inhalte und Bezeichnungen sind maßgeblich; ein Link allein erweitert weder den Geltungsbereich einer Lizenz noch die rechtliche Verfügbarkeit eines Produkts.</p><ul>{uniqueSources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> <small>— geprüft am {formatDate(source.checkedOn)}</small></li>)}</ul></section>
+          <p><a href="/de/casinos/">← Zurück zum Casino-Verzeichnis</a> · <a href="/de/methodology/">Unsere Prüfmethode</a></p>
+        </article>
+      </div>
+    </div></section>
+  </main><SiteFooter />
+</BaseLayout>
