@@ -144,7 +144,7 @@ export const casinos: CasinoProfile[] = [
     homepage: 'https://stake.com/',
     shortDescription: 'An international casino and sportsbook brand whose own terms contain a substantial list of prohibited jurisdictions.',
     operator: 'Medium Rare N.V., according to the current Stake.com terms of service. The operator identifies company number 145353 and a Curaçao registered address. Payment processing may involve separate group companies.',
-    licenceSummary: 'The live Curaçao Gaming Authority certificate identifies Medium Rare N.V. (company number 145353) under licence OGL/2024/1451/0918 and names stake.com as an approved domain, displaying the licence status as Active. However, the Authority’s 1 April 2026 online-gaming register snapshot lists the same licence with an expiry date of 9 June 2026. These regulator publications conflict, so this profile does not present the status as unambiguously current. Neither record establishes permission to serve customers in every country.',
+    licenceSummary: 'The live Curaçao Gaming Authority certificate identifies Medium Rare N.V. (company number 145353) under licence OGL/2024/1451/0918 and names stake.com as an approved domain, displaying the licence status as Active. The Authority’s 5 November 2026 online-gaming register lists the same licence as Assessment in progress, with an expiry date of 9 June 2026. The regulator’s register index cautions that listed records do not guarantee current validity. These official records do not establish that the licence is unambiguously current or revoked. Neither record establishes permission to serve customers in every country.',
     availabilitySummary: 'Stake’s current terms list the Netherlands, United Kingdom, Germany, France, Spain, Australia and the United States among its Prohibited Jurisdictions, along with other locations. The terms prohibit real-money play from people located in those jurisdictions and prohibit attempts to bypass location controls. The current full list must be checked in the operator’s terms.',
     productSummary: 'The website combines a casino product with a sportsbook. The actual offer, payment methods and access conditions require a separate location-aware review.',
     gamesSummary: 'The public navigation lists slots, live casino, roulette, blackjack and poker, as well as game publishers and promotional sections. The live catalogue and provider mix were not tested.',
@@ -161,7 +161,7 @@ export const casinos: CasinoProfile[] = [
       { label: 'Official deposit and withdrawal information', url: 'https://stake.com/blog/deposit-withdrawal-methods-online-betting' }
     ],
     regulatoryCheck: {
-      authority: 'Curaçao Gaming Authority certificate of operation',
+      authority: 'Curaçao Gaming Authority certificate and online-gaming register',
       statusLabel: 'Conflicting records — certificate Active; register says Assessment in progress, expiry 9 June 2026',
       summary: 'The live Curaçao Gaming Authority certificate page, checked 10 November 2026, displays Application status: Granted and License status: Active for Medium Rare N.V. (company number 145353), under OGL/2024/1451/0918, and names stake.com as an approved domain. The Authority’s 5 November 2026 online-gaming register lists the same licence as Assessment in progress, with an expiry date of 9 June 2026. The regulator’s register index cautions that listed records do not guarantee current validity. These official records do not establish that the licence is unambiguously current or revoked; the profile therefore flags the unresolved status rather than making either claim. The certificate does not establish permission to offer the service in every jurisdiction.',
       scopeNote: 'The certificate is specific to stake.com and Medium Rare N.V. It does not make the service legal or available in every country. Stake’s terms list the Netherlands and several other territories as Prohibited Jurisdictions and prohibit circumvention of location controls.',
@@ -169,6 +169,7 @@ export const casinos: CasinoProfile[] = [
       sources: [
         { label: 'Curaçao Gaming Authority — current certificate for stake.com', url: 'https://cert.cga.cw/token?id=918', checkedOn: '10 November 2026' },
         { label: 'CGA online gaming licence register — 5 November 2026 edition; Medium Rare N.V. entry', url: 'https://gamingcontrol.spin-cdn.com/media/license_registry/20261105_20261105_ogl_registry.pdf', checkedOn: '10 November 2026' },
+        { label: 'Curaçao Gaming Authority — official licence register index and validity disclaimer', url: 'https://www.cga.cw/en/133i348441001', checkedOn: '10 November 2026' },
         { label: 'Stake terms — prohibited jurisdictions and location controls', url: 'https://stake.com/policies/terms', checkedOn: '10 November 2026' }
       ]
     },
