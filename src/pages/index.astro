@@ -181,18 +181,18 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
           <div><p>These are initial operator profiles based on public company, licensing and terms information. They are research entries — not paid rankings or completed hands-on reviews.</p><a class="underlined-link" href="/casinos/">All casino profiles <span>↗</span></a></div>
         </div>
         <div class="review-card-grid">
-          {casinos.map((casino, index) => <article class="review-casino-card">
+          {casinos.map((casino, index) => <a class="review-casino-card" href={`/casinos/${casino.slug}/`} aria-label={`Read the ${casino.name} casino profile`}>
             <div class="review-card-top"><span>OPERATOR PROFILE</span><span>0{index + 1}</span></div>
             <div class="review-card-suit" aria-hidden="true">{['♠', '♥', '♦', '♣'][index % 4]}</div>
             <div class="review-card-identity">
               <div class="review-card-monogram" aria-hidden="true">{casino.name.slice(0, 1)}</div>
-              <div class="review-card-domain"><span>CASINO WEBSITE</span><a href={casino.homepage} target="_blank" rel="noopener noreferrer">{new URL(casino.homepage).hostname} ↗</a></div>
+              <div class="review-card-domain"><span>CASINO WEBSITE</span><span class="review-card-domain-link">{new URL(casino.homepage).hostname} ↗</span></div>
             </div>
             <h3>{casino.name}</h3>
             <p>{casino.shortDescription}</p>
             <div class="review-card-status">DESK RESEARCH · NOT YET RATED</div>
-            <div class="review-card-bottom"><span>{casino.lastChecked}</span><a href={`/casinos/${casino.slug}/`}>Read profile ↗</a></div>
-          </article>)}
+            <div class="review-card-bottom"><span>{casino.lastChecked}</span><span>OPEN PROFILE ↗</span></div>
+          </a>)}
         </div>
         <p class="review-integrity-note">A licence or company record is not a quality rating. We do not publish a score until the product review has enough current, documented evidence.</p>
       </div>
