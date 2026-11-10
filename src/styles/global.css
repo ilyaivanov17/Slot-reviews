@@ -4177,6 +4177,7 @@ a:focus-visible,button:focus-visible{
   background:linear-gradient(160deg,#1a2d21 0%,#101b14 78%);
   box-shadow:0 12px 30px #0003,inset 0 1px #ffffff12;
   transform:none!important;transform-style:flat!important;backface-visibility:visible!important;
+  cursor:pointer;
   transition:border-color .18s ease,box-shadow .18s ease!important;
 }
 .review-experience .experience-grid>.experience-card:before,
