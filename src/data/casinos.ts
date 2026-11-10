@@ -229,7 +229,7 @@ export const casinos: CasinoProfile[] = [
     ],
     editorialStatus: 'desk-research',
     caveat: 'Betway uses market-specific versions. We have not verified every local operator, licence, bonus, payment method or product variant.'
-  }
+  },
   {
     slug: 'leovegas',
     name: 'LeoVegas',
