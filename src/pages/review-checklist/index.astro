@@ -111,7 +111,7 @@ const totalItems = checklistGroups.reduce((total, group) => total + group.items.
         <div class="checklist-subject">
           <label for="checklist-site">Website or domain being researched</label>
           <input id="checklist-site" type="text" placeholder="e.g. example.com" autocomplete="off" />
-          <p>Your entries and checkboxes stay in this page session. They are not uploaded to Slot Reviews or saved to an account.</p>
+          <p>Progress is saved only in this browser on this device, separately for each domain. It is not uploaded to Slot Reviews or linked to an account.</p>
         </div>
 
         <section class="checklist-progress" aria-labelledby="checklist-progress-title">
@@ -123,7 +123,7 @@ const totalItems = checklistGroups.reduce((total, group) => total + group.items.
             <span id="checklist-progress-fill"></span>
           </div>
           <div class="checklist-progress-foot"><span id="checklist-progress-summary">No evidence checks marked yet.</span><span id="checklist-progress-percent">0%</span></div>
-          <div class="checklist-actions"><button type="button" id="checklist-reset">Reset checklist</button></div>
+          <div class="checklist-actions"><span id="checklist-save-status" role="status" aria-live="polite">Progress is stored locally in this browser.</span><div><button type="button" id="checklist-export">Export report</button><button type="button" id="checklist-reset">Reset checklist</button></div></div>
         </section>
 
         <div class="checklist-groups">
@@ -162,13 +162,50 @@ const totalItems = checklistGroups.reduce((total, group) => total + group.items.
   if (checklist) {
     const items = Array.from(checklist.querySelectorAll<HTMLInputElement>('[data-checklist-item]'));
     const groups = Array.from(checklist.querySelectorAll<HTMLElement>('[data-checklist-group-panel]'));
+    const siteInput = checklist.querySelector<HTMLInputElement>('#checklist-site');
     const value = checklist.querySelector<HTMLElement>('#checklist-progress-value');
     const summary = checklist.querySelector<HTMLElement>('#checklist-progress-summary');
     const percent = checklist.querySelector<HTMLElement>('#checklist-progress-percent');
     const bar = checklist.querySelector<HTMLElement>('#checklist-progress-bar');
     const fill = checklist.querySelector<HTMLElement>('#checklist-progress-fill');
     const reset = checklist.querySelector<HTMLButtonElement>('#checklist-reset');
+    const exportButton = checklist.querySelector<HTMLButtonElement>('#checklist-export');
+    const saveStatus = checklist.querySelector<HTMLElement>('#checklist-save-status');
     const total = items.length;
+    const storagePrefix = 'slot-reviews-evidence-checklist-v1:';
+    let storageKey = storagePrefix + 'general';
+
+    const getStorageKey = () => {
+      const domain = (siteInput?.value || '').trim().toLowerCase().replace(/^https?:\\/\\//, '').replace(/^www\\./, '').split(/[/?#]/)[0];
+      return storagePrefix + (domain || 'general');
+    };
+
+    const persist = () => {
+      try {
+        const state = { site: siteInput?.value || '', checked: items.filter((item) => item.checked).map((item) => item.id), updatedAt: new Date().toISOString() };
+        localStorage.setItem(storageKey, JSON.stringify(state));
+        if (saveStatus) saveStatus.textContent = 'Saved locally in this browser.';
+      } catch {
+        if (saveStatus) saveStatus.textContent = 'Local saving is unavailable; export a report to keep a copy.';
+      }
+    };
+
+    const restore = () => {
+      storageKey = getStorageKey();
+      try {
+        const raw = localStorage.getItem(storageKey);
+        const state = raw ? JSON.parse(raw) as { checked?: string[]; updatedAt?: string } : null;
+        const checked = new Set(state?.checked || []);
+        items.forEach((item) => { item.checked = checked.has(item.id); });
+        if (saveStatus) saveStatus.textContent = state?.updatedAt
+          ? `Restored local progress · ${new Date(state.updatedAt).toLocaleString()}`
+          : 'New checklist for this domain · saved locally.';
+      } catch {
+        items.forEach((item) => { item.checked = false; });
+        if (saveStatus) saveStatus.textContent = 'Could not read saved progress from this browser.';
+      }
+      updateProgress();
+    };
 
     const updateProgress = () => {
       const completed = items.filter((item) => item.checked).length;
@@ -192,13 +229,52 @@ const totalItems = checklistGroups.reduce((total, group) => total + group.items.
       }
     };
 
-    items.forEach((item) => item.addEventListener('change', updateProgress));
+    items.forEach((item) => item.addEventListener('change', () => {
+      updateProgress();
+      persist();
+    }));
+
+    siteInput?.addEventListener('change', restore);
+    siteInput?.addEventListener('blur', restore);
+
     reset?.addEventListener('click', () => {
       items.forEach((item) => { item.checked = false; });
       updateProgress();
+      try { localStorage.removeItem(storageKey); } catch { /* Local storage may be disabled. */ }
+      if (saveStatus) saveStatus.textContent = 'Checklist reset for this domain.';
     });
 
-    updateProgress();
+    exportButton?.addEventListener('click', () => {
+      const completed = items.filter((item) => item.checked);
+      const lines = [
+        'SLOT REVIEWS — REVIEW EVIDENCE CHECKLIST',
+        `Website / domain: ${siteInput?.value.trim() || 'Not specified'}`,
+        `Exported: ${new Date().toLocaleString()}`,
+        `Coverage: ${completed.length} / ${total} (${Math.round(completed.length / total * 100)}%)`,
+        '',
+        'A checked item means the researcher marked the evidence as documented. This is not a casino score, legal opinion or safety certification.',
+        ''
+      ];
+      for (const group of groups) {
+        lines.push(group.querySelector('h2')?.textContent?.trim() || 'Research area');
+        for (const item of items.filter((entry) => entry.dataset.checklistGroup === group.dataset.checklistGroupPanel)) {
+          const title = item.closest('label')?.querySelector('strong')?.textContent?.trim() || item.id;
+          lines.push(`[${item.checked ? 'x' : ' '}] ${title}`);
+        }
+        lines.push('');
+      }
+      const blob = new Blob([lines.join('\\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      const safeName = (siteInput?.value.trim() || 'research').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'research';
+      anchor.href = url;
+      anchor.download = `slot-reviews-evidence-${safeName}.txt`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+      if (saveStatus) saveStatus.textContent = 'Report exported as a text file.';
+    });
+
+    restore();
   }
 </script>
 
@@ -226,7 +302,9 @@ const totalItems = checklistGroups.reduce((total, group) => total + group.items.
   .checklist-progress-track>span{display:block;width:0;height:100%;background:linear-gradient(90deg,#9d7a42,#e1c37f);transition:width .18s ease}
   .checklist-progress-foot{display:flex;justify-content:space-between;gap:12px;color:#bdc7b8;font:8px var(--mono);letter-spacing:.06em}
   .checklist-progress-foot span:last-child{color:#e3c887}
-  .checklist-actions{display:flex;justify-content:flex-end;margin-top:14px}
+  .checklist-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+  .checklist-actions>span{color:#bdc7b8;font-size:8px;line-height:1.5}
+  .checklist-actions>div{display:flex;gap:8px}
   .checklist-actions button{padding:8px 11px;border:1px solid #d9b97855;background:transparent;color:#e4d1a4;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
   .checklist-actions button:hover{background:#d9b97816;border-color:#d9b978}
   .checklist-group{margin:0 0 34px;scroll-margin-top:120px}
@@ -259,6 +337,8 @@ const totalItems = checklistGroups.reduce((total, group) => total + group.items.
     .checklist-progress{padding:17px}
     .checklist-progress-head h2{font-size:21px}
     .checklist-progress-head>strong{font-size:17px}
+    .checklist-actions{align-items:flex-start;flex-direction:column}
+    .checklist-actions>div{width:100%;flex-wrap:wrap}
   }
   @media(prefers-reduced-motion:reduce){.checklist-progress-track>span{transition:none}}
 </style>
