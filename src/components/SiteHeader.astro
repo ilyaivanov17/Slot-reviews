@@ -11,13 +11,11 @@ const copy = {
   fr: { links: ['Fiches de casinos','Comparer','Roulette','Guides','Méthodologie'], topline: 'RECHERCHE INDÉPENDANTE SUR LES CASINOS', global: 'ÉDITION INTERNATIONALE', method: 'Notre méthode', browse: 'Voir les fiches', nav: 'Navigation principale', choose: 'Choisir la langue', home: 'Accueil Slot Reviews', menu: 'Ouvrir la navigation', more: 'Autres langues bientôt disponibles', langs: ['English','Deutsch','Español','Français'] }
 }[locale];
 const keys = ['casinos','compare','roulette','guides','methodology'];
-const links = keys.map((key, index) => ({ path: ['casinos','compare','roulette','guides','methodology'][index] === 'casinos' ? '/casinos/' : \`/\${keys[index]}/\`, label: copy.links[index], key }));
+const links = keys.map((key, index) => ({ path: ['casinos','compare','roulette','guides','methodology'][index] === 'casinos' ? '/casinos/' : `/${keys[index]}/`, label: copy.links[index], key }));
 const languagePath = hasLocaleRoute(currentPath, locale) ? currentPath : '/';
 const languages: { code: PublishedLocaleCode; label: string; short: string }[] = [
   { code: 'en', label: 'English', short: 'EN' },
-  { code: 'de', label: 'Deutsch', short: 'DE' },
-  { code: 'es', label: 'Español', short: 'ES' },
-  { code: 'fr', label: 'Français', short: 'FR' }
+  { code: 'de', label: 'Deutsch', short: 'DE' }
 ];
 ---
 <div class="topline">
