@@ -21,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, 'https://slot-reviews.com').toStri
 const socialImage = new URL(image, 'https://slot-reviews.com').toString();
 const germanEditionExists = hasGermanRoute(cleanPath);
 const englishAlternate = new URL(cleanPath, 'https://slot-reviews.com').toString();
-const germanAlternate = new URL(cleanPath === '/' ? '/de/' : \`/de\${cleanPath}\`, 'https://slot-reviews.com').toString();
+const germanAlternate = new URL(cleanPath === '/' ? '/de/' : `/de${cleanPath}`, 'https://slot-reviews.com').toString();
 const pageLocale = lang === 'de' ? 'de' : 'en';
 ---
 <!doctype html>
