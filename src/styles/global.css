@@ -3438,3 +3438,129 @@ a:focus-visible,button:focus-visible{
 }
 
 .banana-mascot svg path:nth-of-type(4){stroke-width:3;opacity:1}
+
+
+/* Interactive editorial cards and roulette entry points */
+a:focus-visible,button:focus-visible{
+  outline:2px solid #e6c77f;
+  outline-offset:4px;
+}
+.primary-nav a[href="/roulette/"]{
+  color:#e2c37c;
+}
+.primary-nav a[href="/roulette/"]:after{
+  background:#e2c37c;
+}
+.roulette-wheel-hit{
+  position:absolute;inset:0;z-index:8;display:block;border-radius:50%;
+  color:#f4e5bd;cursor:pointer;text-decoration:none;
+}
+.roulette-wheel-hit span{
+  position:absolute;left:50%;bottom:15%;display:inline-flex;align-items:center;gap:14px;
+  padding:11px 14px;border:1px solid #d9b978aa;border-radius:2px;
+  background:linear-gradient(135deg,#0b1711ed,#10150fe8);
+  box-shadow:0 8px 24px #0009,inset 0 0 0 3px #d9b97810;
+  color:#f0d79f;font:700 7px var(--mono);letter-spacing:.14em;white-space:nowrap;
+  opacity:0;transform:translate(-50%,7px);transition:opacity .25s,transform .25s,background .25s;
+}
+.roulette-wheel-hit span b{color:#f5e5bd;font-size:13px}
+.roulette-wheel-hit:hover span,.roulette-wheel-hit:focus-visible span{opacity:1;transform:translate(-50%,0);background:#15271b}
+.roulette-wheel-shell:has(.roulette-wheel-hit:focus-visible){outline:2px solid #e4c37c;outline-offset:7px}
+.review-casino-card{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:5px;
+  box-shadow:0 12px 32px #1422160c;
+  transition:transform .38s cubic-bezier(.2,.7,.2,1),box-shadow .38s,border-color .3s;
+}
+.review-casino-card:before{
+  content:"";position:absolute;z-index:0;right:-74px;top:-96px;width:220px;height:220px;
+  border:1px solid #b79a632f;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 16px #b79a6308,0 0 0 34px #b79a6306;
+  transition:transform .6s ease,opacity .4s;
+}
+.review-casino-card:after{
+  content:"";position:absolute;z-index:0;inset:8px;border:1px solid #ffffff00;
+  pointer-events:none;transition:border-color .3s;
+}
+.review-casino-card:hover,.review-casino-card:focus-within{
+  transform:translateY(-7px);border-color:#a6b47b;
+  box-shadow:0 26px 58px #14221620,0 0 0 1px #a6b47b33;
+}
+.review-casino-card:hover:before,.review-casino-card:focus-within:before{transform:scale(1.14) rotate(18deg)}
+.review-casino-card:hover:after,.review-casino-card:focus-within:after{border-color:#b9a36b4a}
+.review-casino-card>*{position:relative;z-index:1}
+.review-card-bottom a,.review-card-bottom span{transition:color .2s,letter-spacing .2s}
+.review-card-bottom a:hover{color:#8b6335;letter-spacing:.02em}
+.review-card-art{overflow:hidden}
+.review-card-art img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.review-casino-card:hover .review-card-art img{transform:scale(1.055);filter:saturate(1.08)}
+.review-guide-grid>a{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:4px;
+  box-shadow:0 11px 30px #1320160b;
+  transition:transform .36s cubic-bezier(.2,.7,.2,1),box-shadow .36s,border-color .28s;
+}
+.review-guide-grid>a:before{
+  content:"";position:absolute;z-index:-1;inset:0;opacity:0;
+  background:radial-gradient(ellipse at 100% 0%,#b7c58d38,transparent 58%);
+  transition:opacity .35s;
+}
+.review-guide-grid>a:hover,.review-guide-grid>a:focus-visible{
+  transform:translateY(-7px);border-color:#a9b77e;box-shadow:0 24px 48px #13201618;
+}
+.review-guide-grid>a:hover:before,.review-guide-grid>a:focus-visible:before{opacity:1}
+.review-guide-grid>a b{transition:letter-spacing .2s,color .2s}
+.review-guide-grid>a:hover b,.review-guide-grid>a:focus-visible b{letter-spacing:.15em;color:#536d2f}
+.experience-card{
+  display:block;color:inherit;text-decoration:none;border-radius:5px;cursor:pointer;
+}
+.experience-card-open{
+  display:inline-flex;align-items:center;gap:16px;margin-top:13px;
+  color:#e4c985;font:700 7px var(--mono);letter-spacing:.13em;
+  opacity:.68;transform:translateY(3px);
+  transition:opacity .25s,transform .25s,color .25s;
+}
+.experience-card-open b{font-size:13px}
+.experience-card:hover .experience-card-open,.experience-card:focus-visible .experience-card-open{
+  color:#f3dda5;opacity:1;transform:translateY(0);
+}
+.experience-card:focus-visible{outline:2px solid #e5c47e;outline-offset:5px}
+.casino-profile-snapshot article{
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;
+}
+.casino-profile-snapshot article:hover{
+  transform:translateY(-4px);border-color:#b69a64;
+  box-shadow:0 17px 35px #18221918;
+}
+.review-status-card,.review-warning,.review-sources{
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.review-status-card:hover,.review-warning:hover,.review-sources:hover{
+  transform:translateY(-3px);box-shadow:0 17px 36px #17211616;
+}
+.review-compare-line{transition:padding .22s,background .22s}
+.review-compare-line:hover{padding-left:9px;padding-right:7px;background:#ffffff08}
+.global-comparison tbody tr{transition:background .22s}
+.global-comparison tbody tr:hover{background:#e9eadf}
+.global-comparison tbody td:first-child a{display:inline-block;transition:transform .22s,color .22s}
+.global-comparison tbody tr:hover td:first-child a{transform:translateX(3px);color:#617a3d}
+.review-hero-side{transition:transform .35s,border-color .35s,box-shadow .35s}
+.review-hero-side:hover{transform:translateY(-4px);border-color:#d9b97855;box-shadow:0 30px 85px #0007}
+.hero-question{transition:padding .22s,background .22s}
+.hero-question:hover{padding-left:8px;background:linear-gradient(90deg,#d9b97810,transparent)}
+.review-source-link:hover{padding-left:5px;color:#8c713f}
+.profile-next-links a{transition:color .2s,transform .2s}
+.profile-next-links a:hover{color:#947340;transform:translateX(4px)}
+@media(hover:none){
+  .roulette-wheel-hit span{opacity:.92;transform:translate(-50%,0)}
+  .experience-card-open{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .roulette-wheel-shell:after,.roulette-wheel,.roulette-preview-orbit-two{animation:none!important}
+  .review-casino-card,.review-guide-grid>a,.experience-card,.casino-profile-snapshot article,
+  .review-status-card,.review-warning,.review-sources,.review-compare-line,
+  .roulette-wheel-hit span,.review-hero-side,.hero-question{transition:none!important}
+}
+@media(max-width:700px){
+  .roulette-wheel-hit span{bottom:12%;padding:9px 11px;font-size:6px}
+  .review-casino-card:hover,.review-guide-grid>a:hover,.experience-card:hover{transform:none}
+  .review-casino-card:active,.review-guide-grid>a:active,.experience-card:active{transform:scale(.99)}
+}
