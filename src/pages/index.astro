@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import RoulettePreview from '../components/RoulettePreview.astro';
 import { casinos } from '../data/casinos';
 
 const rouletteNumbers = ["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"];
@@ -41,6 +42,7 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
               <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
             </div>
             <span class="roulette-ball"></span>
+            <a class="roulette-wheel-hit" href="/roulette/" aria-label="Open the interactive European roulette table"><span>OPEN THE TABLE <b>↗</b></span></a>
           </div>
           <div class="casino-card-fan" aria-hidden="true">
             <div class="casino-playing-card playing-ace"><span class="playing-corner">A <i>♠</i></span><b>♠</b><span class="playing-corner playing-corner-bottom">A <i>♠</i></span></div>
@@ -95,7 +97,7 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
         </div>
 
         <div class="experience-grid">
-          <article class="experience-card experience-slots" data-experience-card>
+          <a class="experience-card experience-slots" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring slots and instant games">
             <div class="experience-card-top"><span>01 / SLOT ARCADE</span><span>REELS IN MOTION</span></div>
             <div class="experience-art slot-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/3021120/pexels-photo-3021120.jpeg?cs=srgb&dl=pexels-myatezhny39-3021120.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -132,10 +134,10 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Slots & instant games</h3>
               <p>Reels, bonus rounds, game mechanics and volatility — explained without dressing a feature up as a guarantee.</p>
-            </div>
-          </article>
+            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
+          </a>
 
-          <article class="experience-card experience-live" data-experience-card>
+          <a class="experience-card experience-live" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring live casino and table games">
             <div class="experience-card-top"><span>02 / LIVE CASINO</span><span>TABLESIDE VIEW</span></div>
             <div class="experience-art live-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&dl=pexels-shvetsa-6664144.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -143,10 +145,10 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Live casino & table games</h3>
               <p>Dealer-led tables, game rules, studio formats and the details that shape the live experience.</p>
-            </div>
-          </article>
+            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
+          </a>
 
-          <article class="experience-card experience-sports" data-experience-card>
+          <a class="experience-card experience-sports" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring sportsbook products">
             <div class="experience-card-top"><span>03 / SPORTSBOOK</span><span>IN-PLAY INTERFACE</span></div>
             <div class="experience-art sports-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&dl=pexels-siarhei-nester-318033361-28827841.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -154,10 +156,10 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Sportsbooks & live markets</h3>
               <p>Sports coverage, market formats, in-play tools and the rules behind settlement and account limits.</p>
-            </div>
-          </article>
+            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
+          </a>
 
-          <article class="experience-card experience-crash" data-experience-card>
+          <a class="experience-card experience-crash" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring crash and arcade games">
             <div class="experience-card-top"><span>04 / CRASH & ARCADE</span><span>FAST-PACE FORMATS</span></div>
             <div class="experience-art crash-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/9072202/pexels-photo-9072202.jpeg?cs=srgb&dl=pexels-yankrukov-9072202.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -165,8 +167,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Crash, arcade & quick-play</h3>
               <p>Fast rounds and rising-risk mechanics call for clear rules, transparent round history and sensible limits.</p>
-            </div>
-          </article>
+            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
+          </a>
         </div>
         <p class="experience-footnote"><span>✳</span> Illustrative artwork, not real games or live events. Formats, features and legal availability vary by operator and location.</p>
       </div>
@@ -226,6 +228,7 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
         <div><p>Slot Reviews is an international editorial publication, not a directory for one country. Articles and casino profiles are designed to be published in separate language editions. Language and location are different: a translated page does not mean a casino is available or legal in every country.</p><div class="language-roadmap"><span>ENGLISH</span><span>DEUTSCH</span><span>ESPAÑOL</span><span>FRANÇAIS</span></div><small>Language editions are released only when their content has been translated and checked — not as automatic machine-translated copies.</small></div>
       </div>
     </section>
+    <RoulettePreview />
   </main>
   <SiteFooter />
 </BaseLayout>
