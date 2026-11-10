@@ -65,20 +65,12 @@ if (!reduceMotion && !saveData) {
 
       const experienceCards = gsap.utils.toArray<HTMLElement>('.experience-card');
       gsap.fromTo(experienceCards,
-        { y: 42, autoAlpha: 0, rotateX: 3, scale: 0.98 },
+        { autoAlpha: 0 },
         {
-          y: 0, autoAlpha: 1, rotateX: 0, scale: 1, duration: 0.95, stagger: 0.13, ease: 'power3.out',
-          scrollTrigger: { trigger: '.experience-grid', start: 'top 82%', once: true }
+          autoAlpha: 1, duration: 0.42, stagger: 0.06, ease: 'power1.out',
+          scrollTrigger: { trigger: '.experience-grid', start: 'top 88%', once: true }
         }
       );
-      gsap.utils.toArray<HTMLElement>('.experience-photo').forEach((photo) => {
-        const card = photo.closest<HTMLElement>('.experience-card');
-        if (!card) return;
-        gsap.fromTo(photo, { autoAlpha: 0.58, filter: 'brightness(0.78)' }, {
-          autoAlpha: 1, filter: 'brightness(1)', duration: 1.25, ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 82%', once: true }
-        });
-      });
 
       gsap.fromTo('.banana-mascot',
         { x: -60, y: 36, rotation: -45, scale: 0.62, autoAlpha: 0 },
@@ -99,31 +91,6 @@ if (!reduceMotion && !saveData) {
         repeat: -1, yoyo: true, stagger: 0.4, ease: 'sine.inOut'
       });
 
-      if (finePointer) {
-        experienceCards.forEach((card) => {
-          card.addEventListener('pointermove', (event: PointerEvent) => {
-            const rect = card.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-            card.style.setProperty('--experience-x', `${(x + 0.5) * 100}%`);
-            card.style.setProperty('--experience-y', `${(y + 0.5) * 100}%`);
-            card.style.setProperty('--image-shift-x', `${x * -12}px`);
-            card.style.setProperty('--image-shift-y', `${y * -10}px`);
-            gsap.to(card, {
-              '--experience-tilt-x': `${-y * 2.2}deg`,
-              '--experience-tilt-y': `${x * 2.8}deg`,
-              duration: 0.35, ease: 'power2.out'
-            });
-          });
-          card.addEventListener('pointerleave', () => {
-            gsap.to(card, {
-              '--experience-tilt-x': '0deg',
-              '--experience-tilt-y': '0deg',
-              duration: 0.7, ease: 'elastic.out(1, 0.55)'
-            });
-          });
-        });
-      }
     }
 
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -212,10 +179,10 @@ if (!reduceMotion && !saveData) {
     const children = Array.from(grid.children).filter((child): child is HTMLElement => child instanceof HTMLElement);
     if (children.length > 1) {
       gsap.fromTo(children,
-        { y: 32, autoAlpha: 0, rotateX: 3 },
+        { autoAlpha: 0 },
         {
-          y: 0, autoAlpha: 1, rotateX: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out',
-          scrollTrigger: { trigger: grid, start: 'top 82%', once: true }
+          autoAlpha: 1, duration: 0.42, stagger: 0.07, ease: 'power1.out',
+          scrollTrigger: { trigger: grid, start: 'top 88%', once: true }
         }
       );
     }
@@ -255,20 +222,7 @@ if (!reduceMotion && !saveData) {
     });
   }
 
-  gsap.utils.toArray<HTMLElement>('.review-casino-card').forEach((card) => {
-    if (!finePointer) return;
-    card.addEventListener('pointermove', (event: PointerEvent) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      card.style.setProperty('--pointer-x', `${(x + 0.5) * 100}%`);
-      card.style.setProperty('--pointer-y', `${(y + 0.5) * 100}%`);
-      gsap.to(card, { '--tilt-x': `${-y * 3}deg`, '--tilt-y': `${x * 3.5}deg`, duration: 0.3, ease: 'power2.out' });
-    });
-    card.addEventListener('pointerleave', () => {
-      gsap.to(card, { '--tilt-x': '0deg', '--tilt-y': '0deg', duration: 0.65, ease: 'elastic.out(1, 0.55)' });
-    });
-  });
+
 }
 
 window.addEventListener('load', () => {
@@ -302,19 +256,7 @@ if (!reduceMotion && !saveData && finePointer) {
 
 /* Subtle depth reveal for editorial interior sections */
 if (!reduceMotion && !saveData) {
-  const interiorCards = document.querySelectorAll<HTMLElement>(
-    '.casino-profile-snapshot > article, .review-guide-grid > a, .method-block, .method-callout, .review-status-card'
-  );
-  if (interiorCards.length) {
-    gsap.fromTo(interiorCards,
-      { y: 22, opacity: 0, rotateX: 3, transformPerspective: 1000 },
-      {
-        y: 0, opacity: 1, rotateX: 0,
-        duration: 0.75, stagger: 0.08, ease: 'power3.out',
-        scrollTrigger: { trigger: interiorCards[0].parentElement, start: 'top 82%', once: true }
-      }
-    );
-  }
+
 }
 
 
@@ -323,7 +265,7 @@ if (!reduceMotion && !saveData) {
   const portal = document.querySelector<HTMLElement>('.review-portal');
   if (portal) {
     const sceneSections = gsap.utils.toArray<HTMLElement>(
-      '.review-experience, .review-featured, .review-compare, .review-guides, .review-global'
+      '.review-featured, .review-compare, .review-guides, .review-global'
     );
     sceneSections.forEach((section, index) => {
       const surface = section.querySelector<HTMLElement>('.wrap');
@@ -452,23 +394,5 @@ if (!reduceMotion && !saveData && document.querySelector('.review-hero')) {
     });
   });
 
-  gsap.utils.toArray<HTMLElement>('.experience-art').forEach((art, index) => {
-    gsap.fromTo(art,
-      { rotateY: index % 2 ? 7 : -7, rotateX: 4, scale: .94, autoAlpha: .7 },
-      {
-        rotateY: 0, rotateX: 0, scale: 1, autoAlpha: 1, duration: 1.1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: art, start: 'top 86%', once: true }
-      }
-    );
-  });
 
-  gsap.utils.toArray<HTMLElement>('.review-featured .review-casino-card, .review-guide-grid > a').forEach((card) => {
-    card.addEventListener('pointerenter', () => {
-      gsap.to(card, { y: -9, z: 18, duration: .35, ease: 'power2.out', overwrite: 'auto' });
-    });
-    card.addEventListener('pointerleave', () => {
-      gsap.to(card, { y: 0, z: 0, duration: .7, ease: 'elastic.out(1,.55)', overwrite: 'auto' });
-    });
-  });
 }

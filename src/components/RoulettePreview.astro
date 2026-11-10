@@ -1,0 +1,165 @@
+---
+const rouletteNumbers = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const rouletteReds = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const wheelGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
+  const colour = number === 0 ? '#08713d' : rouletteReds.has(number) ? '#b52d2b' : '#111713';
+  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
+}).join(', ')})`;
+---
+
+<section class="roulette-preview-section" aria-labelledby="roulette-preview-title">
+  <div class="wrap">
+    <a class="roulette-preview-card" href="/roulette/" aria-label="Open the interactive European roulette table with virtual credits">
+      <div class="roulette-preview-copy">
+        <p class="roulette-preview-eyebrow"><span></span> 06 / THE INTERACTIVE TABLE</p>
+        <h2 id="roulette-preview-title">Take a seat.<br/><em>Spin the wheel.</em></h2>
+        <p class="roulette-preview-lede">Step into a European single-zero roulette table. Place virtual chips, explore the betting layout and watch a full 3D spin unfold.</p>
+        <div class="roulette-preview-details">
+          <span>37 POCKETS</span><i></i><span>ONE ZERO</span><i></i><span>VIRTUAL CREDITS</span>
+        </div>
+        <span class="roulette-preview-cta">ENTER THE TABLE <b>↗</b></span>
+        <small class="roulette-preview-disclaimer">A free interactive experience. No deposits, cash-outs or real-money prizes.</small>
+      </div>
+      <div class="roulette-preview-art" aria-hidden="true">
+        <span class="roulette-preview-orbit roulette-preview-orbit-one"></span>
+        <span class="roulette-preview-orbit roulette-preview-orbit-two"></span>
+        <div class="roulette-preview-wheel" style={`--preview-wheel-surface:${wheelGradient}`}>
+          <div class="roulette-preview-wheel-rim">
+            <div class="roulette-preview-number-ring">
+              {rouletteNumbers.map((number, index) => <span class:list={{ green: number === 0, red: rouletteReds.has(number) }} style={`--preview-index:${index}`}>{number}</span>)}
+            </div>
+            <div class="roulette-preview-hub"><b>SR</b><small>EUROPEAN<br/>ROULETTE</small></div>
+          </div>
+          <span class="roulette-preview-ball"></span>
+        </div>
+        <div class="roulette-preview-chip roulette-preview-chip-left"><b>25</b><span>VIRTUAL</span></div>
+        <div class="roulette-preview-chip roulette-preview-chip-right"><b>♠</b><span>37 POCKETS</span></div>
+        <span class="roulette-preview-art-caption">MONTE CARLO SERIES <i>✦</i> SINGLE ZERO</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+  .roulette-preview-section{
+    position:relative;overflow:hidden;padding:92px 0 106px;
+    background:radial-gradient(ellipse at 50% 50%,#173322 0%,#0d1712 43%,#080d0a 83%);
+  }
+  .roulette-preview-card{
+    position:relative;isolation:isolate;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:24px;
+    min-height:440px;padding:clamp(30px,5vw,68px);overflow:hidden;
+    border:1px solid #c4a56d99;border-radius:7px;
+    background:
+      radial-gradient(ellipse at 78% 50%,#284d33 0%,transparent 52%),
+      linear-gradient(125deg,#18281d 0%,#0d1711 52%,#10151a 100%);
+    color:#f5f0df;text-decoration:none;
+    box-shadow:0 32px 90px #0007,inset 0 0 0 5px #d9b97808,inset 0 1px #fff2;
+    transition:transform .42s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .42s;
+  }
+  .roulette-preview-card:before{
+    content:"";position:absolute;inset:9px;z-index:-1;border:1px solid #d9b97820;pointer-events:none;
+  }
+  .roulette-preview-card:after{
+    content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+    background:linear-gradient(110deg,transparent 20%,#d9b9780b 48%,transparent 72%);
+    transform:translateX(-70%);transition:transform .8s ease;
+  }
+  .roulette-preview-card:hover,.roulette-preview-card:focus-visible{
+    transform:translateY(-7px);border-color:#f1d69a;
+    box-shadow:0 42px 105px #0009,0 0 35px #d9b97818,inset 0 0 0 5px #d9b9780d;
+  }
+  .roulette-preview-card:hover:after,.roulette-preview-card:focus-visible:after{transform:translateX(70%)}
+  .roulette-preview-copy{position:relative;z-index:2;max-width:490px}
+  .roulette-preview-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 24px;color:#c6b88f;font:8px var(--mono);letter-spacing:.16em}
+  .roulette-preview-eyebrow>span{width:24px;height:1px;background:#d9b978}
+  .roulette-preview-copy h2{margin:0 0 19px;color:#f5f0df;font:700 clamp(40px,5.2vw,68px)/.94 var(--display);letter-spacing:-.075em}
+  .roulette-preview-copy h2 em{color:#d9b978;font:italic 400 1.08em var(--serif);letter-spacing:-.025em}
+  .roulette-preview-lede{max-width:430px;margin:0;color:#b4c0b0;font-size:12px;line-height:1.9}
+  .roulette-preview-details{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:27px 0 24px;color:#d8d3c1;font:7px var(--mono);letter-spacing:.1em}
+  .roulette-preview-details i{width:3px;height:3px;border-radius:50%;background:#c7a765}
+  .roulette-preview-cta{display:inline-flex;align-items:center;gap:25px;padding:15px 18px;background:#d9b978;color:#11160f;font:800 9px var(--sans);letter-spacing:.08em;transition:background .25s,transform .25s}
+  .roulette-preview-cta b{font-size:15px}
+  .roulette-preview-card:hover .roulette-preview-cta,.roulette-preview-card:focus-visible .roulette-preview-cta{background:#f0d79f;transform:translateY(-2px)}
+  .roulette-preview-disclaimer{display:block;margin-top:16px;color:#859184;font:7px/1.7 var(--mono);letter-spacing:.035em}
+  .roulette-preview-art{position:relative;min-width:0;min-height:335px;perspective:900px}
+  .roulette-preview-orbit{position:absolute;left:50%;top:50%;width:360px;height:360px;max-width:100%;border:1px solid #d9b9783b;border-radius:50%;transform:translate(-50%,-50%)}
+  .roulette-preview-orbit-one{box-shadow:0 0 0 15px #d9b97809,0 0 0 31px #d9b97806}
+  .roulette-preview-orbit-two{width:290px;height:290px;border-style:dashed;border-color:#a3b38b44;transform:translate(-50%,-50%) rotate(25deg);animation:roulette-preview-orbit 52s linear infinite}
+  .roulette-preview-wheel{
+    position:absolute;left:50%;top:50%;width:min(340px,90%);aspect-ratio:1;padding:11px;border-radius:50%;
+    transform:translate(-50%,-50%) rotate(-13deg);
+    background:linear-gradient(145deg,#f1d99f,#73552e 22%,#251d13 44%,#c9a45f 72%,#55401f);
+    box-shadow:0 26px 60px #000b,0 0 48px #d9b97818,inset 0 0 0 2px #f5dfa866;
+    transition:transform .65s cubic-bezier(.2,.7,.2,1);
+  }
+  .roulette-preview-card:hover .roulette-preview-wheel,.roulette-preview-card:focus-visible .roulette-preview-wheel{transform:translate(-50%,-50%) rotate(-5deg) scale(1.035)}
+  .roulette-preview-wheel-rim{
+    position:relative;width:100%;height:100%;overflow:hidden;border:5px solid #211d14;border-radius:50%;
+    background:
+      radial-gradient(circle at center,transparent 0 40%,#d4ad66 40.4% 41.2%,transparent 41.6% 47%,#d5b46f 47.4% 48.2%,transparent 48.6%),
+      var(--preview-wheel-surface);
+    box-shadow:inset 0 0 0 5px #302515,inset 0 0 38px #000b,0 0 0 1px #f0d69a88;
+  }
+  .roulette-preview-wheel-rim:before{content:"";position:absolute;inset:15%;border:1px solid #d9b978aa;border-radius:50%;box-shadow:inset 0 0 0 8px #080d0a55,inset 0 0 0 10px #d9b97855}
+  .roulette-preview-wheel-rim:after{content:"";position:absolute;inset:4%;border:1px solid #f2d69b99;border-radius:50%;box-shadow:0 0 18px #f1d99b25}
+  .roulette-preview-number-ring{position:absolute;inset:0;z-index:2}
+  .roulette-preview-number-ring span{
+    position:absolute;left:50%;top:50%;width:18px;margin:-5px 0 0 -9px;
+    color:#f0e4c6;text-align:center;font:500 8px var(--mono);text-shadow:0 1px 4px #000;
+    transform:rotate(calc(var(--preview-index)*9.72973deg)) translateY(-137px) rotate(calc(var(--preview-index)*-9.72973deg));
+  }
+  .roulette-preview-number-ring .red{color:#fff0db}
+  .roulette-preview-number-ring .green{color:#b6e2bd;font-weight:700}
+  .roulette-preview-hub{
+    position:absolute;z-index:4;left:50%;top:50%;width:29%;height:29%;transform:translate(-50%,-50%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;
+    border:1px solid #efd99e;background:radial-gradient(circle at 30% 24%,#365b42,#11261a 58%,#080f0b 100%);
+    box-shadow:0 0 0 5px #151a12,0 0 0 7px #d5b36d,0 0 35px #000c,inset 0 0 25px #d9b97824;
+  }
+  .roulette-preview-hub b{color:#e6c987;font:italic 400 29px var(--serif);line-height:.95}
+  .roulette-preview-hub small{margin-top:5px;color:#c3b58f;text-align:center;font:5px/1.4 var(--mono);letter-spacing:.16em}
+  .roulette-preview-ball{
+    position:absolute;z-index:5;left:22%;top:17%;width:11px;height:11px;border-radius:50%;
+    background:radial-gradient(circle at 30% 25%,#fff,#eadfc9 38%,#8f8a7c 75%);box-shadow:0 2px 9px #000c,0 0 17px #fff8;
+  }
+  .roulette-preview-chip{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:64px;height:64px;border-radius:50%;border:5px dotted #e6d6a6;outline:1px solid #d9b978;background:#173c2a;color:#e9d59f;box-shadow:0 12px 25px #0009,inset 0 0 0 3px #10170f}
+  .roulette-preview-chip b{font:700 18px var(--display);line-height:1}
+  .roulette-preview-chip span{font:5px var(--mono);letter-spacing:.05em}
+  .roulette-preview-chip-left{left:1%;bottom:14%;transform:rotate(-12deg)}
+  .roulette-preview-chip-right{right:0;top:12%;background:#6e2925}
+  .roulette-preview-art-caption{position:absolute;right:0;bottom:0;color:#a8a18a;font:7px var(--mono);letter-spacing:.15em}
+  .roulette-preview-art-caption i{color:#d9b978;font-style:normal;padding:0 6px}
+  @keyframes roulette-preview-orbit{to{transform:translate(-50%,-50%) rotate(385deg)}}
+  @media(max-width:820px){
+    .roulette-preview-section{padding:68px 0 75px}
+    .roulette-preview-card{grid-template-columns:1fr;gap:10px;padding:34px}
+    .roulette-preview-copy{max-width:620px}
+    .roulette-preview-art{min-height:310px;margin-top:5px}
+    .roulette-preview-wheel{width:min(310px,76vw)}
+    .roulette-preview-orbit{width:min(330px,84vw);height:min(330px,84vw)}
+    .roulette-preview-orbit-two{width:min(265px,68vw);height:min(265px,68vw)}
+    .roulette-preview-number-ring span{transform:rotate(calc(var(--preview-index)*9.72973deg)) translateY(-124px) rotate(calc(var(--preview-index)*-9.72973deg))}
+    .roulette-preview-chip-left{left:5%;bottom:4%}
+    .roulette-preview-chip-right{right:4%;top:4%}
+  }
+  @media(max-width:520px){
+    .roulette-preview-section{padding:55px 0 64px}
+    .roulette-preview-card{padding:25px 19px;min-height:0}
+    .roulette-preview-copy h2{font-size:43px}
+    .roulette-preview-details{gap:7px;font-size:6px}
+    .roulette-preview-art{min-height:255px}
+    .roulette-preview-wheel{width:min(245px,76vw);padding:8px}
+    .roulette-preview-number-ring span{transform:rotate(calc(var(--preview-index)*9.72973deg)) translateY(-98px) rotate(calc(var(--preview-index)*-9.72973deg));font-size:7px}
+    .roulette-preview-orbit{width:min(260px,85vw);height:min(260px,85vw)}
+    .roulette-preview-orbit-two{width:min(215px,70vw);height:min(215px,70vw)}
+    .roulette-preview-chip{width:52px;height:52px}
+    .roulette-preview-chip b{font-size:15px}
+    .roulette-preview-chip-left{left:0;bottom:0}
+    .roulette-preview-chip-right{right:0;top:0}
+    .roulette-preview-art-caption{font-size:6px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .roulette-preview-orbit-two{animation:none}
+    .roulette-preview-card,.roulette-preview-wheel,.roulette-preview-cta{transition:none}
+  }
+</style>

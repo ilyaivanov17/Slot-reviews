@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import RouletteGame from '../components/RouletteGame.astro';
+---
+
+<BaseLayout
+  title="European Roulette — Interactive Virtual Table | Slot Reviews"
+  description="Explore a premium interactive European single-zero roulette table. Play with virtual credits, test betting positions and learn the rules — no real-money stakes."
+>
+  <div id="top"></div>
+  <SiteHeader active="roulette" />
+  <main class="roulette-page">
+    <div class="wrap roulette-page-context">
+      <a href="/" class="roulette-back-link">← SLOT REVIEWS / HOME</a>
+      <span>INTERACTIVE TABLE <i></i> VIRTUAL CREDITS ONLY</span>
+    </div>
+    <RouletteGame />
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .roulette-page{min-height:70vh;background:#080d0a}
+  .roulette-page-context{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:24px;color:#858d80;font:8px var(--mono);letter-spacing:.14em}
+  .roulette-page-context span{display:flex;align-items:center;gap:8px}
+  .roulette-page-context span i{width:5px;height:5px;border-radius:50%;background:#c9a66d;box-shadow:0 0 9px #c9a66d88}
+  .roulette-back-link{color:#c7b38c;transition:color .2s}
+  .roulette-back-link:hover{color:#f0d7a4}
+  .roulette-page .roulette-suite{padding-top:34px}
+  @media(max-width:600px){.roulette-page-context{width:calc(100% - 22px);font-size:6px;letter-spacing:.08em}}
+</style>
