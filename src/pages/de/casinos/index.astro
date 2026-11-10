@@ -24,6 +24,26 @@ const descriptions: Record<string, string> = {
     </div></section>
     <section class="review-directory-body section-light"><div class="wrap">
       <div class="review-directory-intro"><div><p class="eyebrow light-eyebrow">DIE DATENBANK</p><h2>Erst die Website.<br/><em>Dann das Versprechen.</em></h2></div><p>Die Profile sind nach Marke und Website geordnet, nicht nach einem einzelnen Land. Unternehmen, Lizenzen, Vertragsbedingungen und Verfügbarkeit können sich jedoch je nach Standort unterscheiden. Diese Unterschiede dokumentieren wir im jeweiligen Profil.</p></div>
+      <div class="article-callout" style="margin:0 0 28px">
+        <strong>Deutschland: ausländische Lizenzen sind keine deutsche Erlaubnis</strong>
+        <p>Diese Profile dokumentieren internationale Marken und sind weder Empfehlungen noch eine Bestätigung, dass die jeweils genannte internationale Domain in Deutschland genutzt werden darf. Maßgeblich sind die konkrete Domain, die Spielart und der passende Eintrag in der jeweils aktuellen amtlichen GGL-Whitelist. Die folgende Momentaufnahme beruht auf der Whitelist mit Stand 2. November 2026.</p>
+        <div class="comparison-table-wrap" style="margin-top:18px">
+          <table class="comparison-table">
+            <thead><tr><th>Marke</th><th>In der GGL-Whitelist geführte deutsche Domains und Spielarten</th><th>Abgrenzung</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">888</th><td>888.de und 888poker.de: Online-Poker; 888.de und 888slots.de: virtuelle Automatenspiele; 888sport.de: Sportwetten.</td><td>Diese Einträge beziehen sich auf die konkret gelisteten Domains und Kategorien. Sie bestätigen weder 888casino.com noch Online-Casinospiele wie Roulette.</td></tr>
+              <tr><th scope="row">Betway</th><td>betway.de: Sportwetten und virtuelle Automatenspiele. Die Whitelist nennt für virtuelle Automatenspiele den 2. Oktober 2026 als erstmaliges Erlaubnisdatum.</td><td>Der Eintrag gilt nicht automatisch für betway.com, andere Domains oder Online-Casinospiele.</td></tr>
+              <tr><th scope="row">LeoVegas</th><td>leovegas.de: Sportwetten und virtuelle Automatenspiele.</td><td>Der Eintrag bestätigt nicht leovegas.co.uk, leovegas.com oder Online-Casinospiele.</td></tr>
+              <tr><th scope="row">Stake</th><td>Für stake.com wurde in der geprüften Whitelist kein passender deutscher Domain-Eintrag gefunden.</td><td>Eine Curaçao- oder andere ausländische Lizenz ist kein Ersatz für eine deutsche Erlaubnis.</td></tr>
+              <tr><th scope="row">Unibet</th><td>Für unibet.co.uk oder eine passende deutsche Unibet-Domain wurde in der geprüften Whitelist kein Eintrag gefunden.</td><td>Die britischen, irischen oder Gibraltar-Nachweise im Profil sind keine deutsche Erlaubnis.</td></tr>
+              <tr><th scope="row">Grosvenor</th><td>Für grosvenorcasinos.com oder eine passende deutsche Grosvenor-Domain wurde in der geprüften Whitelist kein Eintrag gefunden.</td><td>Die britischen und Gibraltar-Nachweise im Profil gelten nicht als deutsche Erlaubnis.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px">Wichtig: Die Whitelist führt „Virtuelle Automatenspiele“ und „Online-Casinospiele“ als getrennte Kategorien. Eine Erlaubnis für virtuelle Slots ist keine Erlaubnis für Roulette, Baccarat oder andere Online-Casinospiele. Die GGL aktualisiert die Liste anlassbezogen und mindestens monatlich.</p>
+        <p><a href="https://gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist" target="_blank" rel="noopener noreferrer">Amtliche GGL-Whitelist öffnen ↗</a> · <a href="https://gluecksspiel-behoerde.de/de/fuer-spielende/informationen-fuer-spielende-faqs/faq-gluecksspielwerbung" target="_blank" rel="noopener noreferrer">GGL-Informationen zu Glücksspielwerbung ↗</a></p>
+        <p><strong>Glücksspiel kann süchtig machen.</strong> Kostenlose und anonyme Beratung in Deutschland: 0800 1372700. <a href="https://gluecksspiel-behoerde.de/de/fuer-spielende/anlaufstellen-gluecksspielsucht" target="_blank" rel="noopener noreferrer">Weitere Hilfsangebote der GGL ↗</a></p>
+      </div>
       <div class="review-card-grid review-card-grid-directory">
         {casinos.map((casino,index) => <a class="review-casino-card" href={`/de/casinos/${casino.slug}/`} aria-label={`Deutsches Profil von ${casino.name} lesen`}>
           <div class="review-card-art" aria-hidden="true"><span>ANBIETERPROFIL · 0{index+1}</span></div>
