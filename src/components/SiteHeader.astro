@@ -1,36 +1,59 @@
 ---
+import { getLocaleFromPath, hasGermanRoute, localePath, stripLocalePrefix } from '../i18n/locales';
+
 const { active = 'home' } = Astro.props;
-const links = [
-  { href: '/casinos/', label: 'Casino reviews', key: 'casinos' },
-  { href: '/compare/', label: 'Compare', key: 'compare' },
-  { href: '/roulette/', label: 'Roulette', key: 'roulette' },
-  { href: '/guides/', label: 'Guides', key: 'guides' },
-  { href: '/methodology/', label: 'How we rate', key: 'methodology' }
-];
+const locale = getLocaleFromPath(Astro.url.pathname);
+const currentPath = stripLocalePrefix(Astro.url.pathname);
+const isGerman = locale === 'de';
+const links = isGerman
+  ? [
+      { path: '/casinos/', label: 'Casino-Profile', key: 'casinos' },
+      { path: '/compare/', label: 'Vergleichen', key: 'compare' },
+      { path: '/roulette/', label: 'Roulette', key: 'roulette' },
+      { path: '/guides/', label: 'Ratgeber', key: 'guides' },
+      { path: '/methodology/', label: 'Methodik', key: 'methodology' }
+    ]
+  : [
+      { path: '/casinos/', label: 'Casino reviews', key: 'casinos' },
+      { path: '/compare/', label: 'Compare', key: 'compare' },
+      { path: '/roulette/', label: 'Roulette', key: 'roulette' },
+      { path: '/guides/', label: 'Guides', key: 'guides' },
+      { path: '/methodology/', label: 'How we rate', key: 'methodology' }
+    ];
+const languagePath = hasGermanRoute(currentPath) ? currentPath : '/';
+const englishHref = localePath(languagePath, 'en');
+const germanHref = localePath(languagePath, 'de');
 ---
 <div class="topline">
   <span class="topline-pulse"></span>
-  <span>INDEPENDENT CASINO WEBSITE REVIEWS</span>
+  <span>{isGerman ? 'UNABHÄNGIGE CASINO-WEBSITE-RECHERCHE' : 'INDEPENDENT CASINO WEBSITE REVIEWS'}</span>
   <span class="topline-divider">/</span>
-  <span>GLOBAL EDITORIAL COVERAGE</span>
+  <span>{isGerman ? 'INTERNATIONALE REDAKTION' : 'GLOBAL EDITORIAL COVERAGE'}</span>
   <span class="topline-suits" aria-hidden="true">♠ ♦ ♣ ♥</span>
-  <a href="/methodology/" class="topline-link">Our review method <span>↗</span></a>
+  <a href={localePath('/methodology/', locale)} class="topline-link">{isGerman ? 'Unsere Prüfmethode' : 'Our review method'} <span>↗</span></a>
 </div>
 <header class="site-header" data-header>
   <div class="header-inner wrap">
-    <a class="brand" href="/" aria-label="Slot Reviews home">
+    <a class="brand" href={localePath('/', locale)} aria-label={isGerman ? 'Slot Reviews Startseite' : 'Slot Reviews home'}>
       <span class="brand-emblem"><span>SR</span><i></i></span>
       <span class="brand-word">SLOT<span>REVIEWS</span><small>CASINO WEBSITE REVIEWS</small></span>
     </a>
-    <nav class="primary-nav" aria-label="Main navigation">
-      {links.map((link) => <a class:list={{ active: active === link.key }} href={link.href}>{link.label}</a>)}
+    <nav class="primary-nav" aria-label={isGerman ? 'Hauptnavigation' : 'Main navigation'}>
+      {links.map((link) => <a class:list={{ active: active === link.key }} href={localePath(link.path, locale)}>{link.label}</a>)}
     </nav>
     <div class="header-actions">
-      <a class="header-cta" href="/casinos/">Browse reviews <span>↗</span></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+      <a class="header-cta" href={localePath('/casinos/', locale)}>{isGerman ? 'Profile ansehen' : 'Browse reviews'} <span>↗</span></a>
+      <nav class="language-switcher" aria-label={isGerman ? 'Sprache auswählen' : 'Choose language'}>
+        <a href={englishHref} lang="en" aria-current={isGerman ? undefined : 'page'}>EN</a>
+        <a href={germanHref} lang="de" aria-current={isGerman ? 'page' : undefined}>DE</a>
+        <span aria-disabled="true" title={isGerman ? 'Weitere Sprachen folgen' : 'More languages coming soon'}>ES</span>
+        <span aria-disabled="true" title={isGerman ? 'Weitere Sprachen folgen' : 'More languages coming soon'}>FR</span>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label={isGerman ? 'Navigation öffnen' : 'Open navigation'} aria-expanded="false" data-menu-toggle><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-panel" data-mobile-panel>
-    {links.map((link) => <a href={link.href}>{link.label}<span>↗</span></a>)}
+    {links.map((link) => <a href={localePath(link.path, locale)}>{link.label}<span>↗</span></a>)}
+    <div class="mobile-language-links"><a href={englishHref} lang="en">English</a><a href={germanHref} lang="de">Deutsch</a></div>
   </div>
 </header>
