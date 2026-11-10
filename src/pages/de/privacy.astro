@@ -3,16 +3,38 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 ---
-<BaseLayout title="Datenschutzhinweis | Slot Reviews" description="Vorläufige Datenschutzinformationen für Besucher von Slot Reviews." noindex={true} lang="de">
+<BaseLayout title="Datenschutzhinweis: Website-Betrieb & externe Ressourcen | Slot Reviews" description="Vorläufige Informationen zum technischen Betrieb und zu externen Ressourcen von Slot Reviews." noindex={true} lang="de">
   <div id="top"></div><SiteHeader />
   <main class="inner-page privacy-page">
-    <section class="inner-hero"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> WEBSITE-RICHTLINIE / 03</p><h1>Datenschutz<br/><em>ist wichtig.</em></h1><p class="inner-lede">Datenschutzinformationen für Besucher von Slot Reviews. Diese Seite muss vervollständigt und rechtlich geprüft werden, bevor Analysewerkzeuge, Kontaktformulare, Werbung oder andere optionale Funktionen zur Datenerhebung aktiviert werden.</p><div class="inner-hero-meta"><span><i></i> VORLÄUFIGER ENTWURF</span><span>KEINE FINALE DATENSCHUTZERKLÄRUNG</span></div></div></section>
+    <section class="inner-hero"><div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span> WEBSITE-RICHTLINIE / 03</p>
+      <h1>Datenschutz<br/><em>ist wichtig.</em></h1>
+      <p class="inner-lede">Dieser vorläufige Hinweis beschreibt die im Quellcode erkennbaren Funktionen und externen Ressourcen. Er ist noch keine vollständige Datenschutzerklärung.</p>
+      <div class="inner-hero-meta"><span><i></i> VORLÄUFIGER ENTWURF</span><span>KEINE FINALE DATENSCHUTZERKLÄRUNG</span></div>
+    </div></section>
     <section class="privacy-body section-light"><div class="wrap privacy-content">
-      <div class="privacy-warning"><b>Entwurfshinweis</b><p>Dies ist eine vorläufige Vorlage und keine abschließende Datenschutzerklärung. Verantwortliche Stelle, Rechtsgrundlagen, Speicherfristen, Auftragsverarbeiter, internationale Übermittlungen und landesspezifische Angaben müssen vor einer Veröffentlichung ergänzt und geprüft werden.</p></div>
-      <h2>Informationen, die verarbeitet werden können</h2><p>Grundlegende Serverprotokolle können technische Informationen wie IP-Adresse, Browsertyp, angeforderte Seite und Zeitstempel enthalten. Werden optionale Analyse- oder interaktive Funktionen eingeführt, erläutern wir vor ihrer Aktivierung, welche Daten erhoben werden und welche Wahlmöglichkeiten Besucher haben.</p>
-      <h2>Cookies und Analysewerkzeuge</h2><p>Analyse- oder Werbe-Cookies dürfen erst aktiviert werden, nachdem die einschlägigen Einwilligungs- und Informationspflichten geprüft wurden. Falls technisch notwendige Speicherung eingesetzt wird, wird sie in der finalen Datenschutzerklärung beschrieben.</p>
-      <h2>Kontakt und Ihre Rechte</h2><p>Eine bestätigte Datenschutz-Kontaktstelle und das Verfahren für Auskunfts-, Berichtigungs- oder Löschanfragen werden vor der Veröffentlichung ergänzt. Übermitteln Sie über diese Website keine sensiblen personenbezogenen Daten.</p>
-      <p class="privacy-updated">Zuletzt aktualisiert: November 2026 · Vorläufiger Entwurf.</p>
+      <div class="privacy-warning"><b>Entwurf — noch nicht veröffentlichungsreif</b><p>Die bestätigte rechtliche Identität und Anschrift der verantwortlichen Stelle, Kontaktangaben, Rechtsgrundlagen, Speicherfristen, Auftragsverarbeiter, internationale Übermittlungen und das Verfahren für Betroffenenanfragen sind noch nicht abschließend geklärt. Bis zur Ergänzung und rechtlichen Prüfung bleibt diese Seite von der Suchmaschinenindexierung ausgeschlossen.</p></div>
+
+      <h2>Wie die Website derzeit funktioniert</h2>
+      <p>Slot Reviews stellt derzeit statische redaktionelle Seiten, Rechercheprofile zu Casino-Websites und praktische Ratgeber bereit. Das interaktive europäische Roulette verwendet ausschließlich virtuelle Credits. Der geprüfte Roulette-Quellcode enthält keine Funktion für Echtgeld-Einzahlungen, Auszahlungen oder eine Verbindung zu einem Nutzerkonto.</p>
+      <p>Die derzeit geprüften öffentlichen Seiten bieten keine Registrierung, kein Kontaktformular, keine Newsletter-Anmeldung und kein Zahlungsformular. Die untersuchten Browser-Skripte nutzen GSAP für Animationen und die Navigation. In diesen Skripten wurden keine ausdrückliche Analyse- oder Werbe-SDK, kein Zugriff auf Browser-Cookies, kein localStorage oder sessionStorage und keine Übermittlung von Roulette-Aktionen an eine Website-API gefunden. Dies ist eine Quellcodeprüfung, keine Live-Netzwerkanalyse. Sie schließt eine Verarbeitung technischer Daten durch Hosting-Anbieter oder Drittanbieter nicht aus.</p>
+
+      <h2>Hosting und technische Verbindungsdaten</h2>
+      <p>Die aktuelle Deployment-Konfiguration stellt die erzeugten statischen Dateien über Cloudflare Workers bereit. Die Hosting- und Sicherheitsinfrastruktur kann technische Verbindungsdaten verarbeiten, um die Website auszuliefern und zu schützen. Welche Protokolldaten konkret anfallen, zu welchen Zwecken sie genutzt werden, wo sie gespeichert werden, wie lange sie aufbewahrt werden und welche vertragliche Rolle Cloudflare einnimmt, wurde für das Produktionskonto noch nicht abschließend geprüft.</p>
+
+      <h2>Externe Schriftarten und Bilder</h2>
+      <p>Die Seitenvorlagen laden Schrift-Stylesheets von Google Fonts und ausgewählte Fotografien vom Bildhosting Pexels. Beim Abruf dieser Ressourcen sendet der Browser eine Netzwerkanfrage an den jeweiligen Anbieter. Dieser kann dabei technische Verbindungsdaten nach seinen eigenen Bedingungen verarbeiten. Der endgültige Datenschutzhinweis muss die jeweils geltenden Datenschutzinformationen der Anbieter nennen und die erforderliche Rechtsgrundlage sowie etwaige Einwilligungsoptionen erläutern.</p>
+
+      <h2>Cookies, Analysewerkzeuge und Browser-Speicher</h2>
+      <p>In den geprüften Abhängigkeiten und gemeinsamen Browser-Skripten wurde keine Analyse- oder Werbe-SDK festgestellt. Die untersuchten Skripte lesen oder setzen nicht ausdrücklich Browser-Cookies und verwenden weder localStorage noch sessionStorage. Das schließt Cookies oder andere technische Verarbeitung durch Hosting, Sicherheitsdienste, externe Ressourcenanbieter oder spätere Integrationen nicht aus. Vor einer abschließenden Aussage zu Cookies und Einwilligungen ist eine Live-Prüfung der Produktionswebsite erforderlich.</p>
+
+      <h2>Links zu Casino-Anbietern und Aufsichtsbehörden</h2>
+      <p>Casino-Profile und Ratgeber können direkt auf Websites von Anbietern, öffentliche Register von Aufsichtsbehörden und weitere externe Quellen verweisen. Sobald Besucher Slot Reviews verlassen, gelten die Datenschutzinformationen und Datenpraktiken der jeweiligen Zielwebsite. Auf diese externen Seiten hat Slot Reviews keinen Einfluss.</p>
+
+      <h2>Vor einer endgültigen Veröffentlichung noch zu ergänzen</h2>
+      <p>Der Herausgeber muss die rechtliche Bezeichnung und Anschrift der verantwortlichen Stelle, eine erreichbare Datenschutz-Kontaktadresse, Verarbeitungszwecke und Rechtsgrundlagen, Empfänger und Auftragsverarbeiter, Speicherfristen, internationale Übermittlungen sowie das Verfahren zur Ausübung anwendbarer Datenschutzrechte bestätigen. Diese Angaben dürfen nicht vermutet oder durch pauschale Zusagen ersetzt werden.</p>
+
+      <p class="privacy-updated">Technische Quellcodeprüfung: 10. November 2026 · Vorläufiger Entwurf, keine finale Datenschutzerklärung.</p>
     </div></section>
   </main><SiteFooter />
 </BaseLayout>
