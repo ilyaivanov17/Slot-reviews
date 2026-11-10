@@ -97,7 +97,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
         </div>
 
         <div class="experience-grid">
-          <a class="experience-card experience-slots" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring slots and instant games">
+          <article class="experience-card experience-slots" data-experience-card>
+            <a class="experience-card-hit-area" href="/casinos/" aria-label="Explore casino profiles featuring slots and instant games"></a>
             <div class="experience-card-top"><span>01 / SLOT ARCADE</span><span>REELS IN MOTION</span></div>
             <div class="experience-art slot-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/3021120/pexels-photo-3021120.jpeg?cs=srgb&dl=pexels-myatezhny39-3021120.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -134,10 +135,11 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Slots & instant games</h3>
               <p>Reels, bonus rounds, game mechanics and volatility — explained without dressing a feature up as a guarantee.</p>
-            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
-          </a>
+            <a class="experience-card-open" href="/casinos/">EXPLORE CASINO PROFILES <b>↗</b></a></div>
+          </article>
 
-          <a class="experience-card experience-live" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring live casino and table games">
+          <article class="experience-card experience-live" data-experience-card>
+            <a class="experience-card-hit-area" href="/casinos/" aria-label="Explore casino profiles featuring live casino and table games"></a>
             <div class="experience-card-top"><span>02 / LIVE CASINO</span><span>TABLESIDE VIEW</span></div>
             <div class="experience-art live-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&dl=pexels-shvetsa-6664144.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -145,10 +147,11 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Live casino & table games</h3>
               <p>Dealer-led tables, game rules, studio formats and the details that shape the live experience.</p>
-            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
-          </a>
+            <a class="experience-card-open" href="/casinos/">EXPLORE CASINO PROFILES <b>↗</b></a></div>
+          </article>
 
-          <a class="experience-card experience-sports" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring sportsbook products">
+          <article class="experience-card experience-sports" data-experience-card>
+            <a class="experience-card-hit-area" href="/casinos/" aria-label="Explore casino profiles featuring sportsbook products"></a>
             <div class="experience-card-top"><span>03 / SPORTSBOOK</span><span>IN-PLAY INTERFACE</span></div>
             <div class="experience-art sports-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&dl=pexels-siarhei-nester-318033361-28827841.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -156,10 +159,11 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Sportsbooks & live markets</h3>
               <p>Sports coverage, market formats, in-play tools and the rules behind settlement and account limits.</p>
-            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
-          </a>
+            <a class="experience-card-open" href="/casinos/">EXPLORE CASINO PROFILES <b>↗</b></a></div>
+          </article>
 
-          <a class="experience-card experience-crash" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring crash and arcade games">
+          <article class="experience-card experience-crash" data-experience-card>
+            <a class="experience-card-hit-area" href="/casinos/" aria-label="Explore casino profiles featuring crash and arcade games"></a>
             <div class="experience-card-top"><span>04 / CRASH & ARCADE</span><span>FAST-PACE FORMATS</span></div>
             <div class="experience-art crash-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/9072202/pexels-photo-9072202.jpeg?cs=srgb&dl=pexels-yankrukov-9072202.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -167,8 +171,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Crash, arcade & quick-play</h3>
               <p>Fast rounds and rising-risk mechanics call for clear rules, transparent round history and sensible limits.</p>
-            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
-          </a>
+            <a class="experience-card-open" href="/casinos/">EXPLORE CASINO PROFILES <b>↗</b></a></div>
+          </article>
         </div>
         <p class="experience-footnote"><span>✳</span> Illustrative artwork, not real games or live events. Formats, features and legal availability vary by operator and location.</p>
       </div>
@@ -181,7 +185,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
           <div><p>These are initial operator profiles based on public company, licensing and terms information. They are research entries — not paid rankings or completed hands-on reviews.</p><a class="underlined-link" href="/casinos/">All casino profiles <span>↗</span></a></div>
         </div>
         <div class="review-card-grid">
-          {casinos.map((casino, index) => <a class="review-casino-card" href={`/casinos/${casino.slug}/`} aria-label={`Read the ${casino.name} casino profile`}>
+          {casinos.map((casino, index) => <article class="review-casino-card">
+            <a class="review-casino-card-hit-area" href={`/casinos/${casino.slug}/`} aria-label={`Read the ${casino.name} casino profile`}></a>
             <div class="review-card-top"><span>OPERATOR PROFILE</span><span>0{index + 1}</span></div>
             <div class="review-card-suit" aria-hidden="true">{['♠', '♥', '♦', '♣'][index % 4]}</div>
             <div class="review-card-identity">
@@ -191,8 +196,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <h3>{casino.name}</h3>
             <p>{casino.shortDescription}</p>
             <div class="review-card-status">DESK RESEARCH · NOT YET RATED</div>
-            <div class="review-card-bottom"><span>{casino.lastChecked}</span><span>OPEN PROFILE</span></div>
-          </a>)}
+            <div class="review-card-bottom"><span>{casino.lastChecked}</span><a class="review-card-open-link" href={`/casinos/${casino.slug}/`}>OPEN PROFILE ↗</a></div>
+          </article>)}
         </div>
         <p class="review-integrity-note">A licence or company record is not a quality rating. We do not publish a score until the product review has enough current, documented evidence.</p>
       </div>
