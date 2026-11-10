@@ -3564,3 +3564,10 @@ a:focus-visible,button:focus-visible{
   .review-casino-card:hover,.review-guide-grid>a:hover,.experience-card:hover{transform:none}
   .review-casino-card:active,.review-guide-grid>a:active,.experience-card:active{transform:scale(.99)}
 }
+
+.review-casino-card{cursor:pointer;text-decoration:none}
+.review-casino-card:focus-visible{transform:translateY(-7px);border-color:#a6b47b;box-shadow:0 26px 58px #14221620,0 0 0 1px #a6b47b33}
+.review-card-domain-link{color:#52683a;font-size:9px;font-weight:700;transition:color .2s}
+.review-casino-card:hover .review-card-domain-link{color:#8b6335}
+.review-card-bottom>span:last-child{color:#52683a;font-weight:700;transition:color .2s,letter-spacing .2s}
+.review-casino-card:hover .review-card-bottom>span:last-child{color:#8b6335;letter-spacing:.02em}
