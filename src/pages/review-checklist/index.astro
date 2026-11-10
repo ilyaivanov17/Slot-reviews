@@ -184,6 +184,7 @@ const totalItems = checklistGroups.reduce((total, group) => total + group.items.
       try {
         const state = { site: siteInput?.value || '', checked: items.filter((item) => item.checked).map((item) => item.id), updatedAt: new Date().toISOString() };
         localStorage.setItem(storageKey, JSON.stringify(state));
+        localStorage.setItem(storagePrefix + 'last-domain', siteInput?.value || '');
         if (saveStatus) saveStatus.textContent = 'Saved locally in this browser.';
       } catch {
         if (saveStatus) saveStatus.textContent = 'Local saving is unavailable; export a report to keep a copy.';
@@ -274,6 +275,9 @@ const totalItems = checklistGroups.reduce((total, group) => total + group.items.
       if (saveStatus) saveStatus.textContent = 'Report exported as a text file.';
     });
 
+    try {
+      if (siteInput && !siteInput.value) siteInput.value = localStorage.getItem(storagePrefix + 'last-domain') || '';
+    } catch { /* Continue with an unsaved session when storage is unavailable. */ }
     restore();
   }
 </script>
