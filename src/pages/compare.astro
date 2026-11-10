@@ -38,15 +38,37 @@ import { casinos } from '../data/casinos';
                 const enforcementLabel = enforcementType === 'actions-recorded' ? 'Published enforcement history' : enforcementType === 'none-recorded' ? 'No actions recorded in this UKGC entry' : 'Not covered by this register check';
                 const operatorSummary = casino.operator.length > 115 ? casino.operator.slice(0, 115) + '…' : casino.operator;
                 return (
-                  <tr data-compare-row data-search={`${casino.name} ${casino.operator} ${new URL(casino.homepage).hostname} ${casino.regulatoryCheck.authority}`} data-authority={authorityKey}>
+                  <tr data-compare-row data-search={`${casino.name} ${casino.operator} ${new URL(casino.homepage).hostname} ${casino.regulatoryCheck.authority} ${casino.entities.map((entity) => entity.name).join(" ")} ${casino.licenceRecords.map((record) => `${record.authority} ${record.licenceNumber} ${record.productScope}`).join(" ")} ${casino.marketNotes.map((note) => note.market).join(" ")}`} data-authority={authorityKey}>
                     <td class="comparison-brand"><a href={`/casinos/${casino.slug}/`}>{casino.name} <span aria-hidden="true">↗</span></a><small>{new URL(casino.homepage).hostname}</small><small class="comparison-profile-type">Desk-research profile</small></td>
                     <td><p class="comparison-cell-lead">{operatorSummary}</p><details class="comparison-detail"><summary>Full company note</summary><p>{casino.operator}</p></details></td>
-                    <td><details class="comparison-detail"><summary>View operator's claim</summary><p>{casino.licenceSummary}</p><small>Operator-published information; not a substitute for the register check alongside it.</small></details></td>
+                    <td>
+                      <p class="comparison-cell-lead">{casino.licenceRecords.length} structured licence record{casino.licenceRecords.length === 1 ? '' : 's'}</p>
+                      <details class="comparison-detail"><summary>View all licence records</summary>
+                        <p>{casino.licenceSummary}</p>
+                        {casino.licenceRecords.map((record) => {
+                          const entity = casino.entities.find((item) => item.id === record.entityId);
+                          return <div class="comparison-licence-note">
+                            <strong>{record.licenceNumber}</strong>
+                            <span>{record.authority} · {record.jurisdiction}</span>
+                            <small>{entity?.name ?? 'Entity not matched'} · {record.productScope}</small>
+                            <small>{record.statusLabel} · {record.evidenceLevel === 'regulator-register' ? 'Independent register check' : 'Operator-published'}</small>
+                          </div>;
+                        })}
+                        <small>Operator-published claims are kept distinct from independent register checks.</small>
+                      </details>
+                    </td>
                     <td><strong class="comparison-regulator-status">{casino.regulatoryCheck.statusLabel}</strong><span class="comparison-regulator-name">{casino.regulatoryCheck.authority}</span><small class="comparison-checked">Checked {casino.regulatoryCheck.checkedOn}</small><details class="comparison-detail"><summary>Scope and limits</summary><p>{casino.regulatoryCheck.summary}</p><p>{casino.regulatoryCheck.scopeNote}</p></details></td>
                     <td><span class:list={['comparison-enforcement-status', `is-${enforcementType}`]}>{enforcementLabel}</span>
                       {enforcementText ? <details class="comparison-detail"><summary>Read the register note</summary><p>{enforcementText}</p></details> : <p class="comparison-muted">No enforcement conclusion is drawn from this check.</p>}
                     </td>
-                    <td><p>{casino.availabilitySummary}</p><details class="comparison-detail"><summary>Important caveat</summary><p>{casino.caveat}</p></details></td>
+                    <td><p>{casino.availabilitySummary}</p>
+                      <details class="comparison-detail"><summary>Market scope notes</summary>
+                        {casino.marketNotes.map((note) => <div class="comparison-market-note">
+                          <strong>{note.market}</strong><span>{note.statusLabel}</span><p>{note.summary}</p>
+                        </div>)}
+                        <p>{casino.caveat}</p>
+                      </details>
+                    </td>
                     <td><span class="comparison-stage">Desk research</span><small>Not a completed hands-on review</small><a class="comparison-profile-link" href={`/casinos/${casino.slug}/`}>Open profile <span aria-hidden="true">↗</span></a></td>
                   </tr>
                 );
@@ -92,6 +114,14 @@ import { casinos } from '../data/casinos';
     }
   </script>
   <style>
+    .comparison-licence-note{margin-top:12px;padding-top:10px;border-top:1px solid #ded8c8}
+    .comparison-licence-note strong{display:block;color:#273a2c;font:700 10px var(--mono);overflow-wrap:anywhere}
+    .comparison-licence-note span{display:block;margin-top:4px;color:#7b704f;font:8px/1.5 var(--mono)}
+    .comparison-licence-note small{margin-top:4px!important;font-size:8px!important}
+    .comparison-market-note{margin-top:11px;padding-top:10px;border-top:1px solid #ded8c8}
+    .comparison-market-note strong{display:block;color:#293a2c;font:700 10px var(--sans)}
+    .comparison-market-note span{display:block;margin-top:4px;color:#84683c;font:8px/1.5 var(--mono)}
+    .comparison-market-note p{margin:7px 0 0!important;color:#697369;font-size:9px;line-height:1.7}
     .comparison-tool__intro{display:grid;grid-template-columns:1fr minmax(270px,.75fr);gap:50px;align-items:end;margin-bottom:32px}
     .comparison-tool__intro h2{margin:14px 0 0;font:600 clamp(36px,4.5vw,58px)/.94 var(--display);letter-spacing:-.07em;color:var(--ink)}
     .comparison-tool__intro h2 em{font:italic 400 1.08em var(--serif);color:#8a9d5b}
