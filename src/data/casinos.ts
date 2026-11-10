@@ -99,9 +99,9 @@ export const casinos: CasinoProfile[] = [
     sources: [
       { label: 'Official licensing and regional operating-entity details', url: 'https://www.888casino.com/security-and-privacy/licensing/', checkedOn: '10 November 2026' },
       { label: 'Official brand information and language claim', url: 'https://www.888casino.com/about/', checkedOn: '10 November 2026' },
-      { label: 'Official help: country availability', url: 'https://help.888.com/hc/en-gb/articles/20773940467741-Can-I-play-on-your-site-from-my-country-of-residence' },
+      { label: 'Official help: country availability', url: 'https://help.888.com/hc/en-gb/articles/20773940467741-Can-I-play-on-your-site-from-my-country-of-residence', checkedOn: '10 November 2026' },
       { label: 'Official withdrawal guide', url: 'https://www.888casino.com/banking/withdrawal/how-to-withdraw/', checkedOn: '10 November 2026' },
-      { label: 'Official help centre', url: 'https://www.888casino.com/help/' }
+      { label: 'Official help centre', url: 'https://www.888casino.com/help/', checkedOn: '10 November 2026' }
     ],
     regulatoryCheck: {
       authority: 'UK Gambling Commission public register',
@@ -203,8 +203,8 @@ export const casinos: CasinoProfile[] = [
     lastChecked: '10 November 2026',
     sources: [
       { label: 'Official terms and company information', url: 'https://betway.com/terms-and-conditions/en?promoid=1092365', checkedOn: '10 November 2026' },
-      { label: 'Official Betway website and country versions', url: 'https://betway.com/' },
-      { label: 'Betway UK casino page and FAQ', url: 'https://betway.com/gb/en/casino' }
+      { label: 'Official Betway website and country versions', url: 'https://betway.com/', checkedOn: '10 November 2026' },
+      { label: 'Betway UK casino page and FAQ', url: 'https://betway.com/gb/en/casino', checkedOn: '10 November 2026' }
     ],
     regulatoryCheck: {
       authority: 'UK Gambling Commission public register',
@@ -229,7 +229,7 @@ export const casinos: CasinoProfile[] = [
     ],
     marketNotes: [
       { market: 'Great Britain', statusLabel: 'Specific UK entity and licence recorded', summary: 'The checked UKGC record covers Betway Limited and Remote Casino in Great Britain. It is not a global authorisation.', sources: [{ label: 'UKGC register — account 39372', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39372/', checkedOn: '10 November 2026' }] },
-      { market: 'Other territories', statusLabel: 'Not assessed in this profile', summary: 'Betway uses market-specific website versions. The local operating entity and permissions need separate checks before making a market availability statement.', sources: [{ label: 'Betway country versions', url: 'https://betway.com/' }] }
+      { market: 'Other territories', statusLabel: 'Not assessed in this profile', summary: 'Betway uses market-specific website versions. The local operating entity and permissions need separate checks before making a market availability statement.', sources: [{ label: 'Betway country versions', url: 'https://betway.com/', checkedOn: '10 November 2026' }] }
     ],
     editorialStatus: 'desk-research',
     caveat: 'Betway uses market-specific versions. We have not verified every local operator, licence, bonus, payment method or product variant.'
@@ -357,7 +357,7 @@ export const casinos: CasinoProfile[] = [
     lastChecked: '10 November 2026',
     sources: [
       { label: 'Grosvenor online terms — entity, licence and permitted jurisdictions (last updated 16 December 2025)', url: 'https://www.grosvenorcasinos.com/terms-and-conditions', checkedOn: '10 November 2026' },
-      { label: 'Grosvenor About Us — online operator and regulatory disclosure', url: 'https://www.grosvenorcasinos.com/about-us' },
+      { label: 'Grosvenor About Us — online operator and regulatory disclosure', url: 'https://www.grosvenorcasinos.com/about-us', checkedOn: '10 November 2026' },
       { label: 'UKGC register — Rank Interactive (Gibraltar) Limited, account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/57924', checkedOn: '10 November 2026' },
       { label: 'UKGC domain names — account 57924', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/57924', checkedOn: '10 November 2026' }
     ],
