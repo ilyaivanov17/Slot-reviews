@@ -40,7 +40,7 @@ const isGerman = Astro.url.pathname.startsWith('/de/');
         <div class="roulette-control-bar">
           <div class="roulette-stat">
             <span>{isGerman ? "VERFÜGBARES GUTHABEN" : "AVAILABLE BALANCE"}</span>
-            <strong data-balance>€1,000</strong>
+            <strong data-balance>{isGerman ? "€1.000" : "€1,000"}</strong>
           </div>
           <div class="roulette-stat">
             <span>{isGerman ? "GESAMTEINSATZ" : "TOTAL WAGERED"}</span>
@@ -101,7 +101,7 @@ const isGerman = Astro.url.pathname.startsWith('/de/');
       </div>
 
       <aside class="roulette-side-panel">
-        <div class="roulette-side-heading"><span>02 / {isGerman ? "DEINE POSITION" : "YOUR POSITION"}</span><b>{isGerman ? "TISCHKONTO" : "TABLE ACCOUNT"}</b></div>
+        <div class="roulette-side-heading"><span>02 / {isGerman ? "IHRE POSITION" : "YOUR POSITION"}</span><b>{isGerman ? "TISCHKONTO" : "TABLE ACCOUNT"}</b></div>
         <div class="roulette-wallet">
           <span>{isGerman ? "SPIELGUTHABEN" : "PLAY BALANCE"}</span>
           <strong data-balance-side>€1,000</strong>
@@ -125,7 +125,7 @@ const isGerman = Astro.url.pathname.startsWith('/de/');
 
         <div class="roulette-history">
           <div class="roulette-subheading"><span>{isGerman ? "LETZTE ERGEBNISSE" : "RECENT RESULTS"}</span><b>{isGerman ? "LETZTE 10" : "LAST 10"}</b></div>
-          <div class="roulette-history-list" data-history><span class="roulette-history-empty">{isGerman ? "DER ERSTE DREH GEHÖRT DIR" : "THE FIRST SPIN IS YOURS"}</span></div>
+          <div class="roulette-history-list" data-history><span class="roulette-history-empty">{isGerman ? "DIE ERSTE RUNDE WARTET AUF SIE" : "THE FIRST SPIN IS YOURS"}</span></div>
         </div>
 
         <div class="roulette-sound-row">
