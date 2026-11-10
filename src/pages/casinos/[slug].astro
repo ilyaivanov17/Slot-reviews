@@ -88,7 +88,7 @@ const { profile } = Astro.props;
         <section class="licence-ledger" id="entity-licence-ledger" aria-labelledby="licence-ledger-title">
           <div class="licence-ledger-heading">
             <div><span>ENTITY & LICENCE LEDGER</span><h2 id="licence-ledger-title">Follow the <em>legal record.</em></h2></div>
-            <p>Brands, companies, licences and domains are separate records. A licence applies only to the legal entity, activity, domain and territory shown in its source.</p>
+            <p>Brands, companies, licences and domains are separate records. A licence applies only to the legal entity, activity, domain and territory shown in its source. Where a register publishes a broad licence category such as B2C rather than a product-by-product list, we retain that category and do not infer narrower product permissions.</p>
           </div>
           <div class="licence-ledger-entities">
             {profile.entities.map((entity) => <article class="licence-entity-card">
@@ -108,7 +108,7 @@ const { profile } = Astro.props;
                 <div class="licence-record-card__top"><span>{record.authority} · {record.jurisdiction}</span><b>{record.statusLabel}</b></div>
                 <h3>{record.licenceNumber}</h3>
                 <p class="licence-record-entity">ENTITY / {entity?.name ?? 'Entity not matched'}</p>
-                <p class="licence-record-scope"><strong>Product scope</strong> {record.productScope}</p>
+                <p class="licence-record-scope"><strong>Licence category / product scope</strong> {record.productScope}</p>
                 <p>{record.summary}</p>
                 {record.domains.length > 0 && <div class="licence-domain-list">
                   <span>DOMAIN RECORD</span>
