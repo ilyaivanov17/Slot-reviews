@@ -83,7 +83,7 @@ if (root) {
 
     const betLabel = (bet: Bet) => {
       if (bet.kind === 'straight') return (isGerman ? 'ZAHL ' : 'NUMBER ') + bet.selection;
-      if (bet.kind === 'dozen') return isGerman ? bet.selection + '. DREIßIGERGRUPPE' : bet.selection + (bet.selection === '1' ? 'ST' : bet.selection === '2' ? 'ND' : 'RD') + ' DOZEN';
+      if (bet.kind === 'dozen') return isGerman ? bet.selection + '. DUTZEND' : bet.selection + (bet.selection === '1' ? 'ST' : bet.selection === '2' ? 'ND' : 'RD') + ' DOZEN';
       if (bet.kind === 'column') return (isGerman ? 'KOLONNE ' : 'COLUMN ') + bet.selection;
       return (isGerman ? { red: 'ROT', black: 'SCHWARZ', even: 'GERADE', odd: 'UNGERADE', low: '1 — 18', high: '19 — 36' } : { red: 'RED', black: 'BLACK', even: 'EVEN', odd: 'ODD', low: '1 — 18', high: '19 — 36' })[bet.kind] ?? bet.kind.toUpperCase();
     };
