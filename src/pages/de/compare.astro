@@ -34,7 +34,7 @@ const notes: Record<string,string> = {
       <div class="comparison-table-wrap"><table class="comparison-table global-comparison">
         <caption class="comparison-sr-only">Vergleich der recherchierten Casino-Websites und ihrer Nachweise</caption>
         <thead><tr><th scope="col">Website</th><th scope="col">Betreibergesellschaft</th><th scope="col">Aufsichts- / Registerhinweis</th><th scope="col">Recherchephase</th></tr></thead>
-        <tbody>{casinos.map((casino) => <tr><th scope="row"><a href={\`/de/casinos/\${casino.slug}/\`}>{casino.name}</a><small>{new URL(casino.homepage).hostname}</small></th><td>{operators[casino.slug]}</td><td>{notes[casino.slug]}</td><td>Öffentliche Quellenrecherche · nicht bewertet</td></tr>)}</tbody>
+        <tbody>{casinos.map((casino) => <tr><th scope="row"><a href={`/de/casinos/${casino.slug}/`}>{casino.name}</a><small>{new URL(casino.homepage).hostname}</small></th><td>{operators[casino.slug]}</td><td>{notes[casino.slug]}</td><td>Öffentliche Quellenrecherche · nicht bewertet</td></tr>)}</tbody>
       </table></div>
       <p class="directory-disclaimer">Lizenzstatus ist kein Gütesiegel. Verfügbarkeit und rechtliche Zulässigkeit müssen für die konkrete Website-Version und den jeweiligen Standort gesondert geprüft werden.</p>
     </div></section>
