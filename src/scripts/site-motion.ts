@@ -179,10 +179,10 @@ if (!reduceMotion && !saveData) {
     const children = Array.from(grid.children).filter((child): child is HTMLElement => child instanceof HTMLElement);
     if (children.length > 1) {
       gsap.fromTo(children,
-        { y: 32, autoAlpha: 0, rotateX: 3 },
+        { autoAlpha: 0 },
         {
-          y: 0, autoAlpha: 1, rotateX: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out',
-          scrollTrigger: { trigger: grid, start: 'top 82%', once: true }
+          autoAlpha: 1, duration: 0.42, stagger: 0.07, ease: 'power1.out',
+          scrollTrigger: { trigger: grid, start: 'top 88%', once: true }
         }
       );
     }
@@ -222,20 +222,7 @@ if (!reduceMotion && !saveData) {
     });
   }
 
-  gsap.utils.toArray<HTMLElement>('.review-casino-card').forEach((card) => {
-    if (!finePointer) return;
-    card.addEventListener('pointermove', (event: PointerEvent) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      card.style.setProperty('--pointer-x', `${(x + 0.5) * 100}%`);
-      card.style.setProperty('--pointer-y', `${(y + 0.5) * 100}%`);
-      gsap.to(card, { '--tilt-x': `${-y * 3}deg`, '--tilt-y': `${x * 3.5}deg`, duration: 0.3, ease: 'power2.out' });
-    });
-    card.addEventListener('pointerleave', () => {
-      gsap.to(card, { '--tilt-x': '0deg', '--tilt-y': '0deg', duration: 0.65, ease: 'elastic.out(1, 0.55)' });
-    });
-  });
+
 }
 
 window.addEventListener('load', () => {
@@ -269,19 +256,7 @@ if (!reduceMotion && !saveData && finePointer) {
 
 /* Subtle depth reveal for editorial interior sections */
 if (!reduceMotion && !saveData) {
-  const interiorCards = document.querySelectorAll<HTMLElement>(
-    '.casino-profile-snapshot > article, .review-guide-grid > a, .method-block, .method-callout, .review-status-card'
-  );
-  if (interiorCards.length) {
-    gsap.fromTo(interiorCards,
-      { y: 22, opacity: 0, rotateX: 3, transformPerspective: 1000 },
-      {
-        y: 0, opacity: 1, rotateX: 0,
-        duration: 0.75, stagger: 0.08, ease: 'power3.out',
-        scrollTrigger: { trigger: interiorCards[0].parentElement, start: 'top 82%', once: true }
-      }
-    );
-  }
+
 }
 
 
@@ -419,12 +394,5 @@ if (!reduceMotion && !saveData && document.querySelector('.review-hero')) {
     });
   });
 
-  gsap.utils.toArray<HTMLElement>('.review-featured .review-casino-card, .review-guide-grid > a').forEach((card) => {
-    card.addEventListener('pointerenter', () => {
-      gsap.to(card, { y: -9, z: 18, duration: .35, ease: 'power2.out', overwrite: 'auto' });
-    });
-    card.addEventListener('pointerleave', () => {
-      gsap.to(card, { y: 0, z: 0, duration: .7, ease: 'elastic.out(1,.55)', overwrite: 'auto' });
-    });
-  });
+
 }
