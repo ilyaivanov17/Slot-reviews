@@ -8,8 +8,39 @@ export function getStaticPaths() {
   return casinos.map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
 }
 const { profile } = Astro.props;
+const searchMetadata: Record<string, { title: string; description: string }> = {
+  '888casino': {
+    title: '888casino Review: Operators & Licence Records | Slot Reviews',
+    description: 'Research 888casino by market: separate operating companies, licence holders, website domains and regulator records. No hands-on product score is claimed.'
+  },
+  stake: {
+    title: 'Stake Review: Curaçao Licence & Operator Records | Slot Reviews',
+    description: 'Public-source research on Stake and Medium Rare N.V., including the distinct Curaçao certificate and register records and their unresolved status discrepancy.'
+  },
+  betway: {
+    title: 'Betway Review: Licences & Market Records | Slot Reviews',
+    description: 'Research Betway\'s market-specific operators and UK, Malta and Irish licence evidence. No global-availability or product-testing claim is implied.'
+  },
+  leovegas: {
+    title: 'LeoVegas UK Review: UKGC Licence & Domains | Slot Reviews',
+    description: 'UK-focused research on LeoVegas Gaming PLC, UKGC account 39198 and the distinct active and inactive status of its .co.uk and .com domain records.'
+  },
+  unibet: {
+    title: 'Unibet UK Review: Operator & UKGC Record | Slot Reviews',
+    description: 'UK-focused research on Platinum Gaming Limited and the Unibet website, separating its UKGC record, domain evidence and enforcement history from other markets.'
+  },
+  grosvenor: {
+    title: 'Grosvenor Casinos Review: Online Operator & Licences | Slot Reviews',
+    description: 'UK online-casino research on Rank Interactive (Gibraltar) Limited, separating its UK and Gibraltar records from land-based Grosvenor entities.'
+  }
+};
+const metadata = searchMetadata[profile.slug] ?? {
+  title: `${profile.name} Casino Research Profile | Slot Reviews`,
+  description: `Public-source research into ${profile.name}: operating company, licence records, domains and review status.`
+};
+
 ---
-<BaseLayout title={`${profile.name} Casino Review & Operator Profile | Slot Reviews`} description={`Research profile for ${profile.name}: operator identity, licensing information, product details and independent review status.`} noindex={true}>
+<BaseLayout title={metadata.title} description={metadata.description} noindex={true}>
   <div id="top"></div>
   <SiteHeader active="casinos" />
   <main class="inner-page casino-review-page">
