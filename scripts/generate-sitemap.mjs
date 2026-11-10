@@ -21,7 +21,10 @@ async function findPageFiles(directory) {
 }
 
 function getAttribute(tag, attributeName) {
-  const pattern = new RegExp(`\\b${attributeName}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i');
+  const pattern = new RegExp(
+    '\\b' + attributeName + '\\s*=\\s*(?:"([^"]*)"|\\'([^\\']*)\\'|([^\\s>]+))',
+    'i'
+  );
   const match = tag.match(pattern);
   return match ? (match[1] ?? match[2] ?? match[3] ?? '') : null;
 }
@@ -41,7 +44,7 @@ async function generateSitemap() {
 
   for (const filePath of pageFiles) {
     const html = await readFile(filePath, 'utf8');
-    const metaTags = html.match(/<meta\\b[^>]*>/gi) ?? [];
+    const metaTags = html.match(/<meta\b[^>]*>/gi) ?? [];
     const robotsTag = metaTags.find((tag) => getAttribute(tag, 'name')?.toLowerCase() === 'robots');
     const robotsContent = robotsTag ? getAttribute(robotsTag, 'content') ?? '' : '';
 
@@ -49,24 +52,24 @@ async function generateSitemap() {
       continue;
     }
 
-    const linkTags = html.match(/<link\\b[^>]*>/gi) ?? [];
+    const linkTags = html.match(/<link\b[^>]*>/gi) ?? [];
     const canonicalTag = linkTags.find((tag) => {
-      const rel = getAttribute(tag, 'rel')?.toLowerCase().split(/\\s+/) ?? [];
+      const rel = getAttribute(tag, 'rel')?.toLowerCase().split(/\s+/) ?? [];
       return rel.includes('canonical');
     });
 
     if (!canonicalTag) {
-      throw new Error(`Missing canonical link in ${path.relative(outputDirectory, filePath)}`);
+      throw new Error('Missing canonical link in ' + path.relative(outputDirectory, filePath));
     }
 
     const canonicalValue = getAttribute(canonicalTag, 'href');
     if (!canonicalValue) {
-      throw new Error(`Empty canonical URL in ${path.relative(outputDirectory, filePath)}`);
+      throw new Error('Empty canonical URL in ' + path.relative(outputDirectory, filePath));
     }
 
     const canonicalUrl = new URL(canonicalValue);
     if (canonicalUrl.origin !== siteOrigin || canonicalUrl.search || canonicalUrl.hash) {
-      throw new Error(`Invalid canonical URL in sitemap candidate: ${canonicalValue}`);
+      throw new Error('Invalid canonical URL in sitemap candidate: ' + canonicalValue);
     }
 
     canonicalUrls.add(canonicalUrl.href);
@@ -82,17 +85,17 @@ async function generateSitemap() {
     return a.localeCompare(b);
   });
 
-  const entries = sortedUrls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join('\\n');
+  const entries = sortedUrls.map((url) => '  <url><loc>' + escapeXml(url) + '</loc></url>').join('\n');
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     entries,
     '</urlset>',
     ''
-  ].join('\\n');
+  ].join('\n');
 
   await writeFile(path.join(outputDirectory, 'sitemap.xml'), sitemap, 'utf8');
-  console.log(`Generated sitemap.xml with ${sortedUrls.length} indexable URLs.`);
+  console.log('Generated sitemap.xml with ' + sortedUrls.length + ' indexable URLs.');
 }
 
 generateSitemap().catch((error) => {
