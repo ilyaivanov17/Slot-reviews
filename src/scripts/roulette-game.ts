@@ -554,7 +554,7 @@ if (root) {
 
         const ballMaterial = new THREE.MeshPhysicalMaterial({ color: 0xf6f0e1, metalness: 0.76, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 });
         ball = new THREE.Mesh(new THREE.SphereGeometry(0.105, 32, 24), ballMaterial);
-        ball.position.set(Math.cos(-0.7) * 3.9, 0.69, -Math.sin(-0.7) * 3.9);
+        ball.position.set(Math.cos(-0.7) * 3.9, 0.55, -Math.sin(-0.7) * 3.9);
         ball.castShadow = true;
         ball.receiveShadow = true;
         scene.add(ball);
@@ -613,14 +613,14 @@ if (root) {
         const radius = 3.91 - dropEase * 0.58;
         const bounceEnvelope = Math.max(0, 1 - Math.abs((progress - 0.88) / 0.12));
         const bounce = Math.abs(Math.sin(progress * TAU * 8)) * 0.105 * bounceEnvelope;
-        const height = 0.69 - dropEase * 0.21 + bounce;
+        const height = 0.55 + dropEase * 0.01 + bounce;
         ball.position.set(Math.cos(ballAngle) * radius, height, -Math.sin(ballAngle) * radius);
         ball.rotation.x += 0.12;
         ball.rotation.z += 0.16;
 
         if (progress >= 1) {
           wheel.rotation.y = motion.startWheel + motion.wheelDelta;
-          ball.position.set(Math.cos(motion.finalBall) * 3.31, 0.455, -Math.sin(motion.finalBall) * 3.31);
+          ball.position.set(Math.cos(motion.finalBall) * 3.31, 0.56, -Math.sin(motion.finalBall) * 3.31);
           finishSpin(motion.winningIndex);
         }
       }
