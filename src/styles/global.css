@@ -4446,3 +4446,63 @@ a:focus-visible,button:focus-visible{
     transform:none;
   }
 }
+
+
+/* Homepage hero artwork must stay inside its own grid column. */
+.review-hero-layout{
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+}
+.review-hero-copy,
+.review-casino-stage{
+  min-width:0;
+}
+.review-casino-stage{
+  width:100%;
+  max-width:100%;
+  overflow:clip;
+  contain:paint;
+}
+.review-casino-stage .roulette-wheel-shell{
+  right:0;
+  width:min(440px,100%);
+}
+.review-casino-stage .casino-dice{
+  z-index:1;
+  left:auto;
+  right:4%;
+  top:auto;
+  bottom:9%;
+  transform:scale(.72) rotate(-11deg);
+}
+.review-casino-stage .casino-chip-stack{
+  z-index:1;
+}
+.review-casino-stage .review-hero-side{
+  z-index:5;
+}
+@media(max-width:900px){
+  .review-hero-layout{
+    grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
+    gap:22px;
+  }
+  .review-casino-stage .roulette-wheel-shell{
+    right:0;
+    width:min(390px,100%);
+  }
+  .review-casino-stage .casino-dice{
+    display:none;
+  }
+}
+@media(max-width:700px){
+  .review-hero-layout{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .review-casino-stage{
+    width:100%;
+    min-height:555px;
+  }
+  .review-casino-stage .roulette-wheel-shell{
+    right:0;
+    width:min(390px,calc(100% - 12px));
+  }
+}
