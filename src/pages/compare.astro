@@ -17,19 +17,22 @@ import { casinos } from '../data/casinos';
       <section class="comparison-tool" data-comparison-tool aria-label="Filter casino profiles">
         <div class="comparison-tool__intro">
           <div><p class="eyebrow light-eyebrow">THE DATABASE</p><h2>Find the evidence<br/><em>that matters.</em></h2></div>
-          <p>Search by brand, company or domain. Narrow the table to the regulator record shown in each profile. Filters change which profiles are visible; they do not create a ranking or determine legal availability.</p>
+          <p>Search by brand, legal entity, licence number or domain. Filter by regulator and by evidence type to separate independent register entries from operator-published claims. Filters change which profiles are visible; they do not create a ranking or determine legal availability.</p>
         </div>
         <div class="comparison-filters">
           <label for="compare-search"><span>SEARCH PROFILES</span><input id="compare-search" type="search" placeholder="Brand, company or domain" autocomplete="off" /></label>
           <label for="compare-authority"><span>REGULATOR RECORD</span>
             <select id="compare-authority"><option value="all">All records</option><option value="ukgc">UK Gambling Commission</option><option value="curacao">Curaçao Gaming Authority</option></select>
           </label>
+          <label for="compare-evidence"><span>EVIDENCE TYPE</span>
+            <select id="compare-evidence"><option value="all">All evidence</option><option value="regulator-register">Independent register</option><option value="operator-published">Operator-published</option></select>
+          </label>
           <p class="comparison-count" data-comparison-count aria-live="polite">{casinos.length} of {casinos.length} profiles shown</p>
         </div>
         <div class="comparison-table-wrap">
           <table class="comparison-table global-comparison">
             <caption class="comparison-sr-only">Side-by-side comparison of casino website profiles, operators, licensing information, regulator records, enforcement history and location notes.</caption>
-            <thead><tr><th scope="col">Website</th><th scope="col">Operating company</th><th scope="col">Operator-published licence</th><th scope="col">Regulator register check</th><th scope="col">Enforcement record</th><th scope="col">Location & availability</th><th scope="col">Review stage</th></tr></thead>
+            <thead><tr><th scope="col">Website</th><th scope="col">Operating company</th><th scope="col">Licence records</th><th scope="col">Regulator register check</th><th scope="col">Enforcement record</th><th scope="col">Location & availability</th><th scope="col">Review stage</th></tr></thead>
             <tbody data-comparison-rows>
               {casinos.map((casino) => {
                 const authorityKey = casino.regulatoryCheck.authority.includes('Curaçao') ? 'curacao' : 'ukgc';
@@ -38,7 +41,7 @@ import { casinos } from '../data/casinos';
                 const enforcementLabel = enforcementType === 'actions-recorded' ? 'Published enforcement history' : enforcementType === 'none-recorded' ? 'No actions recorded in this UKGC entry' : 'Not covered by this register check';
                 const operatorSummary = casino.operator.length > 115 ? casino.operator.slice(0, 115) + '…' : casino.operator;
                 return (
-                  <tr data-compare-row data-search={`${casino.name} ${casino.operator} ${new URL(casino.homepage).hostname} ${casino.regulatoryCheck.authority} ${casino.entities.map((entity) => entity.name).join(" ")} ${casino.licenceRecords.map((record) => `${record.authority} ${record.licenceNumber} ${record.productScope}`).join(" ")} ${casino.marketNotes.map((note) => note.market).join(" ")}`} data-authority={authorityKey}>
+                  <tr data-compare-row data-search={`${casino.name} ${casino.operator} ${new URL(casino.homepage).hostname} ${casino.regulatoryCheck.authority} ${casino.entities.map((entity) => entity.name).join(" ")} ${casino.licenceRecords.map((record) => `${record.authority} ${record.licenceNumber} ${record.productScope}`).join(" ")} ${casino.marketNotes.map((note) => note.market).join(" ")}`} data-authority={authorityKey} data-evidence={Array.from(new Set(casino.licenceRecords.map((record) => record.evidenceLevel))).join(" ")}>
                     <td class="comparison-brand"><a href={`/casinos/${casino.slug}/`}>{casino.name} <span aria-hidden="true">↗</span></a><small>{new URL(casino.homepage).hostname}</small><small class="comparison-profile-type">Desk-research profile</small></td>
                     <td><p class="comparison-cell-lead">{operatorSummary}</p><details class="comparison-detail"><summary>Full company note</summary><p>{casino.operator}</p></details></td>
                     <td>
@@ -91,17 +94,20 @@ import { casinos } from '../data/casinos';
     if (comparisonTool) {
       const searchInput = comparisonTool.querySelector('#compare-search');
       const authoritySelect = comparisonTool.querySelector('#compare-authority');
+      const evidenceSelect = comparisonTool.querySelector('#compare-evidence');
       const rows = Array.from(comparisonTool.querySelectorAll('[data-compare-row]'));
       const count = comparisonTool.querySelector('[data-comparison-count]');
       const empty = comparisonTool.querySelector('[data-comparison-empty]');
       const updateComparison = () => {
         const query = searchInput.value.trim().toLocaleLowerCase();
         const authority = authoritySelect.value;
+        const evidence = evidenceSelect.value;
         let visible = 0;
         rows.forEach((row) => {
           const matchesSearch = !query || row.dataset.search.toLocaleLowerCase().includes(query);
           const matchesAuthority = authority === 'all' || row.dataset.authority === authority;
-          const show = matchesSearch && matchesAuthority;
+          const matchesEvidence = evidence === 'all' || row.dataset.evidence.split(' ').includes(evidence);
+          const show = matchesSearch && matchesAuthority && matchesEvidence;
           row.hidden = !show;
           if (show) visible += 1;
         });
@@ -110,6 +116,7 @@ import { casinos } from '../data/casinos';
       };
       searchInput.addEventListener('input', updateComparison);
       authoritySelect.addEventListener('change', updateComparison);
+      evidenceSelect.addEventListener('change', updateComparison);
       updateComparison();
     }
   </script>
@@ -126,7 +133,7 @@ import { casinos } from '../data/casinos';
     .comparison-tool__intro h2{margin:14px 0 0;font:600 clamp(36px,4.5vw,58px)/.94 var(--display);letter-spacing:-.07em;color:var(--ink)}
     .comparison-tool__intro h2 em{font:italic 400 1.08em var(--serif);color:#8a9d5b}
     .comparison-tool__intro>p{margin:0 0 4px;color:#667069;font-size:11px;line-height:1.9}
-    .comparison-filters{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,.7fr) auto;gap:14px;align-items:end;margin-bottom:18px;padding:18px;border:1px solid #d8cfba;border-radius:8px;background:#f8f6ee}
+    .comparison-filters{display:grid;grid-template-columns:minmax(210px,1fr) minmax(190px,.7fr) minmax(190px,.7fr) auto;gap:14px;align-items:end;margin-bottom:18px;padding:18px;border:1px solid #d8cfba;border-radius:8px;background:#f8f6ee}
     .comparison-filters label{display:flex;flex-direction:column;gap:8px;min-width:0;color:#747b70;font:8px var(--mono);letter-spacing:.1em}
     .comparison-filters input,.comparison-filters select{width:100%;min-width:0;min-height:44px;padding:11px 13px;border:1px solid #c9c3b2;border-radius:4px;background:#fffefa;color:#1b2a20;font:500 12px var(--sans);letter-spacing:0}
     .comparison-filters input:focus,.comparison-filters select:focus{outline:2px solid #8a9d5b;outline-offset:2px}
