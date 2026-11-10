@@ -44,11 +44,11 @@ const allSources = [
 ];
 const uniqueSources = [...new Map(allSources.map((source) => [source.url, source])).values()];
 ---
-<BaseLayout title={\`\${profile.name}: Casino-Betreiber & Lizenzprofil | Slot Reviews\`} description={\`Quellenbasiertes Rechercheprofil zu \${profile.name}: Betreibergesellschaft, Lizenzregister, Domain, Produktumfang und Prüfstatus.\`} noindex={true} lang="de">
+<BaseLayout title={`${profile.name}: Casino-Betreiber & Lizenzprofil | Slot Reviews`} description={`Quellenbasiertes Rechercheprofil zu ${profile.name}: Betreibergesellschaft, Lizenzregister, Domain, Produktumfang und Prüfstatus.`} noindex={true} lang="de">
   <div id="top"></div><SiteHeader active="casinos" />
   <main class="inner-page casino-review-page">
-    <section class={\`inner-hero casino-profile-hero casino-profile-hero--\${profile.slug}\`}>
-      <div class={\`casino-profile-art casino-profile-art--\${profile.slug}\`} aria-hidden="true"><div class="casino-art-scene casino-art-scene--legal"><div class="casino-art-legal-grid"></div><div class="casino-art-legal-seal"><span>{profile.name.slice(0,1)}</span><small>GESELLSCHAFT / LIZENZ / DOMAIN</small></div><div class="casino-art-caption">DAS ANBIETERDOSSIER / {profile.slug.toUpperCase()}</div></div></div>
+    <section class={`inner-hero casino-profile-hero casino-profile-hero--${profile.slug}`}>
+      <div class={`casino-profile-art casino-profile-art--${profile.slug}`} aria-hidden="true"><div class="casino-art-scene casino-art-scene--legal"><div class="casino-art-legal-grid"></div><div class="casino-art-legal-seal"><span>{profile.name.slice(0,1)}</span><small>GESELLSCHAFT / LIZENZ / DOMAIN</small></div><div class="casino-art-caption">DAS ANBIETERDOSSIER / {profile.slug.toUpperCase()}</div></div></div>
       <div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> CASINO-ANBIETERPROFIL</p><h1>{profile.name}.<br/><em>Was die Quellen zeigen.</em></h1><p class="inner-lede">{copy.intro}</p>
         <div class="inner-hero-meta"><span><i></i> ÖFFENTLICHE QUELLENRECHERCHE</span><span>GEPRÜFT: {formatDate(profile.lastChecked)}</span><span>NOCH NICHT BEWERTET</span></div>
       </div>
