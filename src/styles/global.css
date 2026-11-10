@@ -3575,3 +3575,80 @@ a:focus-visible,button:focus-visible{
 .roulette-wheel-hit span{opacity:.78;transform:translate(-50%,0)}
 .roulette-wheel-hit:hover span,.roulette-wheel-hit:focus-visible span{opacity:1;transform:translate(-50%,0)}
 @media(hover:none){.roulette-wheel-hit span{opacity:.94}}
+
+
+/* Fast, stable hover for the four format links */
+.experience-grid{perspective:none!important}
+.experience-grid .experience-card{
+  transform:none!important;
+  transform-style:flat!important;
+  backface-visibility:visible!important;
+  will-change:auto!important;
+  transition:border-color .18s ease,box-shadow .18s ease!important;
+}
+.experience-grid .experience-card:hover,
+.experience-grid .experience-card:focus-visible{
+  transform:none!important;
+  border-color:#e5c782!important;
+  box-shadow:0 18px 38px #0005,inset 0 0 0 1px #e4c47b55!important;
+}
+.experience-grid .experience-card:before{display:none!important}
+.experience-grid .experience-card:after{transition:none!important}
+.experience-grid .experience-card .experience-art{
+  transform:none!important;
+  transform-style:flat!important;
+  perspective:none!important;
+  box-shadow:0 20px 36px #02080577,inset 0 1px #ffffff24!important;
+}
+.experience-grid .experience-card .experience-art:after{
+  opacity:.35!important;
+  transition:none!important;
+}
+.experience-grid .experience-card .experience-art .experience-photo{
+  transform:scale(1.025)!important;
+  transform-style:flat!important;
+  backface-visibility:visible!important;
+  will-change:auto!important;
+  filter:brightness(.78) saturate(.88) contrast(1.04)!important;
+  opacity:.72;
+  transition:transform .22s ease,opacity .22s ease!important;
+}
+.experience-grid .experience-card:hover .experience-art .experience-photo,
+.experience-grid .experience-card:focus-visible .experience-art .experience-photo{
+  transform:scale(1.055)!important;
+  opacity:.82;
+  filter:brightness(.8) saturate(.92) contrast(1.04)!important;
+}
+.experience-grid .experience-card .experience-card-top,
+.experience-grid .experience-card .experience-card-copy{
+  transform:none!important;
+}
+.experience-grid .experience-card-open{
+  opacity:1!important;
+  transform:none!important;
+  transition:color .16s ease!important;
+}
+.experience-grid .experience-card:hover .experience-card-open,
+.experience-grid .experience-card:focus-visible .experience-card-open{
+  color:#f5dda5!important;
+}
+.experience-grid .experience-card-open b{transition:transform .16s ease}
+.experience-grid .experience-card:hover .experience-card-open b,
+.experience-grid .experience-card:focus-visible .experience-card-open b{
+  transform:translateX(3px);
+}
+@media(hover:none){
+  .experience-grid .experience-card:active{
+    border-color:#e5c782!important;
+    box-shadow:0 10px 24px #0005!important;
+  }
+  .experience-grid .experience-card:active .experience-art .experience-photo{
+    transform:scale(1.025)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .experience-grid .experience-card,.experience-grid .experience-card .experience-art .experience-photo,
+  .experience-grid .experience-card-open,.experience-grid .experience-card-open b{
+    transition:none!important;
+  }
+}
