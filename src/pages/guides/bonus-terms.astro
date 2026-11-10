@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import '../../styles/glossary-links.css';
 ---
 <BaseLayout title="How Online Casino Bonuses Work | Slot Reviews" description="Understand wagering requirements, eligible games, contribution rates, expiry dates and the conditions behind online casino promotions.">
   <div id="top"></div><SiteHeader active="guides" />
@@ -64,6 +65,18 @@ import SiteFooter from '../../components/SiteFooter.astro';
       <h2>Related reading</h2>
       <p>For the wider review framework, see <a href="/guides/how-to-read-a-casino-review/">how to read a casino review</a> and <a href="/guides/withdrawal-terms/">how to understand withdrawal terms</a>. A promotional balance and a withdrawal policy are separate parts of the product.</p>
       <p><a class="underlined-link" href="/guides/">Back to all guides <span>↗</span></a></p>
+
+      <section class="article-glossary-links" aria-label="Related glossary terms">
+        <div><span>QUICK DEFINITIONS</span><strong>Look up the terms used here.</strong><p>Open the glossary for a plain-language explanation and related reading.</p></div>
+        <nav aria-label="Related glossary terms">
+          <a href="/glossary/#wagering-requirement">Wagering requirement</a>
+          <a href="/glossary/#contribution-rate">Contribution rate</a>
+          <a href="/glossary/#maximum-bonus-stake">Maximum bonus stake</a>
+          <a href="/glossary/#bonus-expiry">Bonus expiry</a>
+          <a href="/glossary/#maximum-cashout">Maximum cashout</a>
+          <a class="article-glossary-links__all" href="/glossary/">All glossary terms ↗</a>
+        </nav>
+      </section>
     </div></section>
   </main><SiteFooter />
   <script>
