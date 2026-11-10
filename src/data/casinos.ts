@@ -366,9 +366,9 @@ export const casinos: CasinoProfile[] = [
   {
     slug: 'grosvenor',
     name: 'Grosvenor Casinos',
-    scopeLabel: 'UK ONLINE LICENCE / GIBRALTAR DISCLOSURE',
+    scopeLabel: 'UK ONLINE LICENCE / GIBRALTAR REGISTER',
     homepage: 'https://www.grosvenorcasinos.com/',
-    shortDescription: 'A UK online-casino profile tied to Rank Interactive (Gibraltar) Limited, with the UKGC licence and active domain record separated from the operator’s Gibraltar licence disclosures.',
+    shortDescription: 'A UK online-casino profile tied to Rank Interactive (Gibraltar) Limited, with separate UKGC and Gibraltar register records for the online operator.',
     operator: 'The Grosvenor Casinos online terms identify Rank Interactive (Gibraltar) Limited as the contracting company for grosvenorcasinos.com, registered in Gibraltar under company number 120385. The operator is part of The Rank Group Plc. This profile covers the online Grosvenor website and the named UK licence record, not every land-based Grosvenor company or other Rank Group brand.',
     licenceSummary: 'The UK Gambling Commission register lists active Bingo Remote, Casino Remote, Gambling Software Remote, General Betting Standard - Real Event Remote and General Betting Standard - Virtual Event Remote activities for Rank Interactive (Gibraltar) Limited under account 57924. The related domain record lists grosvenorcasinos.com as Active. Gibraltar’s official B2C remote licence-holder register lists Rank Interactive (Gibraltar) Limited, and its approved-brands PDF dated 11 August 2026 identifies RGL 133 as B2C Remote Bookmaker and RGL 134 as B2C Remote Gaming; Grosvenor Casinos is among the approved brands. The UK and Gibraltar records are separate and apply within their respective legal and territorial scopes.',
     availabilitySummary: 'The operator’s terms define permitted jurisdictions as the United Kingdom, Republic of Ireland, Channel Islands, Isle of Man and Gibraltar. The terms also state that customers must not use the services outside those jurisdictions or attempt to bypass location controls. This is an operator-published statement, not a legal opinion about every visitor’s circumstances.',
