@@ -103,7 +103,7 @@ export const casinos: CasinoProfile[] = [
     regulatoryCheck: {
       authority: 'Curaçao Gaming Authority certificate of operation',
       statusLabel: 'Active — certificate for stake.com',
-      summary: 'The Curaçao Gaming Authority certificate identifies stake.com as operated by Medium Rare N.V. (company number 145353) under licence OGL/2024/1451/0918. The certificate states that the licence was granted on 9 June 2025 and displays its current status as Active.',
+      summary: 'The Curaçao Gaming Authority certificate identifies stake.com as operated by Medium Rare N.V. (company number 145353) under licence OGL/2024/1451/0918. The certificate displays its current status as Active.',
       scopeNote: 'The certificate is specific to stake.com and Medium Rare N.V. It does not make the service legal or available in every country. Stake’s terms list the Netherlands and several other territories as Prohibited Jurisdictions and prohibit circumvention of location controls.',
       checkedOn: '10 November 2026',
       sources: [
