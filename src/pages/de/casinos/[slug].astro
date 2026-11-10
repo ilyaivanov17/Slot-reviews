@@ -12,6 +12,37 @@ export function getStaticPaths() {
   }));
 }
 const { profile, copy } = Astro.props;
+const searchMetadata: Record<string, { title: string; description: string }> = {
+  '888casino': {
+    title: '888casino: Betreibergesellschaften & Lizenzregister | Slot Reviews',
+    description: 'Deutsches Rechercheprofil zu 888casino: UKGC-Eintrag 39028, MGA-Zertifikat, Gibraltar-Gesellschaften und irische Registerangaben – getrennt nach Unternehmen und Markt.'
+  },
+  stake: {
+    title: 'Stake: Widersprüchliche Curaçao-Lizenzangaben | Slot Reviews',
+    description: 'Recherche zu Stake und Medium Rare N.V.: Das aktive Live-Zertifikat und das Register vom 5. November 2026 weisen unterschiedliche Statusangaben zur Lizenz OGL/2024/1451/0918 aus.'
+  },
+  betway: {
+    title: 'Betway: UKGC-, MGA- und irische Lizenznachweise | Slot Reviews',
+    description: 'Marktbezogene Recherche zu Betway Limited mit UKGC-Konto 39372, dem MGA-Eintrag und getrennten irischen Wettangaben. Die Nachweise gelten nicht pauschal für jede Länder-Version.'
+  },
+  leovegas: {
+    title: 'LeoVegas UK: UKGC-Lizenzen und Domainstatus | Slot Reviews',
+    description: 'Großbritannien-bezogenes Profil zu LeoVegas Gaming PLC und UKGC-Konto 39198. Das aktive leovegas.co.uk und die inaktiven .com-Domain-Einträge werden getrennt eingeordnet.'
+  },
+  unibet: {
+    title: 'Unibet UK: Platinum Gaming und UKGC-Maßnahmen | Slot Reviews',
+    description: 'Recherche zur britischen Unibet-Website und Platinum Gaming Limited: UKGC-Konto 45322, zugeordnete Domain und dokumentierte behördliche Maßnahmen – ohne Übertragung auf andere Märkte.'
+  },
+  grosvenor: {
+    title: 'Grosvenor Online-Casino: Rank Interactive & Lizenzen | Slot Reviews',
+    description: 'Britisches Online-Profil zu Rank Interactive (Gibraltar) Limited mit getrennten UKGC- und Gibraltar-Nachweisen. Die Gesellschaft wird von landbasierten Grosvenor-Unternehmen unterschieden.'
+  }
+};
+const metadata = searchMetadata[profile.slug] ?? {
+  title: `${profile.name}: Casino-Betreiber & Lizenzprofil | Slot Reviews`,
+  description: `Quellenbasiertes Rechercheprofil zu ${profile.name}: Betreibergesellschaft, Lizenzregister, Domain, Produktumfang und Prüfstatus.`
+};
+
 const formatDate = (value: string) => {
   const date = new Date(value);
   return Number.isNaN(date.getTime())
@@ -55,7 +86,7 @@ const allSources = [
 ];
 const uniqueSources = [...new Map(allSources.map((source) => [source.url, source])).values()];
 ---
-<BaseLayout title={`${profile.name}: Casino-Betreiber & Lizenzprofil | Slot Reviews`} description={`Quellenbasiertes Rechercheprofil zu ${profile.name}: Betreibergesellschaft, Lizenzregister, Domain, Produktumfang und Prüfstatus.`} noindex={true} lang="de">
+<BaseLayout title={metadata.title} description={metadata.description} noindex={true} lang="de">
   <div id="top"></div><SiteHeader active="casinos" />
   <main class="inner-page casino-review-page">
     <section class={`inner-hero casino-profile-hero casino-profile-hero--${profile.slug}`}>
