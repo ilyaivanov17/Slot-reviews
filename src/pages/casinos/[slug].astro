@@ -84,6 +84,54 @@ const { profile } = Astro.props;
           <p class="regulator-evidence-scope">{profile.regulatoryCheck.scopeNote}</p>
         </section>
 
+        <section class="licence-ledger" id="entity-licence-ledger" aria-labelledby="licence-ledger-title">
+          <div class="licence-ledger-heading">
+            <div><span>ENTITY & LICENCE LEDGER</span><h2 id="licence-ledger-title">Follow the <em>legal record.</em></h2></div>
+            <p>Brands, companies, licences and domains are separate records. A licence applies only to the legal entity, activity, domain and territory shown in its source.</p>
+          </div>
+          <div class="licence-ledger-entities">
+            {profile.entities.map((entity) => <article class="licence-entity-card">
+              <div class="licence-entity-card__top"><span>LEGAL ENTITY</span><small>{entity.jurisdiction}</small></div>
+              <h3>{entity.name}</h3>
+              <p>{entity.role}</p>
+              {entity.companyNumber && <div class="licence-company-id">COMPANY IDENTIFIER <strong>{entity.companyNumber}</strong></div>}
+              <div class="licence-reference-list">
+                {entity.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname}</small></span>)}
+              </div>
+            </article>)}
+          </div>
+          <div class="licence-ledger-records" aria-label="Licence records">
+            {profile.licenceRecords.map((record) => {
+              const entity = profile.entities.find((item) => item.id === record.entityId);
+              return <article class="licence-record-card">
+                <div class="licence-record-card__top"><span>{record.authority} · {record.jurisdiction}</span><b>{record.statusLabel}</b></div>
+                <h3>{record.licenceNumber}</h3>
+                <p class="licence-record-entity">ENTITY / {entity?.name ?? 'Entity not matched'}</p>
+                <p class="licence-record-scope"><strong>Product scope</strong> {record.productScope}</p>
+                <p>{record.summary}</p>
+                {record.domains.length > 0 && <div class="licence-domain-list">
+                  <span>DOMAIN RECORD</span>
+                  {record.domains.map((domain) => <div><b>{domain.domain}</b><small>{domain.statusLabel}{domain.note ? ` · ${domain.note}` : ''}</small></div>)}
+                </div>}
+                <div class="licence-record-footer"><span>{record.evidenceLevel === 'regulator-register' ? 'INDEPENDENT REGULATOR REGISTER' : 'OPERATOR-PUBLISHED INFORMATION'}</span><small>CHECKED {record.checkedOn.toUpperCase()}</small></div>
+                <div class="licence-reference-list licence-reference-list--compact">
+                  {record.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname}</small></span>)}
+                </div>
+              </article>;
+            })}
+          </div>
+          <div class="licence-market-notes">
+            <div class="licence-market-notes__heading"><span>MARKET SCOPE</span><p>What the available records do — and do not — establish.</p></div>
+            {profile.marketNotes.map((note) => <article>
+              <div><h3>{note.market}</h3><b>{note.statusLabel}</b></div>
+              <p>{note.summary}</p>
+              <div class="licence-reference-list licence-reference-list--compact">
+                {note.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname}</small></span>)}
+              </div>
+            </article>)}
+          </div>
+        </section>
+
         <div class="casino-review-lead">
           <div><p class="eyebrow light-eyebrow">EDITORIAL STATUS</p><h2>Public-source profile.<br/><em>Not a hands-on verdict.</em></h2><p>We have reviewed the operator’s public legal, product and help information linked on this page. We have not completed account creation, deposits, withdrawals, gameplay, device testing or customer-support tests. For that reason, this profile has no star rating and is not a recommendation.</p></div>
           <aside class="review-status-card"><span>REVIEW STATUS</span><strong>IN PROGRESS</strong><small>No product score published</small><a href="/compare/">Compare published information ↗</a></aside>
@@ -109,6 +157,7 @@ const { profile } = Astro.props;
           <aside class="casino-review-aside">
             <nav class="profile-contents" aria-label="Profile sections">
               <span>JUMP TO SECTION</span>
+              <a href="#entity-licence-ledger"><i>00</i> Legal entities & licences</a>
               <a href="#operator"><i>01</i> Operator</a>
               <a href="#licensing"><i>02</i> Licensing</a>
               <a href="#location"><i>03</i> Location & access</a>
@@ -143,6 +192,255 @@ const { profile } = Astro.props;
 </BaseLayout>
 
 <style>
+  .licence-ledger {
+    margin: 3rem 0 4rem;
+    padding: clamp(1.2rem, 3vw, 2.25rem);
+    border: 1px solid #c3af80;
+    border-radius: 1.1rem;
+    background: linear-gradient(145deg, #17271d, #0e1812);
+    color: #f0f0e8;
+    box-shadow: 0 1.2rem 3rem rgba(10, 18, 13, 0.12);
+  }
+  .licence-ledger-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, .8fr);
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 1.45rem;
+  }
+  .licence-ledger-heading > div > span,
+  .licence-entity-card__top > span,
+  .licence-company-id,
+  .licence-record-entity,
+  .licence-domain-list > span,
+  .licence-record-footer,
+  .licence-market-notes__heading > span {
+    color: #c7ad74;
+    font: 500 .62rem/1.5 "DM Mono", monospace;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  .licence-ledger-heading h2 {
+    margin: .65rem 0 0;
+    font: 600 clamp(1.8rem, 3.2vw, 2.65rem)/1.02 "Space Grotesk", sans-serif;
+    letter-spacing: -.055em;
+  }
+  .licence-ledger-heading h2 em {
+    color: #d8bd81;
+    font: 400 1.08em "Instrument Serif", serif;
+  }
+  .licence-ledger-heading > p {
+    margin: 0 0 .2rem;
+    color: #c0cbbf;
+    font-size: .82rem;
+    line-height: 1.8;
+  }
+  .licence-ledger-entities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: .75rem;
+    margin-bottom: .8rem;
+  }
+  .licence-entity-card,
+  .licence-record-card,
+  .licence-market-notes > article {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid rgba(218, 226, 214, .15);
+    border-radius: .75rem;
+    background: rgba(255, 255, 255, .045);
+  }
+  .licence-entity-card__top,
+  .licence-record-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .45rem;
+  }
+  .licence-entity-card__top small {
+    color: #adb9ac;
+    font: 500 .61rem "DM Mono", monospace;
+  }
+  .licence-entity-card h3,
+  .licence-record-card h3,
+  .licence-market-notes h3 {
+    margin: .7rem 0 .4rem;
+    color: #f4f1e8;
+    font: 600 1.02rem/1.25 "Manrope", sans-serif;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  .licence-entity-card > p,
+  .licence-record-card > p,
+  .licence-market-notes > article > p {
+    margin: 0;
+    color: #c0cbbf;
+    font-size: .76rem;
+    line-height: 1.75;
+  }
+  .licence-company-id {
+    margin-top: .75rem;
+    padding-top: .65rem;
+    border-top: 1px solid rgba(218, 226, 214, .12);
+    font-size: .57rem;
+  }
+  .licence-company-id strong {
+    display: block;
+    margin-top: .2rem;
+    color: #f1e6cf;
+    font: 500 .8rem "DM Mono", monospace;
+  }
+  .licence-reference-list {
+    display: grid;
+    gap: .42rem;
+    margin-top: .8rem;
+  }
+  .licence-reference-list > span {
+    display: block;
+    min-width: 0;
+    padding: .55rem .6rem;
+    border: 1px solid rgba(218, 226, 214, .11);
+    border-radius: .45rem;
+    color: #e0e5db;
+    font-size: .66rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .licence-reference-list small {
+    display: block;
+    margin-top: .15rem;
+    color: #a5b4a7;
+    font: 500 .55rem/1.5 "DM Mono", monospace;
+  }
+  .licence-ledger-records {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: .75rem;
+    margin-top: .8rem;
+  }
+  .licence-record-card__top > span {
+    color: #c7ad74;
+    font: 500 .57rem/1.5 "DM Mono", monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .licence-record-card__top > b {
+    color: #e7d5a9;
+    font: 600 .62rem/1.5 "Manrope", sans-serif;
+    text-align: right;
+  }
+  .licence-record-card h3 {
+    font: 600 1.12rem/1.3 "Space Grotesk", sans-serif;
+  }
+  .licence-record-card > .licence-record-entity {
+    margin: .5rem 0;
+    color: #c7ad74;
+    font: 500 .59rem/1.5 "DM Mono", monospace;
+  }
+  .licence-record-card > .licence-record-scope {
+    margin: 0 0 .6rem;
+    color: #d4ddd2;
+    font-size: .7rem;
+    line-height: 1.65;
+  }
+  .licence-record-scope strong {
+    display: block;
+    color: #9eae9f;
+    font: 500 .56rem "DM Mono", monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .licence-domain-list {
+    margin-top: .85rem;
+    padding-top: .7rem;
+    border-top: 1px solid rgba(218, 226, 214, .12);
+  }
+  .licence-domain-list > span {
+    display: block;
+    margin-bottom: .45rem;
+    font-size: .56rem;
+  }
+  .licence-domain-list > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .35rem .75rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid rgba(218, 226, 214, .08);
+  }
+  .licence-domain-list b {
+    color: #e9eee6;
+    font: 500 .67rem "DM Mono", monospace;
+  }
+  .licence-domain-list small {
+    color: #b7c4b8;
+    font-size: .65rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+  .licence-record-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-top: .85rem;
+    padding-top: .7rem;
+    border-top: 1px solid rgba(218, 226, 214, .12);
+    font-size: .55rem;
+  }
+  .licence-record-footer small {
+    color: #a5b4a7;
+    font: 500 .55rem "DM Mono", monospace;
+  }
+  .licence-reference-list--compact > span {
+    background: rgba(0, 0, 0, .1);
+  }
+  .licence-market-notes {
+    display: grid;
+    grid-template-columns: minmax(12rem, .55fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: .75rem;
+    margin-top: .8rem;
+  }
+  .licence-market-notes__heading {
+    padding: .8rem 0;
+  }
+  .licence-market-notes__heading > p {
+    margin: .5rem 0 0;
+    color: #e9eee6;
+    font: 500 .9rem/1.5 "Manrope", sans-serif;
+  }
+  .licence-market-notes > article h3 {
+    margin: 0 0 .3rem;
+    font-size: .87rem;
+  }
+  .licence-market-notes > article > div:first-child > b {
+    color: #d6bf8e;
+    font: 500 .59rem/1.5 "DM Mono", monospace;
+  }
+  .licence-market-notes > article > p {
+    margin-top: .6rem;
+  }
+  @media (max-width: 760px) {
+    .licence-ledger-heading {
+      grid-template-columns: 1fr;
+      gap: .7rem;
+    }
+    .licence-market-notes {
+      grid-template-columns: 1fr;
+    }
+    .licence-record-card__top {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .licence-record-card__top > b {
+      text-align: left;
+    }
+    .licence-domain-list small {
+      text-align: left;
+    }
+  }
+
   .regulator-evidence {
     margin: 2.5rem 0 4rem;
     padding: clamp(1.25rem, 3vw, 2.25rem);
