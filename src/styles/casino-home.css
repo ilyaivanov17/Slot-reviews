@@ -2171,3 +2171,20 @@ body:has(.casino-home) .site-footer .footer-glow{
 @media(prefers-reduced-motion:reduce){
   .casino-home .home-roulette{animation:none!important}
 }
+
+
+/* Keep the editorial checklist visible beneath the hero artwork. */
+.casino-home .home-review-card{
+  display:block!important;
+  align-self:center!important;
+  width:min(100%,470px)!important;
+  margin:4px auto 0!important;
+  padding:13px 16px!important;
+}
+.casino-home .home-review-card-head{padding-bottom:8px!important;margin-bottom:0!important}
+.casino-home .home-review-row{padding:7px 0!important;font-size:9px!important}
+.casino-home .home-review-foot{margin-top:8px!important}
+@media(max-width:760px){
+  .casino-home .home-review-card{width:min(100%,470px)!important;margin:0 auto!important}
+  .casino-home .home-review-row{font-size:10px!important}
+}
