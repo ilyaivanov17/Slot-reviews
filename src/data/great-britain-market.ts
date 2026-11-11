@@ -24,7 +24,7 @@ const accounts = {
 };
 
 const activities = {
-  bingo: { label: { en: 'Bingo Remote', de: 'Bingo (Fernvertrieb)' }, statusLabel: 'Active', categories: ['remote-bingo'] },
+  bingo: { label: { en: 'Bingo Remote', de: 'Bingo (Fernvertrieb)' }, statusLabel: { en: 'Active', de: 'Aktiv' }, categories: ['remote-bingo'] },
   casino: { label: { en: 'Casino Remote', de: 'Casino (Fernvertrieb)' }, statusLabel: 'Active', categories: ['remote-casino'] },
   real: { label: { en: 'General Betting Standard — Real Event Remote', de: 'Allgemeine Wettlizenz — reale Ereignisse (Fernvertrieb)' }, statusLabel: 'Active', categories: ['real-event-betting'] },
   virtual: { label: { en: 'General Betting Standard — Virtual Event Remote', de: 'Allgemeine Wettlizenz — virtuelle Ereignisse (Fernvertrieb)' }, statusLabel: 'Active', categories: ['virtual-event-betting'] },
@@ -86,7 +86,7 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       exactDomainStatus: 'related-domain-only',
       operator: '888 UK Limited',
       accountNumber: accounts.eight88,
-      licenceStatusLabel: 'Active',
+      licenceStatusLabel: { en: 'Active', de: 'Aktiv' },
       domains: [
         {
           domain: '888casino.com',
@@ -227,7 +227,7 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       domains: [
         {
           domain: 'Stake.uk.com',
-          statusLabel: 'Historic closure — 11 March 2025',
+          statusLabel: { en: 'Historical closure — 11 March 2025', de: 'Historische Schließung — 11. März 2025' },
           categories: [],
           note: {
             en: 'This was a separate white-label website operated by TGP Europe Limited, not stake.com. The UKGC said the Great Britain site would close by 11 March 2025.',
