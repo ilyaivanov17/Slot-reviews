@@ -4500,3 +4500,25 @@ a:focus-visible,button:focus-visible{
   line-height:1.45;
   white-space:normal;
 }
+
+
+/* German casino profiles render the contents navigation before the article. */
+.casino-review-grid--sidebar-first{
+  grid-template-columns:minmax(220px,285px) minmax(0,1fr);
+}
+.casino-review-grid--sidebar-first>.casino-review-aside,
+.casino-review-grid--sidebar-first>.guide-article-content{
+  min-width:0;
+}
+@media(max-width:900px){
+  .casino-review-grid--sidebar-first{
+    grid-template-columns:minmax(205px,250px) minmax(0,1fr);
+    gap:30px;
+  }
+}
+@media(max-width:700px){
+  .casino-review-grid--sidebar-first{
+    grid-template-columns:minmax(0,1fr);
+    gap:25px;
+  }
+}
