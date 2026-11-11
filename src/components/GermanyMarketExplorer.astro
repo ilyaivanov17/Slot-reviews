@@ -46,6 +46,7 @@ const copy = {
     resultMiddle: 'of',
     resultEnd: 'profiles',
     empty: 'No matching profiles. Try another term or product category.',
+    reset: 'Clear search and filters',
     categoryNoteTitle: 'A product category is not interchangeable with another.',
     categoryNote: 'The GGL lists sports betting, virtual slots, online poker and online-casino games as separate categories. Some online-casino entries in the source carry a state-specific territorial scope, such as Schleswig-Holstein. A permission for virtual slots does not authorise roulette, baccarat or other online-casino games. The filter above only searches the six profiles in this directory, not every German licensee.',
     missingTitle: 'What “no matching entry” means',
@@ -91,6 +92,7 @@ const copy = {
     resultMiddle: 'von',
     resultEnd: 'Profilen',
     empty: 'Keine passenden Profile. Ändern Sie den Suchbegriff oder die Spielart.',
+    reset: 'Suche und Filter zurücksetzen',
     categoryNoteTitle: 'Spielarten sind nicht austauschbar.',
     categoryNote: 'Die GGL führt Sportwetten, virtuelle Automatenspiele, Online-Poker und Online-Casinospiele als getrennte Kategorien. Bei einzelnen Online-Casinospiel-Einträgen nennt die Quelle ein räumlich begrenztes Vertriebsgebiet, etwa Schleswig-Holstein. Eine Erlaubnis für virtuelle Automatenspiele erlaubt nicht automatisch Roulette, Baccarat oder andere Online-Casinospiele. Der Filter oben durchsucht nur die sechs Profile dieses Verzeichnisses, nicht alle in Deutschland erlaubten Anbieter.',
     missingTitle: 'Was „kein passender Eintrag“ bedeutet',
@@ -202,7 +204,10 @@ const entries = germanyMarketEntries.map((entry) => {
             <a class="market-profile-link" href={locale === 'de' ? `/de/casinos/${entry.slug}/` : `/casinos/${entry.slug}/`}>{copy.profile} <span aria-hidden="true">↗</span></a>
           </article>)}
         </div>
-        <p class="market-empty-state" data-market-empty hidden>{copy.empty}</p>
+        <div class="market-empty-state" data-market-empty hidden>
+          <p>{copy.empty}</p>
+          <button class="market-reset-button" type="button" data-market-reset>{copy.reset}</button>
+        </div>
 
         <div class="market-explorer-notes">
           <article class="market-note-block">
@@ -245,6 +250,7 @@ const entries = germanyMarketEntries.map((entry) => {
     const filters = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-market-filter]'));
     const count = explorer.querySelector<HTMLElement>('[data-market-count]');
     const empty = explorer.parentElement?.querySelector<HTMLElement>('[data-market-empty]');
+    const reset = explorer.parentElement?.querySelector<HTMLButtonElement>('[data-market-reset]');
     let activeFilter = 'all';
 
     const updateResults = () => {
@@ -271,6 +277,7 @@ const entries = germanyMarketEntries.map((entry) => {
           : `Showing ${visible} of ${cards.length} profiles`;
       }
       if (empty) empty.hidden = visible > 0;
+      if (reset) reset.hidden = visible > 0;
     };
 
     filters.forEach((button) => {
@@ -280,6 +287,12 @@ const entries = germanyMarketEntries.map((entry) => {
       });
     });
     search?.addEventListener('input', updateResults);
+    reset?.addEventListener('click', () => {
+      if (search) search.value = '';
+      activeFilter = 'all';
+      updateResults();
+      search?.focus();
+    });
     updateResults();
   }
 </script>
@@ -301,6 +314,11 @@ const entries = germanyMarketEntries.map((entry) => {
   .market-filter:hover,.market-filter.is-active{background:#d9b978;color:#111713;border-color:#d9b978}
   .market-filter:focus-visible,.market-search:focus-visible{outline:2px solid #d9b978;outline-offset:3px}
   .market-result-count{font:10px var(--mono);color:#aab2a6;margin:18px 0 0}
+  .market-empty-state{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:20px 0;padding:20px;border:1px solid #d9dcd2;background:#f8f8f4;color:#455044;font-size:12px;line-height:1.6}
+  .market-empty-state p{margin:0}
+  .market-reset-button{border:1px solid #53634f;background:#fff;color:#29432d;padding:10px 13px;font:700 11px var(--body);cursor:pointer}
+  .market-reset-button:hover,.market-reset-button:focus-visible{background:#eaf0e6;outline:2px solid #456a46;outline-offset:2px}
+  .market-reset-button[hidden]{display:none}
   .market-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .market-entry-card{min-width:0;padding:24px;background:#fff;border:1px solid #dcded5;box-shadow:0 8px 24px #15251a0a}
   .market-entry-card[hidden]{display:none}
