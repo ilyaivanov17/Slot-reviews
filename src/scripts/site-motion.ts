@@ -405,5 +405,6 @@ if (!reduceMotion && !saveData && document.querySelector('.review-hero')) {
   });
 
 
+  }
   })();
 }
