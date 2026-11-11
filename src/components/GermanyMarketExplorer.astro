@@ -182,16 +182,16 @@ const entries = germanyMarketEntries.map((entry) => {
             {entry.operator && <div class="market-operator"><span>{copy.operator}</span><strong>{entry.operator}</strong></div>}
             <div class="market-domain-list">
               <span class="market-subheading">{copy.listedDomains}</span>
-              {#if entry.domains.length > 0}
-                {entry.domains.map((domain) => <div class="market-domain-row">
+              {entry.domains.length > 0 ? (
+                entry.domains.map((domain) => <div class="market-domain-row">
                   <code>{domain.domain}</code>
                   <div class="market-category-tags">
                     {domain.categories.map((category) => <span class="market-category-tag">{copy.categories[category]}</span>)}
                   </div>
-                </div>)}
-              {:else}
+                </div>)
+              ) : (
                 <p class="market-no-domain">{copy.noDomains}</p>
-              {/if}
+              )}
             </div>
             <p class="market-entry-note">{entry.note[locale]}</p>
             <a class="market-profile-link" href={locale === 'de' ? `/de/casinos/${entry.slug}/` : `/casinos/${entry.slug}/`}>{copy.profile} <span aria-hidden="true">↗</span></a>
@@ -221,7 +221,7 @@ const entries = germanyMarketEntries.map((entry) => {
           </div>
           <div class="market-source-links">
             <a href={germanyMarketSource.sourceUrl} target="_blank" rel="noopener noreferrer">{copy.official} ↗</a>
-            <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/spielerschutz" target="_blank" rel="noopener noreferrer">{copy.safer} ↗</a>
+            <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/die-spielerschutzmassnahmen-des-gluestv21-im-ueberblick" target="_blank" rel="noopener noreferrer">{copy.safer} ↗</a>
             <a href={locale === 'de' ? '/de/casinos/' : '/casinos/'}>{copy.profiles} ↗</a>
           </div>
         </div>
