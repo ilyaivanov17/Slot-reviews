@@ -93,3 +93,18 @@ Recommended owner actions:
 6. Re-run the header and asset checks after the Preview deployment; only then consider Production rollout.
 
 **Conclusion:** No exposed secret or private-source leak was identified in the checked scope. The reported request is not, by itself, evidence of theft or compromise. More complete account-side log and configuration review remains necessary for a higher-confidence assessment.
+
+
+## 7. Follow-up browser-code review and hardening — 11 November 2026
+
+A second targeted pass reviewed the two browser scripts, shared layout, roulette components, homepage templates, casino research data and the main style sheets on the PR branch. The reviewed set includes the external asset hosts `fonts.googleapis.com`, `fonts.gstatic.com` and `images.pexels.com`. Many other external URLs in casino data are ordinary visitor-clicked source links; they are not themselves evidence of browser-side script execution or automatic third-party requests.
+
+The roulette script had one use of `innerHTML` to recreate a decorative status indicator and append a state label. The label values at the call sites are fixed English/German interface strings, not visitor input, so the reviewed use did not show a user-controlled injection path. It has nevertheless been replaced with `document.createElement`, `replaceChildren` and a text node so untrusted strings cannot be interpreted as markup at this point.
+
+In the selected source set reviewed during this pass, no `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`, `localStorage`, `sessionStorage` or `document.cookie` use was found. The pages use inline style attributes / component styles, Google Fonts and Pexels images. No iframe or visitor-submission form was found in the selected templates. This is a bounded source review, not proof about every route, browser extension, Cloudflare-level processing or third-party server log.
+
+The static-asset header configuration has been extended with `Cross-Origin-Opener-Policy: same-origin` and `X-Permitted-Cross-Domain-Policies: none`. Fingerprinted Astro assets under `/_astro/*` now receive a one-year immutable browser cache policy. Existing frame, MIME-sniffing, referrer, permissions, HSTS and workers.dev noindex headers are retained.
+
+A Content Security Policy has deliberately not been enforced yet. The site uses bundled module scripts, component styles / inline style attributes, Google Fonts and externally hosted Pexels images. A correct policy needs a rendered-page resource inventory and runtime verification; adding a guessed restrictive policy could disable site features. Do not treat CSP as configured. The next step is to use a live browser/network capture, then introduce a tested policy (preferably report-only first if a reporting endpoint is available).
+
+**Verification status:** the change is committed to the PR branch. Cloudflare Preview and actual response-header verification must be repeated for the new commit. GitHub Actions is still not a reliable code check while GitHub blocks runner startup for the account's payment/spending-limit issue.
