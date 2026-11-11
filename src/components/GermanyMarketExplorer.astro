@@ -44,7 +44,7 @@ const copy = {
     resultEnd: 'profiles',
     empty: 'No matching profiles. Try another term or product category.',
     categoryNoteTitle: 'A product category is not interchangeable with another.',
-    categoryNote: 'The GGL lists sports betting, virtual slots, online poker and online-casino games as separate categories. A permission for virtual slots does not authorise roulette, baccarat or other online-casino games. The filter above only searches the six profiles in this directory, not every German licensee.',
+    categoryNote: 'The GGL lists sports betting, virtual slots, online poker and online-casino games as separate categories. Some online-casino entries in the source carry a state-specific territorial scope, such as Schleswig-Holstein. A permission for virtual slots does not authorise roulette, baccarat or other online-casino games. The filter above only searches the six profiles in this directory, not every German licensee.',
     missingTitle: 'What “no matching entry” means',
     missing: 'It means we did not find the exact reviewed domain in this dated register snapshot. It is not a court decision, a quality rating or a statement about every company using a similar brand name. A listed related .de domain does not extend permission to a different .com or .co.uk domain.',
     methodTitle: 'How to read this check',
@@ -87,7 +87,7 @@ const copy = {
     resultEnd: 'Profilen',
     empty: 'Keine passenden Profile. Ändern Sie den Suchbegriff oder die Spielart.',
     categoryNoteTitle: 'Spielarten sind nicht austauschbar.',
-    categoryNote: 'Die GGL führt Sportwetten, virtuelle Automatenspiele, Online-Poker und Online-Casinospiele als getrennte Kategorien. Eine Erlaubnis für virtuelle Automatenspiele erlaubt nicht automatisch Roulette, Baccarat oder andere Online-Casinospiele. Der Filter oben durchsucht nur die sechs Profile dieses Verzeichnisses, nicht alle in Deutschland erlaubten Anbieter.',
+    categoryNote: 'Die GGL führt Sportwetten, virtuelle Automatenspiele, Online-Poker und Online-Casinospiele als getrennte Kategorien. Bei einzelnen Online-Casinospiel-Einträgen nennt die Quelle ein räumlich begrenztes Vertriebsgebiet, etwa Schleswig-Holstein. Eine Erlaubnis für virtuelle Automatenspiele erlaubt nicht automatisch Roulette, Baccarat oder andere Online-Casinospiele. Der Filter oben durchsucht nur die sechs Profile dieses Verzeichnisses, nicht alle in Deutschland erlaubten Anbieter.',
     missingTitle: 'Was „kein passender Eintrag“ bedeutet',
     missing: 'Es bedeutet, dass wir die exakt recherchierte Domain in diesem datierten Registerstand nicht gefunden haben. Es ist weder eine gerichtliche Entscheidung noch eine Qualitätsbewertung oder eine Aussage über jedes Unternehmen mit einem ähnlichen Markennamen. Eine gelistete .de-Domain überträgt ihre Erlaubnis nicht auf eine andere .com- oder .co.uk-Domain.',
     methodTitle: 'So lesen Sie diesen Marktcheck',
@@ -128,7 +128,7 @@ const entries = germanyMarketEntries.map((entry) => {
 
 <BaseLayout title={copy.title} description={copy.description} lang={locale}>
   <div id="top"></div>
-  <SiteHeader active="casinos" />
+  <SiteHeader active="markets" />
   <main class="inner-page market-explorer-page">
     <section class="inner-hero market-hero">
       <div class="wrap">
