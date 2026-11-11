@@ -177,7 +177,7 @@ export const germanyMarketSnapshot: MarketSnapshot = {
       slug: entry.slug,
       name: casino.name,
       reviewedDomain: new URL(casino.homepage).hostname,
-      exactDomainStatus: entry.exactReviewedDomainListed ? 'listed' as const : 'not-listed' as const,
+      exactDomainStatus: entry.exactReviewedDomainListed ? 'listed' as const : entry.domains.length > 0 ? 'related-domain-only' as const : 'not-listed' as const,
       operator: entry.operator,
       accountNumber: null,
       licenceStatusLabel: null,
