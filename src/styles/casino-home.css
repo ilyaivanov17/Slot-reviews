@@ -1346,3 +1346,99 @@ body:has(.casino-home) .site-footer .footer-glow{
     font-size:8px;
   }
 }
+
+
+/* Mobile hero repair: keep the wheel round and the review checklist out of its centre. */
+@media(max-width:900px){
+  .casino-home .review-hero-visual{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:18px!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  .casino-home .review-casino-stage{
+    position:relative!important;
+    inset:auto!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    height:min(88vw,430px)!important;
+    min-height:0!important;
+    overflow:visible!important;
+    order:0!important;
+  }
+  .casino-home .review-casino-stage>.roulette-wheel-shell{
+    position:absolute!important;
+    left:50%!important;
+    right:auto!important;
+    top:50%!important;
+    width:min(82vw,370px)!important;
+    height:auto!important;
+    aspect-ratio:1!important;
+    padding:12px!important;
+    clip-path:none!important;
+    transform:translate(-50%,-50%) rotate(-5deg)!important;
+    background:linear-gradient(145deg,#e9ce8d,#7b5a2d 22%,#241b11 48%,#c5a15f 75%,#49351f)!important;
+  }
+  .casino-home .review-casino-stage>.roulette-wheel-shell>.roulette-wheel{
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    height:100%!important;
+    border-radius:50%!important;
+    clip-path:none!important;
+    overflow:hidden!important;
+    background:
+      radial-gradient(circle at center,#0c1a10 0 19%,#d7b873 19.5% 21%,#21180e 21.5% 25%,transparent 25.5% 36%,#d8b875 36.5% 38%,transparent 38.5% 46%,#d8b875 46.5% 48%,#21180e 48.5% 50%,transparent 50.5%),
+      repeating-conic-gradient(from -4.86486deg,#08713d 0deg 9.7297deg,#111713 9.7297deg 19.4594deg,#b52d2b 19.4594deg 29.1891deg,#111713 29.1891deg 38.9188deg)!important;
+    box-shadow:inset 0 0 0 5px #21180e,inset 0 0 28px #000b,0 0 0 1px #f0d69a!important;
+    transform:none!important;
+  }
+  .casino-home .review-casino-stage .roulette-number-ring{
+    position:absolute!important;
+    inset:0!important;
+    z-index:5!important;
+    transform:none!important;
+  }
+  .casino-home .review-casino-stage .roulette-number-ring span{
+    transform:rotate(calc(var(--pocket-index)*9.72973deg)) translateY(-min(34vw,145px)) rotate(calc(var(--pocket-index)*-9.72973deg))!important;
+    font-size:clamp(7px,1.8vw,10px)!important;
+  }
+  .casino-home .review-hero-visual>.review-hero-side{
+    position:relative!important;
+    inset:auto!important;
+    display:block!important;
+    order:1!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:520px!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0 auto!important;
+    padding:18px 19px!important;
+    overflow:visible!important;
+    transform:none!important;
+  }
+  .casino-home .review-hero-visual>.review-hero-side .hero-side-head,
+  .casino-home .review-hero-visual>.review-hero-side .hero-question,
+  .casino-home .review-hero-visual>.review-hero-side .hero-side-foot{
+    writing-mode:horizontal-tb!important;
+    word-break:normal!important;
+    overflow-wrap:normal!important;
+    white-space:normal!important;
+  }
+}
+@media(max-width:600px){
+  .casino-home .review-casino-stage{height:min(92vw,390px)!important}
+  .casino-home .review-casino-stage>.roulette-wheel-shell{width:min(84vw,350px)!important}
+  .casino-home .review-hero-visual>.review-hero-side{padding:15px 16px!important}
+  .casino-home .review-hero-visual>.review-hero-side .hero-question{
+    grid-template-columns:28px minmax(0,1fr)!important;
+    gap:10px!important;
+    padding:10px 0!important;
+    font-size:10px!important;
+  }
+}
