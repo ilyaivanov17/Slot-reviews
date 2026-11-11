@@ -29,7 +29,7 @@ export interface MarketEntry {
   slug: string;
   name: string;
   reviewedDomain: string;
-  exactDomainStatus: 'listed' | 'not-listed';
+  exactDomainStatus: 'listed' | 'related-domain-only' | 'not-listed';
   operator: string | null;
   accountNumber: string | null;
   licenceStatusLabel: string | null;
