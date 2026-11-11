@@ -5,8 +5,6 @@ const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]
 const mobilePanel = document.querySelector<HTMLElement>('[data-mobile-panel]');
 const header = document.querySelector<HTMLElement>('[data-header]');
 
-document.documentElement.classList.add('has-motion');
-
 menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   const nextOpen = !isOpen;
@@ -52,6 +50,7 @@ window.addEventListener('resize', updateProgress);
 updateProgress();
 
 if (!reduceMotion && !saveData) {
+  document.documentElement.classList.add('has-motion');
   void (async () => {
     const [{ gsap }, { ScrollTrigger }] = await Promise.all([
       import('gsap'),
