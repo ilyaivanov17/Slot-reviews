@@ -648,6 +648,25 @@ import { casinos } from '../data/casinos';
       .casino-home .home-roulette-3d,
       .casino-home .home-roulette-canvas{animation:none!important;opacity:1!important}
     }
+    .casino-home .home-roulette-fallback::before{
+      content:"3D ROULETTE UNAVAILABLE"!important;
+      display:grid!important;
+      place-items:center!important;
+      width:64%!important;
+      aspect-ratio:1!important;
+      border:5px double #c7a36c!important;
+      border-radius:50%!important;
+      color:#dfc58e!important;
+      background:repeating-conic-gradient(from -5deg,#751f24 0deg 9.73deg,#101713 9.73deg 19.46deg)!important;
+      box-shadow:inset 0 0 0 22px #16110d,inset 0 0 0 26px #c7a36c,0 10px 24px #000b!important;
+      font:700 9px/1 var(--mono)!important;
+      letter-spacing:.16em!important;
+      text-align:center!important;
+      position:relative!important;
+      inset:auto!important;
+      filter:none!important;
+      z-index:1!important;
+    }
   </style>
 
 </BaseLayout>
