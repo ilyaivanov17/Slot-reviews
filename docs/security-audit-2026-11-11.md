@@ -120,3 +120,10 @@ The CI workflow's two external GitHub Actions (`actions/checkout` and `actions/s
 A weekly npm Dependabot version-update configuration has been added at `.github/dependabot.yml`. It will start monitoring direct dependencies after this configuration reaches the repository's default branch. Dependabot security alerts and automated security update PRs are separate repository settings; verify that the dependency graph, Dependabot alerts and Dependabot security updates are enabled under repository Settings → Security & quality.
 
 **Dependency reproducibility remains open:** no `package-lock.json`, `npm-shrinkwrap.json`, `bun.lock` or other package-manager lockfile exists in the reviewed tree. The hosting build currently resolves packages during each build, and the GitHub workflow uses `npm install`. A committed lockfile and a single consistent package manager / frozen install command should be added once a clean build can be generated and verified; this review did not fabricate a lockfile or claim that dependency versions are fully reproducible.
+
+
+## 9. Mobile navigation accessibility — 11 November 2026
+
+A source review found that the CSS-collapsed mobile navigation panel remained focusable by keyboard while visually closed. The mobile menu now starts with the HTML `inert` attribute and removes it only while expanded, preventing hidden links from receiving keyboard focus or appearing in the accessibility tree. The toggle button is associated with the panel via `aria-controls`; the mobile language links expose the current language using `aria-current="page"`; pressing Escape closes an open menu and returns focus to the toggle button. The visual open/close animation remains unchanged.
+
+The code change is pending the latest Cloudflare Preview build. Browser-based keyboard and screen-reader testing should still be performed on mobile widths after Preview deployment; source markup alone is not a substitute for assistive-technology testing.
