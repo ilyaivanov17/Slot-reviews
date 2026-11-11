@@ -1,0 +1,386 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import type { MarketLocale, MarketSnapshot } from '../data/market-schema';
+
+interface Props {
+  locale: MarketLocale;
+  snapshot: MarketSnapshot;
+}
+
+const { locale, snapshot } = Astro.props;
+const copy = {
+  en: {
+    searchLabel: 'Search brand, domain, operator or account',
+    searchPlaceholder: 'e.g. betway.com, 39372 or LeoVegas',
+    filterHeading: 'Filter by recorded activity',
+    all: 'All profiles',
+    exact: 'Exact domain listed',
+    related: 'Related domain / host only',
+    notListed: 'No exact domain entry found',
+    reviewed: 'Website host in our profile',
+    operator: 'Registered licensee',
+    account: 'Register account',
+    licenceStatus: 'Licence status in register',
+    domainHeading: 'Domain records',
+    activitiesHeading: 'Recorded licence activities',
+    noDomains: 'No matching domain record is shown in this snapshot.',
+    noActivities: 'No current licence activity has been matched to this exact profile domain in the checked record.',
+    result: (visible: number, total: number) => `Showing ${visible} of ${total} profiles`,
+    empty: 'No matching profiles. Try another term or activity.',
+    reset: 'Clear search and filters',
+    openProfile: 'Open research profile',
+    sources: 'Primary register records',
+    sourceHeading: 'Primary regulator and register',
+    snapshot: 'Register data last updated',
+    checked: 'Checked by Slot Reviews',
+    nextReview: 'Next planned editorial review',
+    scopeHeading: 'Territorial scope',
+    limitsHeading: 'How to interpret these records',
+    refreshHeading: 'Review schedule',
+    sourceLink: 'Open the official register',
+    noOperator: 'No named licensee matched',
+    status: 'Recorded status',
+    category: 'Activity categories',
+    disclaimer: 'Research information, not legal advice. Always check the regulator’s original record and the precise website host before relying on a status statement.'
+  },
+  de: {
+    searchLabel: 'Marke, Domain, Betreiber oder Kontonummer suchen',
+    searchPlaceholder: 'z. B. betway.com, 39372 oder LeoVegas',
+    filterHeading: 'Nach eingetragener Aktivität filtern',
+    all: 'Alle Profile',
+    exact: 'Exakte Domain gelistet',
+    related: 'Nur verwandte Domain / Host gelistet',
+    notListed: 'Kein exakter Domain-Eintrag gefunden',
+    reviewed: 'Website-Host in unserem Profil',
+    operator: 'Eingetragener Lizenzinhaber',
+    account: 'Registerkonto',
+    licenceStatus: 'Lizenzstatus im Register',
+    domainHeading: 'Domain-Einträge',
+    activitiesHeading: 'Eingetragene Lizenzaktivitäten',
+    noDomains: 'In diesem Datenstand ist kein passender Domain-Eintrag aufgeführt.',
+    noActivities: 'Im geprüften Datensatz wurde keine aktuelle Lizenzaktivität eindeutig dieser Profil-Domain zugeordnet.',
+    result: (visible: number, total: number) => `Angezeigt: ${visible} von ${total} Profilen`,
+    empty: 'Keine passenden Profile. Ändern Sie den Suchbegriff oder die Aktivität.',
+    reset: 'Suche und Filter zurücksetzen',
+    openProfile: 'Rechercheprofil öffnen',
+    sources: 'Primäre Registereinträge',
+    sourceHeading: 'Zuständige Aufsicht und Register',
+    snapshot: 'Register zuletzt aktualisiert',
+    checked: 'Von Slot Reviews geprüft',
+    nextReview: 'Nächste geplante redaktionelle Prüfung',
+    scopeHeading: 'Räumlicher Geltungsbereich',
+    limitsHeading: 'So sind die Registerangaben zu lesen',
+    refreshHeading: 'Prüfzyklus',
+    sourceLink: 'Amtliches Register öffnen',
+    noOperator: 'Kein passender Lizenzinhaber ermittelt',
+    status: 'Eingetragener Status',
+    category: 'Aktivitätskategorien',
+    disclaimer: 'Rechercheinformation, keine Rechtsberatung. Prüfen Sie vor einer Entscheidung immer den Originaleintrag der Aufsicht und den genauen Website-Host.'
+  }
+}[locale];
+
+const entries = snapshot.entries.map((entry) => {
+  const categoryIds = [...new Set([
+    ...entry.domains.flatMap((domain) => domain.categories),
+    ...entry.activities.flatMap((activity) => activity.categories)
+  ])];
+  return {
+    ...entry,
+    categoryIds,
+    searchText: [
+      entry.name,
+      entry.reviewedDomain,
+      entry.operator ?? '',
+      entry.accountNumber ?? '',
+      entry.domains.map((domain) => domain.domain + ' ' + domain.statusLabel).join(' '),
+      entry.activities.map((activity) => activity.label[locale]).join(' '),
+      entry.note[locale]
+    ].join(' ').toLocaleLowerCase()
+  };
+});
+
+function formatDate(value: string) {
+  return new Date(value + 'T12:00:00Z').toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC'
+  });
+}
+---
+
+<BaseLayout title={snapshot.title[locale]} description={snapshot.description[locale]} lang={locale}>
+  <div id="top"></div>
+  <SiteHeader active="markets" />
+  <main class="inner-page market-explorer-page">
+    <section class="inner-hero market-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> {snapshot.eyebrow[locale]}</p>
+        <h1>{snapshot.headingFirst[locale]}<br/><em>{snapshot.headingSecond[locale]}</em></h1>
+        <p class="inner-lede">{snapshot.lede[locale]}</p>
+        <div class="inner-hero-meta">
+          <span><i></i> {copy.snapshot}: {formatDate(snapshot.sourceLastUpdated)}</span>
+          <span>{copy.checked}: {formatDate(snapshot.checkedOn)}</span>
+          <span>{copy.nextReview}: {formatDate(snapshot.nextReview)}</span>
+          <span>{entries.length} {locale === 'de' ? 'Profile' : 'profiles'}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="market-explorer-body section-light" aria-labelledby="market-explorer-heading">
+      <div class="wrap">
+        <div class="market-explorer-intro">
+          <div>
+            <p class="eyebrow light-eyebrow">01 / {copy.filterHeading.toUpperCase()}</p>
+            <h2 id="market-explorer-heading">{locale === 'de' ? 'Nicht nur die Marke.' : 'Not just the brand.'}<br/><em>{locale === 'de' ? 'Der Eintrag zählt.' : 'The register entry matters.'}</em></h2>
+          </div>
+          <p>{snapshot.scopeNote[locale]}</p>
+        </div>
+
+        <div class="market-explorer-controls" data-market-explorer data-locale={locale}>
+          <label class="market-search-label" for="market-search">{copy.searchLabel}</label>
+          <input id="market-search" type="search" class="market-search" placeholder={copy.searchPlaceholder} autocomplete="off" spellcheck="false" data-market-search />
+          <div class="market-filter-heading">{copy.filterHeading}</div>
+          <div class="market-filter-list" role="group" aria-label={copy.filterHeading}>
+            <button type="button" class="market-filter is-active" data-market-filter="all" aria-pressed="true">{copy.all}</button>
+            {snapshot.categories.map((category) => <button type="button" class="market-filter" data-market-filter={category.id} aria-pressed="false">{category.label[locale]}</button>)}
+          </div>
+          <p class="market-result-count" role="status" aria-live="polite" data-market-count>{copy.result(entries.length, entries.length)}</p>
+        </div>
+
+        <div class="market-entry-grid" data-market-results>
+          {entries.map((entry) => <article
+            class="market-entry-card"
+            data-market-card
+            data-categories={entry.categoryIds.join(' ')}
+            data-search={entry.searchText}
+          >
+            <div class="market-entry-topline">
+              <span class="market-entry-index">{entry.name}</span>
+              <span class:list={['market-entry-status', entry.exactDomainStatus === 'listed' ? 'is-exact' : entry.exactDomainStatus === 'related-domain-only' ? 'is-related' : 'is-unmatched']}>
+                {entry.exactDomainStatus === 'listed' ? copy.exact : entry.exactDomainStatus === 'related-domain-only' ? copy.related : copy.notListed}
+              </span>
+            </div>
+            <h3>{entry.name}</h3>
+            <div class="market-reviewed-domain">
+              <span>{copy.reviewed}</span>
+              <code>{entry.reviewedDomain}</code>
+              <small class="market-reviewed-domain-note">
+                {entry.exactDomainStatus === 'listed' ? copy.exact : entry.exactDomainStatus === 'related-domain-only' ? copy.related : copy.notListed}
+              </small>
+            </div>
+
+            <div class="market-operator">
+              <span>{entry.operator ? copy.operator : copy.noOperator}</span>
+              <strong>{entry.operator ?? (locale === 'de' ? 'Nicht im geprüften Datensatz zugeordnet' : 'Not identified in the checked record')}</strong>
+              {entry.accountNumber && <a href={`https://www.gamblingcommission.gov.uk/public-register/business/detail/${entry.accountNumber}`} target="_blank" rel="noopener noreferrer">{copy.account}: {entry.accountNumber} ↗</a>}
+              {entry.licenceStatusLabel && <small>{copy.licenceStatus}: {entry.licenceStatusLabel}</small>}
+            </div>
+
+            <div class="market-domain-list">
+              <span class="market-subheading">{copy.domainHeading}</span>
+              {entry.domains.length > 0 ? entry.domains.map((domain) => <div class="market-domain-row">
+                <div>
+                  <code>{domain.domain}</code>
+                  {domain.note && <small class="market-domain-note">{domain.note[locale]}</small>}
+                </div>
+                <div class="market-domain-meta">
+                  <span class:list={['market-domain-status', domain.statusLabel.toLowerCase().includes('active') ? 'is-active' : 'is-other']}>{domain.statusLabel}</span>
+                  {domain.sourceUrl && <a href={domain.sourceUrl} target="_blank" rel="noopener noreferrer">{locale === 'de' ? 'Register' : 'Register'} ↗</a>}
+                  {domain.categories.length > 0 && <div class="market-category-tags">{domain.categories.map((id) => {
+                    const category = snapshot.categories.find((item) => item.id === id);
+                    return category && <span class="market-category-tag">{category.label[locale]}</span>;
+                  })}</div>}
+                </div>
+              </div>) : <p class="market-no-domain">{copy.noDomains}</p>}
+            </div>
+
+            {entry.activities.length > 0 && <div class="market-activities">
+              <span class="market-subheading">{copy.activitiesHeading}</span>
+              {entry.activities.map((activity) => <div class="market-activity-row">
+                <span>{activity.label[locale]}</span>
+                <strong>{activity.statusLabel}</strong>
+              </div>)}
+            </div>}
+
+            <p class="market-entry-note">{entry.note[locale]}</p>
+            <div class="market-card-sources">
+              <span class="market-subheading">{copy.sources}</span>
+              {entry.sources.map((source) => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}
+            </div>
+            <a class="market-profile-link" href={locale === 'de' ? `/de/casinos/${entry.slug}/` : `/casinos/${entry.slug}/`}>{copy.openProfile} <span aria-hidden="true">↗</span></a>
+          </article>)}
+        </div>
+        <div class="market-empty-state" data-market-empty hidden>
+          <p>{copy.empty}</p>
+          <button class="market-reset-button" type="button" data-market-reset>{copy.reset}</button>
+        </div>
+
+        <div class="market-explorer-notes">
+          <article class="market-note-block">
+            <span>02 / {copy.scopeHeading.toUpperCase()}</span>
+            <h3>{copy.scopeHeading}</h3>
+            <p>{snapshot.scopeNote[locale]}</p>
+          </article>
+          <article class="market-note-block">
+            <span>03 / {copy.limitsHeading.toUpperCase()}</span>
+            <h3>{copy.limitsHeading}</h3>
+            <p>{snapshot.sourceLimitations[locale]}</p>
+          </article>
+        </div>
+
+        <div class="market-source-block">
+          <div>
+            <span class="market-source-kicker">{snapshot.authority} · {snapshot.registerName}</span>
+            <h3>{copy.sourceHeading}</h3>
+            <p>{snapshot.refreshNote[locale]}</p>
+            <p class="market-disclaimer">{copy.disclaimer}</p>
+          </div>
+          <div class="market-source-links">
+            <a href={snapshot.sourceUrl} target="_blank" rel="noopener noreferrer">{copy.sourceLink} ↗</a>
+            {locale === 'en' && snapshot.key === 'great-britain' && <a href="https://www.gamblingcommission.gov.uk/licensees-and-businesses/sectors/sector/remote" target="_blank" rel="noopener noreferrer">UKGC remote-licence activity definitions ↗</a>}
+            {locale === 'de' && snapshot.key === 'great-britain' && <a href="https://www.gamblingcommission.gov.uk/licensees-and-businesses/sectors/sector/remote" target="_blank" rel="noopener noreferrer">UKGC-Definitionen der Fernvertriebslizenzen ↗</a>}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const explorer = document.querySelector<HTMLElement>('[data-market-explorer]');
+  if (explorer) {
+    const locale = explorer.dataset.locale === 'de' ? 'de' : 'en';
+    const cards = Array.from(explorer.parentElement?.querySelectorAll<HTMLElement>('[data-market-card]') ?? []);
+    const search = explorer.querySelector<HTMLInputElement>('[data-market-search]');
+    const filters = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-market-filter]'));
+    const count = explorer.querySelector<HTMLElement>('[data-market-count]');
+    const empty = explorer.parentElement?.querySelector<HTMLElement>('[data-market-empty]');
+    const reset = explorer.parentElement?.querySelector<HTMLButtonElement>('[data-market-reset]');
+    let activeFilter = 'all';
+
+    const updateResults = () => {
+      const query = search?.value.trim().toLocaleLowerCase() ?? '';
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchesCategory = activeFilter === 'all' || (card.dataset.categories ?? '').split(' ').includes(activeFilter);
+        const matchesQuery = !query || (card.dataset.search ?? '').includes(query);
+        const show = matchesCategory && matchesQuery;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      filters.forEach((button) => {
+        const selected = button.dataset.marketFilter === activeFilter;
+        button.classList.toggle('is-active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+
+      if (count) {
+        count.textContent = locale === 'de'
+          ? `Angezeigt: ${visible} von ${cards.length} Profilen`
+          : `Showing ${visible} of ${cards.length} profiles`;
+      }
+      if (empty) empty.hidden = visible > 0;
+    };
+
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.marketFilter ?? 'all';
+        updateResults();
+      });
+    });
+    search?.addEventListener('input', updateResults);
+    reset?.addEventListener('click', () => {
+      if (search) search.value = '';
+      activeFilter = 'all';
+      updateResults();
+      search?.focus();
+    });
+    updateResults();
+  }
+</script>
+
+<style>
+  .market-hero{background:radial-gradient(ellipse at 85% 24%,#214b35 0%,transparent 43%),radial-gradient(ellipse at 7% 90%,#302440 0%,transparent 42%),#080d0a}
+  .market-explorer-body{padding:76px 0 88px}
+  .market-explorer-intro{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:end;margin-bottom:36px}
+  .market-explorer-intro h2{font:700 clamp(39px,5vw,62px)/.98 var(--display);letter-spacing:-.065em;margin:16px 0 0;color:#111713}
+  .market-explorer-intro h2 em{font:italic 400 1.08em var(--serif);color:#47734e}
+  .market-explorer-intro>p{color:#596258;font-size:13px;line-height:1.85;margin:0}
+  .market-explorer-controls{padding:25px;background:#111713;color:#eef1e9;border:1px solid #c8ad7750;margin-bottom:12px}
+  .market-search-label,.market-filter-heading{display:block;color:#d7c49d;font:700 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .market-search{display:block;width:100%;max-width:560px;padding:13px 14px;border:1px solid #60695f;background:#080d0a;color:#f5f3eb;border-radius:2px;font:13px var(--body);outline-offset:3px}
+  .market-search::placeholder{color:#a1a99e}
+  .market-filter-heading{margin-top:22px}
+  .market-filter-list{display:flex;gap:8px;flex-wrap:wrap}
+  .market-filter{border:1px solid #6a7166;color:#e1e3dc;background:#171f19;padding:9px 12px;border-radius:2px;font:11px var(--body);cursor:pointer}
+  .market-filter:hover,.market-filter.is-active{background:#d9b978;color:#111713;border-color:#d9b978}
+  .market-filter:focus-visible,.market-search:focus-visible{outline:2px solid #d9b978;outline-offset:3px}
+  .market-result-count{font:10px var(--mono);color:#aab2a6;margin:18px 0 0}
+  .market-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .market-entry-card{min-width:0;padding:24px;background:#fff;border:1px solid #dcded5;box-shadow:0 8px 24px #15251a0a}
+  .market-entry-card[hidden]{display:none}
+  .market-entry-topline{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .market-entry-index{color:#687265;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .market-entry-status{display:inline-flex;max-width:62%;padding:6px 8px;border:1px solid #b4aa90;color:#54472d;background:#f7f2e8;font:700 9px/1.45 var(--mono);text-align:right}
+  .market-entry-status.is-exact{border-color:#a3bea3;color:#294c2f;background:#edf4e9}
+  .market-entry-status.is-related{border-color:#b4aa90;color:#54472d;background:#f7f2e8}
+  .market-entry-status.is-unmatched{border-color:#c7cbc4;color:#596158;background:#f3f4f0}
+  .market-entry-card h3{font:700 28px/1.1 var(--display);letter-spacing:-.045em;color:#171c17;margin:12px 0 18px}
+  .market-reviewed-domain,.market-operator{display:flex;flex-direction:column;gap:5px;padding:11px 0;border-top:1px solid #e3e5de}
+  .market-reviewed-domain span,.market-operator span,.market-subheading{color:#777f73;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .market-reviewed-domain code{color:#232b23;font:12px var(--mono);overflow-wrap:anywhere}
+  .market-reviewed-domain-note,.market-domain-note{color:#667061;font-size:11px;line-height:1.6}
+  .market-operator strong{color:#242d25;font-size:12px;font-weight:700}
+  .market-operator a{color:#36513a;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+  .market-operator small{color:#697267;font-size:10px}
+  .market-domain-list,.market-activities{padding:14px 0;border-top:1px solid #e3e5de}
+  .market-domain-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.9fr);gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid #eff0eb}
+  .market-domain-row:last-child{border-bottom:0}
+  .market-domain-row code{font:11px var(--mono);color:#202820;overflow-wrap:anywhere}
+  .market-domain-note{display:block;margin-top:6px}
+  .market-domain-meta{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .market-domain-status{display:inline-flex;padding:3px 6px;background:#edf4e9;color:#294c2f;font:700 9px var(--mono)}
+  .market-domain-status.is-other{background:#f2efe7;color:#675638}
+  .market-domain-meta>a,.market-card-sources>a{color:#36513a;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+  .market-category-tags{display:flex;gap:5px;flex-wrap:wrap}
+  .market-category-tag{padding:4px 6px;color:#364235;background:#edf1e8;font-size:10px;line-height:1.4}
+  .market-activity-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eff0eb;color:#414b40;font-size:11px;line-height:1.5}
+  .market-activity-row:last-child{border-bottom:0}
+  .market-activity-row strong{flex:0 0 auto;color:#315b35;font:700 9px var(--mono)}
+  .market-no-domain{font-size:12px;line-height:1.65;color:#697267}
+  .market-entry-note{padding:12px 0 0;margin:0;color:#586257;font-size:12px;line-height:1.75;border-top:1px solid #e3e5de}
+  .market-card-sources{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding-top:14px;margin-top:12px;border-top:1px solid #e3e5de}
+  .market-card-sources .market-subheading{margin-bottom:3px}
+  .market-profile-link{display:inline-flex;gap:10px;margin-top:16px;color:#36513a;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+  .market-empty-state{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:20px 0;padding:20px;border:1px solid #d9dcd2;background:#f8f8f4;color:#455044;font-size:12px;line-height:1.6}
+  .market-empty-state[hidden]{display:none}
+  .market-empty-state p{margin:0}
+  .market-reset-button{border:1px solid #53634f;background:#fff;color:#29432d;padding:10px 13px;font:700 11px var(--body);cursor:pointer}
+  .market-reset-button:hover,.market-reset-button:focus-visible{background:#eaf0e6;outline:2px solid #456a46;outline-offset:2px}
+  .market-explorer-notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+  .market-note-block{padding:25px;border:1px solid #d9dcd2;background:#f8f8f4}
+  .market-note-block>span,.market-source-kicker{display:block;font:9px/1.5 var(--mono);letter-spacing:.08em;color:#777f72}
+  .market-note-block h3{font:700 23px/1.1 var(--display);letter-spacing:-.04em;margin:14px 0 10px;color:#1a201a}
+  .market-note-block p{margin:0;color:#60695e;font-size:12px;line-height:1.8}
+  .market-source-block{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;padding:28px;margin-top:16px;background:#111713;color:#e8ece3}
+  .market-source-block h3{font:700 24px var(--display);margin:9px 0;color:#f3f0e6}
+  .market-source-block p{font-size:11px;line-height:1.7;color:#b9c0b4}
+  .market-source-block .market-disclaimer{color:#e2d1a4}
+  .market-source-links{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+  .market-source-links a{color:#e5cf9e;font-size:11px;text-decoration:underline;text-underline-offset:4px}
+  .market-source-links a:hover{color:#fff}
+  @media(max-width:760px){
+    .market-explorer-body{padding:54px 0 64px}
+    .market-explorer-intro,.market-explorer-notes,.market-source-block{grid-template-columns:1fr;gap:20px}
+    .market-entry-grid{grid-template-columns:1fr}
+    .market-entry-card{padding:19px}
+    .market-domain-row{grid-template-columns:1fr;gap:6px}
+    .market-source-block{padding:22px}
+  }
+</style>
