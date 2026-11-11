@@ -14,20 +14,26 @@ document.documentElement.classList.add('has-motion');
 
 menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-  mobilePanel?.classList.toggle('is-open', !isOpen);
+  const nextOpen = !isOpen;
+  menuButton.setAttribute('aria-expanded', String(nextOpen));
+  menuButton.setAttribute('aria-label', nextOpen ? 'Close navigation' : 'Open navigation');
+  mobilePanel?.classList.toggle('is-open', nextOpen);
+  mobilePanel?.toggleAttribute('inert', !nextOpen);
 });
 
 const closeMenu = () => {
   menuButton?.setAttribute('aria-expanded', 'false');
   menuButton?.setAttribute('aria-label', 'Open navigation');
   mobilePanel?.classList.remove('is-open');
+  mobilePanel?.setAttribute('inert', '');
 };
 
 mobilePanel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', (event: KeyboardEvent) => {
-  if (event.key === 'Escape') closeMenu();
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuButton.focus();
+  }
 });
 
 const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
