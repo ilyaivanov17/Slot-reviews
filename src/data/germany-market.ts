@@ -1,3 +1,6 @@
+import type { MarketSnapshot } from './market-schema';
+import { casinos } from './casinos';
+
 export type GermanyProductCategory =
   | 'sports-betting'
   | 'virtual-slots'
@@ -115,3 +118,78 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     }
   }
 ];
+
+
+/**
+ * Normalised Germany snapshot using the shared market explorer schema.
+ * The older named exports above remain temporarily for the former component,
+ * but all new market explorer pages consume this shared snapshot.
+ */
+const germanCategoryLabels = {
+  'sports-betting': { en: 'Sports betting', de: 'Sportwetten' },
+  'virtual-slots': { en: 'Virtual slots', de: 'Virtuelle Automatenspiele' },
+  'online-poker': { en: 'Online poker', de: 'Online-Poker' },
+  'online-casino-games': { en: 'Online-casino games', de: 'Online-Casinospiele' }
+} as const;
+
+export const germanyMarketSnapshot: MarketSnapshot = {
+  key: 'germany',
+  territory: { en: 'Germany', de: 'Deutschland' },
+  title: {
+    en: 'Germany Gambling Market Check | Slot Reviews',
+    de: 'Deutschland: Glücksspiel-Marktcheck | Slot Reviews'
+  },
+  description: {
+    en: 'A dated, source-linked check of six casino website profiles against the official German GGL Whitelist. Domains and product permissions are kept separate.',
+    de: 'Datierter Abgleich von sechs Casino-Website-Profilen mit der amtlichen GGL-Whitelist. Domains und Erlaubniskategorien werden getrennt ausgewiesen.'
+  },
+  eyebrow: { en: 'MARKET EXPLORER / GERMANY', de: 'MARKT-EXPLORER / DEUTSCHLAND' },
+  headingFirst: { en: 'One market.', de: 'Ein Markt.' },
+  headingSecond: { en: 'Exact domains.', de: 'Exakte Domains.' },
+  lede: {
+    en: 'A source-led check of the German domains and product categories recorded by the official GGL Whitelist for the casino websites in our directory. A brand name or foreign licence is never treated as German authorisation.',
+    de: 'Ein quellenbasierter Abgleich der deutschen Domains und Spielarten, die für die Casino-Websites in unserem Verzeichnis in der amtlichen GGL-Whitelist stehen. Ein Markenname oder eine ausländische Lizenz gilt niemals automatisch als deutsche Erlaubnis.'
+  },
+  authority: germanyMarketSource.authority,
+  authorityShort: 'GGL',
+  registerName: 'Official GGL Whitelist',
+  sourceUrl: germanyMarketSource.sourceUrl,
+  sourceLastUpdated: germanyMarketSource.sourceSnapshotDate,
+  checkedOn: germanyMarketSource.checkedOn,
+  nextReview: germanyMarketSource.nextReview,
+  categories: Object.entries(germanCategoryLabels).map(([id, label]) => ({ id, label })),
+  scopeNote: {
+    en: 'This comparison covers only the six casino website profiles currently in the Slot Reviews directory. A Whitelist entry is tied to the exact domain, named operator and product category shown by the GGL. It does not automatically apply to a related international domain, another company in the same group or another product category.',
+    de: 'Dieser Abgleich umfasst nur die sechs Casino-Website-Profile des aktuellen Slot-Reviews-Verzeichnisses. Ein Whitelist-Eintrag ist an die von der GGL genannte konkrete Domain, den Veranstalter und die Spielart gebunden. Er gilt nicht automatisch für eine verwandte internationale Domain, eine andere Gesellschaft derselben Gruppe oder eine andere Spielart.'
+  },
+  sourceLimitations: {
+    en: '“No matching entry found” means we did not find the exact reviewed domain in this dated Whitelist snapshot. It is not a court decision or a definitive legal finding about every service using the same brand. A related .de domain does not extend permission to a .com or .co.uk domain.',
+    de: '„Kein passender Eintrag gefunden“ bedeutet, dass wir die exakt recherchierte Domain in diesem datierten Whitelist-Datenstand nicht gefunden haben. Das ist weder eine gerichtliche Entscheidung noch eine abschließende rechtliche Feststellung zu jedem Angebot derselben Marke. Eine verwandte .de-Domain überträgt ihre Erlaubnis nicht auf eine .com- oder .co.uk-Domain.'
+  },
+  refreshNote: {
+    en: 'The GGL page displays its own last-updated date. Slot Reviews sets an internal monthly editorial recheck target; this is a planned review, not a live feed or automatic synchronisation.',
+    de: 'Die GGL-Seite weist ein eigenes Aktualisierungsdatum aus. Slot Reviews plant eine interne monatliche redaktionelle Nachprüfung; dies ist eine geplante Prüfung, kein Live-Feed und keine automatische Synchronisierung.'
+  },
+  entries: germanyMarketEntries.map((entry) => {
+    const casino = casinos.find((item) => item.slug === entry.slug);
+    if (!casino) throw new Error('Missing casino profile: ' + entry.slug);
+    return {
+      slug: entry.slug,
+      name: casino.name,
+      reviewedDomain: new URL(casino.homepage).hostname,
+      exactDomainStatus: entry.exactReviewedDomainListed ? 'listed' as const : 'not-listed' as const,
+      operator: entry.operator,
+      accountNumber: null,
+      licenceStatusLabel: null,
+      domains: entry.domains.map((domain) => ({
+        domain: domain.domain,
+        statusLabel: 'Listed in GGL Whitelist',
+        categories: domain.categories,
+        sourceUrl: germanyMarketSource.sourceUrl
+      })),
+      activities: [],
+      note: entry.note,
+      sources: [{ label: 'Official GGL Whitelist', url: germanyMarketSource.sourceUrl }]
+    };
+  })
+};
