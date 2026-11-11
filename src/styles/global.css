@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
-
 :root{
   --night:#080a12;--night-2:#0e1120;--night-3:#151a2b;--paper:#f2f0e9;--paper-2:#e8e6dc;
   --lime:#d9b978;--lime-deep:#b58c4a;--violet:#78a88b;--ink:#111522;--muted:#85899a;
@@ -307,7 +305,7 @@ button{font:inherit}
   .topline{padding:0 20px;font-size:7px;gap:7px}.topline-link{display:none}
   .header-inner{height:70px}.primary-nav,.header-cta{display:none}.menu-toggle{display:block}
   .mobile-panel{display:flex;flex-direction:column;max-height:0;overflow:hidden;padding:0 22px;background:#0d1020;transition:max-height .35s,padding .35s}
-  .mobile-panel.is-open{max-height:300px;padding:12px 22px 22px;border-top:1px solid #ffffff14}
+  .mobile-panel.is-open{max-height:420px;padding:12px 22px 22px;border-top:1px solid #ffffff14}
   .mobile-panel a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #ffffff14;color:#d6d8e0;font-size:12px}
   .mobile-panel a span{color:var(--lime)}
   .hero-scene{min-height:0}
@@ -4489,6 +4487,7 @@ a:focus-visible,button:focus-visible{
 .mobile-language-links{display:flex;gap:20px;padding:14px 0 4px;border-top:1px solid #ffffff1c;font:10px var(--mono);text-transform:uppercase}
 .mobile-language-links a{color:#d9b978}
 @media(max-width:1100px){.language-switcher{margin-left:0}.header-actions{gap:10px}.primary-nav{gap:18px}}
+@media(max-width:1100px){.primary-nav a[href="/markets/"],.primary-nav a[href="/de/markets/"]{display:none}}
 @media(max-width:760px){.language-switcher{display:none}.header-actions{gap:8px}.mobile-language-links{display:flex}}
 
 

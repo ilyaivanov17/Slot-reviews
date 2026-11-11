@@ -134,7 +134,8 @@ if (root) {
     const setStatus = (label: string, detail: string, state: string) => {
       resultLabelNode.textContent = label;
       resultDetailNode.textContent = detail;
-      wheelStateNode.innerHTML = '<i></i> ' + state;
+      const stateIndicator = document.createElement('i');
+      wheelStateNode.replaceChildren(stateIndicator, document.createTextNode(` ${state}`));
       wheelStateNode.classList.toggle('is-spinning', state === (isGerman ? 'DREHT' : 'SPINNING'));
     };
 

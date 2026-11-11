@@ -1,8 +1,3 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -10,24 +5,30 @@ const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]
 const mobilePanel = document.querySelector<HTMLElement>('[data-mobile-panel]');
 const header = document.querySelector<HTMLElement>('[data-header]');
 
-document.documentElement.classList.add('has-motion');
-
 menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-  mobilePanel?.classList.toggle('is-open', !isOpen);
+  const nextOpen = !isOpen;
+  menuButton.setAttribute('aria-expanded', String(nextOpen));
+  menuButton.setAttribute('aria-label', nextOpen
+    ? (menuButton.dataset.closeLabel ?? 'Close navigation')
+    : (menuButton.dataset.openLabel ?? 'Open navigation'));
+  mobilePanel?.classList.toggle('is-open', nextOpen);
+  mobilePanel?.toggleAttribute('inert', !nextOpen);
 });
 
 const closeMenu = () => {
   menuButton?.setAttribute('aria-expanded', 'false');
-  menuButton?.setAttribute('aria-label', 'Open navigation');
+  menuButton?.setAttribute('aria-label', menuButton?.dataset.openLabel ?? 'Open navigation');
   mobilePanel?.classList.remove('is-open');
+  mobilePanel?.setAttribute('inert', '');
 };
 
 mobilePanel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', (event: KeyboardEvent) => {
-  if (event.key === 'Escape') closeMenu();
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuButton.focus();
+  }
 });
 
 const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -49,7 +50,18 @@ window.addEventListener('resize', updateProgress);
 updateProgress();
 
 if (!reduceMotion && !saveData) {
-  const homeHero = document.querySelector<HTMLElement>('.review-hero');
+  void (async () => {
+    const animationModules = await Promise.all([
+      import('gsap'),
+      import('gsap/ScrollTrigger')
+    ]).catch(() => null);
+    if (!animationModules) return;
+
+    const [{ gsap }, { ScrollTrigger }] = animationModules;
+    gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add('has-motion');
+
+    const homeHero = document.querySelector<HTMLElement>('.review-hero');
   const innerHero = document.querySelector<HTMLElement>('.inner-hero');
 
   if (homeHero) {
@@ -223,8 +235,6 @@ if (!reduceMotion && !saveData) {
   }
 
 
-}
-
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
 }, { once: true });
@@ -395,4 +405,6 @@ if (!reduceMotion && !saveData && document.querySelector('.review-hero')) {
   });
 
 
+  }
+  })();
 }

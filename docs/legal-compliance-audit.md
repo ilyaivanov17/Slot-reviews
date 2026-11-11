@@ -12,28 +12,30 @@ The German edition can be improved without inventing publisher identity or contr
 
 ## 1. Publisher identity / Impressum — blocking
 
-No `/imprint/` or `/de/impressum/` route was present in the repository at the time of this audit. The footer linked to the preliminary privacy page, methodology, standards and updates, but not to an Impressum.
+A bilingual provider-information page has now been added at `/imprint/` and `/de/imprint/`, with a footer link in both published language editions.
 
-For a business digital service within the scope of German DDG §5, the provider information must be easily recognisable, directly reachable and continuously available. Depending on the provider's legal form and actual circumstances, this includes:
-- provider's legal name and establishment address;
-- for a legal entity, legal form and authorised representative;
-- an email address and information enabling rapid electronic communication;
-- competent supervisory authority where the service is subject to authorisation;
-- commercial register and registration number where applicable;
-- VAT ID / Wirtschafts-Identifikationsnummer where one exists;
-- regulated-profession particulars where applicable.
+For a business digital service within the scope of German DDG §5, provider information must be easily recognisable, directly reachable and continuously available. Depending on the provider's actual status, §5(1) requires:
+- the provider's name and establishment address;
+- an email address and details enabling rapid electronic contact and direct communication;
+- the competent supervisory authority where the service itself requires regulatory authorisation;
+- the relevant register and registration number, if the provider is registered;
+- a VAT identification number under §27a UStG or a Wirtschafts-Identifikationsnummer under §139c AO, if the provider holds one;
+- professional-chamber and professional-regulation particulars only where the service is offered as a regulated profession.
 
-The non-personal/family service information obligation in MStV §18(1) also requires name and address. Whether MStV §18(2) requires a separate editorially responsible person for this exact publication should be assessed against the publisher's actual editorial model and current legal interpretation. Do not use the byline "Mark Aveli" as that person without verifying the person's legal identity, eligibility, name and address.
+MStV §18(1) separately requires the name and address of a non-personal/family telemedia provider. The current §18(2) text in Saxony is narrower than a general rule for every site with editorial articles: it applies to journalistically/editorially designed telemedia offers in which, in particular, content from periodical print publications is reproduced wholly or partly. The current reviewed Slot Reviews pages are original research and guides; no reproduction of periodical print publication content was identified. No separate §18(2) responsible-person line has therefore been added on the current facts. Reassess this if such content is later reproduced or the publication model changes.
 
-**Publisher facts confirmed on 11 November 2026:** Mark Aveli states that this is the publisher's real full name and that the website is operated from Germany. The public contact email is `info@slot-reviews.com`. The publisher has also confirmed that there are currently no casino-operator affiliate agreements and no commission payments. **Still missing:** a full postal address suitable for official service, confirmation of the publisher's legal/organisational form (natural person acting privately or as a business, or a legal entity), and—if MStV §18(2) applies—a qualifying editorially responsible person's name and address. No register number, VAT ID or Wirtschafts-ID has been supplied; do not invent or imply that one exists.
+**Publisher facts confirmed by the publisher on 11 November 2026:** Mark Aveli is the publisher's real full name; Slot Reviews is operated from Germany as an `Einzelunternehmen`; the business designation is Slot Reviews (not a separate legal entity); the public email is `info@slot-reviews.com`; the address is Stübelallee 9B, Büro 52, 01307 Dresden, Germany; and the publisher confirms that official correspondence is accepted at that office. The publisher also confirms there are currently no casino-operator affiliate agreements and no commission/referral payments. The publisher-confirmed name, sole-proprietor status, Dresden office address and public contact email are now present in bilingual Impressum drafts in this branch.
+
+**Still to confirm before finalising the Impressum:** whether the sole proprietor has a Handelsregister entry (for example, as e.K.) and the exact business identifier(s) actually issued. Under DDG §5(1) no. 4, the register and number must be stated if the provider is entered in a register. Under §5(1) no. 6, the USt-IdNr. or W-IdNr. must be stated if held. BZSt confirms that a W-IdNr. is separate from the personal Steuer-ID and Steuernummer and that a W-IdNr. should be stated in a website Impressum where held. Do not publish a private tax identification number (`Steuer-ID`) or tax number (`Steuernummer`) in its place. The W-IdNr. value has not yet been supplied for insertion into the draft.
 
 Official texts:
 - DDG §5: https://www.gesetze-im-internet.de/ddg/__5.html
-- MStV §18: https://www.gesetze-bayern.de/Content/Document/MStV-18
+- MStV §18, current Saxony text: https://revosax.sachsen.de/vorschrift/18790.6
+- BZSt FAQ on W-IdNr. (updated 13 August 2026): https://bzst.de/DE/Unternehmen/Identifikationsnummern/Wirtschafts-Identifikationsnummer/FAQ/faq_widnr.html
 
 ## 2. Privacy / GDPR — draft remains noindex
 
-Both English and German privacy notices are intentionally marked `noindex,nofollow` and clearly labelled preliminary. That remains appropriate until the controller and processing facts are confirmed.
+Both English and German privacy notices are intentionally marked `noindex,nofollow` and clearly labelled preliminary. The controller's identity, sole-proprietor status, office address and public email are now confirmed and reflected in the drafts. The processing purposes, legal bases, recipients/processors, retention, transfer safeguards and live browser/Cloudflare configuration still need verification.
 
 Source-code inventory found:
 - static Astro pages served as Cloudflare Workers assets;
@@ -106,8 +108,8 @@ The existing profiles continue to identify desk research separately from hands-o
 
 ## 6. Release checklist — what remains before final legal sign-off
 
-1. The publisher has confirmed the real name `Mark Aveli` and public contact email `info@slot-reviews.com`. Obtain the full postal address and confirm the publisher's legal/organisational form before completing the Impressum. Do not invent these or infer them from GitHub or account data.
-2. Complete the Impressum / publisher information page and assess whether a separate MStV editorial-responsibility entry applies.
+1. The bilingual Impressum draft now contains the publisher-confirmed name, Einzelunternehmer status, business designation, Dresden office address and public email. Confirm whether a Handelsregister entry exists; obtain the exact W-IdNr. (and USt-IdNr. if held) for insertion because DDG §5(1) no. 6 requires the relevant number where held.
+2. Review the limited scope of MStV §18(2) against the site's actual publication model; reassess if material from periodical print publications is reproduced.
 3. **Complete a live production browser audit** of cookies, local/session storage, third-party requests, Cloudflare security/logging and any consent state.
 4. Confirm Cloudflare's contractual role, data-processing terms, log fields, storage region, retention, subprocessors and transfer safeguards.
 5. The publisher reports no current casino-operator affiliate agreements or commission payments. Before entering any future affiliate, lead-generation, sponsorship or other consideration arrangement, review it against GlüStV and UWG before the relevant content/link is published.
@@ -115,3 +117,42 @@ The existing profiles continue to identify desk research separately from hands-o
 7. Keep privacy notices `noindex,nofollow` until controller and processing details are complete and verified.
 
 **Conclusion:** code-level and GGL market-scope safeguards have been improved. The legal notice and final privacy notice cannot be completed responsibly without the publisher's factual identity and production-processing information. This audit does not certify legal compliance.
+
+
+## 8. Germany Market Explorer — dated register comparison
+
+A bilingual Germany Market Explorer has been added at `/markets/germany/` and `/de/markets/germany/`. It compares the six casino websites in the current directory against the official GGL Whitelist. The source page states that its snapshot was last updated on 2 November 2026; Slot Reviews checked that published snapshot on 11 November 2026.
+
+The comparison records exact domains and product categories separately. The GGL page lists 888 Germany Limited for 888.de / 888poker.de (online poker), 888sport.de (sports betting), and 888.de / 888slots.de (virtual slots); it does not list 888casino.com in those entries. It lists betway.de for sports betting and virtual slots under Betway Limited, and leovegas.de for those categories under LVSports Limited. The reviewed profile domains betway.com and leovegas.co.uk are not interchangeable with those German domains. No matching entry for the exact reviewed domains stake.com, unibet.co.uk or grosvenorcasinos.com was found in the snapshot.
+
+These are bounded, dated register-search observations for six profile subjects, not an exhaustive German market directory, a legal opinion, or a judicial finding about a domain. “No matching entry found” must not be rewritten as a definitive illegality finding. A related German domain's entry must not be transferred to a different international domain, operator or product. The page explicitly separates sports betting, virtual slots, online poker and online-casino games and explains that a filter with no results is limited to these six tracked profiles.
+
+The GGL Whitelist page displays its own last-updated date. Slot Reviews sets an internal monthly recheck target. The page is static and is not connected live to the regulator. Its data must be rechecked against the official source at least monthly and whenever an official change is detected. Do not imply automated monitoring or real-time synchronisation.
+
+Official source: https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist
+
+
+## 9. Great Britain Market Explorer — UKGC business and domain register
+
+A bilingual Great Britain Market Explorer has been added at `/markets/great-britain/` and `/de/markets/great-britain/`. It uses the UK Gambling Commission's Public Register of gambling businesses and the remote-licence activity guidance. The register page displayed a last-updated date of 10 November 2026; Slot Reviews checked the selected account and domain records on 11 November 2026. The next internal review target is 11 December 2026.
+
+**Territorial scope:** the page is expressly scoped to Great Britain (England, Scotland and Wales), not the entire United Kingdom. The Commission states that gambling regulation under the Gambling Act 2005 in Northern Ireland is devolved and outside its ordinary gambling remit, with the National Lottery as a separate exception.
+
+**Current records in the checked snapshot:**
+- 888 UK Limited (account 39028): active remote casino and other activities; `888casino.com` listed active. The profile host is `www.888casino.com`, which is not separately shown in the domain list.
+- Betway Limited (account 39372): active Casino Remote and remote betting activities; `betway.com` listed active.
+- LeoVegas Gaming PLC (account 39198): active Casino Remote and remote betting activities; `leovegas.co.uk` listed active. The profile uses the www host, which is not a separate row.
+- Platinum Gaming Limited (account 45322): `www.unibet.co.uk` listed active. The Commission's 22 September 2025 decision imposed a £10 million penalty, a warning and additional licence conditions following AML/customer-interaction findings.
+- Rank Interactive (Gibraltar) Limited (account 57924): active Casino Remote and other remote activities; `grosvenorcasinos.com` listed active. The profile uses the www host, which is not a separate row.
+- Stake: no matching `stake.com` domain entry was identified in the checked register search. A separate UKGC notice stated the Stake.uk.com white-label site operated by TGP Europe Limited would close by 11 March 2025. This historical domain is not conflated with stake.com.
+
+The UKGC says domain and trading-name details are supplied by gambling businesses and are not guaranteed by the Commission. The page therefore distinguishes legal-entity account/licence status, domain status and exact profile host. Account-level activities are not inferred to be available on every domain. An active register entry is not an endorsement, a quality rating or a guarantee of availability to a particular user.
+
+Official sources:
+- https://www.gamblingcommission.gov.uk/public-register/businesses
+- https://www.gamblingcommission.gov.uk/licensees-and-businesses/sectors/sector/remote
+- https://www.gamblingcommission.gov.uk/about-us/guide/page/our-role-and-remit-in-northern-ireland
+- https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/291
+- https://www.gamblingcommission.gov.uk/news/article/consumer-information-notice-stake-leaving-gb-market
+
+The shared schema is in `src/data/market-schema.ts`; Germany and Great Britain snapshots are in `src/data/germany-market.ts` and `src/data/great-britain-market.ts`; both language versions use `src/components/MarketExplorer.astro`. The top-level market directory is available at `/markets/` and `/de/markets/`.

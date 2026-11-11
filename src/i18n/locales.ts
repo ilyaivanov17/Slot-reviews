@@ -14,6 +14,9 @@ export const translatedRoutes = [
   '/',
   '/casinos/',
   '/compare/',
+  '/markets/',
+  '/markets/germany/',
+  '/markets/great-britain/',
   '/methodology/',
   '/editorial-standards/',
   '/editorial-updates/',
@@ -31,7 +34,8 @@ export const translatedRoutes = [
   '/casinos/unibet/',
   '/casinos/grosvenor/',
   '/roulette/',
-  '/privacy/'
+  '/privacy/',
+  '/imprint/'
 ] as const;
 
 const availableRoutes = new Set<string>(translatedRoutes);
