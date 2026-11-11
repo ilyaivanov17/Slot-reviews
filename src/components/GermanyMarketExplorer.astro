@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { casinos } from '../data/casinos';
+import { germanyMarketEntries, germanyMarketSource, type GermanyProductCategory } from '../data/germany-market';
+
+interface Props {
+  locale: 'en' | 'de';
+}
+
+const { locale } = Astro.props;
+const isGerman = locale === 'de';
+const copy = {
+  en: {
+    title: 'Germany Gambling Market Check | Slot Reviews',
+    description: 'A dated, source-linked check of six casino website profiles against the official German GGL Whitelist. Domains and product permissions are kept separate.',
+    eyebrow: 'MARKET EXPLORER / GERMANY',
+    heading: 'One market.<br/><em>Exact domains.</em>',
+    lede: 'A source-led check of the German domains and product categories recorded by the official GGL Whitelist for the casino websites in our directory. A brand name or foreign licence is never treated as German authorisation.',
+    snapshot: 'GGL source snapshot',
+    checked: 'Checked by Slot Reviews',
+    tracked: 'Profiles checked',
+    filterHeading: 'Find a domain or product category',
+    searchLabel: 'Search brand, domain or operator',
+    searchPlaceholder: 'e.g. betway.de, 888 or LVSports',
+    all: 'All profiles',
+    categories: {
+      'sports-betting': 'Sports betting',
+      'virtual-slots': 'Virtual slots',
+      'online-poker': 'Online poker',
+      'online-casino-games': 'Online-casino games'
+    },
+    listed: 'Related German domain(s) listed',
+    notListed: 'No matching domain entry found',
+    reviewed: 'Website in our profile',
+    listedDomains: 'Domains in the GGL list',
+    operator: 'GGL-listed operator',
+    noOperator: 'No matching operator entry identified',
+    noDomains: 'No matching German domain entry was identified for this profile in this snapshot.',
+    profile: 'Open research profile',
+    resultStart: 'Showing',
+    resultMiddle: 'of',
+    resultEnd: 'profiles',
+    empty: 'No matching profiles. Try another term or product category.',
+    categoryNoteTitle: 'A product category is not interchangeable with another.',
+    categoryNote: 'The GGL lists sports betting, virtual slots, online poker and online-casino games as separate categories. A permission for virtual slots does not authorise roulette, baccarat or other online-casino games. The filter above only searches the six profiles in this directory, not every German licensee.',
+    missingTitle: 'What “no matching entry” means',
+    missing: 'It means we did not find the exact reviewed domain in this dated register snapshot. It is not a court decision, a quality rating or a statement about every company using a similar brand name. A listed related .de domain does not extend permission to a different .com or .co.uk domain.',
+    methodTitle: 'How to read this check',
+    method: 'We compare exact website domains and product categories, then identify the legal operator only where the GGL entry names one. We do not infer permissions from brand ownership, a group relationship, a foreign licence, a search-engine result or an operator marketing statement.',
+    official: 'Open the official GGL Whitelist',
+    safer: 'GGL information on player protection',
+    profiles: 'Browse all casino profiles',
+    updated: 'The GGL says the Whitelist is updated when needed and at least monthly. This page is a dated editorial snapshot, not a live connection to the regulator register.',
+    disclaimer: 'Research information, not legal advice. Always check the original register and the exact website before relying on a permission statement.'
+  },
+  de: {
+    title: 'Deutschland: Glücksspiel-Marktcheck | Slot Reviews',
+    description: 'Datierter Abgleich von sechs Casino-Website-Profilen mit der amtlichen GGL-Whitelist. Domains und Erlaubniskategorien werden getrennt ausgewiesen.',
+    eyebrow: 'MARKT-EXPLORER / DEUTSCHLAND',
+    heading: 'Ein Markt.<br/><em>Exakte Domains.</em>',
+    lede: 'Ein quellenbasierter Abgleich der deutschen Domains und Spielarten, die für die Casino-Websites in unserem Verzeichnis in der amtlichen GGL-Whitelist stehen. Ein Markenname oder eine ausländische Lizenz gilt niemals automatisch als deutsche Erlaubnis.',
+    snapshot: 'Stand der GGL-Quelle',
+    checked: 'Von Slot Reviews geprüft',
+    tracked: 'Geprüfte Profile',
+    filterHeading: 'Domain oder Spielart finden',
+    searchLabel: 'Marke, Domain oder Betreiber suchen',
+    searchPlaceholder: 'z. B. betway.de, 888 oder LVSports',
+    all: 'Alle Profile',
+    categories: {
+      'sports-betting': 'Sportwetten',
+      'virtual-slots': 'Virtuelle Automatenspiele',
+      'online-poker': 'Online-Poker',
+      'online-casino-games': 'Online-Casinospiele'
+    },
+    listed: 'Andere deutsche Domain(s) gelistet',
+    notListed: 'Kein passender Domain-Eintrag gefunden',
+    reviewed: 'Website in unserem Profil',
+    listedDomains: 'Domains in der GGL-Liste',
+    operator: 'In der GGL genannter Veranstalter',
+    noOperator: 'Kein passender Betreibereintrag ermittelt',
+    noDomains: 'Für dieses Profil wurde in diesem Datenstand kein passender deutscher Domain-Eintrag ermittelt.',
+    profile: 'Rechercheprofil öffnen',
+    resultStart: 'Angezeigt',
+    resultMiddle: 'von',
+    resultEnd: 'Profilen',
+    empty: 'Keine passenden Profile. Ändern Sie den Suchbegriff oder die Spielart.',
+    categoryNoteTitle: 'Spielarten sind nicht austauschbar.',
+    categoryNote: 'Die GGL führt Sportwetten, virtuelle Automatenspiele, Online-Poker und Online-Casinospiele als getrennte Kategorien. Eine Erlaubnis für virtuelle Automatenspiele erlaubt nicht automatisch Roulette, Baccarat oder andere Online-Casinospiele. Der Filter oben durchsucht nur die sechs Profile dieses Verzeichnisses, nicht alle in Deutschland erlaubten Anbieter.',
+    missingTitle: 'Was „kein passender Eintrag“ bedeutet',
+    missing: 'Es bedeutet, dass wir die exakt recherchierte Domain in diesem datierten Registerstand nicht gefunden haben. Es ist weder eine gerichtliche Entscheidung noch eine Qualitätsbewertung oder eine Aussage über jedes Unternehmen mit einem ähnlichen Markennamen. Eine gelistete .de-Domain überträgt ihre Erlaubnis nicht auf eine andere .com- oder .co.uk-Domain.',
+    methodTitle: 'So lesen Sie diesen Marktcheck',
+    method: 'Wir gleichen konkrete Website-Domains und Spielarten ab und nennen die Betreibergesellschaft nur dann, wenn sie im GGL-Eintrag steht. Erlaubnisse werden nicht aus Markeneigentum, Konzernzugehörigkeit, einer ausländischen Lizenz, Suchmaschinentreffern oder Werbeaussagen des Anbieters abgeleitet.',
+    official: 'Amtliche GGL-Whitelist öffnen',
+    safer: 'GGL-Informationen zum Spielerschutz',
+    profiles: 'Alle Casino-Profile ansehen',
+    updated: 'Die GGL gibt an, dass die Whitelist anlassbezogen und mindestens monatlich aktualisiert wird. Diese Seite ist ein datierter redaktioneller Datenstand und keine Live-Verbindung zum Register der Aufsicht.',
+    disclaimer: 'Rechercheinformation, keine Rechtsberatung. Prüfen Sie vor einer Entscheidung immer das Originalregister und die genaue Website.'
+  }
+}[locale];
+
+const categories: { id: GermanyProductCategory; label: string }[] = [
+  { id: 'sports-betting', label: copy.categories['sports-betting'] },
+  { id: 'virtual-slots', label: copy.categories['virtual-slots'] },
+  { id: 'online-poker', label: copy.categories['online-poker'] },
+  { id: 'online-casino-games', label: copy.categories['online-casino-games'] }
+];
+
+const entries = germanyMarketEntries.map((entry) => {
+  const casino = casinos.find((item) => item.slug === entry.slug);
+  if (!casino) throw new Error(`Missing casino profile for market entry: ${entry.slug}`);
+  return {
+    ...entry,
+    casino,
+    reviewedDomain: new URL(casino.homepage).hostname,
+    categoryIds: [...new Set(entry.domains.flatMap((domain) => domain.categories))],
+    searchText: [
+      casino.name,
+      casino.homepage,
+      entry.operator ?? '',
+      entry.domains.map((domain) => domain.domain).join(' '),
+      entry.note[locale]
+    ].join(' ').toLowerCase()
+  };
+});
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={locale}>
+  <div id="top"></div>
+  <SiteHeader active="casinos" />
+  <main class="inner-page market-explorer-page">
+    <section class="inner-hero market-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> {copy.eyebrow}</p>
+        <h1 set:html={copy.heading}></h1>
+        <p class="inner-lede">{copy.lede}</p>
+        <div class="inner-hero-meta">
+          <span><i></i> {copy.snapshot}: {new Date(germanyMarketSource.sourceSnapshotDate + 'T12:00:00Z').toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>
+          <span>{copy.checked}: {new Date(germanyMarketSource.checkedOn + 'T12:00:00Z').toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>
+          <span>{entries.length} {copy.tracked}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="market-explorer-body section-light" aria-labelledby="market-explorer-heading">
+      <div class="wrap">
+        <div class="market-explorer-intro">
+          <div>
+            <p class="eyebrow light-eyebrow">01 / {copy.filterHeading.toUpperCase()}</p>
+            <h2 id="market-explorer-heading">{isGerman ? 'Nicht nur die Marke.' : 'Not just the brand.'}<br/><em>{isGerman ? 'Die Domain zählt.' : 'The domain matters.'}</em></h2>
+          </div>
+          <p>{copy.method}</p>
+        </div>
+
+        <div class="market-explorer-controls" data-market-explorer data-locale={locale}>
+          <label class="market-search-label" for="market-search">{copy.searchLabel}</label>
+          <input id="market-search" type="search" class="market-search" placeholder={copy.searchPlaceholder} autocomplete="off" spellcheck="false" data-market-search />
+          <div class="market-filter-heading">{copy.filterHeading}</div>
+          <div class="market-filter-list" role="group" aria-label={copy.filterHeading}>
+            <button type="button" class="market-filter is-active" data-market-filter="all" aria-pressed="true">{copy.all}</button>
+            {categories.map((category) => <button type="button" class="market-filter" data-market-filter={category.id} aria-pressed="false">{category.label}</button>)}
+          </div>
+          <p class="market-result-count" role="status" aria-live="polite" data-market-count>{copy.resultStart} {entries.length} {copy.resultMiddle} {entries.length} {copy.resultEnd}</p>
+        </div>
+
+        <div class="market-entry-grid" data-market-results>
+          {entries.map((entry) => <article
+            class="market-entry-card"
+            data-market-card
+            data-categories={entry.categoryIds.join(' ')}
+            data-search={entry.searchText}
+          >
+            <div class="market-entry-topline">
+              <span class="market-entry-index">{entry.casino.name}</span>
+              <span class:list={['market-entry-status', entry.reviewedDomainNote === 'related-domains-only' ? 'is-related' : 'is-unmatched']}>
+                {entry.reviewedDomainNote === 'related-domains-only' ? copy.listed : copy.notListed}
+              </span>
+            </div>
+            <h3>{entry.casino.name}</h3>
+            <div class="market-reviewed-domain"><span>{copy.reviewed}</span><code>{entry.reviewedDomain}</code></div>
+            {entry.operator && <div class="market-operator"><span>{copy.operator}</span><strong>{entry.operator}</strong></div>}
+            <div class="market-domain-list">
+              <span class="market-subheading">{copy.listedDomains}</span>
+              {#if entry.domains.length > 0}
+                {entry.domains.map((domain) => <div class="market-domain-row">
+                  <code>{domain.domain}</code>
+                  <div class="market-category-tags">
+                    {domain.categories.map((category) => <span class="market-category-tag">{copy.categories[category]}</span>)}
+                  </div>
+                </div>)}
+              {:else}
+                <p class="market-no-domain">{copy.noDomains}</p>
+              {/if}
+            </div>
+            <p class="market-entry-note">{entry.note[locale]}</p>
+            <a class="market-profile-link" href={locale === 'de' ? `/de/casinos/${entry.slug}/` : `/casinos/${entry.slug}/`}>{copy.profile} <span aria-hidden="true">↗</span></a>
+          </article>)}
+        </div>
+        <p class="market-empty-state" data-market-empty hidden>{copy.empty}</p>
+
+        <div class="market-explorer-notes">
+          <article class="market-note-block">
+            <span>02 / {copy.categoryNoteTitle.toUpperCase()}</span>
+            <h3>{copy.categoryNoteTitle}</h3>
+            <p>{copy.categoryNote}</p>
+          </article>
+          <article class="market-note-block">
+            <span>03 / {copy.missingTitle.toUpperCase()}</span>
+            <h3>{copy.missingTitle}</h3>
+            <p>{copy.missing}</p>
+          </article>
+        </div>
+
+        <div class="market-source-block">
+          <div>
+            <span class="market-source-kicker">PRIMARY SOURCE / GGL</span>
+            <h3>{copy.official}</h3>
+            <p>{copy.updated}</p>
+            <p class="market-disclaimer">{copy.disclaimer}</p>
+          </div>
+          <div class="market-source-links">
+            <a href={germanyMarketSource.sourceUrl} target="_blank" rel="noopener noreferrer">{copy.official} ↗</a>
+            <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/spielerschutz" target="_blank" rel="noopener noreferrer">{copy.safer} ↗</a>
+            <a href={locale === 'de' ? '/de/casinos/' : '/casinos/'}>{copy.profiles} ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const explorer = document.querySelector<HTMLElement>('[data-market-explorer]');
+  if (explorer) {
+    const locale = explorer.dataset.locale === 'de' ? 'de' : 'en';
+    const cards = Array.from(explorer.parentElement?.querySelectorAll<HTMLElement>('[data-market-card]') ?? []);
+    const search = explorer.querySelector<HTMLInputElement>('[data-market-search]');
+    const filters = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-market-filter]'));
+    const count = explorer.querySelector<HTMLElement>('[data-market-count]');
+    const empty = explorer.parentElement?.querySelector<HTMLElement>('[data-market-empty]');
+    let activeFilter = 'all';
+
+    const updateResults = () => {
+      const query = search?.value.trim().toLocaleLowerCase() ?? '';
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchesCategory = activeFilter === 'all' || (card.dataset.categories ?? '').split(' ').includes(activeFilter);
+        const matchesQuery = !query || (card.dataset.search ?? '').includes(query);
+        const show = matchesCategory && matchesQuery;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      filters.forEach((button) => {
+        const selected = button.dataset.marketFilter === activeFilter;
+        button.classList.toggle('is-active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+
+      if (count) {
+        count.textContent = locale === 'de'
+          ? `Angezeigt: ${visible} von ${cards.length} Profilen`
+          : `Showing ${visible} of ${cards.length} profiles`;
+      }
+      if (empty) empty.hidden = visible > 0;
+    };
+
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.marketFilter ?? 'all';
+        updateResults();
+      });
+    });
+    search?.addEventListener('input', updateResults);
+    updateResults();
+  }
+</script>
+
+<style>
+  .market-hero{background:radial-gradient(ellipse at 85% 24%,#214b35 0%,transparent 43%),radial-gradient(ellipse at 7% 90%,#302440 0%,transparent 42%),#080d0a}
+  .market-explorer-body{padding:76px 0 88px}
+  .market-explorer-intro{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:end;margin-bottom:36px}
+  .market-explorer-intro h2{font:700 clamp(39px,5vw,62px)/.98 var(--display);letter-spacing:-.065em;margin:16px 0 0;color:#111713}
+  .market-explorer-intro h2 em{font:italic 400 1.08em var(--serif);color:#47734e}
+  .market-explorer-intro>p{color:#596258;font-size:13px;line-height:1.85;margin:0}
+  .market-explorer-controls{padding:25px;background:#111713;color:#eef1e9;border:1px solid #c8ad7750;margin-bottom:12px}
+  .market-search-label,.market-filter-heading{display:block;color:#d7c49d;font:700 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  .market-search{display:block;width:100%;max-width:560px;padding:13px 14px;border:1px solid #60695f;background:#080d0a;color:#f5f3eb;border-radius:2px;font:13px var(--body);outline-offset:3px}
+  .market-search::placeholder{color:#858d82}
+  .market-filter-heading{margin-top:22px}
+  .market-filter-list{display:flex;gap:8px;flex-wrap:wrap}
+  .market-filter{border:1px solid #6a7166;color:#e1e3dc;background:#171f19;padding:9px 12px;border-radius:2px;font:10px var(--body);cursor:pointer}
+  .market-filter:hover,.market-filter.is-active{background:#d9b978;color:#111713;border-color:#d9b978}
+  .market-filter:focus-visible,.market-search:focus-visible{outline:2px solid #d9b978;outline-offset:3px}
+  .market-result-count{font:9px var(--mono);color:#aab2a6;margin:18px 0 0}
+  .market-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .market-entry-card{min-width:0;padding:24px;background:#fff;border:1px solid #dcded5;box-shadow:0 8px 24px #15251a0a}
+  .market-entry-card[hidden]{display:none}
+  .market-entry-topline{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .market-entry-index{color:#687265;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .market-entry-status{display:inline-flex;max-width:62%;padding:6px 8px;border:1px solid #b4aa90;color:#54472d;background:#f7f2e8;font:700 8px/1.4 var(--mono);text-align:right}
+  .market-entry-status.is-unmatched{border-color:#c7cbc4;color:#596158;background:#f3f4f0}
+  .market-entry-card h3{font:700 28px/1.1 var(--display);letter-spacing:-.045em;color:#171c17;margin:12px 0 18px}
+  .market-reviewed-domain,.market-operator{display:flex;flex-direction:column;gap:5px;padding:11px 0;border-top:1px solid #e3e5de}
+  .market-reviewed-domain span,.market-operator span,.market-subheading{color:#777f73;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .market-reviewed-domain code{color:#232b23;font:12px var(--mono);overflow-wrap:anywhere}
+  .market-operator strong{color:#242d25;font-size:12px;font-weight:700}
+  .market-domain-list{padding:14px 0;border-top:1px solid #e3e5de}
+  .market-domain-row{display:grid;grid-template-columns:minmax(95px,.7fr) minmax(0,1.3fr);gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid #eff0eb}
+  .market-domain-row:last-child{border-bottom:0}
+  .market-domain-row code{font:11px var(--mono);color:#202820;overflow-wrap:anywhere}
+  .market-category-tags{display:flex;gap:5px;flex-wrap:wrap}
+  .market-category-tag{padding:4px 6px;color:#364235;background:#edf1e8;font-size:9px;line-height:1.35}
+  .market-no-domain{font-size:11px;line-height:1.6;color:#697267}
+  .market-entry-note{padding:12px 0 0;margin:0;color:#586257;font-size:11px;line-height:1.7;border-top:1px solid #e3e5de}
+  .market-profile-link{display:inline-flex;gap:10px;margin-top:16px;color:#36513a;font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+  .market-explorer-notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+  .market-note-block{padding:25px;border:1px solid #d9dcd2;background:#f8f8f4}
+  .market-note-block>span,.market-source-kicker{font:9px var(--mono);letter-spacing:.11em;color:#777f72}
+  .market-note-block h3{font:700 23px/1.1 var(--display);letter-spacing:-.04em;margin:14px 0 10px;color:#1a201a}
+  .market-note-block p{margin:0;color:#60695e;font-size:12px;line-height:1.8}
+  .market-source-block{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;padding:28px;margin-top:16px;background:#111713;color:#e8ece3}
+  .market-source-block h3{font:700 24px var(--display);margin:9px 0;color:#f3f0e6}
+  .market-source-block p{font-size:11px;line-height:1.7;color:#b9c0b4}
+  .market-source-block .market-disclaimer{color:#d9c58f}
+  .market-source-links{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+  .market-source-links a{color:#e5cf9e;font-size:11px;text-decoration:underline;text-underline-offset:4px}
+  .market-source-links a:hover{color:#fff}
+  @media(max-width:760px){
+    .market-explorer-body{padding:54px 0 64px}
+    .market-explorer-intro,.market-explorer-notes,.market-source-block{grid-template-columns:1fr;gap:20px}
+    .market-entry-grid{grid-template-columns:1fr}
+    .market-entry-card{padding:19px}
+    .market-source-block{padding:22px}
+  }
+</style>
