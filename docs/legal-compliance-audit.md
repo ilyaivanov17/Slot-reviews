@@ -1,6 +1,6 @@
 # Slot Reviews — legal and market-compliance audit
 
-**Audit date:** 10 November 2026  
+**Audit date:** 11 November 2026  
 **Scope:** Published English/German editorial website, public source code on `main`, current German-market position of the six casino profiles.  
 **Status:** Technical and public-source audit only. This is not a legal opinion and does not certify the publisher or any operator as compliant.
 
@@ -25,7 +25,7 @@ For a business digital service within the scope of German DDG §5, the provider 
 
 The non-personal/family service information obligation in MStV §18(1) also requires name and address. Whether MStV §18(2) requires a separate editorially responsible person for this exact publication should be assessed against the publisher's actual editorial model and current legal interpretation. Do not use the byline "Mark Aveli" as that person without verifying the person's legal identity, eligibility, name and address.
 
-**Publisher facts still required:** legal name / full natural-person name, postal business address, legal form and representative if an entity, public contact email, applicable register details, VAT / Wirtschafts-ID if held, and—if applicable—a qualified editorially responsible person's legal name and address.
+**Publisher facts confirmed on 11 November 2026:** Mark Aveli states that this is the publisher's real full name and that the website is operated from Germany. The public contact email is `info@slot-reviews.com`. The publisher has also confirmed that there are currently no casino-operator affiliate agreements and no commission payments. **Still missing:** a full postal address suitable for official service, confirmation of the publisher's legal/organisational form (natural person acting privately or as a business, or a legal entity), and—if MStV §18(2) applies—a qualifying editorially responsible person's name and address. No register number, VAT ID or Wirtschafts-ID has been supplied; do not invent or imply that one exists.
 
 Official texts:
 - DDG §5: https://www.gesetze-im-internet.de/ddg/__5.html
@@ -76,11 +76,11 @@ Official sources:
 - GGL FAQ on gambling advertising: https://gluecksspiel-behoerde.de/de/fuer-spielende/informationen-fuer-spielende-faqs/faq-gluecksspielwerbung
 - GlüStV 2021 §5: https://www.gesetze-bayern.de/Content/Document/StVGlueStV2021-5
 
-## 4. Advertising / affiliate links — commercial facts need owner confirmation
+## 4. Advertising / affiliate links — publisher-confirmed current position
 
 The current reviewed German profile template previously linked directly to each operator's international homepage. That link has been changed to a plain-text reference domain plus a German-market notice. Research sources remain linked as citations.
 
-No affiliate tracking URL pattern or `rel="sponsored"` link was identified in the reviewed page templates. This does **not** prove that no off-site affiliate agreement, promised consideration, sponsorship or other commercial arrangement exists. That requires confirmation from the publisher and any affiliate contracts.
+No affiliate tracking URL pattern or `rel="sponsored"` link was identified in the reviewed page templates. On 11 November 2026, publisher Mark Aveli confirmed that Slot Reviews currently has no affiliate agreements with casino operators and receives no commissions or referral payments from operator links. This is a publisher statement, not an independent audit of private contracts. The public English and German editorial-standards pages now state this current position and explain that any future affiliate relationship will be disclosed near the affected content. This confirmation is limited to affiliate agreements and commission/referral payments; it should not be expanded into a claim that no other conceivable commercial relationship exists.
 
 German-market gambling advertising requires particular care:
 - GlüStV 2021 §5(2) prohibits advertising that is misleading, excessive, directed at minors / vulnerable groups, or gives the impression of editorial content;
@@ -89,7 +89,7 @@ German-market gambling advertising requires particular care:
 - §5(7) prohibits advertising for unauthorised gambling.
 The GGL expressly says affiliate collaborations and other digital marketing can be treated as gambling advertising depending on circumstances.
 
-No commission-bearing link should be added to the German edition until the publisher has verified the exact German domain and game category, the legality of the advertising placement, the time restrictions, the compensation model and the wording/placement of the advertising label. A generic affiliate disclaimer elsewhere on the site is not a substitute for labelling the individual commercial link.
+No affiliate/commission-bearing link is currently declared by the publisher. If any such link or relationship is introduced later, do not publish it in the German edition until the exact German domain and game category, legality of the advertising placement, time restrictions, compensation model and wording/placement of the advertising label have been checked. A generic affiliate statement elsewhere on the site is not a substitute for labelling an individual commercial link. The absence of a commission does not, by itself, settle whether a particular operator mention or link is gambling advertising under GlüStV; the content, purpose, presentation and circumstances still matter.
 
 Other applicable transparency source:
 - UWG §5a(4): https://www.gesetze-im-internet.de/uwg_2004/__5a.html
@@ -106,11 +106,11 @@ The existing profiles continue to identify desk research separately from hands-o
 
 ## 6. Release checklist — what remains before final legal sign-off
 
-1. **Publisher provides factual identity details** listed in section 1. Do not invent these or infer them from GitHub or account data.
+1. The publisher has confirmed the real name `Mark Aveli` and public contact email `info@slot-reviews.com`. Obtain the full postal address and confirm the publisher's legal/organisational form before completing the Impressum. Do not invent these or infer them from GitHub or account data.
 2. Complete the Impressum / publisher information page and assess whether a separate MStV editorial-responsibility entry applies.
 3. **Complete a live production browser audit** of cookies, local/session storage, third-party requests, Cloudflare security/logging and any consent state.
 4. Confirm Cloudflare's contractual role, data-processing terms, log fields, storage region, retention, subprocessors and transfer safeguards.
-5. Confirm whether the publisher has any affiliate, lead-generation, sponsorship or other consideration agreements. Review each against GlüStV and UWG before the relevant content/link is published.
+5. The publisher reports no current casino-operator affiliate agreements or commission payments. Before entering any future affiliate, lead-generation, sponsorship or other consideration arrangement, review it against GlüStV and UWG before the relevant content/link is published.
 6. Have German gambling advertising and privacy wording reviewed by qualified counsel familiar with the publisher's actual place of establishment, commercial model and target markets.
 7. Keep privacy notices `noindex,nofollow` until controller and processing details are complete and verified.
 
