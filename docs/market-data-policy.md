@@ -30,7 +30,7 @@ The GGL Whitelist page displays its own last-updated date. Slot Reviews applies 
 
 The published snapshot showed:
 
-- **888casino profile:** the GGL lists 888 Germany Limited for 888.de and 888poker.de under online poker, 888sport.de under sports betting, and 888.de and 888slots.de under virtual slot games. The international profile domain 888casino.com is not one of these German domain entries.
+- **888casino profile:** the GGL lists 888 Germany Limited for 888.de and 888poker.de under online poker, 888sport.de under sports betting, and 888.de, 888slots.de and mrgreen.de under virtual slot games. Mr Green is a separate brand/domain under the same named legal entity; it is not treated as the 888casino brand. The international profile domain 888casino.com is not one of these German domain entries.
 - **Betway profile:** no entry for the reviewed domain betway.com was found. The GGL instead lists betway.de under Betway Limited for sports betting and virtual slot games.
 - **LeoVegas profile:** no entry for the reviewed domain leovegas.co.uk was found. The GGL instead lists leovegas.de under LVSports Limited for sports betting and virtual slot games.
 - **Stake profile:** no matching entry for stake.com was found in the checked snapshot.
