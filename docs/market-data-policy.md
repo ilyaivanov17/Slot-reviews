@@ -1,10 +1,12 @@
-# Germany market data policy
+# Market Explorer data and evidence policy
 
 ## Purpose and scope
 
-The Germany Market Explorer is a dated editorial comparison of the six casino website profiles currently published in the Slot Reviews directory. It is not a complete directory of German gambling licensees, an operator recommendation, a legal opinion, or a live connection to a regulator.
+The Market Explorer is a set of dated editorial comparisons of the six casino website profiles currently published in the Slot Reviews directory. It is not a complete directory of licensees in any jurisdiction, an operator recommendation, a legal opinion, or a live connection to a regulator. Both markets use the shared types in `src/data/market-schema.ts` and the shared rendering component `src/components/MarketExplorer.astro`; their source data is kept separately by regulator in `src/data/germany-market.ts` and `src/data/great-britain-market.ts`.
 
-The source of regulatory-domain claims in the first release is the official Whitelist of the Gemeinsame Glücksspielbehörde der Länder (GGL):
+## Germany — GGL Whitelist
+
+The source of German regulatory-domain claims is the official Whitelist of the Gemeinsame Glücksspielbehörde der Länder (GGL):
 
 - Official source: https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist
 - Snapshot shown by the source: 2 November 2026
@@ -35,7 +37,7 @@ The published snapshot showed:
 - **Unibet profile:** no matching entry for unibet.co.uk was found in the checked snapshot.
 - **Grosvenor profile:** no matching entry for grosvenorcasinos.com was found in the checked snapshot.
 
-The operator/domain/category mapping is stored in `src/data/germany-market.ts`. The visible page is rendered from that data via `src/components/GermanyMarketExplorer.astro`; do not duplicate the table manually in directory pages.
+The operator/domain/category mapping is stored in `src/data/germany-market.ts` and normalised to the shared `MarketSnapshot` structure. The visible page is rendered via `src/components/MarketExplorer.astro`; do not duplicate the table manually in directory pages.
 
 ## Change and review procedure
 
@@ -59,3 +61,69 @@ For each review cycle:
 - Include the GGL primary-source link and a plain-language note that the check is informational, bounded and dated.
 - Keep player-protection information visible and avoid promotional copy or inducements in the Market Explorer.
 - The filter is limited to the six Slot Reviews profiles. Zero results in a category do not mean that the entire German market has zero licensees in that category.
+
+
+## Great Britain — Gambling Commission Public Register
+
+The second Market Explorer is scoped to **Great Britain (England, Scotland and Wales)**, not the entire United Kingdom. The Gambling Commission states that its Gambling Act 2005 remit covers Great Britain; gambling regulation in Northern Ireland is devolved, with the National Lottery as a separate exception.
+
+Primary sources:
+
+- Business register: https://www.gamblingcommission.gov.uk/public-register/businesses
+- Remote licence activities: https://www.gamblingcommission.gov.uk/licensees-and-businesses/sectors/sector/remote
+- Gambling Commission remit in Northern Ireland: https://www.gamblingcommission.gov.uk/about-us/guide/page/our-role-and-remit-in-northern-ireland
+- Register last-updated date shown: 10 November 2026
+- Slot Reviews check date: 11 November 2026
+- Planned internal editorial recheck: 11 December 2026
+
+The register states that domain and trading-name details are supplied by the gambling business and are not guaranteed by the Commission. Therefore:
+1. Record the named licensee and its account number separately from the brand.
+2. Record the licence activities as activities of that legal entity. Do not infer that each activity is offered on every domain listed under the account.
+3. Keep the domain status separately from the legal entity's licence status.
+4. Preserve host-level differences. If the profile homepage uses a `www.` host while the register lists only the apex domain, mark the entry as a related-host record—not an exact host match.
+5. Do not treat an active account or domain record as an endorsement, product-quality assessment or guarantee of availability to a particular person.
+6. A search with no exact domain result is a bounded search result, not a court finding or a universal statement about every business using the brand.
+7. Do not treat a historical white-label arrangement or a discontinued domain as evidence of a current licence for a different domain.
+
+### First Great Britain snapshot — six directory profiles
+
+The UKGC business register page displayed a last-updated date of 10 November 2026. Slot Reviews checked the relevant account and domain records on 11 November 2026.
+
+- **888casino:** 888 UK Limited, account 39028. The register records active remote activities including Casino Remote and lists `888casino.com` as an active domain. The profile homepage uses `www.888casino.com`; the register's domain list does not show that www host as a separate row. The shared Explorer labels this as a related-host record, not an exact host match.
+- **Betway:** Betway Limited, account 39372. The register records active Casino Remote and remote betting activities and lists `betway.com` as active. This is an exact host match for the reviewed homepage.
+- **LeoVegas:** LeoVegas Gaming PLC, account 39198. The register records active Casino Remote and remote betting activities and lists `leovegas.co.uk` as active. The reviewed homepage uses `www.leovegas.co.uk`; the register does not show that www host as a separate row.
+- **Unibet:** Platinum Gaming Limited, account 45322. The register lists `www.unibet.co.uk` as active and records active remote activities. On 22 September 2025, the Commission imposed a £10 million financial penalty, a warning and additional licence conditions following findings concerning anti-money-laundering controls and customer interaction. The decision is linked from the profile card.
+- **Grosvenor Casinos:** Rank Interactive (Gibraltar) Limited, account 57924. The register records active Casino Remote and other remote activities and lists `grosvenorcasinos.com` as active. The reviewed homepage uses the www host, which is not shown separately in the domain list.
+- **Stake:** no matching `stake.com` domain entry was identified in the register search checked on 11 November 2026. Separately, a UKGC consumer notice dated 12 February 2025 said TGP Europe Limited would close the Stake.uk.com white-label Great Britain site by 11 March 2025. `stake.com` and `Stake.uk.com` are different domains and arrangements; the historical notice is not evidence of a current licence for `stake.com`.
+
+### Great Britain interpretation rules
+
+- The account-level licence activities belong to the named legal entity, not automatically to every related group company.
+- The UKGC defines Remote Casino as covering casino games including poker, roulette, blackjack and online slots. It remains a regulator licence activity, not a statement that every title or feature has been tested on the profile domain.
+- The register's own domain-name caveat must be visible on the page and retained in this policy.
+- The Market Explorer is limited to the six Slot Reviews profiles. It is not the complete UKGC register and a zero-result filter does not mean the regulator has no licensees in that category.
+- For Stake, keep the historic Stake.uk.com notice clearly separate from the current profile domain stake.com.
+- Do not write “UKGC-approved casino”, “safe”, “best”, or “available throughout the UK” based only on these records. Use precise language such as “the UKGC register records the named licensee's account as active and lists the domain as active in the register snapshot checked on [date]”.
+
+Official source links:
+
+- UKGC register: https://www.gamblingcommission.gov.uk/public-register/businesses
+- 888 UK Limited — account 39028: https://www.gamblingcommission.gov.uk/public-register/business/detail/39028
+- Betway Limited — account 39372: https://www.gamblingcommission.gov.uk/public-register/business/detail/39372
+- LeoVegas Gaming PLC — account 39198: https://www.gamblingcommission.gov.uk/public-register/business/detail/39198
+- Platinum Gaming Limited — account 45322: https://www.gamblingcommission.gov.uk/public-register/business/detail/45322
+- Rank Interactive (Gibraltar) Limited — account 57924: https://www.gamblingcommission.gov.uk/public-register/business/detail/57924
+- UKGC consumer notice — Stake leaving Great Britain: https://www.gamblingcommission.gov.uk/news/article/consumer-information-notice-stake-leaving-gb-market
+- UKGC sanction decision — Platinum Gaming Limited, 22 September 2025: https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/291
+
+## Shared review procedure for every market
+
+For each market review cycle:
+1. Identify the regulator's register and its own displayed last-updated date.
+2. Record the regulator's territorial remit before naming the market.
+3. Search each exact profile host and the legal entity/account; keep apex and `www.` hosts distinct.
+4. Compare the named legal entity, entity licence status, licence activities, domain status and any geographic restrictions as separate fields.
+5. Preserve regulator caveats about data supplied by licensees.
+6. Update the market's data file only from current primary sources and update this policy/audit with the actual check date.
+7. Test both language routes, search, activity filters, zero-result reset, source links, mobile layout and sitemap in Preview.
+8. Do not merge or deploy to Production without explicit approval.
