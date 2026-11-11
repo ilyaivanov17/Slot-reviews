@@ -2,19 +2,81 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import RouletteGame from '../components/RouletteGame.astro';
+import RoulettePreview from '../components/RoulettePreview.astro';
 import '../styles/casino-home.css';
 import { casinos } from '../data/casinos';
 
+const rouletteNumbers = ["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"];
+const rouletteReds = new Set(["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"]);
+const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
+  const colour = number === "0" ? "#08713d" : rouletteReds.has(number) ? "#b52d2b" : "#111713";
+  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
+}).join(", ")})`;
 ---
 <BaseLayout
-  title="European Roulette & Independent Casino Reviews | Slot Reviews"
-  description="Play European single-zero roulette with virtual credits, explore casino profiles, compare operators and understand licensing, terms and player protection."
+  title="Online Casino Reviews & Comparisons | Slot Reviews"
+  description="Independent online casino reviews. Research operators, licensing, bonus terms, payments, games, support and player protection before making a decision."
 >
   <div id="top"></div>
   <SiteHeader active="home" />
   <main class="review-portal casino-home">
-    <RouletteGame />
+    <section class="review-hero">
+      <div class="review-hero-grid"></div>
+      <div class="wrap review-hero-layout">
+        <div class="review-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT ONLINE CASINO REVIEWS</p>
+          <h1>Behind the<br/>bright lights. <em>Facts first.</em></h1>
+          <p class="review-hero-lede">We review online casino websites as products: who operates them, what the terms say, how payments work, what the platform offers and what players should know before signing up.</p>
+          <div class="review-hero-actions">
+            <a class="button button-lime" href="/casinos/">Explore casino reviews <span>↗</span></a>
+            <a class="button button-outline" href="/compare/">Compare websites <span>↗</span></a>
+          </div>
+          <div class="review-hero-meta"><span>GLOBAL EDITORIAL COVERAGE</span><i></i><span>MARKET-SPECIFIC FACT CHECKS</span><i></i><span>NO INVENTED RATINGS</span></div>
+        </div>
+        <div class="review-casino-stage" aria-label="Three-dimensional European roulette wheel with numbered red, black and green pockets">
+          <img class="review-hero-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
+          <div class="roulette-wheel-shell">
+            <div class="roulette-wheel" aria-hidden="true" style={`--roulette-pocket-surface:${roulettePocketGradient}`}>
+              <div class="roulette-number-ring">
+                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "pocket-green" : rouletteReds.has(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
+              </div>
+              <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
+            </div>
+            <span class="roulette-ball" aria-hidden="true"></span>
+            <a class="roulette-wheel-hit" href="/roulette/" aria-label="Open the interactive European roulette table"><span>OPEN THE TABLE <b>↗</b></span></a>
+          </div>
+          <div class="casino-card-fan" aria-hidden="true">
+            <div class="casino-playing-card playing-ace"><span class="playing-corner">A <i>♠</i></span><b>♠</b><span class="playing-corner playing-corner-bottom">A <i>♠</i></span></div>
+            <div class="casino-playing-card playing-queen"><span class="playing-corner">Q <i>♥</i></span><b>♥</b><span class="playing-corner playing-corner-bottom">Q <i>♥</i></span></div>
+            <div class="casino-playing-card playing-king"><span class="playing-corner">K <i>♦</i></span><b>♦</b><span class="playing-corner playing-corner-bottom">K <i>♦</i></span></div>
+          </div>
+          <div class="casino-slot-machine" aria-hidden="true">
+            <span class="slot-machine-label">THE REVIEW DESK</span>
+            <div class="slot-machine-reels"><b>7</b><b>♦</b><b>7</b></div>
+            <span class="slot-machine-foot">CHECK THE DETAILS</span>
+          </div>
+          <div class="casino-chip-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><b>SR</b></div>
+          <div class="casino-dice" aria-hidden="true">
+            <div class="casino-die face-five"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="casino-die die-red face-three"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="casino-floating-suits" aria-hidden="true"><span>♠</span><span>♦</span><span>♣</span><span>♥</span></div>
+          <div class="review-casino-chip chip-gold" aria-hidden="true"><b>18+</b><small>PLAY RESPONSIBLY</small></div>
+          <div class="review-casino-chip chip-green" aria-hidden="true"><b>01</b><small>FACTS FIRST</small></div>
+          <div class="review-casino-stamp" aria-hidden="true"><span>THE HOUSE IS IN THE DETAILS</span><b>✳</b></div>
+        <div class="review-hero-side">
+          <div class="hero-side-head"><span>WHAT A REVIEW SHOULD ANSWER</span><span>01 — 05</span></div>
+          <div class="hero-question"><b>01</b><span>Who actually operates this website?</span></div>
+          <div class="hero-question"><b>02</b><span>Which licence applies to this version?</span></div>
+          <div class="hero-question"><b>03</b><span>What do the bonus and withdrawal terms say?</span></div>
+          <div class="hero-question"><b>04</b><span>Which games, payments and currencies are offered?</span></div>
+          <div class="hero-question"><b>05</b><span>What is tested — and what is still unverified?</span></div>
+          <div class="hero-side-foot">A BRAND NAME IS NOT A REVIEW.</div>
+        </div>
+        </div>
+      </div>
+      <div class="wrap review-hero-bottom"><span>CASINO REVIEWS / COMPARISONS / PLAYER GUIDES</span><span>18+ · GAMBLE RESPONSIBLY</span></div>
+    </section>
     <div class="review-marquee" aria-label="Review categories">
       <div class="review-marquee-track">
         {Array.from({ length: 2 }).map(() => <div class="review-marquee-run"><span>OPERATOR & LICENCE</span><i>✦</i><span>TERMS BEHIND THE BONUS</span><i>✦</i><span>CASHIER & WITHDRAWALS</span><i>✦</i><span>GAMES & PROVIDERS</span><i>✦</i><span>PLAYER PROTECTION</span><i>✳</i></div>)}
@@ -26,8 +88,8 @@ import { casinos } from '../data/casinos';
       <div class="wrap">
         <div class="experience-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> 01 / READ THE PRODUCT, NOT THE PROMISE</p>
-            <h2 id="experience-title">Beyond the wheel.<br/><em>Know the product.</em></h2>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 01 / STEP INSIDE THE CASINO FLOOR</p>
+            <h2 id="experience-title">Four worlds.<br/><em>One big game.</em></h2>
           </div>
           <div>
             <p>From spinning reels to live tables and in-play sports interfaces, online entertainment comes in different formats. Explore the visual worlds — then look past the lights to understand how each product works.</p>
@@ -172,6 +234,7 @@ import { casinos } from '../data/casinos';
         <div><p>Slot Reviews is an international editorial publication, not a directory for one country. Articles and casino profiles are designed to be published in separate language editions. Language and location are different: a translated page does not mean a casino is available or legal in every country.</p><div class="language-roadmap"><span>ENGLISH</span><span>DEUTSCH</span><span>ESPAÑOL</span><span>FRANÇAIS</span></div><small>Language editions are released only when their content has been translated and checked — not as automatic machine-translated copies.</small></div>
       </div>
     </section>
+    <RoulettePreview />
   </main>
   <SiteFooter />
 </BaseLayout>
