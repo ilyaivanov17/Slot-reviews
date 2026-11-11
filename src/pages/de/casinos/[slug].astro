@@ -68,6 +68,16 @@ const localizedRecordStatus = (label: string) => {
   if (normalized.startsWith('licensee listed')) return 'Lizenznehmer im Register; Nummer und Tätigkeit vom Betreiber angegeben';
   return label;
 };
+const localizedDomainStatus = (label: string) => {
+  const normalized = label.toLowerCase();
+  if (normalized.includes('active')) return 'Aktiv';
+  if (normalized.includes('inactive')) return 'Inaktiv';
+  if (normalized.includes('suspended')) return 'Ausgesetzt';
+  if (normalized.includes('revoked')) return 'Widerrufen';
+  if (normalized.includes('expired')) return 'Abgelaufen';
+  if (normalized.includes('pending')) return 'Ausstehend';
+  return label;
+};
 const evidenceLabel = (level: string) => ({
   'regulator-register': 'Eintrag im Register der Aufsicht',
   'operator-published': 'Angabe des Betreibers',
@@ -87,56 +97,685 @@ const allSources = [
 const uniqueSources = [...new Map(allSources.map((source) => [source.url, source])).values()];
 ---
 <BaseLayout title={metadata.title} description={metadata.description} noindex={true} lang="de">
-  <div id="top"></div><SiteHeader active="casinos" />
+  <div id="top"></div>
+  <SiteHeader active="casinos" />
   <main class="inner-page casino-review-page">
-    <section class={`inner-hero casino-profile-hero casino-profile-hero--${profile.slug}`}>
-      <div class={`casino-profile-art casino-profile-art--${profile.slug}`} aria-hidden="true"><div class="casino-art-scene casino-art-scene--legal"><div class="casino-art-legal-grid"></div><div class="casino-art-legal-seal"><span>{profile.name.slice(0,1)}</span><small>GESELLSCHAFT / LIZENZ / DOMAIN</small></div><div class="casino-art-caption">DAS ANBIETERDOSSIER / {profile.slug.toUpperCase()}</div></div></div>
-      <div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> CASINO-ANBIETERPROFIL</p><h1>{profile.name}.<br/><em>Was die Quellen zeigen.</em></h1><p class="inner-lede">{copy.intro}</p>
-        <div class="inner-hero-meta"><span><i></i> ÖFFENTLICHE QUELLENRECHERCHE</span><span>GEPRÜFT: {formatDate(profile.lastChecked)}</span><span>NOCH NICHT BEWERTET</span></div>
+    <section class={\`inner-hero casino-profile-hero casino-profile-hero--\${profile.slug}\`}>
+      <div class={`casino-profile-art casino-profile-art--${profile.slug}`} aria-hidden="true">
+        {profile.slug === '888casino' && <div class="casino-art-scene casino-art-scene--888">
+          <img class="casino-profile-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+          <div class="casino-art-888-halo casino-art-reveal"></div>
+          <div class="casino-art-888-number casino-art-reveal">8</div>
+          <div class="casino-art-888-card casino-art-reveal"><span>8</span><b>♠</b><small>888</small></div>
+          <div class="casino-art-888-chip casino-art-reveal"><b>888</b><small>EST. PROFILE</small></div>
+          <div class="casino-art-888-arc"></div>
+          <div class="casino-art-caption">DER KLASSISCHE TISCH / 01</div>
+        </div>}
+        {profile.slug === 'stake' && <div class="casino-art-scene casino-art-scene--stake">
+          <img class="casino-profile-photo" src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&amp;dl=pexels-shvetsa-6664144.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+          <div class="casino-art-stake-grid"></div>
+          <div class="casino-art-stake-orbit casino-art-reveal"></div>
+          <div class="casino-art-stake-diamond casino-art-reveal"><span>S</span></div>
+          <div class="casino-art-stake-cube casino-art-reveal"><i></i><i></i><i></i></div>
+          <div class="casino-art-stake-chip casino-art-reveal">S</div>
+          <div class="casino-art-caption">DIGITALES SPIEL / 02</div>
+        </div>}
+        {(profile.slug === 'leovegas' || profile.slug === 'unibet' || profile.slug === 'grosvenor') && <div class="casino-art-scene casino-art-scene--legal"><div class="casino-art-legal-grid"></div><div class="casino-art-legal-seal"><span>{profile.name.slice(0, 1)}</span><small>ENTITY / LICENCE / DOMAIN</small></div><div class="casino-art-caption">DAS RECHTSDOSSIER / {profile.slug === 'leovegas' ? '04' : profile.slug === 'unibet' ? '05' : '06'}</div></div>}
+        {profile.slug === 'betway' && <div class="casino-art-scene casino-art-scene--betway">
+          <img class="casino-profile-photo" src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&amp;dl=pexels-siarhei-nester-318033361-28827841.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+          <div class="casino-art-betway-glow"></div>
+          <div class="casino-art-betway-ring casino-art-reveal"></div>
+          <div class="casino-art-betway-card casino-art-reveal"><span>K</span><b>♥</b><small>K</small></div>
+          <div class="casino-art-betway-die casino-art-reveal"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="casino-art-betway-token casino-art-reveal">B</div>
+          <div class="casino-art-caption">DER ROTE SALON / 03</div>
+        </div>}
+      </div>
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> CASINO-ANBIETERPROFIL / {profile.slug.toUpperCase()}</p>
+        <h1>{profile.name}<br/><em>Was die Quellen zeigen.</em></h1>
+        <p class="inner-lede">{copy.intro}</p>
+        <div class="inner-hero-meta"><span><i></i> ÖFFENTLICHE QUELLENRECHERCHE</span><span>GEPRÜFT {formatDate(profile.lastChecked).toUpperCase()}</span><span>NOCH NICHT BEWERTET</span></div>
+        <div class="casino-profile-hero-foot"><span>BETREIBER / LIZENZ / PRODUKT / SPIELERSCHUTZ</span><span>18+ · {profile.name.toUpperCase()}</span></div>
       </div>
     </section>
-    <section class="casino-review-body section-light"><div class="wrap">
-      <div class="casino-review-grid">
-        <aside class="casino-review-aside"><div class="profile-contents"><span>INHALT</span><a href="#overview">Kurzprofil</a><a href="#operator">Betreiber</a><a href="#regulator">Aufsichtsregister</a><a href="#licences">Lizenzdatensätze</a><a href="#product">Produkt & Praxis</a><a href="#sources">Quellen</a></div></aside>
-        <article class="guide-article-content">
-          <section id="overview"><p class="eyebrow light-eyebrow">01 / KURZPROFIL</p><h2>Recherche statt Rangliste</h2><p>{copy.intro}</p><p>Dieses Profil basiert auf öffentlich zugänglichen Informationen. Es ist kein abgeschlossener Echtgeld-Produkttest und enthält deshalb keine Sternebewertung.</p><div class="article-callout"><strong>Prüfstatus</strong><p>Öffentliche Quellenrecherche · noch nicht bewertet. Fehlende Praxistests werden nicht als eigene Beobachtungen ausgegeben.</p></div></section>
-          <section id="operator"><p class="eyebrow light-eyebrow">02 / BETREIBER & VERTRAGSPARTNER</p><h2>Welche Gesellschaft steht hinter der Website?</h2><p>{copy.operator}</p><p><strong>Internationale Referenzdomain:</strong> {new URL(profile.homepage).hostname}. Die Domain wird hier als Gegenstand der Quellenrecherche genannt, nicht als Empfehlung oder als Nachweis einer deutschen Erlaubnis.</p><div class="review-warning"><strong>Hinweis für Deutschland</strong><p>Eine ausländische Lizenz bestätigt keine Erlaubnis für Deutschland. Prüfen Sie vor jeder Nutzung die konkrete deutsche Domain und die passende Spielart in der aktuellen amtlichen GGL-Whitelist. Virtuelle Automatenspiele und Online-Casinospiele sind getrennte Erlaubniskategorien.</p><p><a href="/de/markets/germany/">Unser Deutschland-Marktcheck: Domains und Spielarten vergleichen ↗</a></p></div><div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Juristische Person</th><th>Jurisdiktion</th><th>Rolle im Datensatz</th></tr></thead><tbody>{profile.entities.map((entity) => <tr><th scope="row">{entity.name}</th><td>{jurisdiction(entity.jurisdiction)}</td><td>In den zugeordneten Quellen dokumentierte Gesellschaft. Die ausführlichen Rollenangaben und Quellen sind in den Originalregistern verlinkt.</td></tr>)}</tbody></table></div></section>
-          <section id="regulator"><p class="eyebrow light-eyebrow">03 / REGULATORISCHE EINORDNUNG</p><h2>{copy.regulatorStatus}</h2><p>{copy.regulatorySummary}</p><p>{copy.scopeNote}</p>{copy.enforcement && <><h3>Behördliche Maßnahmen und Historie</h3><p>{copy.enforcement}</p></>}</section>
-          <section id="licences"><p class="eyebrow light-eyebrow">04 / LIZENZDATENSÄTZE</p><h2>Gesellschaft, Lizenz und Produktumfang trennen</h2><p>Die folgende Tabelle übernimmt Behördennamen, Lizenznummern und Produktkategorien aus den zugrunde liegenden Datensätzen. Produktumfang und Lizenzbezeichnungen bleiben dort, wo sie amtlich so veröffentlicht wurden, in ihrer Originalsprache.</p>
-            <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Aufsicht / Register</th><th>Lizenz oder Konto</th><th>Lizenzinhaber</th><th>Lizenzkategorie / Produktumfang (Originalbezeichnung)</th><th>Nachweisart</th></tr></thead><tbody>{profile.licenceRecords.map((record) => <tr><th scope="row">{record.authority}<small>· {jurisdiction(record.jurisdiction)}</small></th><td>{record.licenceNumber}<small>· geprüft am {formatDate(record.checkedOn)}</small></td><td>{licenseHolder(record)}</td><td>{record.productScope}</td><td>{evidenceLabel(record.evidenceLevel)}<small>· {localizedRecordStatus(record.statusLabel)}</small></td></tr>)}</tbody></table></div>
-          </section>
-          <section id="product"><p class="eyebrow light-eyebrow">05 / ANGEBOT & PRAXISSTATUS</p><h2>Was öffentlich dokumentiert ist</h2>
-            <h3>Produkte</h3><p>{copy.product}</p>
-            <h3>Spiele und Anbieter</h3><p>{copy.games}</p>
-            <h3>Einzahlungen und Auszahlungen</h3><p>{copy.payments}</p>
-            <h3>Boni und Bedingungen</h3><p>{copy.bonuses}</p>
-            <h3>Kundendienst</h3><p>{copy.support}</p>
-            <h3>Spielerschutz</h3><p>{copy.saferPlay}</p>
-            <h3>Sprachen</h3><p>{copy.languages}</p>
-          </section>
-          <section class="profile-related-resources" aria-labelledby="profile-related-resources-title">
-            <p class="eyebrow light-eyebrow">WEITERLESEN AUF SLOT REVIEWS</p>
-            <h2 id="profile-related-resources-title">Eigene Ratgeber und Marktchecks</h2>
-            <p>Unsere Erklärungen und Marktanalysen helfen, die Angaben dieses Profils einzuordnen. Für die zugrunde liegenden Behördenangaben finden Sie die Originalquellen weiter unten.</p>
-            <div class="profile-resource-grid">
-              <a href="/de/markets/germany/"><strong>Deutschland: Markt-Explorer</strong><small>Domains und Spielarten getrennt mit dem GGL-Datenstand abgleichen.</small><span>Marktcheck öffnen ↗</span></a>
-              <a href="/de/guides/check-casino-licence/"><strong>Betreiber und Lizenz prüfen</strong><small>Unternehmen, Lizenzinhaber, Aufsicht und Website-Host unterscheiden.</small><span>Eigenen Ratgeber lesen ↗</span></a>
-              <a href="/de/guides/bonus-terms/"><strong>Bonusbedingungen verstehen</strong><small>Umsatzbedingungen, Fristen und Spielbeschränkungen einordnen.</small><span>Eigenen Ratgeber lesen ↗</span></a>
-              <a href="/de/guides/withdrawal-terms/"><strong>Auszahlungsbedingungen</strong><small>Limits, Prüfungen, Gebühren und Bearbeitungszeiten verstehen.</small><span>Eigenen Ratgeber lesen ↗</span></a>
-              <a href="/de/guides/player-protection-tools/"><strong>Spielerschutz und Kontolimits</strong><small>Limits, Auszeiten und Selbstausschluss richtig einordnen.</small><span>Eigenen Ratgeber lesen ↗</span></a>
-              <a href="/de/methodology/"><strong>Unsere Prüfmethode</strong><small>Erfahren, wie Quellenrecherche und Praxistests getrennt werden.</small><span>Methodik lesen ↗</span></a>
+
+    <section class="casino-review-body section-light">
+      <div class="wrap">
+        <div class="casino-profile-index"><span>DAS ANBIETERDOSSIER</span><b>{profile.name.toUpperCase()}</b><i>♠ &nbsp; ♦ &nbsp; ♣ &nbsp; ♥</i></div>
+
+        <div class="casino-profile-snapshot" aria-label="Profilübersicht">
+          <article><span>REDAKTIONELLER STATUS</span><strong>QUELLENRECHERCHE</strong><small>Nur öffentliche Quellen</small></article>
+          <article><span>PRIMÄRQUELLEN</span><strong>{String(uniqueSources.length).padStart(2, '0')} NACHWEISE</strong><small>Betreiber- und Behördenmaterial</small></article>
+          <article><span>ZULETZT GEPRÜFT</span><strong>{formatDate(profile.lastChecked)}</strong><small>Angaben können sich jederzeit ändern</small></article>
+          <article><span>PRODUKTBEWERTUNG</span><strong>NOCH OFFEN</strong><small>Praxistest nicht abgeschlossen</small></article>
+        </div>
+
+        <section class="regulator-evidence" aria-labelledby="regulator-evidence-title">
+          <div class="regulator-evidence-head">
+            <div class="regulator-evidence-copy">
+              <span class="regulator-evidence-kicker">UNABHÄNGIGES REGISTER / {profile.regulatoryCheck.authority.toUpperCase()}</span>
+              <h2>Was die Aufsicht <em>dokumentiert.</em></h2>
+              <p>{copy.regulatorySummary}</p>
             </div>
-          </section>
-          <section id="sources"><p class="eyebrow light-eyebrow">06 / QUELLEN & PRÜFDATEN</p><h2>Öffentliche Nachweise</h2><p>Die Quellenangaben führen zu den Originalseiten der Betreiber und Aufsichtsbehörden. Die dort veröffentlichten Inhalte und Bezeichnungen sind maßgeblich; ein Link allein erweitert weder den Geltungsbereich einer Lizenz noch die rechtliche Verfügbarkeit eines Produkts.</p><details class="profile-original-sources">
-              <summary>Originalquellen und Prüfdatum anzeigen ({uniqueSources.length + 1})</summary>
-              <ul>
-                <li><a href="https://gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist" target="_blank" rel="noopener noreferrer">Amtliche GGL-Whitelist</a> <small>— geprüft am 11. November 2026</small></li>
-                {uniqueSources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> <small>— geprüft am {formatDate(source.checkedOn)}</small></li>)}
-              </ul>
-            </details></section>
-          <p><a href="/de/casinos/">← Zurück zum Casino-Verzeichnis</a> · <a href="/de/methodology/">Unsere Prüfmethode</a></p>
-        </article>
+            <aside class="regulator-evidence-status">
+              <span>REGISTERSTATUS</span>
+              <strong>{copy.regulatorStatus}</strong>
+              <small>GEPRÜFT {formatDate(profile.regulatoryCheck.checkedOn).toUpperCase()}</small>
+            </aside>
+          </div>
+          <div class="regulator-evidence-sources" aria-label="Quellen der Aufsichtsbehörde">
+            {profile.regulatoryCheck.sources.map((source, index) => <div class="regulator-source-note"><i>{String(index + 1).padStart(2, '0')}</i><span>{source.label}<small>{new URL(source.url).hostname} · GEPRÜFT {formatDate(source.checkedOn).toUpperCase()}</small></span><b aria-hidden="true">NACHWEIS</b></div>)}
+          </div>
+          {copy.enforcement && <div class="regulator-enforcement">
+            <div><span>BEHÖRDLICHE HISTORIE</span><p>{copy.enforcement}</p></div>
+            {profile.regulatoryCheck.enforcementSources?.map((source) => <span class="regulator-enforcement-reference">{source.label} · {new URL(source.url).hostname} · GEPRÜFT {formatDate(source.checkedOn).toUpperCase()}</span>)}
+          </div>}
+          <p class="regulator-evidence-scope">{copy.scopeNote}</p>
+        </section>
+
+        <section class="licence-ledger" id="entity-licence-ledger" aria-labelledby="licence-ledger-title">
+          <div class="licence-ledger-heading">
+            <div><span>GESELLSCHAFTEN & LIZENZDATEN</span><h2>Den rechtlichen <em>Eintrag verstehen.</em></h2></div>
+            <p>Marke, juristische Person, Lizenz und Domain sind getrennte Datensätze. Eine Lizenz gilt nur für die Gesellschaft, Tätigkeit, Domain und das Gebiet, die in der jeweiligen Quelle genannt werden. Originalbezeichnungen der Behörden bleiben unverändert.</p>
+          </div>
+
+          <div class="licence-ledger-entities">
+            {profile.entities.map((entity) => <article class="licence-entity-card">
+              <div class="licence-entity-card__top"><span>JURISTISCHE PERSON</span><small>{jurisdiction(entity.jurisdiction)}</small></div>
+              <h3>{entity.name}</h3>
+              <p>In den zugeordneten Quellen dokumentierte Gesellschaft. Ihre konkrete Rolle ist anhand des jeweiligen Marktes und Produkts einzuordnen.</p>
+              {entity.companyNumber && <div class="licence-company-id">UNTERNEHMENSNUMMER <strong>{entity.companyNumber}</strong></div>}
+              <div class="licence-reference-list">
+                {entity.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · GEPRÜFT {formatDate(source.checkedOn).toUpperCase()}</small></span>)}
+              </div>
+            </article>)}
+          </div>
+
+          <div class="licence-ledger-records" aria-label="Lizenzdatensätze">
+            {profile.licenceRecords.map((record) => {
+              const entity = profile.entities.find((item) => item.id === record.entityId);
+              return <article class="licence-record-card">
+                <div class="licence-record-card__top"><span>{record.authority} · {jurisdiction(record.jurisdiction)}</span><b>{localizedRecordStatus(record.statusLabel)}</b></div>
+                <h3>{record.licenceNumber}</h3>
+                <p class="licence-record-entity">LIZENZINHABER / {entity?.name ?? 'Nicht zugeordnet'}</p>
+                <p class="licence-record-scope"><strong>LIZENZKATEGORIE / PRODUKTUMFANG (ORIGINALBEZEICHNUNG)</strong>{record.productScope}</p>
+                {record.domains.length > 0 && <div class="licence-domain-list">
+                  <span>DOMAIN-EINTRÄGE</span>
+                  {record.domains.map((domain) => <div><b>{domain.domain}</b><small>{localizedDomainStatus(domain.statusLabel)}{domain.note ? \` · \${domain.note}\` : ''}</small></div>)}
+                </div>}
+                <div class="licence-record-footer"><span>{evidenceLabel(record.evidenceLevel)}</span><small>GEPRÜFT {formatDate(record.checkedOn).toUpperCase()}</small></div>
+                <div class="licence-reference-list licence-reference-list--compact">
+                  {record.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · GEPRÜFT {formatDate(source.checkedOn).toUpperCase()}</small></span>)}
+                </div>
+              </article>;
+            })}
+          </div>
+
+          {profile.marketNotes.length > 0 && <div class="licence-market-notes">
+            <div class="licence-market-notes__heading"><span>MARKTUMFANG</span><p>Was die Datensätze belegen – und was nicht.</p></div>
+            {profile.marketNotes.map((note) => <article>
+              <div><h3>{note.market}</h3><b>{localizedDomainStatus(note.statusLabel)}</b></div>
+              <p>{note.summary}</p>
+              <div class="licence-reference-list licence-reference-list--compact">
+                {note.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · GEPRÜFT {formatDate(source.checkedOn).toUpperCase()}</small></span>)}
+              </div>
+            </article>)}
+          </div>}
+        </section>
+
+        <div class="casino-review-lead">
+          <div><p class="eyebrow light-eyebrow">REDAKTIONELLER STATUS</p><h2>Öffentliche Recherche.<br/><em>Noch kein Praxistest.</em></h2><p>Dieses Profil ordnet öffentlich zugängliche Unternehmens-, Lizenz- und Produktinformationen ein. Kontoeröffnung, Einzahlungen, Auszahlungen, Spielabläufe, Gerätetests und Kundendienst wurden nicht vollständig praktisch geprüft. Deshalb gibt es keine Sternebewertung und keine Nutzungsempfehlung.</p></div>
+          <aside class="review-status-card"><span>PRÜFSTATUS</span><strong>IN BEARBEITUNG</strong><small>Keine Produktbewertung veröffentlicht</small><a href="/de/compare/">Veröffentlichte Angaben vergleichen ↗</a></aside>
+        </div>
+
+        <div class="casino-review-grid">
+          <article class="casino-review-main">
+            <div class="profile-reading-guide">
+              <span>IN DIESEM PROFIL</span>
+              <p>Springen Sie direkt zum gesuchten Thema. Rechtliche Verfügbarkeit und Produktqualität werden getrennt betrachtet.</p>
+            </div>
+            <section class="review-info-block" id="operator"><span>01 / BETREIBER</span><div><h3>Wer betreibt die Website?</h3><p>{copy.operator}</p></div></section>
+            <section class="review-info-block" id="licensing"><span>02 / LIZENZIERUNG</span><div><h3>Welche Lizenzangaben sind dokumentiert?</h3><p>{copy.regulatorySummary} {copy.scopeNote}</p></div></section>
+            <section class="review-info-block" id="location"><span>03 / MARKT & ZUGANG</span><div><h3>Gilt die Erlaubnis überall?</h3><p>Nein. Die Zuordnung gilt nur für die genannte Gesellschaft, Tätigkeit, Domain und Jurisdiktion. Eine ausländische Lizenz bestätigt keine Erlaubnis für Deutschland.</p></div></section>
+            <section class="review-info-block" id="product"><span>04 / PRODUKT</span><div><h3>Welche Produkte bietet die Marke an?</h3><p>{copy.product}</p></div></section>
+            <section class="review-info-block" id="games"><span>05 / SPIELE</span><div><h3>Casino-Spiele und Anbieter</h3><p>{copy.games}</p></div></section>
+            <section class="review-info-block" id="payments"><span>06 / ZAHLUNGEN</span><div><h3>Einzahlungen und Auszahlungen</h3><p>{copy.payments}</p></div></section>
+            <section class="review-info-block" id="promotions"><span>07 / AKTIONEN</span><div><h3>Boni und Angebotsbedingungen</h3><p>{copy.bonuses}</p></div></section>
+            <section class="review-info-block" id="support"><span>08 / KUNDENDIENST & MOBIL</span><div><h3>Kundenservice und mobile Nutzung</h3><p>{copy.support}</p></div></section>
+            <section class="review-info-block" id="player-protection"><span>09 / SPIELERSCHUTZ</span><div><h3>Werkzeuge für verantwortungsvolles Spielen</h3><p>{copy.saferPlay}</p></div></section>
+            <section class="review-info-block" id="languages"><span>10 / SPRACHEN</span><div><h3>Verfügbare Sprachen</h3><p>{copy.languages}</p></div></section>
+            <section class="review-info-block" id="testing"><span>11 / NOCH ZU PRÜFEN</span><div><h3>Der unabhängige Praxistest ist noch offen</h3><ul><li>Registrierung und Identitätsprüfung</li><li>Einzahlung, Gebühren und Mindestbeträge</li><li>Auszahlung, Limits und tatsächliche Bearbeitungsdauer</li><li>Aktuelle Aktionen und vollständige Bonusbedingungen</li><li>Spielekatalog, Anbieter und Spielfunktionen</li><li>Mobile Darstellung und Reaktionszeit des Kundendienstes</li><li>Spielerschutz, Kontosperren und Beschwerdeverfahren</li></ul></div></section>
+          </article>
+
+          <aside class="casino-review-aside">
+            <nav class="profile-contents" aria-label="Profilabschnitte">
+              <span>ZUM ABSCHNITT</span>
+              <a href="#entity-licence-ledger"><i>00</i> Gesellschaften & Lizenzen</a>
+              <a href="#operator"><i>01</i> Betreiber</a>
+              <a href="#licensing"><i>02</i> Lizenzierung</a>
+              <a href="#location"><i>03</i> Markt & Zugang</a>
+              <a href="#product"><i>04</i> Produkt</a>
+              <a href="#games"><i>05</i> Spiele</a>
+              <a href="#payments"><i>06</i> Zahlungen</a>
+              <a href="#promotions"><i>07</i> Aktionen</a>
+              <a href="#support"><i>08</i> Kundendienst</a>
+              <a href="#player-protection"><i>09</i> Spielerschutz</a>
+              <a href="#languages"><i>10</i> Sprachen</a>
+              <a href="#testing"><i>11</i> Praxistest</a>
+            </nav>
+            <div class="review-warning"><strong>Auf den Markt kommt es an</strong><p>Ein Registereintrag gilt nur für die ausgewiesene Gesellschaft und Jurisdiktion. Er ist keine pauschale Erlaubnis für jede Domain oder jedes Land.</p><a href="/de/guides/check-casino-licence/">Lizenz und Betreiber prüfen ↗</a></div>
+            <div class="review-sources">
+              <div class="review-sources-heading"><div><span>DATEI DER ORIGINALQUELLEN</span><h3>Quellen geprüft</h3></div><b>{String(uniqueSources.length + 1).padStart(2, '0')}</b></div>
+              <details class="profile-source-disclosure">
+                <summary>Originalquellen und Prüfdatum anzeigen ({uniqueSources.length + 1})</summary>
+                <ul>
+                  <li><a href="https://gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist" target="_blank" rel="noopener noreferrer">Amtliche GGL-Whitelist</a> — geprüft am 11. November 2026</li>
+                  {uniqueSources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> — geprüft am {formatDate(source.checkedOn)}</li>)}
+                </ul>
+              </details>
+              <p class="source-caution">Die Originalquellen dienen als Nachweisgrundlage. Die Einordnung nach Register-, Betreiber- oder gemischtem Nachweis steht in den Lizenzdatensätzen.</p>
+            </div>
+            <div class="review-date">PROFIL GEPRÜFT: {formatDate(profile.lastChecked).toUpperCase()}<br/>REGISTER GEPRÜFT: {formatDate(profile.regulatoryCheck.checkedOn).toUpperCase()}<br/>Offizielle Bedingungen können sich jederzeit ändern.</div>
+          </aside>
+        </div>
+
+        <div class="casino-review-bottom">
+          <span class="eyebrow light-eyebrow">DER NÄCHSTE REDAKTIONELLE SCHRITT</span>
+          <h2>Erst die Nachweise.<br/><em>Dann ein begründetes Urteil.</em></h2>
+          <p>Nach Abschluss der praktischen Tests veröffentlichen wir ein datiertes Ergebnis mit nachvollziehbaren Kategorien, Vor- und Nachteilen, aktuellen Bedingungen und den relevanten Einschränkungen je Markt. Eine Lizenz allein begründet kein Gesamturteil.</p>
+          <div class="profile-next-links">
+            <a href="/de/guides/check-casino-licence/">Lizenz und Betreiber prüfen <span>↗</span></a>
+            <a href="/de/guides/bonus-terms/">Bonusbedingungen verstehen <span>↗</span></a>
+            <a href="/de/guides/withdrawal-terms/">Auszahlungsbedingungen lesen <span>↗</span></a>
+            <a href="/de/guides/player-protection-tools/">Spielerschutz einordnen <span>↗</span></a>
+            <a href="/de/markets/germany/">Deutschland-Marktcheck <span>↗</span></a>
+            <a href="/de/methodology/">Unsere Prüfmethode <span>↗</span></a>
+            <a href="/de/casinos/">Alle Casino-Profile <span>↗</span></a>
+            <a href="/de/compare/">Veröffentlichte Angaben vergleichen <span>↗</span></a>
+          </div>
+        </div>
       </div>
-    </div></section>
-  </main><SiteFooter />
+    </section>
+  </main>
+  <SiteFooter />
 </BaseLayout>
+
+
+<style>
+  .casino-art-scene--legal {
+    position: relative;
+    display: grid;
+    min-height: 28rem;
+    place-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(190, 157, 94, .28), transparent 34%),
+      linear-gradient(135deg, #25372b 0%, #0d1711 68%, #080d0a 100%);
+  }
+  .casino-art-legal-grid {
+    position: absolute;
+    inset: 8% 12%;
+    border: 1px solid rgba(209, 179, 119, .24);
+    transform: rotate(45deg) scale(.78);
+    background-image: linear-gradient(rgba(216, 189, 129, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(216, 189, 129, .08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    box-shadow: 0 0 5rem rgba(191, 160, 96, .13);
+  }
+  .casino-art-legal-seal {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: clamp(10rem, 22vw, 16rem);
+    aspect-ratio: 1;
+    place-items: center;
+    align-content: center;
+    gap: .8rem;
+    border: 1px solid rgba(221, 190, 126, .7);
+    border-radius: 50%;
+    color: #f0dfb6;
+    background: radial-gradient(circle, rgba(33, 53, 39, .96), rgba(10, 18, 13, .96));
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .4), inset 0 0 0 .55rem rgba(209, 179, 119, .08), inset 0 0 0 .62rem rgba(209, 179, 119, .3);
+  }
+  .casino-art-legal-seal > span {
+    color: #e9d5a2;
+    font: 500 clamp(4rem, 10vw, 7.5rem)/.9 "Instrument Serif", serif;
+  }
+  .casino-art-legal-seal > small {
+    color: #c8b98e;
+    font: 500 .56rem "DM Mono", monospace;
+    letter-spacing: .12em;
+  }
+  .licence-ledger {
+    margin: 3rem 0 4rem;
+    padding: clamp(1.2rem, 3vw, 2.25rem);
+    border: 1px solid #c3af80;
+    border-radius: 1.1rem;
+    background: linear-gradient(145deg, #17271d, #0e1812);
+    color: #f0f0e8;
+    box-shadow: 0 1.2rem 3rem rgba(10, 18, 13, 0.12);
+  }
+  .licence-ledger-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, .8fr);
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 1.45rem;
+  }
+  .licence-ledger-heading > div > span,
+  .licence-entity-card__top > span,
+  .licence-company-id,
+  .licence-record-entity,
+  .licence-domain-list > span,
+  .licence-record-footer,
+  .licence-market-notes__heading > span {
+    color: #c7ad74;
+    font: 500 .62rem/1.5 "DM Mono", monospace;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  .licence-ledger-heading h2 {
+    margin: .65rem 0 0;
+    font: 600 clamp(1.8rem, 3.2vw, 2.65rem)/1.02 "Space Grotesk", sans-serif;
+    letter-spacing: -.055em;
+  }
+  .licence-ledger-heading h2 em {
+    color: #d8bd81;
+    font: 400 1.08em "Instrument Serif", serif;
+  }
+  .licence-ledger-heading > p {
+    margin: 0 0 .2rem;
+    color: #c0cbbf;
+    font-size: .82rem;
+    line-height: 1.8;
+  }
+  .licence-ledger-entities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: .75rem;
+    margin-bottom: .8rem;
+  }
+  .licence-entity-card,
+  .licence-record-card,
+  .licence-market-notes > article {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid rgba(218, 226, 214, .15);
+    border-radius: .75rem;
+    background: rgba(255, 255, 255, .045);
+  }
+  .licence-entity-card__top,
+  .licence-record-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .45rem;
+  }
+  .licence-entity-card__top small {
+    color: #adb9ac;
+    font: 500 .61rem "DM Mono", monospace;
+  }
+  .licence-entity-card h3,
+  .licence-record-card h3,
+  .licence-market-notes h3 {
+    margin: .7rem 0 .4rem;
+    color: #f4f1e8;
+    font: 600 1.02rem/1.25 "Manrope", sans-serif;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  .licence-entity-card > p,
+  .licence-record-card > p,
+  .licence-market-notes > article > p {
+    margin: 0;
+    color: #c0cbbf;
+    font-size: .76rem;
+    line-height: 1.75;
+  }
+  .licence-company-id {
+    margin-top: .75rem;
+    padding-top: .65rem;
+    border-top: 1px solid rgba(218, 226, 214, .12);
+    font-size: .57rem;
+  }
+  .licence-company-id strong {
+    display: block;
+    margin-top: .2rem;
+    color: #f1e6cf;
+    font: 500 .8rem "DM Mono", monospace;
+  }
+  .licence-reference-list {
+    display: grid;
+    gap: .42rem;
+    margin-top: .8rem;
+  }
+  .licence-reference-list > span {
+    display: block;
+    min-width: 0;
+    padding: .55rem .6rem;
+    border: 1px solid rgba(218, 226, 214, .11);
+    border-radius: .45rem;
+    color: #e0e5db;
+    font-size: .66rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .licence-reference-list small {
+    display: block;
+    margin-top: .15rem;
+    color: #a5b4a7;
+    font: 500 .55rem/1.5 "DM Mono", monospace;
+  }
+  .licence-ledger-records {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: .75rem;
+    margin-top: .8rem;
+  }
+  .licence-record-card__top > span {
+    color: #c7ad74;
+    font: 500 .57rem/1.5 "DM Mono", monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .licence-record-card__top > b {
+    color: #e7d5a9;
+    font: 600 .62rem/1.5 "Manrope", sans-serif;
+    text-align: right;
+  }
+  .licence-record-card h3 {
+    font: 600 1.12rem/1.3 "Space Grotesk", sans-serif;
+  }
+  .licence-record-card > .licence-record-entity {
+    margin: .5rem 0;
+    color: #c7ad74;
+    font: 500 .59rem/1.5 "DM Mono", monospace;
+  }
+  .licence-record-card > .licence-record-scope {
+    margin: 0 0 .6rem;
+    color: #d4ddd2;
+    font-size: .7rem;
+    line-height: 1.65;
+  }
+  .licence-record-scope strong {
+    display: block;
+    color: #9eae9f;
+    font: 500 .56rem "DM Mono", monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .licence-domain-list {
+    margin-top: .85rem;
+    padding-top: .7rem;
+    border-top: 1px solid rgba(218, 226, 214, .12);
+  }
+  .licence-domain-list > span {
+    display: block;
+    margin-bottom: .45rem;
+    font-size: .56rem;
+  }
+  .licence-domain-list > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .35rem .75rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid rgba(218, 226, 214, .08);
+  }
+  .licence-domain-list b {
+    color: #e9eee6;
+    font: 500 .67rem "DM Mono", monospace;
+  }
+  .licence-domain-list small {
+    color: #b7c4b8;
+    font-size: .65rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+  .licence-record-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-top: .85rem;
+    padding-top: .7rem;
+    border-top: 1px solid rgba(218, 226, 214, .12);
+    font-size: .55rem;
+  }
+  .licence-record-footer small {
+    color: #a5b4a7;
+    font: 500 .55rem "DM Mono", monospace;
+  }
+  .licence-reference-list--compact > span {
+    background: rgba(0, 0, 0, .1);
+  }
+  .licence-market-notes {
+    display: grid;
+    grid-template-columns: minmax(12rem, .55fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: .75rem;
+    margin-top: .8rem;
+  }
+  .licence-market-notes__heading {
+    padding: .8rem 0;
+  }
+  .licence-market-notes__heading > p {
+    margin: .5rem 0 0;
+    color: #e9eee6;
+    font: 500 .9rem/1.5 "Manrope", sans-serif;
+  }
+  .licence-market-notes > article h3 {
+    margin: 0 0 .3rem;
+    font-size: .87rem;
+  }
+  .licence-market-notes > article > div:first-child > b {
+    color: #d6bf8e;
+    font: 500 .59rem/1.5 "DM Mono", monospace;
+  }
+  .licence-market-notes > article > p {
+    margin-top: .6rem;
+  }
+  @media (max-width: 760px) {
+    .licence-ledger-heading {
+      grid-template-columns: 1fr;
+      gap: .7rem;
+    }
+    .licence-market-notes {
+      grid-template-columns: 1fr;
+    }
+    .licence-record-card__top {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .licence-record-card__top > b {
+      text-align: left;
+    }
+    .licence-domain-list small {
+      text-align: left;
+    }
+  }
+
+  .regulator-evidence {
+    margin: 2.5rem 0 4rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    color: #edf3ed;
+    background: linear-gradient(135deg, #101c16 0%, #0b120f 100%);
+    border: 1px solid rgba(193, 161, 91, 0.34);
+    border-radius: 1.2rem;
+    box-shadow: 0 1.3rem 3rem rgba(10, 18, 13, 0.12);
+  }
+  .regulator-evidence-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+    gap: 2rem;
+    align-items: start;
+  }
+  .regulator-evidence-kicker,
+  .regulator-evidence-status > span,
+  .regulator-enforcement > div > span {
+    display: block;
+    color: #c5a66a;
+    font: 500 0.65rem/1.5 "DM Mono", monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .regulator-evidence-copy h2 {
+    margin: 0.8rem 0 0.7rem;
+    color: #f4f1e9;
+    font: 500 clamp(1.7rem, 3vw, 2.35rem)/1.05 "Space Grotesk", sans-serif;
+    letter-spacing: -0.045em;
+  }
+  .regulator-evidence-copy h2 em {
+    color: #d7bd83;
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+  }
+  .regulator-evidence-copy p,
+  .regulator-enforcement p {
+    max-width: 58rem;
+    margin: 0;
+    color: #d0d9d1;
+    font-size: 0.93rem;
+    line-height: 1.8;
+  }
+  .regulator-evidence-status {
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(219, 192, 130, 0.25);
+    border-radius: 0.8rem;
+    background: rgba(255, 255, 255, 0.035);
+  }
+  .regulator-evidence-status strong {
+    display: block;
+    margin: 0.55rem 0;
+    color: #f0e6cf;
+    font: 600 1rem/1.4 "Manrope", sans-serif;
+  }
+  .regulator-evidence-status small {
+    color: #a9b9ad;
+    font: 500 0.62rem/1.5 "DM Mono", monospace;
+    letter-spacing: 0.08em;
+  }
+  .regulator-evidence-sources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+  .regulator-source-note {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.7rem;
+    align-items: center;
+    min-height: 3.4rem;
+    padding: 0.75rem 0.85rem;
+    color: #e9eee8;
+    text-decoration: none;
+    border: 1px solid rgba(211, 224, 213, 0.14);
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.035);
+    transition: border-color 160ms ease, background 160ms ease;
+  }
+
+  .regulator-source-note span small {
+    display: block;
+    margin-top: 0.25rem;
+    color: #a9b9ad;
+    font: 500 0.58rem/1.5 "DM Mono", monospace;
+    letter-spacing: 0.06em;
+  }
+  .regulator-evidence-sources i {
+    color: #c5a66a;
+    font: 500 0.65rem "DM Mono", monospace;
+    font-style: normal;
+  }
+  .regulator-source-note span {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .regulator-source-note > b {
+    color: #d4bb82;
+    font-size: 0.9rem;
+  }
+  .regulator-enforcement {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem;
+    align-items: end;
+    margin-top: 1rem;
+    padding: 1.1rem 1.15rem;
+    border-left: 2px solid #b88b58;
+    background: rgba(177, 129, 78, 0.09);
+  }
+  .regulator-enforcement p {
+    margin-top: 0.45rem;
+    font-size: 0.83rem;
+  }
+  .regulator-enforcement-reference {
+    color: #e7d1a0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-decoration-color: rgba(231, 209, 160, 0.4);
+    text-underline-offset: 0.2em;
+  }
+  .regulator-evidence-scope {
+    margin: 1.1rem 0 0;
+    padding-top: 0.9rem;
+    color: #aab9ae;
+    font-size: 0.74rem;
+    line-height: 1.65;
+    border-top: 1px solid rgba(211, 224, 213, 0.13);
+  }
+  @media (max-width: 720px) {
+    .regulator-evidence-head {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .regulator-evidence-status {
+      max-width: none;
+    }
+    .regulator-evidence-sources {
+      grid-template-columns: 1fr;
+    }
+    .regulator-enforcement {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .regulator-source-note {
+      transition: none;
+    }
+  }
+
+  .profile-source-disclosure {
+    margin-top: 1rem;
+    border: 1px solid rgba(211, 224, 213, .16);
+    border-radius: .65rem;
+    background: rgba(255, 255, 255, .035);
+  }
+  .profile-source-disclosure summary {
+    padding: .85rem 1rem;
+    color: #eadbb7;
+    font: 600 .72rem/1.5 "Manrope", sans-serif;
+    cursor: pointer;
+  }
+  .profile-source-disclosure summary:focus-visible {
+    outline: 2px solid #d8bd81;
+    outline-offset: 3px;
+  }
+  .profile-source-disclosure ul {
+    margin: 0;
+    padding: .1rem 1.2rem 1rem 2.2rem;
+  }
+  .profile-source-disclosure li {
+    padding: .35rem 0;
+    color: #c0cbbf;
+    font-size: .68rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .profile-source-disclosure a {
+    color: #e4d2a7;
+    text-underline-offset: .2em;
+  }
+</style>
