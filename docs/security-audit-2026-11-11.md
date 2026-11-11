@@ -1,0 +1,95 @@
+# Slot Reviews — public exposure and security review
+
+**Review date:** 11 November 2026  
+**Scope:** Public production routes and one reported Cloudflare request; GitHub repository metadata and selected source/config files on `main`; no authenticated Cloudflare dashboard access.  
+**Status:** Limited defensive review. Not a penetration test, source-code audit by an independent security firm, or guarantee that no compromise has occurred.
+
+## Executive summary
+
+No evidence of an exposed credential or access to private repository data was found in the scope reviewed. The GitHub repository is configured as **Private**. Common environment, source-control, source-file and configuration URLs tested against production returned 404. The reviewed client-side source files and one public JavaScript bundle contained no matches for common API-key, token, private-key or password patterns.
+
+The reported Cloudflare event was one GET request for a normal public JavaScript asset. Cloudflare showed a cache hit, no suspicious activity, no verified bot category and no mitigation. This event alone does not establish that a human manually inspected the code, that data was copied, or that the site was compromised.
+
+## 1. Repository and source review
+
+GitHub repository metadata returned visibility `private`. The recursive Git tree contained 84 paths; no tracked path matching common secret/config filenames such as `.env`, `.env.*`, `.dev.vars`, `.npmrc`, `id_rsa`, `id_ed25519`, `credentials` or `secrets` was found in the reviewed tree.
+
+The root `.gitignore` excludes `.env` and `.env.*`. The checked-in `wrangler.jsonc` configures static assets in `dist` and does not contain an API token or secret binding.
+
+Heuristic checks were run against 16 selected source/config files, including:
+- `src/scripts/site-motion.ts`
+- `src/scripts/roulette-game.ts`
+- `src/components/RouletteGame.astro`
+- `src/components/RoulettePreview.astro`
+- `src/layouts/BaseLayout.astro`
+- casino data and language-edition data
+- `wrangler.jsonc`, `astro.config.mjs`, `package.json` and the GitHub Actions workflow
+
+No match was found for common AWS access keys, GitHub tokens, Cloudflare API-token assignments, Stripe secret keys, bearer credentials, private-key headers or hard-coded password/API-key assignments in those checked files. The reviewed client-side scripts contained no explicit `fetch(`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`, `localStorage`, `sessionStorage` or `document.cookie` references.
+
+These are targeted pattern checks, not a full secret-scanning engine or proof that every file and external account is clean.
+
+## 2. Production exposure checks
+
+The following production paths were tested. All returned 404 in the check:
+
+- `/.env`, `/.env.local`, `/.env.production`, `/.dev.vars`
+- `/.git/config`, `/.git/HEAD`
+- `/.wrangler/state/v3/`
+- `/wrangler.jsonc`, `/package.json`, `/astro.config.mjs`, `/tsconfig.json`, `/.npmrc`
+- `/README.md`, `/docs/legal-compliance-audit.md`, `/src/layouts/BaseLayout.astro`, `/src/data/casinos.ts`
+- the tested JavaScript source-map URL ending in `.js.map`
+
+The public `robots.txt` and `sitemap.xml` are intentionally accessible. A public browser bundle under `/_astro/` is also expected for a static website. The inspected bundle was approximately 110,690 extracted characters, primarily compiled GSAP / interface code. No common credential patterns or source-map reference were found; requesting its `.js.map` path returned 404.
+
+## 3. Reported Cloudflare event
+
+The owner supplied one Cloudflare event for a GET request to:
+
+`/_astro/BaseLayout.astro_astro_type_script_index_0_lang.xP9qwr7i.js`
+
+Cloudflare's displayed analysis for that request:
+- cache status: `HIT`;
+- suspicious activity: `None`;
+- verified bot category: `None`;
+- mitigation: `Not mitigated`;
+- method: `GET`;
+- request time: 11 November 2026, 09:26:52 GMT+3.
+
+A cache hit means the requested asset was served from cache. The request itself is consistent with an ordinary browser loading a public page. A single event does not identify the visitor, prove manual source inspection or indicate a breach. The visitor IP is intentionally not copied into this repository report.
+
+## 4. What is public by design
+
+A visitor must receive rendered HTML, public CSS, JavaScript, images and other static assets to use the site. Text, images, public casino research data and compiled interface code can therefore be copied or scraped. A private GitHub repository prevents anonymous access to the source repository; it does not make the rendered website's content secret.
+
+Do not put API tokens, passwords, tax account credentials, private keys, unreleased documents or other confidential data into browser-delivered code or public pages. Treat all client-side variables and static assets as public.
+
+## 5. Defensive changes proposed in this PR
+
+- Add Cloudflare Workers static-asset security headers via `public/_headers`: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and HSTS.
+- Add `X-Robots-Tag: noindex` for `workers.dev` Preview URLs so preview hosts are not intended for search indexing.
+- Add a minimal `/.well-known/security.txt` to provide a responsible vulnerability-reporting contact.
+
+Cloudflare documents `public/_headers` as the supported way to configure response headers for Workers static assets. Header values still need to be confirmed in the deployed Preview response before this change is treated as verified.
+
+A strict Content Security Policy has deliberately not been added in this PR. It should be introduced only after the complete set of scripts, styles, image hosts, fonts and browser connections is inventoried, preferably beginning with a report-only policy to avoid breaking the site.
+
+## 6. Limitations and next checks
+
+Not verified in this review:
+- full Cloudflare Security Events history for 7 or 30 days, all request details, WAF configuration or rate-limiting rules (authenticated account access was not available);
+- Cloudflare API tokens, dashboard access list, account 2FA, Git integration/build token state or secrets stored in account settings;
+- response security headers as observed over the network after the new `_headers` file is deployed;
+- every public JavaScript/CSS bundle across all routes;
+- production browser storage and all third-party request behaviour in a live browser session;
+- external scanning, vulnerability exploitation or data exfiltration tests.
+
+Recommended owner actions:
+1. Keep GitHub repository visibility Private and enable GitHub secret scanning/push protection where available.
+2. Use a dedicated, least-privilege Cloudflare API token for build integration; rotate it if it was ever exposed outside the private dashboard or shared with an untrusted party.
+3. Enable two-factor authentication on GitHub and Cloudflare.
+4. Review Cloudflare Security Events for repeated requests from the same source and paths; block or rate-limit only when there is a pattern of abusive behaviour.
+5. Treat the public site's published text and images as copyable; keep confidential data out of the site.
+6. Re-run the header and asset checks after the Preview deployment; only then consider Production rollout.
+
+**Conclusion:** No exposed secret or private-source leak was identified in the checked scope. The reported request is not, by itself, evidence of theft or compromise. More complete account-side log and configuration review remains necessary for a higher-confidence assessment.
