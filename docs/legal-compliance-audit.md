@@ -12,24 +12,26 @@ The German edition can be improved without inventing publisher identity or contr
 
 ## 1. Publisher identity / Impressum — blocking
 
-No `/imprint/` or `/de/impressum/` route was present in the repository at the time of this audit. The footer linked to the preliminary privacy page, methodology, standards and updates, but not to an Impressum.
+A bilingual provider-information page has now been added at `/imprint/` and `/de/imprint/`, with a footer link in both published language editions.
 
-For a business digital service within the scope of German DDG §5, the provider information must be easily recognisable, directly reachable and continuously available. Depending on the provider's legal form and actual circumstances, this includes:
-- provider's legal name and establishment address;
-- for a legal entity, legal form and authorised representative;
-- an email address and information enabling rapid electronic communication;
-- competent supervisory authority where the service is subject to authorisation;
-- commercial register and registration number where applicable;
-- VAT ID / Wirtschafts-Identifikationsnummer where one exists;
-- regulated-profession particulars where applicable.
+For a business digital service within the scope of German DDG §5, provider information must be easily recognisable, directly reachable and continuously available. Depending on the provider's actual status, §5(1) requires:
+- the provider's name and establishment address;
+- an email address and details enabling rapid electronic contact and direct communication;
+- the competent supervisory authority where the service itself requires regulatory authorisation;
+- the relevant register and registration number, if the provider is registered;
+- a VAT identification number under §27a UStG or a Wirtschafts-Identifikationsnummer under §139c AO, if the provider holds one;
+- professional-chamber and professional-regulation particulars only where the service is offered as a regulated profession.
 
-The non-personal/family service information obligation in MStV §18(1) also requires name and address. Whether MStV §18(2) requires a separate editorially responsible person for this exact publication should be assessed against the publisher's actual editorial model and current legal interpretation. Do not use the byline "Mark Aveli" as that person without verifying the person's legal identity, eligibility, name and address.
+MStV §18(1) separately requires the name and address of a non-personal/family telemedia provider. The current §18(2) text in Saxony is narrower than a general rule for every site with editorial articles: it applies to journalistically/editorially designed telemedia offers in which, in particular, content from periodical print publications is reproduced wholly or partly. The current reviewed Slot Reviews pages are original research and guides; no reproduction of periodical print publication content was identified. No separate §18(2) responsible-person line has therefore been added on the current facts. Reassess this if such content is later reproduced or the publication model changes.
 
-**Publisher facts confirmed on 11 November 2026:** Mark Aveli states that this is the publisher's real full name and that the website is operated from Germany. The public contact email is `info@slot-reviews.com`. The publisher has also confirmed that there are currently no casino-operator affiliate agreements and no commission payments. **Still missing:** a full postal address suitable for official service, confirmation of the publisher's legal/organisational form (natural person acting privately or as a business, or a legal entity), and—if MStV §18(2) applies—a qualifying editorially responsible person's name and address. No register number, VAT ID or Wirtschafts-ID has been supplied; do not invent or imply that one exists.
+**Publisher facts confirmed by the publisher on 11 November 2026:** Mark Aveli is the publisher's real full name; Slot Reviews is operated from Germany as an `Einzelunternehmen`; the business designation is Slot Reviews (not a separate legal entity); the public email is `info@slot-reviews.com`; the address is Stübelallee 9B, Büro 52, 01307 Dresden, Germany; and the publisher confirms that official correspondence is accepted at that office. The publisher also confirms there are currently no casino-operator affiliate agreements and no commission/referral payments.
+
+**Still to confirm before finalising the Impressum:** whether the sole proprietor has a Handelsregister entry (for example, as e.K.), and whether a VAT ID (`USt-IdNr.`) or Wirtschafts-Identifikationsnummer (`W-IdNr.`) has been issued. Under DDG §5(1) no. 6, a VAT ID or W-IdNr. must be stated if held. Do not publish a private tax identification number (`Steuer-ID`) or tax number (`Steuernummer`) in its place. Do not invent any registration or tax identifiers.
 
 Official texts:
 - DDG §5: https://www.gesetze-im-internet.de/ddg/__5.html
-- MStV §18: https://www.gesetze-bayern.de/Content/Document/MStV-18
+- MStV §18, current Saxony text: https://revosax.sachsen.de/vorschrift/18790.6
+- BZSt FAQ on W-IdNr. (updated 13 August 2026): https://bzst.de/DE/Unternehmen/Identifikationsnummern/Wirtschafts-Identifikationsnummer/FAQ/faq_widnr.html
 
 ## 2. Privacy / GDPR — draft remains noindex
 
@@ -106,8 +108,8 @@ The existing profiles continue to identify desk research separately from hands-o
 
 ## 6. Release checklist — what remains before final legal sign-off
 
-1. The publisher has confirmed the real name `Mark Aveli` and public contact email `info@slot-reviews.com`. Obtain the full postal address and confirm the publisher's legal/organisational form before completing the Impressum. Do not invent these or infer them from GitHub or account data.
-2. Complete the Impressum / publisher information page and assess whether a separate MStV editorial-responsibility entry applies.
+1. The bilingual Impressum draft now contains the publisher-confirmed name, business designation, Dresden office address and public email. Confirm whether a Handelsregister entry exists and whether a USt-IdNr. or W-IdNr. has been issued; add the correct number(s) only if applicable.
+2. Review the limited scope of MStV §18(2) against the site's actual publication model; reassess if material from periodical print publications is reproduced.
 3. **Complete a live production browser audit** of cookies, local/session storage, third-party requests, Cloudflare security/logging and any consent state.
 4. Confirm Cloudflare's contractual role, data-processing terms, log fields, storage region, retention, subprocessors and transfer safeguards.
 5. The publisher reports no current casino-operator affiliate agreements or commission payments. Before entering any future affiliate, lead-generation, sponsorship or other consideration arrangement, review it against GlüStV and UWG before the relevant content/link is published.
