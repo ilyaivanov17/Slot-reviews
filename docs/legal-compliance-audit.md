@@ -127,6 +127,6 @@ The comparison records exact domains and product categories separately. The GGL 
 
 These are bounded, dated register-search observations for six profile subjects, not an exhaustive German market directory, a legal opinion, or a judicial finding about a domain. “No matching entry found” must not be rewritten as a definitive illegality finding. A related German domain's entry must not be transferred to a different international domain, operator or product. The page explicitly separates sports betting, virtual slots, online poker and online-casino games and explains that a filter with no results is limited to these six tracked profiles.
 
-The GGL says the Whitelist is updated when needed and at least monthly. The page is static and is not connected live to the regulator. Its data must be rechecked against the official source at least monthly and whenever an official change is detected. Do not imply automated monitoring or real-time synchronisation.
+The GGL Whitelist page displays its own last-updated date. Slot Reviews sets an internal monthly recheck target. The page is static and is not connected live to the regulator. Its data must be rechecked against the official source at least monthly and whenever an official change is detected. Do not imply automated monitoring or real-time synchronisation.
 
 Official source: https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist
