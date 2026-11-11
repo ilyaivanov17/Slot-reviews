@@ -33,48 +33,32 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
           </div>
           <div class="review-hero-meta"><span>GLOBAL EDITORIAL COVERAGE</span><i></i><span>MARKET-SPECIFIC FACT CHECKS</span><i></i><span>NO INVENTED RATINGS</span></div>
         </div>
-        <div class="review-hero-visual">
-        <div class="review-casino-stage" aria-label="Decorative European roulette wheel with numbered red, black and green pockets">
-          <img class="review-hero-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
-          <div class="roulette-wheel-shell">
-            <div class="roulette-wheel" aria-hidden="true" style={`--roulette-pocket-surface:${roulettePocketGradient}`}>
-              <div class="roulette-number-ring">
-                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "pocket-green" : rouletteReds.has(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
+        <div class="review-hero-visual home-hero-art">
+          <div class="home-roulette" role="img" aria-label="Decorative European roulette wheel with red, black and green numbered pockets">
+            <div class="home-roulette-track">
+              <div class="home-roulette-pockets" style={`--home-pocket-gradient:${roulettePocketGradient}`}></div>
+              <div class="home-roulette-numbers">
+                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "is-green" : rouletteReds.has(number) ? "is-red" : "is-black"} style={`--i:${index}`}>{number}</span>)}
               </div>
-              <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
+              <div class="home-roulette-center">
+                <span class="home-roulette-star">✦</span>
+                <b>SR</b>
+                <small>EUROPEAN<br/>ROULETTE</small>
+              </div>
             </div>
-            <span class="roulette-ball" aria-hidden="true"></span>
-            <a class="roulette-wheel-hit" href="/roulette/" aria-label="Open the interactive European roulette table"><span>OPEN THE TABLE <b>↗</b></span></a>
+            <span class="home-roulette-ball"></span>
+            <span class="home-roulette-pointer"></span>
           </div>
-          <div class="casino-card-fan" aria-hidden="true">
-            <div class="casino-playing-card playing-ace"><span class="playing-corner">A <i>♠</i></span><b>♠</b><span class="playing-corner playing-corner-bottom">A <i>♠</i></span></div>
-            <div class="casino-playing-card playing-queen"><span class="playing-corner">Q <i>♥</i></span><b>♥</b><span class="playing-corner playing-corner-bottom">Q <i>♥</i></span></div>
-            <div class="casino-playing-card playing-king"><span class="playing-corner">K <i>♦</i></span><b>♦</b><span class="playing-corner playing-corner-bottom">K <i>♦</i></span></div>
+          <div class="home-review-card">
+            <div class="home-review-card-head"><span>THE REVIEW CHECKLIST</span><b>01 — 05</b></div>
+            <div class="home-review-row"><b>01</b><span>Who operates this website?</span></div>
+            <div class="home-review-row"><b>02</b><span>Which licence applies to this version?</span></div>
+            <div class="home-review-row"><b>03</b><span>What do bonus and withdrawal terms say?</span></div>
+            <div class="home-review-row"><b>04</b><span>Which games and payment methods are offered?</span></div>
+            <div class="home-review-row"><b>05</b><span>What is tested — and what remains unverified?</span></div>
+            <p class="home-review-foot">A BRAND NAME IS NOT A REVIEW.</p>
           </div>
-          <div class="casino-slot-machine" aria-hidden="true">
-            <span class="slot-machine-label">THE REVIEW DESK</span>
-            <div class="slot-machine-reels"><b>7</b><b>♦</b><b>7</b></div>
-            <span class="slot-machine-foot">CHECK THE DETAILS</span>
-          </div>
-          <div class="casino-chip-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><b>SR</b></div>
-          <div class="casino-dice" aria-hidden="true">
-            <div class="casino-die face-five"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="casino-die die-red face-three"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="casino-floating-suits" aria-hidden="true"><span>♠</span><span>♦</span><span>♣</span><span>♥</span></div>
-          <div class="review-casino-chip chip-gold" aria-hidden="true"><b>18+</b><small>PLAY RESPONSIBLY</small></div>
-          <div class="review-casino-chip chip-green" aria-hidden="true"><b>01</b><small>FACTS FIRST</small></div>
-          <div class="review-casino-stamp" aria-hidden="true"><span>THE HOUSE IS IN THE DETAILS</span><b>✳</b></div>
-        </div>
-        <div class="review-hero-side">
-          <div class="hero-side-head"><span>WHAT A REVIEW SHOULD ANSWER</span><span>01 — 05</span></div>
-          <div class="hero-question"><b>01</b><span>Who actually operates this website?</span></div>
-          <div class="hero-question"><b>02</b><span>Which licence applies to this version?</span></div>
-          <div class="hero-question"><b>03</b><span>What do the bonus and withdrawal terms say?</span></div>
-          <div class="hero-question"><b>04</b><span>Which games, payments and currencies are offered?</span></div>
-          <div class="hero-question"><b>05</b><span>What is tested — and what is still unverified?</span></div>
-          <div class="hero-side-foot">A BRAND NAME IS NOT A REVIEW.</div>
-        </div>
+          <span class="home-art-caption">37 POCKETS <i>✦</i> SINGLE ZERO <i>✦</i> FACTS FIRST</span>
         </div>
       </div>
       <div class="wrap review-hero-bottom"><span>CASINO REVIEWS / COMPARISONS / PLAYER GUIDES</span><span>18+ · GAMBLE RESPONSIBLY</span></div>
