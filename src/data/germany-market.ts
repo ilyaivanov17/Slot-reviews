@@ -61,8 +61,8 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
       { domain: 'betway.de', categories: ['sports-betting', 'virtual-slots'] }
     ],
     note: {
-      en: 'The whitelist lists betway.de for sports betting and virtual slots. The reviewed profile uses betway.com. The .de listing does not establish permission for the .com domain or for online-casino games.',
-      de: 'Die Whitelist führt betway.de für Sportwetten und virtuelle Automatenspiele. Das recherchierte Profil betrifft betway.com. Der Eintrag für die .de-Domain belegt weder eine Erlaubnis für betway.com noch für Online-Casinospiele.'
+      en: 'No entry for betway.com was found in the snapshot. The GGL instead lists betway.de for sports betting and virtual slots under Betway Limited. The .de listing does not establish permission for the .com domain or for online-casino games.',
+      de: 'Für betway.com wurde in diesem Datenstand kein Eintrag gefunden. Die GGL führt stattdessen betway.de unter Betway Limited für Sportwetten und virtuelle Automatenspiele. Der Eintrag für die .de-Domain belegt weder eine Erlaubnis für betway.com noch für Online-Casinospiele.'
     }
   },
   {
@@ -73,8 +73,8 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
       { domain: 'leovegas.de', categories: ['sports-betting', 'virtual-slots'] }
     ],
     note: {
-      en: 'The whitelist lists leovegas.de for sports betting and virtual slots. The reviewed profile is specifically about leovegas.co.uk. These are different domains and market scopes; the German entry must not be applied to the UK website.',
-      de: 'Die Whitelist führt leovegas.de für Sportwetten und virtuelle Automatenspiele. Das recherchierte Profil betrifft ausdrücklich leovegas.co.uk. Es handelt sich um unterschiedliche Domains und Marktbereiche; der deutsche Eintrag gilt nicht automatisch für die britische Website.'
+      en: 'No entry for leovegas.co.uk was found in the snapshot. The GGL instead lists leovegas.de under LVSports Limited for sports betting and virtual slots. These are different domains and market scopes; the German entry must not be applied to the UK website.',
+      de: 'Für leovegas.co.uk wurde in diesem Datenstand kein Eintrag gefunden. Die GGL führt stattdessen leovegas.de unter LVSports Limited für Sportwetten und virtuelle Automatenspiele. Es handelt sich um unterschiedliche Domains und Marktbereiche; der deutsche Eintrag gilt nicht automatisch für die britische Website.'
     }
   },
   {
