@@ -1,4 +1,5 @@
 ---
-import GermanyMarketExplorer from '../../../components/GermanyMarketExplorer.astro';
+import MarketExplorer from '../../../components/MarketExplorer.astro';
+import { germanyMarketSnapshot } from '../../../data/germany-market';
 ---
-<GermanyMarketExplorer locale="de" />
+<MarketExplorer locale="de" snapshot={germanyMarketSnapshot} />
