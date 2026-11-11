@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { germanyMarketSnapshot } from '../data/germany-market';
+import { greatBritainMarketSnapshot } from '../data/great-britain-market';
+import type { MarketLocale, MarketSnapshot } from '../data/market-schema';
+
+interface Props { locale: MarketLocale; }
+const { locale } = Astro.props;
+const copy = {
+  en: {
+    title: 'Market Explorers & Gambling Register Checks | Slot Reviews',
+    description: 'Dated, source-linked market checks for casino website profiles. Compare exact domains, licensed operators and regulator-recorded activities.',
+    eyebrow: 'REGULATORY MARKET RESEARCH',
+    headingFirst: 'Two markets.',
+    headingSecond: 'One evidence standard.',
+    lede: 'Choose a jurisdiction to inspect the exact domains, named licensees and activities recorded by its regulator. Each market page is a dated editorial snapshot, not a live licensing service or a casino recommendation.',
+    sourceDate: 'Register updated',
+    checked: 'Checked',
+    next: 'Next planned review',
+    open: 'Open market check',
+    scope: 'Scope',
+    note: 'These pages are intentionally limited to the six casino websites in our directory. They do not list every licensed gambling business in either jurisdiction. A licence belongs to a named legal entity and its recorded activities; it is not a quality rating or permission for every group domain.',
+    update: 'The data is reviewed on an internal monthly schedule. The date shown on each card is a planned editorial review target, not an automated update or a guarantee that the regulator has changed its own register.'
+  },
+  de: {
+    title: 'Markt-Explorer und Registerprüfungen | Slot Reviews',
+    description: 'Datierte, quellenbasierte Marktchecks zu Casino-Websites. Vergleichen Sie konkrete Domains, Lizenzinhaber und behördlich erfasste Aktivitäten.',
+    eyebrow: 'REGULATORISCHE MARKTRECHERCHE',
+    headingFirst: 'Zwei Märkte.',
+    headingSecond: 'Ein Nachweisstandard.',
+    lede: 'Wählen Sie einen Zuständigkeitsbereich, um die konkreten Domains, genannten Lizenzinhaber und behördlich erfassten Aktivitäten zu prüfen. Jede Marktseite ist ein datierter redaktioneller Datenstand, kein Live-Lizenzdienst und keine Casino-Empfehlung.',
+    sourceDate: 'Register aktualisiert',
+    checked: 'Geprüft',
+    next: 'Nächste geplante Prüfung',
+    open: 'Marktcheck öffnen',
+    scope: 'Geltungsbereich',
+    note: 'Diese Seiten sind bewusst auf die sechs Casino-Websites unseres Verzeichnisses beschränkt. Sie führen nicht alle lizenzierten Glücksspielunternehmen der jeweiligen Länder auf. Eine Lizenz gehört zu einer benannten juristischen Person und deren eingetragenen Aktivitäten; sie ist keine Qualitätsbewertung und gilt nicht für jede Domain eines Konzerns.',
+    update: 'Die Daten werden nach einem internen monatlichen Prüfplan kontrolliert. Das angezeigte Datum ist ein geplanter redaktioneller Prüftermin, kein automatisches Update und keine Garantie für eine Änderung des behördlichen Registers.'
+  }
+}[locale];
+
+const markets: Array<{
+  snapshot: MarketSnapshot;
+  href: string;
+  scope: Record<MarketLocale,string>;
+}> = [
+  {
+    snapshot: germanyMarketSnapshot,
+    href: locale === 'de' ? '/de/markets/germany/' : '/markets/germany/',
+    scope: {
+      en: 'Germany · GGL Whitelist · four distinct product categories',
+      de: 'Deutschland · GGL-Whitelist · vier getrennte Spielarten'
+    }
+  },
+  {
+    snapshot: greatBritainMarketSnapshot,
+    href: locale === 'de' ? '/de/markets/great-britain/' : '/markets/great-britain/',
+    scope: {
+      en: 'England, Scotland and Wales · Gambling Commission public register',
+      de: 'England, Schottland und Wales · öffentliches Register der Gambling Commission'
+    }
+  }
+];
+function date(value: string) {
+  return new Date(value + 'T12:00:00Z').toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', {
+    day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'
+  });
+}
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={locale}>
+  <div id="top"></div>
+  <SiteHeader active="markets" />
+  <main class="inner-page market-directory-page">
+    <section class="inner-hero market-directory-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> {copy.eyebrow}</p>
+        <h1>{copy.headingFirst}<br/><em>{copy.headingSecond}</em></h1>
+        <p class="inner-lede">{copy.lede}</p>
+        <div class="inner-hero-meta"><span><i></i> {markets.length} {locale === 'de' ? 'DATIERTE MARKTCHECKS' : 'DATED MARKET CHECKS'}</span><span>PRIMARY REGULATOR SOURCES</span></div>
+      </div>
+    </section>
+    <section class="market-directory-body section-light">
+      <div class="wrap">
+        <div class="market-directory-intro">
+          <p class="eyebrow light-eyebrow">{locale === 'de' ? 'MARKTDATENBANK' : 'MARKET DATA INDEX'}</p>
+          <h2>{locale === 'de' ? 'Nachweise vergleichen.' : 'Compare the evidence.'}</h2>
+          <p>{copy.note}</p>
+        </div>
+        <div class="market-directory-grid">
+          {markets.map(({snapshot,href,scope}) => <article class="market-directory-card">
+            <div class="market-directory-card-top"><span>{snapshot.authorityShort}</span><span>{snapshot.entries.length} {locale === 'de' ? 'Profile' : 'profiles'}</span></div>
+            <h3>{snapshot.territory[locale]}</h3>
+            <p class="market-directory-scope">{scope[locale]}</p>
+            <p class="market-directory-description">{snapshot.lede[locale]}</p>
+            <dl>
+              <div><dt>{copy.sourceDate}</dt><dd>{date(snapshot.sourceLastUpdated)}</dd></div>
+              <div><dt>{copy.checked}</dt><dd>{date(snapshot.checkedOn)}</dd></div>
+              <div><dt>{copy.next}</dt><dd>{date(snapshot.nextReview)}</dd></div>
+            </dl>
+            <div class="market-directory-source"><span>{snapshot.authority}</span><a href={snapshot.sourceUrl} target="_blank" rel="noopener noreferrer">{locale === 'de' ? 'Primärregister öffnen' : 'Open primary register'} ↗</a></div>
+            <a class="market-directory-open" href={href}>{copy.open} <span aria-hidden="true">↗</span></a>
+          </article>)}
+        </div>
+        <div class="market-directory-caveat">
+          <h3>{locale === 'de' ? 'Ein gemeinsamer Standard, keine pauschale Freigabe' : 'One evidence standard, not a blanket approval'}</h3>
+          <p>{copy.update}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .market-directory-hero{background:radial-gradient(ellipse at 85% 24%,#214b35 0%,transparent 43%),radial-gradient(ellipse at 7% 90%,#302440 0%,transparent 42%),#080d0a}
+  .market-directory-body{padding:76px 0 88px}
+  .market-directory-intro{max-width:850px;margin-bottom:34px}
+  .market-directory-intro h2{font:700 clamp(38px,5vw,58px)/1 var(--display);letter-spacing:-.06em;color:#141b15;margin:12px 0}
+  .market-directory-intro>p:last-child{font-size:13px;line-height:1.85;color:#60695e;max-width:760px}
+  .market-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .market-directory-card{min-width:0;padding:clamp(22px,3vw,34px);background:#fff;border:1px solid #dcded5;box-shadow:0 8px 24px #15251a0a}
+  .market-directory-card-top{display:flex;justify-content:space-between;gap:12px;color:#687265;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .market-directory-card h3{font:700 clamp(31px,4vw,46px)/1 var(--display);letter-spacing:-.055em;color:#172019;margin:22px 0 8px}
+  .market-directory-scope{font:10px var(--mono);letter-spacing:.04em;color:#527052;line-height:1.6}
+  .market-directory-description{min-height:92px;color:#596358;font-size:12px;line-height:1.8;margin:18px 0}
+  .market-directory-card dl{margin:0;border-top:1px solid #e1e4dc}
+  .market-directory-card dl>div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #eff0eb}
+  .market-directory-card dt{color:#777f73;font:9px var(--mono);text-transform:uppercase}
+  .market-directory-card dd{margin:0;color:#273328;font-size:11px;text-align:right}
+  .market-directory-source{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;color:#687265;font-size:10px}
+  .market-directory-source a{color:#36513a;text-decoration:underline;text-underline-offset:3px}
+  .market-directory-open{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;margin-top:8px;background:#111713;color:#ead7ad;font-size:11px;font-weight:800}
+  .market-directory-open:hover{background:#223327}
+  .market-directory-caveat{margin-top:22px;padding:25px;background:#f8f8f4;border:1px solid #d9dcd2}
+  .market-directory-caveat h3{font:700 22px var(--display);color:#1a201a;margin:0 0 10px}
+  .market-directory-caveat p{font-size:12px;line-height:1.8;color:#60695e;margin:0}
+  @media(max-width:760px){
+    .market-directory-body{padding:54px 0 64px}
+    .market-directory-grid{grid-template-columns:1fr}
+    .market-directory-description{min-height:0}
+  }
+</style>
