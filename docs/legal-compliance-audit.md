@@ -117,3 +117,16 @@ The existing profiles continue to identify desk research separately from hands-o
 7. Keep privacy notices `noindex,nofollow` until controller and processing details are complete and verified.
 
 **Conclusion:** code-level and GGL market-scope safeguards have been improved. The legal notice and final privacy notice cannot be completed responsibly without the publisher's factual identity and production-processing information. This audit does not certify legal compliance.
+
+
+## 8. Germany Market Explorer — dated register comparison
+
+A bilingual Germany Market Explorer has been added at `/markets/germany/` and `/de/markets/germany/`. It compares the six casino websites in the current directory against the official GGL Whitelist. The source page states that its snapshot was last updated on 2 November 2026; Slot Reviews checked that published snapshot on 11 November 2026.
+
+The comparison records exact domains and product categories separately. The GGL page lists 888 Germany Limited for 888.de / 888poker.de (online poker), 888sport.de (sports betting), and 888.de / 888slots.de (virtual slots); it does not list 888casino.com in those entries. It lists betway.de for sports betting and virtual slots under Betway Limited, and leovegas.de for those categories under LVSports Limited. The reviewed profile domains betway.com and leovegas.co.uk are not interchangeable with those German domains. No matching entry for the exact reviewed domains stake.com, unibet.co.uk or grosvenorcasinos.com was found in the snapshot.
+
+These are bounded, dated register-search observations for six profile subjects, not an exhaustive German market directory, a legal opinion, or a judicial finding about a domain. “No matching entry found” must not be rewritten as a definitive illegality finding. A related German domain's entry must not be transferred to a different international domain, operator or product. The page explicitly separates sports betting, virtual slots, online poker and online-casino games and explains that a filter with no results is limited to these six tracked profiles.
+
+The GGL says the Whitelist is updated when needed and at least monthly. The page is static and is not connected live to the regulator. Its data must be rechecked against the official source at least monthly and whenever an official change is detected. Do not imply automated monitoring or real-time synchronisation.
+
+Official source: https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist
