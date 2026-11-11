@@ -4487,7 +4487,7 @@ a:focus-visible,button:focus-visible{
 .mobile-language-links{display:flex;gap:20px;padding:14px 0 4px;border-top:1px solid #ffffff1c;font:10px var(--mono);text-transform:uppercase}
 .mobile-language-links a{color:#d9b978}
 @media(max-width:1100px){.language-switcher{margin-left:0}.header-actions{gap:10px}.primary-nav{gap:18px}}
-@media(max-width:1100px){.primary-nav a[href="/markets/germany/"],.primary-nav a[href="/de/markets/germany/"]{display:none}}
+@media(max-width:1100px){.primary-nav a[href="/markets/"],.primary-nav a[href="/de/markets/"]{display:none}}
 @media(max-width:760px){.language-switcher{display:none}.header-actions{gap:8px}.mobile-language-links{display:flex}}
 
 
