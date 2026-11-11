@@ -31,7 +31,8 @@ export const translatedRoutes = [
   '/casinos/unibet/',
   '/casinos/grosvenor/',
   '/roulette/',
-  '/privacy/'
+  '/privacy/',
+  '/imprint/'
 ] as const;
 
 const availableRoutes = new Set<string>(translatedRoutes);
