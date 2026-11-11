@@ -50,13 +50,16 @@ window.addEventListener('resize', updateProgress);
 updateProgress();
 
 if (!reduceMotion && !saveData) {
-  document.documentElement.classList.add('has-motion');
   void (async () => {
-    const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+    const animationModules = await Promise.all([
       import('gsap'),
       import('gsap/ScrollTrigger')
-    ]);
+    ]).catch(() => null);
+    if (!animationModules) return;
+
+    const [{ gsap }, { ScrollTrigger }] = animationModules;
     gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add('has-motion');
 
     const homeHero = document.querySelector<HTMLElement>('.review-hero');
   const innerHero = document.querySelector<HTMLElement>('.inner-hero');
