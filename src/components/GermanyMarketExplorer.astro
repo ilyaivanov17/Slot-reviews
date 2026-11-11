@@ -33,6 +33,7 @@ const copy = {
       'online-casino-games': 'Online-casino games'
     },
     listed: 'Related German domain(s) listed',
+    exactListed: 'Exact reviewed domain listed',
     notListed: 'No matching domain entry found',
     reviewed: 'Website in our profile',
     exactDomainMissing: 'No GGL Whitelist entry found for this exact domain in the dated snapshot.',
@@ -77,6 +78,7 @@ const copy = {
       'online-casino-games': 'Online-Casinospiele'
     },
     listed: 'Andere deutsche Domain(s) gelistet',
+    exactListed: 'Exakte geprüfte Domain gelistet',
     notListed: 'Kein passender Domain-Eintrag gefunden',
     reviewed: 'Website in unserem Profil',
     exactDomainMissing: 'Für genau diese Domain wurde im datierten GGL-Whitelist-Datenstand kein Eintrag gefunden.',
@@ -176,8 +178,8 @@ const entries = germanyMarketEntries.map((entry) => {
           >
             <div class="market-entry-topline">
               <span class="market-entry-index">{entry.casino.name}</span>
-              <span class:list={['market-entry-status', entry.reviewedDomainNote === 'related-domains-only' ? 'is-related' : 'is-unmatched']}>
-                {entry.reviewedDomainNote === 'related-domains-only' ? copy.listed : copy.notListed}
+              <span class:list={['market-entry-status', entry.exactReviewedDomainListed ? 'is-exact' : entry.reviewedDomainNote === 'related-domains-only' ? 'is-related' : 'is-unmatched']}>
+                {entry.exactReviewedDomainListed ? copy.exactListed : entry.reviewedDomainNote === 'related-domains-only' ? copy.listed : copy.notListed}
               </span>
             </div>
             <h3>{entry.casino.name}</h3>
@@ -306,6 +308,7 @@ const entries = germanyMarketEntries.map((entry) => {
   .market-entry-index{color:#687265;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
   .market-entry-status{display:inline-flex;max-width:62%;padding:6px 8px;border:1px solid #b4aa90;color:#54472d;background:#f7f2e8;font:700 9px/1.45 var(--mono);text-align:right}
   .market-entry-status.is-unmatched{border-color:#c7cbc4;color:#596158;background:#f3f4f0}
+  .market-entry-status.is-exact{border-color:#a3bea3;color:#294c2f;background:#edf4e9}
   .market-entry-card h3{font:700 28px/1.1 var(--display);letter-spacing:-.045em;color:#171c17;margin:12px 0 18px}
   .market-reviewed-domain,.market-operator{display:flex;flex-direction:column;gap:5px;padding:11px 0;border-top:1px solid #e3e5de}
   .market-reviewed-domain span,.market-operator span,.market-subheading{color:#777f73;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
