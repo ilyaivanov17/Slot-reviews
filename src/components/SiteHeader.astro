@@ -39,7 +39,7 @@ const languages: { code: PublishedLocaleCode; label: string; short: string }[] =
       <span class="brand-word">SLOT<span>REVIEWS</span><small>CASINO WEBSITE REVIEWS</small></span>
     </a>
     <nav class="primary-nav" aria-label={copy.nav}>
-      {links.map((link) => <a class:list={{ active: active === link.key }} href={localePath(link.path, locale)}>{link.label}</a>)}
+      {links.map((link) => <a class:list={{ active: active === link.key }} aria-current={active === link.key ? 'page' : undefined} href={localePath(link.path, locale)}>{link.label}</a>)}
     </nav>
     <div class="header-actions">
       <a class="header-cta" href={localePath('/casinos/', locale)}>{copy.browse} <span>↗</span></a>
@@ -50,7 +50,7 @@ const languages: { code: PublishedLocaleCode; label: string; short: string }[] =
     </div>
   </div>
   <div class="mobile-panel" id="mobile-navigation" data-mobile-panel inert>
-    {links.map((link) => <a href={localePath(link.path, locale)}>{link.label}<span>↗</span></a>)}
+    {links.map((link) => <a href={localePath(link.path, locale)} aria-current={active === link.key ? 'page' : undefined}>{link.label}<span>↗</span></a>)}
     <div class="mobile-language-links">{languages.map((language) => <a href={localePath(languagePath, language.code)} lang={language.code} aria-current={locale === language.code ? 'page' : undefined}>{language.label}</a>)}</div>
   </div>
 </header>
