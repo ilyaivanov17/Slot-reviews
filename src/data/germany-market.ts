@@ -51,7 +51,8 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
       { domain: '888.de', categories: ['online-poker', 'virtual-slots'] },
       { domain: '888poker.de', categories: ['online-poker'] },
       { domain: '888sport.de', categories: ['sports-betting'] },
-      { domain: '888slots.de', categories: ['virtual-slots'] }
+      { domain: '888slots.de', categories: ['virtual-slots'] },
+      { domain: 'mrgreen.de', categories: ['virtual-slots'] }
     ],
     note: {
       en: 'The GGL lists 888 Germany Limited for the specific German domains and product categories shown here. It also lists mrgreen.de for virtual slots under the same legal entity; that is a separate brand and is not presented here as an 888casino domain. The reviewed profile is 888casino.com; that international domain is not included in these German entries. The permissions of 888.de or 888slots.de must not be transferred to 888casino.com or to other 888 group companies.',
