@@ -41,6 +41,7 @@ const copy = {
     limitsHeading: 'How to interpret these records',
     refreshHeading: 'Review schedule',
     sourceLink: 'Open the official register',
+    marketIndexLink: 'All market checks',
     noOperator: 'No named licensee matched',
     status: 'Recorded status',
     category: 'Activity categories',
@@ -76,6 +77,7 @@ const copy = {
     limitsHeading: 'So sind die Registerangaben zu lesen',
     refreshHeading: 'Prüfzyklus',
     sourceLink: 'Amtliches Register öffnen',
+    marketIndexLink: 'Alle Marktchecks',
     noOperator: 'Kein passender Lizenzinhaber ermittelt',
     status: 'Eingetragener Status',
     category: 'Aktivitätskategorien',
@@ -242,6 +244,7 @@ function formatDate(value: string) {
           </div>
           <div class="market-source-links">
             <a href={snapshot.sourceUrl} target="_blank" rel="noopener noreferrer">{copy.sourceLink} ↗</a>
+            <a href={locale === 'de' ? '/de/markets/' : '/markets/'}>{copy.marketIndexLink} ↗</a>
             {locale === 'en' && snapshot.key === 'great-britain' && <a href="https://www.gamblingcommission.gov.uk/licensees-and-businesses/sectors/sector/remote" target="_blank" rel="noopener noreferrer">UKGC remote-licence activity definitions ↗</a>}
             {locale === 'de' && snapshot.key === 'great-britain' && <a href="https://www.gamblingcommission.gov.uk/licensees-and-businesses/sectors/sector/remote" target="_blank" rel="noopener noreferrer">UKGC-Definitionen der Fernvertriebslizenzen ↗</a>}
             {locale === 'en' && snapshot.key === 'germany' && <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/anlaufstellen-gluecksspielsucht" target="_blank" rel="noopener noreferrer">GGL information on gambling addiction support ↗</a>}
