@@ -869,3 +869,103 @@ body:has(.casino-home) .site-footer .footer-glow{
     transition-duration:.01ms!important;
   }
 }
+
+
+/* Hero composition refinement: keep the roulette wheel and editorial panel readable. */
+@media(min-width:761px){
+  .casino-home .review-casino-stage{
+    min-height:580px;
+    height:clamp(580px,48vw,680px);
+  }
+  .casino-home .roulette-wheel-shell{
+    left:3%;
+    top:48%;
+    width:min(64%,490px);
+    transform:translateY(-50%) rotate(-4deg);
+  }
+  .casino-home .review-hero-side{
+    width:min(39%,292px)!important;
+    right:18px!important;
+    bottom:18px!important;
+    padding:17px 17px 15px!important;
+  }
+  .casino-home .hero-question{
+    grid-template-columns:26px minmax(0,1fr);
+    gap:8px;
+    padding:9px 0;
+    font-size:9px;
+  }
+  .casino-home .hero-side-head{
+    font-size:7px;
+    padding-bottom:10px;
+  }
+  .casino-home .hero-side-foot{
+    padding-top:9px;
+    font-size:6px;
+  }
+}
+@media(max-width:760px){
+  .casino-home .review-casino-stage{
+    width:100%;
+    height:clamp(520px,79vw,570px);
+    min-height:520px;
+  }
+  .casino-home .roulette-wheel-shell{
+    left:50%;
+    top:36%;
+    width:min(73vw,355px);
+    transform:translate(-50%,-50%) rotate(-4deg);
+  }
+  .casino-home .review-hero-side{
+    left:50%!important;
+    right:auto!important;
+    bottom:13px!important;
+    width:min(470px,calc(100% - 26px))!important;
+    padding:13px 15px 11px!important;
+    transform:translateX(-50%);
+  }
+  .casino-home .hero-question{
+    grid-template-columns:24px minmax(0,1fr);
+    gap:9px;
+    padding:7px 0;
+    font-size:9px;
+  }
+  .casino-home .hero-side-head{
+    padding-bottom:8px;
+    margin-bottom:2px;
+    font-size:7px;
+  }
+  .casino-home .hero-side-foot{
+    padding-top:8px;
+    font-size:6px;
+  }
+  .casino-home .review-casino-chip.chip-gold{
+    right:5%;
+    top:5%;
+    width:66px;height:66px;
+  }
+  .casino-home .review-casino-chip.chip-gold b{font-size:20px}
+  .casino-home .review-casino-chip.chip-gold small{font-size:5px}
+}
+@media(max-width:480px){
+  .casino-home .review-casino-stage{
+    height:520px;
+    min-height:520px;
+  }
+  .casino-home .roulette-wheel-shell{
+    top:34%;
+    width:min(72vw,315px);
+  }
+  .casino-home .review-hero-side{
+    bottom:12px!important;
+    width:calc(100% - 24px)!important;
+    padding:12px 13px 10px!important;
+  }
+  .casino-home .hero-question{
+    padding:6px 0;
+    font-size:8px;
+    line-height:1.4;
+  }
+  .casino-home .hero-side-head{font-size:6px}
+  .casino-home .hero-side-foot{font-size:5px}
+}
