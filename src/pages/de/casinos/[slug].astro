@@ -100,7 +100,7 @@ const uniqueSources = [...new Map(allSources.map((source) => [source.url, source
   <div id="top"></div>
   <SiteHeader active="casinos" />
   <main class="inner-page casino-review-page">
-    <section class={\`inner-hero casino-profile-hero casino-profile-hero--\${profile.slug}\`}>
+    <section class={`inner-hero casino-profile-hero casino-profile-hero--${profile.slug}`}>
       <div class={`casino-profile-art casino-profile-art--${profile.slug}`} aria-hidden="true">
         {profile.slug === '888casino' && <div class="casino-art-scene casino-art-scene--888">
           <img class="casino-profile-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
