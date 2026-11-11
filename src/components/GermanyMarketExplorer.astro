@@ -35,6 +35,8 @@ const copy = {
     listed: 'Related German domain(s) listed',
     notListed: 'No matching domain entry found',
     reviewed: 'Website in our profile',
+    exactDomainMissing: 'No GGL Whitelist entry found for this exact domain in the dated snapshot.',
+    exactDomainListed: 'This exact domain appears in the GGL Whitelist snapshot.',
     listedDomains: 'Domains in the GGL list',
     operator: 'GGL-listed operator',
     noDomains: 'No matching German domain entry was identified for this profile in this snapshot.',
@@ -77,6 +79,8 @@ const copy = {
     listed: 'Andere deutsche Domain(s) gelistet',
     notListed: 'Kein passender Domain-Eintrag gefunden',
     reviewed: 'Website in unserem Profil',
+    exactDomainMissing: 'Für genau diese Domain wurde im datierten GGL-Whitelist-Datenstand kein Eintrag gefunden.',
+    exactDomainListed: 'Genau diese Domain ist im datierten GGL-Whitelist-Datenstand aufgeführt.',
     listedDomains: 'Domains in der GGL-Liste',
     operator: 'In der GGL genannter Veranstalter',
     noDomains: 'Für dieses Profil wurde in diesem Datenstand kein passender deutscher Domain-Eintrag ermittelt.',
@@ -177,7 +181,7 @@ const entries = germanyMarketEntries.map((entry) => {
               </span>
             </div>
             <h3>{entry.casino.name}</h3>
-            <div class="market-reviewed-domain"><span>{copy.reviewed}</span><code>{entry.reviewedDomain}</code></div>
+            <div class="market-reviewed-domain"><span>{copy.reviewed}</span><code>{entry.reviewedDomain}</code><small class="market-reviewed-domain-note">{entry.exactReviewedDomainListed ? copy.exactDomainListed : copy.exactDomainMissing}</small></div>
             {entry.operator && <div class="market-operator"><span>{copy.operator}</span><strong>{entry.operator}</strong></div>}
             <div class="market-domain-list">
               <span class="market-subheading">{copy.listedDomains}</span>
@@ -306,6 +310,7 @@ const entries = germanyMarketEntries.map((entry) => {
   .market-reviewed-domain,.market-operator{display:flex;flex-direction:column;gap:5px;padding:11px 0;border-top:1px solid #e3e5de}
   .market-reviewed-domain span,.market-operator span,.market-subheading{color:#777f73;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}
   .market-reviewed-domain code{color:#232b23;font:12px var(--mono);overflow-wrap:anywhere}
+  .market-reviewed-domain-note{color:#777f73;font-size:10px;line-height:1.5}
   .market-operator strong{color:#242d25;font-size:12px;font-weight:700}
   .market-domain-list{padding:14px 0;border-top:1px solid #e3e5de}
   .market-domain-row{display:grid;grid-template-columns:minmax(95px,.7fr) minmax(0,1.3fr);gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid #eff0eb}
