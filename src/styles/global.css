@@ -305,7 +305,7 @@ button{font:inherit}
   .topline{padding:0 20px;font-size:7px;gap:7px}.topline-link{display:none}
   .header-inner{height:70px}.primary-nav,.header-cta{display:none}.menu-toggle{display:block}
   .mobile-panel{display:flex;flex-direction:column;max-height:0;overflow:hidden;padding:0 22px;background:#0d1020;transition:max-height .35s,padding .35s}
-  .mobile-panel.is-open{max-height:300px;padding:12px 22px 22px;border-top:1px solid #ffffff14}
+  .mobile-panel.is-open{max-height:420px;padding:12px 22px 22px;border-top:1px solid #ffffff14}
   .mobile-panel a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #ffffff14;color:#d6d8e0;font-size:12px}
   .mobile-panel a span{color:var(--lime)}
   .hero-scene{min-height:0}
