@@ -516,6 +516,18 @@ import { casinos } from '../data/casinos';
         visibilityObserver.disconnect();
         document.removeEventListener('visibilitychange', onDocumentVisibility);
         cancelAnimationFrame(frameId);
+        scene.traverse((object) => {
+          if (!object.isMesh) return;
+          object.geometry?.dispose();
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach((material) => {
+            if (!material) return;
+            Object.values(material).forEach((value) => {
+              if (value?.isTexture) value.dispose();
+            });
+            material.dispose();
+          });
+        });
         renderer.dispose();
       }, { once: true });
     }
