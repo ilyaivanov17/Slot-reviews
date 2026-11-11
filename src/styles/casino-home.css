@@ -1603,3 +1603,51 @@ body:has(.casino-home) .site-footer .footer-glow{
   .casino-home .home-roulette-numbers span{font-size:7px}
   .casino-home .home-review-card-head{font-size:6px}
 }
+
+
+/* Homepage-only 3D roulette finish: one decorative wheel in the first screen. */
+.casino-home .home-hero-art{
+  perspective:1400px;
+  background:
+    radial-gradient(ellipse at 31% 45%,#315c3d 0%,#183421 40%,#0a150e 78%),
+    linear-gradient(145deg,#14291c,#08120c)!important;
+}
+.casino-home .home-roulette{
+  transform:perspective(1200px) rotateX(17deg) rotateZ(-8deg);
+  transform-origin:center 54%;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 34px 34px #000c);
+}
+.casino-home .home-roulette:before{
+  transform:translateZ(-9px);
+  box-shadow:
+    0 0 0 1px #f5dfa8,
+    0 0 0 7px #241b11,
+    0 0 0 10px #c8a66a,
+    0 18px 24px #000a;
+}
+.casino-home .home-roulette-track{
+  transform:translateZ(9px);
+  transform-style:preserve-3d;
+  box-shadow:inset 0 0 0 3px #d4b576,inset 0 0 0 9px #17130d,0 9px 18px #0008;
+}
+.casino-home .home-roulette-pockets{
+  transform:translateZ(3px);
+  box-shadow:inset 0 0 0 5px #17130d,0 0 0 2px #17130d,0 5px 12px #0007;
+}
+.casino-home .home-roulette-center{
+  transform:translate(-50%,-50%) translateZ(16px);
+  box-shadow:inset 0 0 0 5px #3a2918,0 8px 18px #000b,0 0 0 2px #f1d99f;
+}
+.casino-home .home-roulette-ball{
+  transform:translateZ(19px);
+  box-shadow:0 3px 9px #000c,0 0 0 3px #f2dfb22a,0 0 16px #fff8;
+}
+.casino-home .home-roulette-pointer{
+  transform:translateX(-50%) translateZ(22px);
+}
+@media(max-width:760px){
+  .casino-home .home-roulette{
+    transform:perspective(950px) rotateX(11deg) rotateZ(-6deg);
+  }
+}
