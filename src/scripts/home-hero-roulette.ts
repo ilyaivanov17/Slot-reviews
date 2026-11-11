@@ -375,6 +375,7 @@ if (host) {
       return true;
     } catch (error) {
       console.warn('Homepage roulette WebGL is unavailable; using the static wheel.', error);
+      dispose();
       return false;
     }
   };
@@ -424,6 +425,10 @@ if (host) {
       renderer.setAnimationLoop(null);
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
     }
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    reducedMotion.removeEventListener('change', syncAnimation);
+    window.removeEventListener('pagehide', dispose);
+    document.removeEventListener('astro:before-swap', dispose);
     loopRunning = false;
 
     const materials = new Set<THREE.Material>();
@@ -448,6 +453,12 @@ if (host) {
     renderer?.dispose();
     renderer?.domElement.remove();
     renderer = null;
+    scene = null;
+    camera = null;
+    rotor = null;
+    ball = null;
+    environmentTexture = null;
+    shadowTexture = null;
     host.classList.remove('is-webgl');
   };
 
