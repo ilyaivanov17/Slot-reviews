@@ -25,11 +25,11 @@ const accounts = {
 
 const activities = {
   bingo: { label: { en: 'Bingo Remote', de: 'Bingo (Fernvertrieb)' }, statusLabel: { en: 'Active', de: 'Aktiv' }, categories: ['remote-bingo'] },
-  casino: { label: { en: 'Casino Remote', de: 'Casino (Fernvertrieb)' }, statusLabel: 'Active', categories: ['remote-casino'] },
-  real: { label: { en: 'General Betting Standard — Real Event Remote', de: 'Allgemeine Wettlizenz — reale Ereignisse (Fernvertrieb)' }, statusLabel: 'Active', categories: ['real-event-betting'] },
-  virtual: { label: { en: 'General Betting Standard — Virtual Event Remote', de: 'Allgemeine Wettlizenz — virtuelle Ereignisse (Fernvertrieb)' }, statusLabel: 'Active', categories: ['virtual-event-betting'] },
-  pool: { label: { en: 'Pool Betting Remote', de: 'Poolwetten (Fernvertrieb)' }, statusLabel: 'Active', categories: ['pool-betting'] },
-  software: { label: { en: 'Gambling Software Remote', de: 'Glücksspielsoftware (Fernvertrieb)' }, statusLabel: 'Active', categories: ['remote-gambling-software'] }
+  casino: { label: { en: 'Casino Remote', de: 'Casino (Fernvertrieb)' }, statusLabel: { en: 'Active', de: 'Aktiv' }, categories: ['remote-casino'] },
+  real: { label: { en: 'General Betting Standard — Real Event Remote', de: 'Allgemeine Wettlizenz — reale Ereignisse (Fernvertrieb)' }, statusLabel: { en: 'Active', de: 'Aktiv' }, categories: ['real-event-betting'] },
+  virtual: { label: { en: 'General Betting Standard — Virtual Event Remote', de: 'Allgemeine Wettlizenz — virtuelle Ereignisse (Fernvertrieb)' }, statusLabel: { en: 'Active', de: 'Aktiv' }, categories: ['virtual-event-betting'] },
+  pool: { label: { en: 'Pool Betting Remote', de: 'Poolwetten (Fernvertrieb)' }, statusLabel: { en: 'Active', de: 'Aktiv' }, categories: ['pool-betting'] },
+  software: { label: { en: 'Gambling Software Remote', de: 'Glücksspielsoftware (Fernvertrieb)' }, statusLabel: { en: 'Active', de: 'Aktiv' }, categories: ['remote-gambling-software'] }
 };
 
 const profileBySlug = new Map(casinos.map((casino) => [casino.slug, casino]));
@@ -90,7 +90,7 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       domains: [
         {
           domain: '888casino.com',
-          statusLabel: 'Active',
+          statusLabel: { en: 'Active', de: 'Aktiv' },
           categories: [],
           note: {
             en: 'The register lists the apex domain 888casino.com. The reviewed profile homepage uses the www. host; the register view does not show that host as a separate row.',
@@ -117,9 +117,9 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       exactDomainStatus: 'listed',
       operator: 'Betway Limited',
       accountNumber: accounts.betway,
-      licenceStatusLabel: 'Active',
+      licenceStatusLabel: { en: 'Active', de: 'Aktiv' },
       domains: [
-        { domain: 'betway.com', statusLabel: 'Active', categories: [], sourceUrl: domainUrl(accounts.betway) }
+        { domain: 'betway.com', statusLabel: { en: 'Active', de: 'Aktiv' }, categories: [], sourceUrl: domainUrl(accounts.betway) }
       ],
       activities: [activities.casino, activities.real, activities.virtual],
       note: {
@@ -139,11 +139,11 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       exactDomainStatus: 'related-domain-only',
       operator: 'LeoVegas Gaming PLC',
       accountNumber: accounts.leovegas,
-      licenceStatusLabel: 'Active',
+      licenceStatusLabel: { en: 'Active', de: 'Aktiv' },
       domains: [
         {
           domain: 'leovegas.co.uk',
-          statusLabel: 'Active',
+          statusLabel: { en: 'Active', de: 'Aktiv' },
           categories: [],
           note: {
             en: 'The register lists leovegas.co.uk as active. The reviewed profile homepage uses www.leovegas.co.uk; the www. host is not shown as a separate row for this .co.uk domain.',
@@ -170,9 +170,9 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       exactDomainStatus: 'listed',
       operator: 'Platinum Gaming Limited',
       accountNumber: accounts.unibet,
-      licenceStatusLabel: 'Active',
+      licenceStatusLabel: { en: 'Active', de: 'Aktiv' },
       domains: [
-        { domain: 'www.unibet.co.uk', statusLabel: 'Active', categories: [], sourceUrl: domainUrl(accounts.unibet) }
+        { domain: 'www.unibet.co.uk', statusLabel: { en: 'Active', de: 'Aktiv' }, categories: [], sourceUrl: domainUrl(accounts.unibet) }
       ],
       activities: [activities.bingo, activities.casino, activities.real, activities.virtual, activities.pool],
       note: {
@@ -192,11 +192,11 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       exactDomainStatus: 'related-domain-only',
       operator: 'Rank Interactive (Gibraltar) Limited',
       accountNumber: accounts.grosvenor,
-      licenceStatusLabel: 'Active',
+      licenceStatusLabel: { en: 'Active', de: 'Aktiv' },
       domains: [
         {
           domain: 'grosvenorcasinos.com',
-          statusLabel: 'Active',
+          statusLabel: { en: 'Active', de: 'Aktiv' },
           categories: [],
           note: {
             en: 'The register lists the apex domain grosvenorcasinos.com as active. The reviewed profile homepage uses www.grosvenorcasinos.com; the www. host is not shown as a separate row.',
