@@ -11,14 +11,16 @@ menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   const nextOpen = !isOpen;
   menuButton.setAttribute('aria-expanded', String(nextOpen));
-  menuButton.setAttribute('aria-label', nextOpen ? 'Close navigation' : 'Open navigation');
+  menuButton.setAttribute('aria-label', nextOpen
+    ? (menuButton.dataset.closeLabel ?? 'Close navigation')
+    : (menuButton.dataset.openLabel ?? 'Open navigation'));
   mobilePanel?.classList.toggle('is-open', nextOpen);
   mobilePanel?.toggleAttribute('inert', !nextOpen);
 });
 
 const closeMenu = () => {
   menuButton?.setAttribute('aria-expanded', 'false');
-  menuButton?.setAttribute('aria-label', 'Open navigation');
+  menuButton?.setAttribute('aria-label', menuButton?.dataset.openLabel ?? 'Open navigation');
   mobilePanel?.classList.remove('is-open');
   mobilePanel?.setAttribute('inert', '');
 };
