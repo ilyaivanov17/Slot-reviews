@@ -94,7 +94,7 @@ const entries = snapshot.entries.map((entry) => {
       entry.reviewedDomain,
       entry.operator ?? '',
       entry.accountNumber ?? '',
-      entry.domains.map((domain) => domain.domain + ' ' + domain.statusLabel).join(' '),
+      entry.domains.map((domain) => domain.domain + ' ' + domain.statusLabel[locale]).join(' '),
       entry.activities.map((activity) => activity.label[locale]).join(' '),
       entry.note[locale]
     ].join(' ').toLocaleLowerCase()
@@ -188,7 +188,7 @@ function formatDate(value: string) {
                 </div>
                 <div class="market-domain-meta">
                   <span class:list={['market-domain-status', domain.statusLabel.en.toLowerCase().includes('active') ? 'is-active' : 'is-other']} >{domain.statusLabel[locale]}</span>
-                  {domain.sourceUrl && <a href={domain.sourceUrl} target="_blank" rel="noopener noreferrer">{locale === 'de' ? 'Register' : 'Register'} ↗</a>}
+                  {domain.sourceUrl && <a href={domain.sourceUrl} target="_blank" rel="noopener noreferrer">{locale === 'de' ? 'Register öffnen' : 'Open register'} ↗</a>}
                   {domain.categories.length > 0 && <div class="market-category-tags">{domain.categories.map((id) => {
                     const category = snapshot.categories.find((item) => item.id === id);
                     return category && <span class="market-category-tag">{category.label[locale]}</span>;
