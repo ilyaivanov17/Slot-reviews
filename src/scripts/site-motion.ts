@@ -235,8 +235,6 @@ if (!reduceMotion && !saveData) {
   }
 
 
-}
-
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
 }, { once: true });
