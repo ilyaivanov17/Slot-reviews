@@ -70,8 +70,8 @@ const localizedRecordStatus = (label: string) => {
 };
 const localizedDomainStatus = (label: string) => {
   const normalized = label.toLowerCase();
-  if (normalized.includes('active')) return 'Aktiv';
   if (normalized.includes('inactive')) return 'Inaktiv';
+  if (normalized.includes('active')) return 'Aktiv';
   if (normalized.includes('suspended')) return 'Ausgesetzt';
   if (normalized.includes('revoked')) return 'Widerrufen';
   if (normalized.includes('expired')) return 'Abgelaufen';
