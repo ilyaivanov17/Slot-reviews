@@ -1148,3 +1148,113 @@ body:has(.casino-home) .site-footer .footer-glow{
     top:35%!important;width:min(78vw,340px)!important;
   }
 }
+
+
+/* Final first-screen visibility fix: remove the rectangular photo layer entirely. */
+.casino-home .review-hero-visual{
+  position:relative!important;
+  display:block!important;
+  min-height:620px!important;
+  height:clamp(580px,49vw,700px)!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+.casino-home .review-casino-stage{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:visible!important;
+  background:
+    radial-gradient(ellipse at 35% 43%,#294a34 0%,#14281c 45%,#08120c 78%),
+    linear-gradient(145deg,#14271b,#07110b)!important;
+  border:1px solid #d4b77733!important;
+  border-radius:4px!important;
+}
+.casino-home .review-casino-stage>.review-hero-photo{display:none!important}
+.casino-home .review-casino-stage>.roulette-wheel-shell{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  z-index:8!important;
+  left:2%!important;right:auto!important;top:46%!important;
+  width:min(68%,510px)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  box-sizing:border-box!important;
+  padding:clamp(10px,1.4vw,17px)!important;
+  border-radius:50%!important;
+  clip-path:circle(50%)!important;
+  overflow:visible!important;
+  background:radial-gradient(circle at 34% 24%,#f6dfaa 0%,#b88f50 26%,#49351e 70%,#120e09 100%)!important;
+  box-shadow:0 34px 65px #000d,0 0 0 2px #e4c77f,0 0 0 10px #d7b97916!important;
+  transform:translateY(-50%) rotate(-7deg)!important;
+}
+.casino-home .review-casino-stage>.roulette-wheel-shell>.roulette-wheel{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  box-sizing:border-box!important;
+  border-radius:50%!important;
+  clip-path:circle(50%)!important;
+  overflow:hidden!important;
+  border:5px solid #211b11!important;
+  background:
+    radial-gradient(circle at center,#07100a 0 21%,#d5b36d 21.4% 22.6%,#17130d 23% 27%,transparent 27.5% 37%,#d6b775 37.4% 38.5%,#2a2115 39% 40%,transparent 40.5% 47%,#d8b775 47.3% 48.5%,#17120c 49% 50%,transparent 51%),
+    var(--roulette-pocket-surface)!important;
+}
+.casino-home .review-casino-stage>.roulette-wheel-shell:before,
+.casino-home .review-casino-stage>.roulette-wheel-shell:after{border-radius:50%!important;pointer-events:none}
+.casino-home .review-casino-stage .roulette-number-ring{z-index:5!important}
+.casino-home .review-casino-stage .roulette-hub{z-index:7!important}
+.casino-home .review-casino-stage .roulette-spindle{z-index:9!important}
+.casino-home .review-casino-stage .roulette-ball{z-index:10!important}
+.casino-home .review-hero-visual>.review-hero-side{
+  display:block!important;
+  position:absolute!important;
+  z-index:30!important;
+  left:auto!important;right:16px!important;top:auto!important;bottom:16px!important;
+  width:min(42%,330px)!important;
+  visibility:visible!important;opacity:1!important;
+  background:linear-gradient(145deg,#101e16f5,#08100cf7)!important;
+  border:1px solid #d9b97888!important;
+  box-shadow:0 24px 60px #000b!important;
+}
+.casino-home .topline--home{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:1002!important;
+}
+.casino-home~.site-header--home,
+.site-header--home{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:sticky!important;top:0!important;z-index:1001!important;
+  min-height:70px!important;
+  background:linear-gradient(180deg,#10251afc,#0b1912fc)!important;
+  border-bottom:1px solid #c7a66c88!important;
+}
+.site-header--home .header-inner{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  min-height:70px!important;align-items:center!important;
+}
+.site-header--home .brand,
+.site-header--home .header-actions,
+.site-header--home .primary-nav{visibility:visible!important;opacity:1!important}
+@media(max-width:900px){
+  .casino-home .review-hero-visual{height:600px!important;min-height:600px!important}
+  .casino-home .review-casino-stage>.roulette-wheel-shell{
+    left:50%!important;top:38%!important;width:min(72vw,430px)!important;
+    transform:translate(-50%,-50%) rotate(-6deg)!important;
+  }
+  .casino-home .review-hero-visual>.review-hero-side{
+    left:50%!important;right:auto!important;bottom:12px!important;
+    width:min(460px,calc(100% - 26px))!important;
+    transform:translateX(-50%)!important;
+  }
+}
+@media(max-width:600px){
+  .casino-home .review-hero-visual{height:590px!important;min-height:590px!important}
+  .casino-home .review-casino-stage>.roulette-wheel-shell{
+    top:34%!important;width:min(76vw,350px)!important;
+  }
+  .site-header--home .header-inner{min-height:62px!important}
+}
