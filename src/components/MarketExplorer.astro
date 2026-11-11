@@ -176,7 +176,7 @@ function formatDate(value: string) {
               <span>{entry.operator ? copy.operator : copy.noOperator}</span>
               <strong>{entry.operator ?? (locale === 'de' ? 'Nicht im geprüften Datensatz zugeordnet' : 'Not identified in the checked record')}</strong>
               {entry.accountNumber && <a href={`https://www.gamblingcommission.gov.uk/public-register/business/detail/${entry.accountNumber}`} target="_blank" rel="noopener noreferrer">{copy.account}: {entry.accountNumber} ↗</a>}
-              {entry.licenceStatusLabel && <small>{copy.licenceStatus}: {entry.licenceStatusLabel}</small>}
+              {entry.licenceStatusLabel && <small>{copy.licenceStatus}: {entry.licenceStatusLabel[locale]}</small>}
             </div>
 
             <div class="market-domain-list">
@@ -187,7 +187,7 @@ function formatDate(value: string) {
                   {domain.note && <small class="market-domain-note">{domain.note[locale]}</small>}
                 </div>
                 <div class="market-domain-meta">
-                  <span class:list={['market-domain-status', domain.statusLabel.toLowerCase().includes('active') ? 'is-active' : 'is-other']}>{domain.statusLabel}</span>
+                  <span class:list={['market-domain-status', domain.statusLabel.en.toLowerCase().includes('active') ? 'is-active' : 'is-other']} >{domain.statusLabel[locale]}</span>
                   {domain.sourceUrl && <a href={domain.sourceUrl} target="_blank" rel="noopener noreferrer">{locale === 'de' ? 'Register' : 'Register'} ↗</a>}
                   {domain.categories.length > 0 && <div class="market-category-tags">{domain.categories.map((id) => {
                     const category = snapshot.categories.find((item) => item.id === id);
@@ -201,7 +201,7 @@ function formatDate(value: string) {
               <span class="market-subheading">{copy.activitiesHeading}</span>
               {entry.activities.map((activity) => <div class="market-activity-row">
                 <span>{activity.label[locale]}</span>
-                <strong>{activity.statusLabel}</strong>
+                <strong >{activity.statusLabel[locale]}</strong>
               </div>)}
             </div>}
 
