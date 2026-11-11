@@ -10,7 +10,6 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const isGerman = locale === 'de';
 const copy = {
   en: {
     title: 'Germany Gambling Market Check | Slot Reviews',
@@ -20,6 +19,7 @@ const copy = {
     lede: 'A source-led check of the German domains and product categories recorded by the official GGL Whitelist for the casino websites in our directory. A brand name or foreign licence is never treated as German authorisation.',
     snapshot: 'GGL source snapshot',
     checked: 'Checked by Slot Reviews',
+    nextReview: 'Next planned review',
     tracked: 'Profiles checked',
     filterHeading: 'Find a domain or product category',
     searchLabel: 'Search brand, domain or operator',
@@ -36,7 +36,6 @@ const copy = {
     reviewed: 'Website in our profile',
     listedDomains: 'Domains in the GGL list',
     operator: 'GGL-listed operator',
-    noOperator: 'No matching operator entry identified',
     noDomains: 'No matching German domain entry was identified for this profile in this snapshot.',
     profile: 'Open research profile',
     resultStart: 'Showing',
@@ -47,7 +46,6 @@ const copy = {
     categoryNote: 'The GGL lists sports betting, virtual slots, online poker and online-casino games as separate categories. Some online-casino entries in the source carry a state-specific territorial scope, such as Schleswig-Holstein. A permission for virtual slots does not authorise roulette, baccarat or other online-casino games. The filter above only searches the six profiles in this directory, not every German licensee.',
     missingTitle: 'What “no matching entry” means',
     missing: 'It means we did not find the exact reviewed domain in this dated register snapshot. It is not a court decision, a quality rating or a statement about every company using a similar brand name. A listed related .de domain does not extend permission to a different .com or .co.uk domain.',
-    methodTitle: 'How to read this check',
     method: 'We compare exact website domains and product categories, then identify the legal operator only where the GGL entry names one. We do not infer permissions from brand ownership, a group relationship, a foreign licence, a search-engine result or an operator marketing statement.',
     official: 'Open the official GGL Whitelist',
     safer: 'GGL information on player protection',
@@ -63,6 +61,7 @@ const copy = {
     lede: 'Ein quellenbasierter Abgleich der deutschen Domains und Spielarten, die für die Casino-Websites in unserem Verzeichnis in der amtlichen GGL-Whitelist stehen. Ein Markenname oder eine ausländische Lizenz gilt niemals automatisch als deutsche Erlaubnis.',
     snapshot: 'Stand der GGL-Quelle',
     checked: 'Von Slot Reviews geprüft',
+    nextReview: 'Nächste geplante Prüfung',
     tracked: 'Geprüfte Profile',
     filterHeading: 'Domain oder Spielart finden',
     searchLabel: 'Marke, Domain oder Betreiber suchen',
@@ -79,7 +78,6 @@ const copy = {
     reviewed: 'Website in unserem Profil',
     listedDomains: 'Domains in der GGL-Liste',
     operator: 'In der GGL genannter Veranstalter',
-    noOperator: 'Kein passender Betreibereintrag ermittelt',
     noDomains: 'Für dieses Profil wurde in diesem Datenstand kein passender deutscher Domain-Eintrag ermittelt.',
     profile: 'Rechercheprofil öffnen',
     resultStart: 'Angezeigt',
@@ -90,7 +88,6 @@ const copy = {
     categoryNote: 'Die GGL führt Sportwetten, virtuelle Automatenspiele, Online-Poker und Online-Casinospiele als getrennte Kategorien. Bei einzelnen Online-Casinospiel-Einträgen nennt die Quelle ein räumlich begrenztes Vertriebsgebiet, etwa Schleswig-Holstein. Eine Erlaubnis für virtuelle Automatenspiele erlaubt nicht automatisch Roulette, Baccarat oder andere Online-Casinospiele. Der Filter oben durchsucht nur die sechs Profile dieses Verzeichnisses, nicht alle in Deutschland erlaubten Anbieter.',
     missingTitle: 'Was „kein passender Eintrag“ bedeutet',
     missing: 'Es bedeutet, dass wir die exakt recherchierte Domain in diesem datierten Registerstand nicht gefunden haben. Es ist weder eine gerichtliche Entscheidung noch eine Qualitätsbewertung oder eine Aussage über jedes Unternehmen mit einem ähnlichen Markennamen. Eine gelistete .de-Domain überträgt ihre Erlaubnis nicht auf eine andere .com- oder .co.uk-Domain.',
-    methodTitle: 'So lesen Sie diesen Marktcheck',
     method: 'Wir gleichen konkrete Website-Domains und Spielarten ab und nennen die Betreibergesellschaft nur dann, wenn sie im GGL-Eintrag steht. Erlaubnisse werden nicht aus Markeneigentum, Konzernzugehörigkeit, einer ausländischen Lizenz, Suchmaschinentreffern oder Werbeaussagen des Anbieters abgeleitet.',
     official: 'Amtliche GGL-Whitelist öffnen',
     safer: 'GGL-Informationen zum Spielerschutz',
@@ -138,6 +135,7 @@ const entries = germanyMarketEntries.map((entry) => {
         <div class="inner-hero-meta">
           <span><i></i> {copy.snapshot}: {new Date(germanyMarketSource.sourceSnapshotDate + 'T12:00:00Z').toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>
           <span>{copy.checked}: {new Date(germanyMarketSource.checkedOn + 'T12:00:00Z').toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>
+          <span>{copy.nextReview}: {new Date(germanyMarketSource.nextReview + 'T12:00:00Z').toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>
           <span>{entries.length} {copy.tracked}</span>
         </div>
       </div>
