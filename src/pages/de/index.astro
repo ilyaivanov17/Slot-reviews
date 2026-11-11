@@ -2,14 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import RouletteGame from '../../components/RouletteGame.astro';
 import '../../styles/casino-home.css';
 import { casinos } from '../../data/casinos';
 
-const rouletteNumbers = ["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"];
-const rouletteReds = new Set(["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"]);
-const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
-  const colour = number === "0" ? "#08713d" : rouletteReds.has(number) ? "#b52d2b" : "#111713";
-  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
 }).join(", ")})`;
 const germanDescriptions: Record<string, string> = {
   '888casino': 'Eine internationale Marke mit unterschiedlichen Betreibergesellschaften und Genehmigungen je nach Markt.',
@@ -21,57 +17,14 @@ const germanDescriptions: Record<string, string> = {
 };
 ---
 <BaseLayout
-  title="Online-Casinos prüfen: Anbieter, Lizenzen & Bedingungen | Slot Reviews"
-  description="Unabhängige Recherche zu Online-Casino-Websites: Betreibergesellschaften, Lizenzregister, Bonusbedingungen, Auszahlungen und Spielerschutz."
+  title="Europäisches Roulette & unabhängige Casino-Recherche | Slot Reviews"
+  description="Spiele europäisches Single-Zero-Roulette mit virtuellen Credits, entdecke Casino-Profile und vergleiche Anbieter, Lizenzen und Bedingungen."
   lang="de"
 >
   <div id="top"></div>
   <SiteHeader active="home" />
   <main class="review-portal casino-home">
-    <section class="review-hero">
-      <div class="review-hero-grid"></div>
-      <div class="wrap review-hero-layout">
-        <div class="review-hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> UNABHÄNGIGE RECHERCHE ZU ONLINE-CASINOS</p>
-          <h1>Hinter dem Glanz.<br/><em>Fakten zuerst.</em></h1>
-          <p class="review-hero-lede">Wir prüfen Online-Casino-Websites als Produkte: Wer betreibt sie? Was steht in den Bedingungen? Wie funktionieren Ein- und Auszahlungen? Welche Funktionen bietet die Plattform – und was sollten Nutzer vor einer Anmeldung wissen?</p>
-          <div class="review-hero-actions">
-            <a class="button button-lime" href="/de/casinos/">Casino-Profile ansehen <span>↗</span></a>
-            <a class="button button-outline" href="/de/compare/">Websites vergleichen <span>↗</span></a>
-          </div>
-          <div class="review-hero-meta"><span>INTERNATIONALE MARKEN</span><i></i><span>MARKTBEZOGENE PRÜFUNGEN</span><i></i><span>KEINE ERFUNDENEN BEWERTUNGEN</span></div>
-        </div>
-        <div class="review-casino-stage" aria-label="Europäisches Roulette mit 37 Zahlenfeldern">
-          <img class="review-hero-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
-          <div class="roulette-wheel-shell">
-            <div class="roulette-wheel" aria-hidden="true" style={`--roulette-pocket-surface:${roulettePocketGradient}`}>
-              <div class="roulette-number-ring">
-                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "pocket-green" : rouletteReds.has(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
-              </div>
-              <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
-            </div>
-            <span class="roulette-ball" aria-hidden="true"></span>
-            <a class="roulette-wheel-hit" href="/de/roulette/" aria-label="Interaktives Roulette öffnen"><span>ROULETTE ÖFFNEN <b>↗</b></span></a>
-          </div>
-          <div class="casino-dice" aria-hidden="true">
-            <div class="casino-die face-five"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="casino-die die-red face-three"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="review-casino-chip chip-gold" aria-hidden="true"><b>18+</b><small>VERANTWORTUNGSVOLL</small></div>
-          <div class="review-casino-chip chip-green" aria-hidden="true"><b>01</b><small>FAKTEN ZUERST</small></div>
-          <div class="review-hero-side">
-            <div class="hero-side-head"><span>WAS EIN REVIEW KLÄREN SOLLTE</span><span>01 — 05</span></div>
-            <div class="hero-question"><b>01</b><span>Welches Unternehmen betreibt die Website?</span></div>
-            <div class="hero-question"><b>02</b><span>Welche Lizenz gilt für genau diese Version?</span></div>
-            <div class="hero-question"><b>03</b><span>Was steht in Bonus- und Auszahlungsbedingungen?</span></div>
-            <div class="hero-question"><b>04</b><span>Welche Spiele, Zahlungen und Währungen gibt es?</span></div>
-            <div class="hero-question"><b>05</b><span>Was wurde getestet – und was ist noch offen?</span></div>
-            <div class="hero-side-foot">EIN MARKENNAME IST NOCH KEIN REVIEW.</div>
-          </div>
-        </div>
-      </div>
-      <div class="wrap review-hero-bottom"><span>CASINO-PROFILE / VERGLEICHE / RATGEBER</span><span>18+ · GLÜCKSSPIEL MIT VERANTWORTUNG</span></div>
-    </section>
+    <RouletteGame />
 
     <div class="review-marquee" aria-label="Themen unserer Recherche"><div class="review-marquee-track">
       {Array.from({ length: 2 }).map(() => <div class="review-marquee-run"><span>BETREIBER & LIZENZ</span><i>✦</i><span>BEDINGUNGEN VON BONI</span><i>✦</i><span>EINZAHLUNG & AUSZAHLUNG</span><i>✦</i><span>SPIELE & ANBIETER</span><i>✦</i><span>SPIELERSCHUTZ</span><i>✳</i></div>)}
@@ -80,7 +33,7 @@ const germanDescriptions: Record<string, string> = {
     <section class="review-experience" aria-labelledby="de-experience-title">
       <div class="experience-backdrop" aria-hidden="true"><span class="experience-orbit experience-orbit-a"></span><span class="experience-orbit experience-orbit-b"></span><span class="experience-spark experience-spark-a">✦</span><span class="experience-spark experience-spark-b">✧</span></div>
       <div class="wrap">
-        <div class="review-section-heading"><div><p class="eyebrow">01 / DIGITALE SPIELWELTEN</p><h2 id="de-experience-title">Vier Formate.<br/><em>Ein genauer Blick.</em></h2></div><p>Slots, Live-Tische, Sportwetten und schnelle Runden unterscheiden sich in Ablauf und Regeln. Wir erklären die Formate – und prüfen die Bedingungen hinter der Oberfläche.</p></div>
+        <div class="review-section-heading"><div><p class="eyebrow">01 / ANGEBOTE RICHTIG EINORDNEN</p><h2 id="de-experience-title">Mehr als das Spiel.<br/><em>Die Details zählen.</em></h2></div><p>Slots, Live-Tische, Sportwetten und schnelle Runden unterscheiden sich in Ablauf und Regeln. Wir erklären die Formate – und prüfen die Bedingungen hinter der Oberfläche.</p></div>
         <div class="experience-grid">
           <a class="experience-card experience-slots" data-experience-card href="/de/casinos/" aria-label="Casino-Profile ansehen"><div class="experience-card-top"><span>01 / SLOTS</span><span>REELS & BONUSRUNDE</span></div><div class="experience-art slots-art" aria-hidden="true"><img class="experience-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async"/></div><div class="experience-card-copy"><h3>Slots & Sofortspiele</h3><p>Spielmechanik, Bonusfunktionen und Volatilität – erklärt, ohne daraus ein Gewinnversprechen zu machen.</p><span class="experience-card-open">CASINO-PROFILE ANSEHEN <b>↗</b></span></div></a>
           <a class="experience-card experience-live" data-experience-card href="/de/casinos/" aria-label="Live-Casino-Profile ansehen"><div class="experience-card-top"><span>02 / LIVE-CASINO</span><span>AM SPIELTISCH</span></div><div class="experience-art live-art" aria-hidden="true"><img class="experience-photo" src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&amp;dl=pexels-shvetsa-6664144.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async"/></div><div class="experience-card-copy"><h3>Live-Casino & Tischspiele</h3><p>Spielregeln, Dealer-Formate, Studios und die Details, die das Live-Angebot prägen.</p><span class="experience-card-open">CASINO-PROFILE ANSEHEN <b>↗</b></span></div></a>
@@ -116,7 +69,7 @@ const germanDescriptions: Record<string, string> = {
       <p class="language-edition-note">Eine Sprachfassung wird erst veröffentlicht, wenn ihre Inhalte übersetzt und redaktionell geprüft wurden. Es gibt keine automatisch erzeugten Maschinenkopien.</p>
     </div></section>
 
-    <section class="review-roulette-callout"><div class="wrap"><div><p class="eyebrow">04 / INTERAKTIVER TISCH</p><h2>Europäisches Roulette.<br/><em>Eine Null. 37 Felder.</em></h2><p>Entdecke das Layout und die Regeln eines virtuellen Single-Zero-Roulettes. Das Spiel nutzt ausschließlich virtuelle Credits.</p><a class="button button-lime" href="/de/roulette/">Roulette öffnen <span>↗</span></a></div></div></section>
+    
   </main>
   <SiteFooter />
 </BaseLayout>

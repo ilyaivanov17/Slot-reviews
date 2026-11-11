@@ -969,3 +969,37 @@ body:has(.casino-home) .site-footer .footer-glow{
   .casino-home .hero-side-head{font-size:6px}
   .casino-home .hero-side-foot{font-size:5px}
 }
+
+/* The homepage opens on the playable roulette table instead of a decorative wheel. */
+.casino-home .roulette-suite{padding:clamp(28px,3.1vw,44px) 0 clamp(50px,5vw,70px)!important;background:radial-gradient(ellipse at 50% 0%,#23422f6b,transparent 52%),linear-gradient(180deg,#07120d 0%,#0b1710 58%,#09130d 100%)}
+.casino-home .roulette-suite:before,.casino-home .roulette-suite:after{opacity:.65}
+.casino-home .roulette-suite-inner{width:min(1380px,calc(100% - 64px))}
+.casino-home .roulette-intro{align-items:center;gap:28px;margin-bottom:23px}
+.casino-home .roulette-intro h2{font-size:clamp(42px,5vw,66px);line-height:.98;letter-spacing:-.065em}
+.casino-home .roulette-intro-copy{max-width:720px;margin:12px 0 0;color:#c2c8bb;font-size:13px;line-height:1.7}
+.casino-home .roulette-edition-stamp{flex:none;border-color:#d9b97877;border-radius:4px;background:linear-gradient(145deg,#d8b87820,#101a12aa)}
+.casino-home .roulette-game-shell{grid-template-columns:minmax(0,1fr) 306px;gap:12px;padding:10px;border-color:#d9b97888;border-radius:7px;box-shadow:0 28px 68px #0007,inset 0 1px #fff2}
+.casino-home .roulette-machine{border-color:#d9b97855;border-radius:3px}
+.casino-home .roulette-stage{height:clamp(380px,36vw,470px);min-height:380px}
+.casino-home .roulette-side-panel{border-color:#d9b97848;border-radius:3px;background:linear-gradient(155deg,#16291e,#0a130d)}
+.casino-home .review-marquee{margin:0}
+@media(max-width:1120px){
+ .casino-home .roulette-suite-inner{width:calc(100% - 44px)}
+ .casino-home .roulette-game-shell{grid-template-columns:minmax(0,1fr) 270px}
+ .casino-home .roulette-stage{height:clamp(350px,42vw,430px);min-height:350px}
+}
+@media(max-width:860px){
+ .casino-home .roulette-suite{padding:30px 0 48px!important}
+ .casino-home .roulette-suite-inner{width:min(100% - 36px,720px)}
+ .casino-home .roulette-game-shell{grid-template-columns:1fr}
+ .casino-home .roulette-stage{height:clamp(340px,58vw,430px);min-height:340px}
+}
+@media(max-width:600px){
+ .casino-home .roulette-suite{padding:25px 0 40px!important}
+ .casino-home .roulette-suite-inner{width:calc(100% - 22px)}
+ .casino-home .roulette-intro{align-items:flex-start;gap:12px;margin-bottom:17px}
+ .casino-home .roulette-intro h2{font-size:clamp(36px,10vw,43px)}
+ .casino-home .roulette-intro-copy{max-width:250px;font-size:10px;line-height:1.65}
+ .casino-home .roulette-stage{height:310px;min-height:290px}
+ .casino-home .roulette-edition-stamp{gap:7px;padding:8px 9px}
+}
