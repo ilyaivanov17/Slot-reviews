@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import '../styles/casino-home.css';
 import { casinos } from '../data/casinos';
 import { translations } from '../i18n/es-fr-content';
 import type { PublishedLocaleCode } from '../i18n/locales';
@@ -32,7 +33,7 @@ const descriptions: Record<string, Record<string,string>> = {
 ---
 <BaseLayout title={c.title} description={c.description} lang={locale}>
   <div id="top"></div><SiteHeader active="home" />
-  <main class="review-portal">
+  <main class="review-portal casino-home">
     <section class="review-hero">
       <div class="review-hero-grid"></div>
       <div class="wrap review-hero-layout">

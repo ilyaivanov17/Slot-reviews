@@ -2,15 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import RoulettePreview from '../components/RoulettePreview.astro';
+import '../styles/casino-home.css';
 import { casinos } from '../data/casinos';
 
-const rouletteNumbers = ["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"];
-const rouletteReds = new Set(["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"]);
-const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
-  const colour = number === "0" ? "#08713d" : rouletteReds.has(number) ? "#b52d2b" : "#111713";
-  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
-}).join(", ")})`;
 ---
 <BaseLayout
   title="Online Casino Reviews & Comparisons | Slot Reviews"
@@ -18,7 +12,7 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
 >
   <div id="top"></div>
   <SiteHeader active="home" />
-  <main class="review-portal">
+  <main class="review-portal casino-home">
     <section class="review-hero">
       <div class="review-hero-grid"></div>
       <div class="wrap review-hero-layout">
@@ -32,46 +26,20 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
           </div>
           <div class="review-hero-meta"><span>GLOBAL EDITORIAL COVERAGE</span><i></i><span>MARKET-SPECIFIC FACT CHECKS</span><i></i><span>NO INVENTED RATINGS</span></div>
         </div>
-        <div class="review-casino-stage" aria-label="Three-dimensional European roulette wheel with numbered red, black and green pockets">
-          <img class="review-hero-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
-          <div class="roulette-wheel-shell">
-            <div class="roulette-wheel" aria-hidden="true" style={`--roulette-pocket-surface:${roulettePocketGradient}`}>
-              <div class="roulette-number-ring">
-                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "pocket-green" : rouletteReds.has(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
-              </div>
-              <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
-            </div>
-            <span class="roulette-ball" aria-hidden="true"></span>
-            <a class="roulette-wheel-hit" href="/roulette/" aria-label="Open the interactive European roulette table"><span>OPEN THE TABLE <b>↗</b></span></a>
+        <div class="review-hero-visual home-hero-art">
+          <div class="home-roulette home-roulette-3d" role="img" aria-label="Decorative, realistic three-dimensional European roulette wheel">
+            <canvas class="home-roulette-canvas" aria-hidden="true"></canvas>
+            <span class="home-wheel-caption">EUROPEAN ROULETTE <i>✦</i> SINGLE ZERO</span>
           </div>
-          <div class="casino-card-fan" aria-hidden="true">
-            <div class="casino-playing-card playing-ace"><span class="playing-corner">A <i>♠</i></span><b>♠</b><span class="playing-corner playing-corner-bottom">A <i>♠</i></span></div>
-            <div class="casino-playing-card playing-queen"><span class="playing-corner">Q <i>♥</i></span><b>♥</b><span class="playing-corner playing-corner-bottom">Q <i>♥</i></span></div>
-            <div class="casino-playing-card playing-king"><span class="playing-corner">K <i>♦</i></span><b>♦</b><span class="playing-corner playing-corner-bottom">K <i>♦</i></span></div>
+          <div class="home-review-card">
+            <div class="home-review-card-head"><span>THE REVIEW CHECKLIST</span><b>01 — 05</b></div>
+            <div class="home-review-row"><b>01</b><span>Who operates this website?</span></div>
+            <div class="home-review-row"><b>02</b><span>Which licence applies to this version?</span></div>
+            <div class="home-review-row"><b>03</b><span>What do bonus and withdrawal terms say?</span></div>
+            <div class="home-review-row"><b>04</b><span>Which games and payment methods are offered?</span></div>
+            <div class="home-review-row"><b>05</b><span>What is tested — and what remains unverified?</span></div>
+            <p class="home-review-foot">A BRAND NAME IS NOT A REVIEW.</p>
           </div>
-          <div class="casino-slot-machine" aria-hidden="true">
-            <span class="slot-machine-label">THE REVIEW DESK</span>
-            <div class="slot-machine-reels"><b>7</b><b>♦</b><b>7</b></div>
-            <span class="slot-machine-foot">CHECK THE DETAILS</span>
-          </div>
-          <div class="casino-chip-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><b>SR</b></div>
-          <div class="casino-dice" aria-hidden="true">
-            <div class="casino-die face-five"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="casino-die die-red face-three"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="casino-floating-suits" aria-hidden="true"><span>♠</span><span>♦</span><span>♣</span><span>♥</span></div>
-          <div class="review-casino-chip chip-gold" aria-hidden="true"><b>18+</b><small>PLAY RESPONSIBLY</small></div>
-          <div class="review-casino-chip chip-green" aria-hidden="true"><b>01</b><small>FACTS FIRST</small></div>
-          <div class="review-casino-stamp" aria-hidden="true"><span>THE HOUSE IS IN THE DETAILS</span><b>✳</b></div>
-        <div class="review-hero-side">
-          <div class="hero-side-head"><span>WHAT A REVIEW SHOULD ANSWER</span><span>01 — 05</span></div>
-          <div class="hero-question"><b>01</b><span>Who actually operates this website?</span></div>
-          <div class="hero-question"><b>02</b><span>Which licence applies to this version?</span></div>
-          <div class="hero-question"><b>03</b><span>What do the bonus and withdrawal terms say?</span></div>
-          <div class="hero-question"><b>04</b><span>Which games, payments and currencies are offered?</span></div>
-          <div class="hero-question"><b>05</b><span>What is tested — and what is still unverified?</span></div>
-          <div class="hero-side-foot">A BRAND NAME IS NOT A REVIEW.</div>
-        </div>
         </div>
       </div>
       <div class="wrap review-hero-bottom"><span>CASINO REVIEWS / COMPARISONS / PLAYER GUIDES</span><span>18+ · GAMBLE RESPONSIBLY</span></div>
@@ -97,8 +65,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
         </div>
 
         <div class="experience-grid">
-          <article class="experience-card experience-slots" data-experience-card>
-            <a class="experience-card-hit-area" href="/casinos/" aria-label="Explore casino profiles featuring slots and instant games"></a>
+          <a class="experience-card experience-slots" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring slots and instant games">
+            
             <div class="experience-card-top"><span>01 / SLOT ARCADE</span><span>REELS IN MOTION</span></div>
             <div class="experience-art slot-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/3021120/pexels-photo-3021120.jpeg?cs=srgb&dl=pexels-myatezhny39-3021120.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -135,11 +103,11 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Slots & instant games</h3>
               <p>Reels, bonus rounds, game mechanics and volatility — explained without dressing a feature up as a guarantee.</p>
-            <a class="experience-card-open" href="/casinos/">EXPLORE CASINO PROFILES <b>↗</b></a></div>
-          </article>
+            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
+          </a>
 
-          <article class="experience-card experience-live" data-experience-card>
-            <a class="experience-card-hit-area" href="/casinos/" aria-label="Explore casino profiles featuring live casino and table games"></a>
+          <a class="experience-card experience-live" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring live casino and table games">
+            
             <div class="experience-card-top"><span>02 / LIVE CASINO</span><span>TABLESIDE VIEW</span></div>
             <div class="experience-art live-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&dl=pexels-shvetsa-6664144.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -147,11 +115,11 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Live casino & table games</h3>
               <p>Dealer-led tables, game rules, studio formats and the details that shape the live experience.</p>
-            <a class="experience-card-open" href="/casinos/">EXPLORE CASINO PROFILES <b>↗</b></a></div>
-          </article>
+            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
+          </a>
 
-          <article class="experience-card experience-sports" data-experience-card>
-            <a class="experience-card-hit-area" href="/casinos/" aria-label="Explore casino profiles featuring sportsbook products"></a>
+          <a class="experience-card experience-sports" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring sportsbook products">
+            
             <div class="experience-card-top"><span>03 / SPORTSBOOK</span><span>IN-PLAY INTERFACE</span></div>
             <div class="experience-art sports-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&dl=pexels-siarhei-nester-318033361-28827841.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -159,11 +127,11 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Sportsbooks & live markets</h3>
               <p>Sports coverage, market formats, in-play tools and the rules behind settlement and account limits.</p>
-            <a class="experience-card-open" href="/casinos/">EXPLORE CASINO PROFILES <b>↗</b></a></div>
-          </article>
+            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
+          </a>
 
-          <article class="experience-card experience-crash" data-experience-card>
-            <a class="experience-card-hit-area" href="/casinos/" aria-label="Explore casino profiles featuring crash and arcade games"></a>
+          <a class="experience-card experience-crash" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring crash and arcade games">
+            
             <div class="experience-card-top"><span>04 / CRASH & ARCADE</span><span>FAST-PACE FORMATS</span></div>
             <div class="experience-art crash-art" aria-hidden="true">
               <img class="experience-photo" src="https://images.pexels.com/photos/9072202/pexels-photo-9072202.jpeg?cs=srgb&dl=pexels-yankrukov-9072202.jpg&fm=jpg" alt="" loading="lazy" decoding="async" />
@@ -171,8 +139,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="experience-card-copy">
               <h3>Crash, arcade & quick-play</h3>
               <p>Fast rounds and rising-risk mechanics call for clear rules, transparent round history and sensible limits.</p>
-            <a class="experience-card-open" href="/casinos/">EXPLORE CASINO PROFILES <b>↗</b></a></div>
-          </article>
+            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
+          </a>
         </div>
         <p class="experience-footnote"><span>✳</span> Illustrative artwork, not real games or live events. Formats, features and legal availability vary by operator and location.</p>
       </div>
@@ -185,8 +153,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
           <div><p>These are initial operator profiles based on public company, licensing and terms information. They are research entries — not paid rankings or completed hands-on reviews.</p><a class="underlined-link" href="/casinos/">All casino profiles <span>↗</span></a></div>
         </div>
         <div class="review-card-grid">
-          {casinos.map((casino, index) => <article class="review-casino-card">
-            <a class="review-casino-card-hit-area" href={`/casinos/${casino.slug}/`} aria-label={`Read the ${casino.name} casino profile`}></a>
+          {casinos.map((casino, index) => <a class="review-casino-card" href={`/casinos/${casino.slug}/`} aria-label={`Read the ${casino.name} casino profile`}>
+            
             <div class="review-card-top"><span>OPERATOR PROFILE</span><span>0{index + 1}</span></div>
             <div class="review-card-suit" aria-hidden="true">{['♠', '♥', '♦', '♣'][index % 4]}</div>
             <div class="review-card-identity">
@@ -196,8 +164,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <h3>{casino.name}</h3>
             <p>{casino.shortDescription}</p>
             <div class="review-card-status">DESK RESEARCH · NOT YET RATED</div>
-            <div class="review-card-bottom"><span>{casino.lastChecked}</span><a class="review-card-open-link" href={`/casinos/${casino.slug}/`}>OPEN PROFILE ↗</a></div>
-          </article>)}
+            <div class="review-card-bottom"><span>{casino.lastChecked}</span><span class="review-card-open-link">OPEN PROFILE ↗</span></div>
+          </a>)}
         </div>
         <p class="review-integrity-note">A licence or company record is not a quality rating. We do not publish a score until the product review has enough current, documented evidence.</p>
       </div>
@@ -233,7 +201,472 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
         <div><p>Slot Reviews is an international editorial publication, not a directory for one country. Articles and casino profiles are designed to be published in separate language editions. Language and location are different: a translated page does not mean a casino is available or legal in every country.</p><div class="language-roadmap"><span>ENGLISH</span><span>DEUTSCH</span><span>ESPAÑOL</span><span>FRANÇAIS</span></div><small>Language editions are released only when their content has been translated and checked — not as automatic machine-translated copies.</small></div>
       </div>
     </section>
-    <RoulettePreview />
   </main>
   <SiteFooter />
+
+  <script>
+    import * as THREE from 'three';
+
+    const mount = document.querySelector('.home-roulette-3d');
+    const canvas = mount?.querySelector('.home-roulette-canvas');
+
+    if (mount && canvas && !mount.dataset.sceneReady) {
+      mount.dataset.sceneReady = 'true';
+      try {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, -6.55, 8.9);
+      camera.lookAt(0, 0, 0.15);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'low-power'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+
+      scene.add(new THREE.AmbientLight(0xffe6bd, 1.15));
+      const key = new THREE.DirectionalLight(0xffe2ad, 3.1);
+      key.position.set(-4, 5, 9);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      scene.add(key);
+      const fill = new THREE.PointLight(0x9d4938, 75, 12);
+      fill.position.set(4, -2, 4);
+      scene.add(fill);
+      const rimLight = new THREE.PointLight(0xffd58b, 95, 13);
+      rimLight.position.set(-3, 1, 5);
+      scene.add(rimLight);
+
+      const wheel = new THREE.Group();
+      wheel.rotation.x = -0.16;
+      wheel.rotation.z = -0.12;
+      scene.add(wheel);
+
+      const gold = new THREE.MeshStandardMaterial({ color: 0xc69a58, metalness: 0.88, roughness: 0.23 });
+      const brightGold = new THREE.MeshStandardMaterial({ color: 0xf0d49a, metalness: 0.92, roughness: 0.18 });
+      const darkGold = new THREE.MeshStandardMaterial({ color: 0x493019, metalness: 0.78, roughness: 0.31 });
+      const mahogany = new THREE.MeshStandardMaterial({ color: 0x24130d, metalness: 0.28, roughness: 0.3 });
+      const black = new THREE.MeshStandardMaterial({ color: 0x111713, metalness: 0.36, roughness: 0.3 });
+      const red = new THREE.MeshStandardMaterial({ color: 0x9f2428, metalness: 0.22, roughness: 0.32 });
+      const green = new THREE.MeshStandardMaterial({ color: 0x08713d, metalness: 0.25, roughness: 0.3 });
+
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(3.08, 3.19, 0.68, 160, 1), mahogany);
+      plinth.rotation.x = Math.PI / 2;
+      plinth.position.z = -0.27;
+      plinth.castShadow = true;
+      plinth.receiveShadow = true;
+      wheel.add(plinth);
+
+      const lowerBand = new THREE.Mesh(new THREE.CylinderGeometry(3.13, 3.18, 0.09, 160), darkGold);
+      lowerBand.rotation.x = Math.PI / 2;
+      lowerBand.position.z = -0.58;
+      lowerBand.castShadow = true;
+      wheel.add(lowerBand);
+
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(3.05, 3.12, 0.52, 160, 1), darkGold);
+      body.rotation.x = Math.PI / 2;
+      body.position.z = -0.02;
+      body.castShadow = true;
+      body.receiveShadow = true;
+      wheel.add(body);
+
+      // A polished lower brass pinstripe makes the wheel's physical thickness legible.
+      torus(3.13, 0.035, -0.53, brightGold, 160);
+
+      function torus(radius, tube, z, material, radialSegments = 128) {
+        const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 12, radialSegments), material);
+        mesh.position.z = z;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        wheel.add(mesh);
+        return mesh;
+      }
+
+      torus(3.0, 0.105, 0.23, gold);
+      torus(2.88, 0.035, 0.305, brightGold);
+      torus(2.67, 0.055, 0.245, darkGold);
+      torus(2.56, 0.028, 0.31, brightGold);
+      torus(1.48, 0.075, 0.29, gold);
+      torus(1.39, 0.025, 0.36, brightGold);
+
+      // Individually modelled numbered pockets, separated by raised brass dividers.
+      const numbers = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+      const reds = new Set([32,19,21,25,34,27,36,30,23,5,16,1,14,9,18,7,12,3]);
+      const step = Math.PI * 2 / 37;
+      const start = -Math.PI / 2 - step / 2;
+
+      numbers.forEach((number, index) => {
+        const angle = start + index * step;
+        const shape = new THREE.Shape();
+        const inner = 1.52, outer = 2.59, half = step * 0.475;
+        shape.moveTo(inner * Math.cos(-half), inner * Math.sin(-half));
+        shape.lineTo(outer * Math.cos(-half), outer * Math.sin(-half));
+        shape.absarc(0, 0, outer, -half, half, false);
+        shape.lineTo(inner * Math.cos(half), inner * Math.sin(half));
+        shape.absarc(0, 0, inner, half, -half, true);
+        const geometry = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.13,
+          bevelEnabled: true,
+          bevelSegments: 2,
+          bevelSize: 0.018,
+          bevelThickness: 0.025,
+          curveSegments: 3
+        });
+        const material = number === 0 ? green : reds.has(number) ? red : black;
+        const pocket = new THREE.Mesh(geometry, material);
+        pocket.rotation.z = angle;
+        pocket.position.z = 0.29;
+        pocket.castShadow = true;
+        pocket.receiveShadow = true;
+        wheel.add(pocket);
+
+        const divider = new THREE.Mesh(
+          new THREE.BoxGeometry(0.035, 1.08, 0.11),
+          brightGold
+        );
+        divider.position.set(Math.cos(angle) * 2.05, Math.sin(angle) * 2.05, 0.39);
+        divider.rotation.z = angle + Math.PI / 2;
+        divider.castShadow = true;
+        wheel.add(divider);
+
+        const labelCanvas = document.createElement('canvas');
+        labelCanvas.width = 128;
+        labelCanvas.height = 160;
+        const ctx = labelCanvas.getContext('2d');
+        ctx.clearRect(0, 0, 128, 160);
+        ctx.fillStyle = number === 0 ? '#e7f4d8' : '#fff0d3';
+        ctx.font = 'bold 76px Georgia';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = '#000';
+        ctx.shadowBlur = 8;
+        ctx.fillText(String(number), 64, 80);
+        const texture = new THREE.CanvasTexture(labelCanvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        const label = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.28, 0.36),
+          new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
+        );
+        const radius = 2.28;
+        label.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0.455);
+        label.rotation.z = angle + Math.PI / 2;
+        wheel.add(label);
+      });
+
+      // Layered central spindle and sculpted brass hub.
+      const hubBase = new THREE.Mesh(new THREE.CylinderGeometry(1.34, 1.43, 0.22, 96), darkGold);
+      hubBase.rotation.x = Math.PI / 2;
+      hubBase.position.z = 0.37;
+      hubBase.castShadow = true;
+      wheel.add(hubBase);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.28, 0.19, 96), gold);
+      hub.rotation.x = Math.PI / 2;
+      hub.position.z = 0.49;
+      hub.castShadow = true;
+      wheel.add(hub);
+      torus(1.13, 0.045, 0.61, brightGold, 96);
+      torus(0.96, 0.025, 0.615, darkGold, 96);
+
+      const center = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.82, 0.91, 0.19, 96),
+        new THREE.MeshStandardMaterial({ color: 0x17251a, metalness: 0.48, roughness: 0.3 })
+      );
+      center.rotation.x = Math.PI / 2;
+      center.position.z = 0.57;
+      center.castShadow = true;
+      wheel.add(center);
+
+      const medallion = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.62, 0.12, 80), brightGold);
+      medallion.rotation.x = Math.PI / 2;
+      medallion.position.z = 0.69;
+      medallion.castShadow = true;
+      wheel.add(medallion);
+      const centerFace = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.48, 0.5, 0.1, 80),
+        new THREE.MeshStandardMaterial({ color: 0x263a29, metalness: 0.55, roughness: 0.25 })
+      );
+      centerFace.rotation.x = Math.PI / 2;
+      centerFace.position.z = 0.77;
+      wheel.add(centerFace);
+
+      // Small engraved SR medallion lettering.
+      const badge = document.createElement('canvas');
+      badge.width = 512; badge.height = 256;
+      const badgeCtx = badge.getContext('2d');
+      badgeCtx.fillStyle = '#ead19a';
+      badgeCtx.font = 'bold 150px Georgia';
+      badgeCtx.textAlign = 'center';
+      badgeCtx.textBaseline = 'middle';
+      badgeCtx.fillText('SR', 256, 128);
+      const badgeTexture = new THREE.CanvasTexture(badge);
+      badgeTexture.colorSpace = THREE.SRGBColorSpace;
+      const badgeMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.68, 0.34),
+        new THREE.MeshBasicMaterial({ map: badgeTexture, transparent: true })
+      );
+      badgeMesh.position.z = 0.835;
+      wheel.add(badgeMesh);
+
+      // Ivory ball with a real specular highlight and a subtle gold track.
+      const ballTrack = new THREE.Mesh(new THREE.TorusGeometry(2.78, 0.045, 10, 128), brightGold);
+      ballTrack.position.z = 0.4;
+      wheel.add(ballTrack);
+      const ball = new THREE.Mesh(
+        new THREE.SphereGeometry(0.105, 32, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0xfff8e8, metalness: 0.08, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08 })
+      );
+      ball.position.set(2.77, 0.28, 0.52);
+      ball.castShadow = true;
+      wheel.add(ball);
+
+      // Floating pointer above the rim.
+      const pointer = new THREE.Mesh(
+        new THREE.ConeGeometry(0.13, 0.34, 4),
+        brightGold
+      );
+      pointer.position.set(0, 2.93, 0.55);
+      pointer.rotation.z = Math.PI;
+      pointer.castShadow = true;
+      wheel.add(pointer);
+
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(3.48, 128),
+        new THREE.MeshStandardMaterial({ color: 0x101a13, metalness: 0.34, roughness: 0.54 })
+      );
+      floor.position.z = -0.66;
+      floor.receiveShadow = true;
+      wheel.add(floor);
+
+      const outerInlay = new THREE.Mesh(
+        new THREE.TorusGeometry(3.2, 0.018, 8, 160),
+        brightGold
+      );
+      outerInlay.position.z = -0.57;
+      wheel.add(outerInlay);
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const resize = () => {
+        const width = Math.max(1, mount.clientWidth);
+        const height = Math.max(1, mount.clientHeight);
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      };
+      const observer = new ResizeObserver(resize);
+      observer.observe(mount);
+      resize();
+
+      const clock = new THREE.Clock();
+      let frameId = 0;
+      let isVisible = true;
+      const render = () => {
+        const elapsed = clock.getElapsedTime();
+        if (!reducedMotion) {
+          wheel.rotation.z = -0.12 + Math.sin(elapsed * 0.12) * 0.025;
+          ball.position.x = Math.cos(elapsed * 0.32) * 2.77;
+          ball.position.y = Math.sin(elapsed * 0.32) * 2.77;
+        }
+        renderer.render(scene, camera);
+        if (!reducedMotion && isVisible && !document.hidden) frameId = requestAnimationFrame(render);
+      };
+      const canAnimate = () => !reducedMotion && isVisible && !document.hidden;
+      const stopRender = () => {
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+      };
+      const startRender = () => {
+        if (canAnimate() && !frameId) frameId = requestAnimationFrame(render);
+      };
+      const visibilityObserver = new IntersectionObserver(([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (canAnimate()) startRender();
+        else stopRender();
+      }, { threshold: 0.05 });
+      const onDocumentVisibility = () => {
+        if (document.hidden) stopRender();
+        else startRender();
+      };
+      document.addEventListener('visibilitychange', onDocumentVisibility);
+      visibilityObserver.observe(mount);
+      render();
+
+      if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        mount.addEventListener('pointermove', (event) => {
+          const rect = mount.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          wheel.rotation.x = -0.16 + y * 0.055;
+          wheel.rotation.y = x * 0.055;
+        });
+        mount.addEventListener('pointerleave', () => {
+          wheel.rotation.x = -0.16;
+          wheel.rotation.y = 0;
+        });
+      }
+
+      document.addEventListener('astro:before-swap', () => {
+        observer.disconnect();
+        visibilityObserver.disconnect();
+        document.removeEventListener('visibilitychange', onDocumentVisibility);
+        cancelAnimationFrame(frameId);
+        scene.traverse((object) => {
+          if (!object.isMesh) return;
+          object.geometry?.dispose();
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach((material) => {
+            if (!material) return;
+            Object.values(material).forEach((value) => {
+              if (value?.isTexture) value.dispose();
+            });
+            material.dispose();
+          });
+        });
+        renderer.dispose();
+      }, { once: true });
+      } catch (error) {
+        // Keep the homepage usable on browsers where WebGL cannot initialize.
+        console.warn('Homepage roulette could not initialize:', error);
+        mount.dataset.sceneReady = 'fallback';
+        canvas.remove();
+        mount.classList.add('home-roulette-fallback');
+        mount.setAttribute('aria-label', 'Decorative roulette illustration unavailable in this browser');
+      }
+    }
+  </script>
+  <style is:global>
+    .casino-home .home-roulette-fallback{
+      display:grid!important;
+      place-items:center!important;
+      border:1px solid #b58a4c55!important;
+      border-radius:50%!important;
+      background:radial-gradient(circle at 50% 45%,#34271b 0%,#17130f 52%,#090b09 72%)!important;
+      box-shadow:inset 0 0 0 12px #b58a4c18,inset 0 0 0 18px #090909,0 30px 55px #0009!important;
+    }
+    .casino-home .home-roulette-fallback::before{
+      content:"3D ROULETTE UNAVAILABLE";
+      display:grid;
+      place-items:center;
+      width:64%;
+      aspect-ratio:1;
+      border:5px double #c7a36c;
+      border-radius:50%;
+      color:#dfc58e;
+      background:repeating-conic-gradient(from -5deg,#751f24 0deg 9.73deg,#101713 9.73deg 19.46deg);
+      box-shadow:inset 0 0 0 22px #16110d, inset 0 0 0 26px #c7a36c,0 10px 24px #000b;
+      font:700 9px/1 var(--mono);
+      letter-spacing:.16em;
+      text-align:center;
+    }
+    .casino-home .home-roulette-3d{
+      position:relative!important;
+      width:min(100%,620px)!important;
+      height:clamp(390px,42vw,560px)!important;
+      display:block!important;
+      overflow:visible!important;
+      border:0!important;
+      background:transparent!important;
+      box-shadow:none!important;
+      filter:drop-shadow(0 34px 28px #000a)!important;
+      perspective:none!important;
+      transform:none!important;
+    }
+    .casino-home .home-roulette-3d::before{
+      content:""!important;
+      display:block!important;
+      position:absolute!important;
+      z-index:-1!important;
+      inset:9%!important;
+      border:0!important;
+      border-radius:50%!important;
+      background:radial-gradient(ellipse at 50% 48%,#d5a65b55 0%,#a66b3930 38%,transparent 72%)!important;
+      filter:blur(28px);
+      box-shadow:none!important;
+      pointer-events:none;
+    }
+    .casino-home .home-roulette-3d::after{
+      content:""!important;
+      display:block!important;
+      position:absolute!important;
+      z-index:-2!important;
+      left:13%!important;
+      right:13%!important;
+      bottom:7%!important;
+      height:13%!important;
+      border:0!important;
+      border-radius:50%!important;
+      background:radial-gradient(ellipse,#000b 0%,#0005 42%,transparent 74%)!important;
+      filter:blur(14px);
+      transform:none!important;
+      box-shadow:none!important;
+      pointer-events:none;
+    }
+    .casino-home .home-roulette-3d{
+      animation:none!important;
+      border-radius:0!important;
+      aspect-ratio:auto!important;
+    }
+    .casino-home .home-roulette-canvas{
+      display:block;
+      width:100%!important;
+      height:100%!important;
+      outline:none;
+      opacity:0;
+      animation:homeRouletteReveal .9s .12s ease-out forwards;
+    }
+    .casino-home .home-wheel-caption{
+      position:absolute;
+      left:50%;
+      bottom:0;
+      transform:translateX(-50%);
+      white-space:nowrap;
+      color:#dfc58e;
+      font:700 8px/1.4 var(--mono);
+      letter-spacing:.2em;
+      text-shadow:0 2px 8px #000;
+      pointer-events:none;
+    }
+    .casino-home .home-wheel-caption i{color:#d2a45d;font-style:normal;padding:0 7px}
+    @keyframes homeRouletteReveal{
+      from{opacity:0;transform:translateY(16px) scale(.97)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
+    @media(max-width:760px){
+      .casino-home .home-roulette-3d{
+        width:100%!important;
+        height:min(82vw,390px)!important;
+        min-height:280px!important;
+      }
+    }
+    @media(prefers-reduced-motion:reduce){
+      .casino-home .home-roulette-3d,
+      .casino-home .home-roulette-canvas{animation:none!important;opacity:1!important}
+    }
+    .casino-home .home-roulette-fallback::before{
+      content:"3D ROULETTE UNAVAILABLE"!important;
+      display:grid!important;
+      place-items:center!important;
+      width:64%!important;
+      aspect-ratio:1!important;
+      border:5px double #c7a36c!important;
+      border-radius:50%!important;
+      color:#dfc58e!important;
+      background:repeating-conic-gradient(from -5deg,#751f24 0deg 9.73deg,#101713 9.73deg 19.46deg)!important;
+      box-shadow:inset 0 0 0 22px #16110d,inset 0 0 0 26px #c7a36c,0 10px 24px #000b!important;
+      font:700 9px/1 var(--mono)!important;
+      letter-spacing:.16em!important;
+      text-align:center!important;
+      position:relative!important;
+      inset:auto!important;
+      filter:none!important;
+      z-index:1!important;
+    }
+  </style>
+
 </BaseLayout>

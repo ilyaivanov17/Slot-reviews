@@ -278,7 +278,16 @@ if (root) {
       tone(120, 0.28, 'sawtooth', 0.018);
 
       if (!wheel || !ball) {
-        window.setTimeout(() => finishSpin(winningIndex), 850);
+        const fallbackWheel = root.querySelector<HTMLElement>('.roulette-fallback-wheel');
+        fallbackWheel?.classList.remove('is-spinning');
+        if (fallbackWheel) {
+          void fallbackWheel.offsetWidth;
+          fallbackWheel.classList.add('is-spinning');
+        }
+        window.setTimeout(() => {
+          fallbackWheel?.classList.remove('is-spinning');
+          finishSpin(winningIndex);
+        }, 1700);
         return;
       }
 
@@ -582,8 +591,8 @@ if (root) {
         ball = null;
         stage.classList.add('roulette-webgl-fallback');
         if (fallback) {
-          fallback.querySelector('b')!.textContent = isGerman ? 'EUROPÄISCHES ROULETTE' : 'EUROPEAN ROULETTE';
-          fallback.querySelector('small')!.textContent = isGerman ? '3D-ANSICHT IN DIESEM BROWSER NICHT VERFÜGBAR' : '3D VIEW UNAVAILABLE IN THIS BROWSER';
+          fallback.querySelector('.roulette-fallback-caption b')!.textContent = isGerman ? 'EUROPÄISCHES ROULETTE' : 'EUROPEAN ROULETTE';
+          fallback.querySelector('.roulette-fallback-caption small')!.textContent = isGerman ? '3D-ANSICHT NICHT VERFÜGBAR · 2D-TISCH AKTIV' : '3D VIEW UNAVAILABLE · 2D TABLE ACTIVE';
         }
         if (loader) loader.hidden = true;
         return false;
