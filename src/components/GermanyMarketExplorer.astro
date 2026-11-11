@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const isGerman = locale === 'de';
 const copy = {
   en: {
     title: 'Germany Gambling Market Check | Slot Reviews',
@@ -48,7 +49,7 @@ const copy = {
     missing: 'It means we did not find the exact reviewed domain in this dated register snapshot. It is not a court decision, a quality rating or a statement about every company using a similar brand name. A listed related .de domain does not extend permission to a different .com or .co.uk domain.',
     method: 'We compare exact website domains and product categories, then identify the legal operator only where the GGL entry names one. We do not infer permissions from brand ownership, a group relationship, a foreign licence, a search-engine result or an operator marketing statement.',
     official: 'Open the official GGL Whitelist',
-    safer: 'GGL information on player protection',
+    safer: 'GGL player-protection information (German)',
     profiles: 'Browse all casino profiles',
     updated: 'The GGL says the Whitelist is updated when needed and at least monthly. This page is a dated editorial snapshot, not a live connection to the regulator register.',
     disclaimer: 'Research information, not legal advice. Always check the original register and the exact website before relying on a permission statement.'
