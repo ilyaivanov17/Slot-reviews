@@ -51,8 +51,8 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
       { domain: '888slots.de', categories: ['virtual-slots'] }
     ],
     note: {
-      en: 'The GGL lists 888 Germany Limited for the specific German domains and product categories shown here. The reviewed profile is 888casino.com; that international domain is not included in these German entries. The permissions of 888.de or 888slots.de must not be transferred to 888casino.com or to other 888 group companies.',
-      de: 'Die GGL führt 888 Germany Limited für die hier genannten deutschen Domains und Spielarten. Das recherchierte Profil betrifft 888casino.com; diese internationale Domain ist in den deutschen Einträgen nicht enthalten. Die Erlaubnisse für 888.de oder 888slots.de dürfen weder auf 888casino.com noch auf andere Gesellschaften der 888-Gruppe übertragen werden.'
+      en: 'The GGL lists 888 Germany Limited for the specific German domains and product categories shown here. It also lists mrgreen.de for virtual slots under the same legal entity; that is a separate brand and is not presented here as an 888casino domain. The reviewed profile is 888casino.com; that international domain is not included in these German entries. The permissions of 888.de or 888slots.de must not be transferred to 888casino.com or to other 888 group companies.',
+      de: 'Die GGL führt 888 Germany Limited für die hier genannten deutschen Domains und Spielarten. Unter derselben juristischen Person ist außerdem mrgreen.de für virtuelle Automatenspiele aufgeführt; dies ist eine separate Marke und wird hier nicht als 888casino-Domain dargestellt. Das recherchierte Profil betrifft 888casino.com; diese internationale Domain ist in den deutschen Einträgen nicht enthalten. Die Erlaubnisse für 888.de oder 888slots.de dürfen weder auf 888casino.com noch auf andere Gesellschaften der 888-Gruppe übertragen werden.'
     }
   },
   {
