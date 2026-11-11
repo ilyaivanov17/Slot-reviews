@@ -202,7 +202,7 @@ const uniqueSources = [...new Map(allSources.map((source) => [source.url, source
                 <p class="licence-record-scope"><strong>LIZENZKATEGORIE / PRODUKTUMFANG (ORIGINALBEZEICHNUNG)</strong>{record.productScope}</p>
                 {record.domains.length > 0 && <div class="licence-domain-list">
                   <span>DOMAIN-EINTRÄGE</span>
-                  {record.domains.map((domain) => <div><b>{domain.domain}</b><small>{localizedDomainStatus(domain.statusLabel)}{domain.note ? \` · \${domain.note}\` : ''}</small></div>)}
+                  {record.domains.map((domain) => <div><b>{domain.domain}</b><small>{localizedDomainStatus(domain.statusLabel)}{domain.note ? ` · ${domain.note}` : ''}</small></div>)}
                 </div>}
                 <div class="licence-record-footer"><span>{evidenceLabel(record.evidenceLevel)}</span><small>GEPRÜFT {formatDate(record.checkedOn).toUpperCase()}</small></div>
                 <div class="licence-reference-list licence-reference-list--compact">
