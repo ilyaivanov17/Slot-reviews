@@ -4648,3 +4648,15 @@ a:focus-visible,button:focus-visible{
   .review-card-grid-directory>.review-casino-card,
   .review-card-grid-directory .review-card-art img{transition:none!important}
 }
+
+
+/* 888 mark: retain vertical centring after the shared 3D transform pass. */
+/* The 3D art pass must not replace the numeral's vertical-centre translation. */
+.casino-profile-hero--888casino .casino-art-scene--888 .casino-art-888-number{
+  transform:translateY(-54%) translateZ(32px)!important;
+}
+@media(max-width:700px){
+  .casino-profile-hero--888casino .casino-art-scene--888 .casino-art-888-number{
+    transform:translateY(-54%) translateZ(32px)!important;
+  }
+}
