@@ -221,8 +221,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
       mount.dataset.sceneReady = 'true';
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-      camera.position.set(0, -6.8, 8.7);
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, -6.55, 8.9);
       camera.lookAt(0, 0, 0.15);
 
       const renderer = new THREE.WebGLRenderer({
@@ -259,16 +259,33 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
       const gold = new THREE.MeshStandardMaterial({ color: 0xc69a58, metalness: 0.88, roughness: 0.23 });
       const brightGold = new THREE.MeshStandardMaterial({ color: 0xf0d49a, metalness: 0.92, roughness: 0.18 });
       const darkGold = new THREE.MeshStandardMaterial({ color: 0x493019, metalness: 0.78, roughness: 0.31 });
+      const mahogany = new THREE.MeshStandardMaterial({ color: 0x24130d, metalness: 0.28, roughness: 0.3 });
       const black = new THREE.MeshStandardMaterial({ color: 0x111713, metalness: 0.36, roughness: 0.3 });
       const red = new THREE.MeshStandardMaterial({ color: 0x9f2428, metalness: 0.22, roughness: 0.32 });
       const green = new THREE.MeshStandardMaterial({ color: 0x08713d, metalness: 0.25, roughness: 0.3 });
 
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(3.05, 3.12, 0.52, 128, 1), darkGold);
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(3.08, 3.19, 0.68, 160, 1), mahogany);
+      plinth.rotation.x = Math.PI / 2;
+      plinth.position.z = -0.27;
+      plinth.castShadow = true;
+      plinth.receiveShadow = true;
+      wheel.add(plinth);
+
+      const lowerBand = new THREE.Mesh(new THREE.CylinderGeometry(3.13, 3.18, 0.09, 160), darkGold);
+      lowerBand.rotation.x = Math.PI / 2;
+      lowerBand.position.z = -0.58;
+      lowerBand.castShadow = true;
+      wheel.add(lowerBand);
+
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(3.05, 3.12, 0.52, 160, 1), darkGold);
       body.rotation.x = Math.PI / 2;
       body.position.z = -0.02;
       body.castShadow = true;
       body.receiveShadow = true;
       wheel.add(body);
+
+      // A polished lower brass pinstripe makes the wheel's physical thickness legible.
+      torus(3.13, 0.035, -0.53, brightGold, 160);
 
       function torus(radius, tube, z, material, radialSegments = 128) {
         const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 12, radialSegments), material);
@@ -427,12 +444,19 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
       wheel.add(pointer);
 
       const floor = new THREE.Mesh(
-        new THREE.CircleGeometry(3.34, 96),
+        new THREE.CircleGeometry(3.48, 128),
         new THREE.MeshStandardMaterial({ color: 0x101a13, metalness: 0.34, roughness: 0.54 })
       );
-      floor.position.z = -0.34;
+      floor.position.z = -0.66;
       floor.receiveShadow = true;
       wheel.add(floor);
+
+      const outerInlay = new THREE.Mesh(
+        new THREE.TorusGeometry(3.2, 0.018, 8, 160),
+        brightGold
+      );
+      outerInlay.position.z = -0.57;
+      wheel.add(outerInlay);
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const resize = () => {
@@ -447,6 +471,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
       resize();
 
       const clock = new THREE.Clock();
+      let frameId = 0;
+      let isVisible = true;
       const render = () => {
         const elapsed = clock.getElapsedTime();
         if (!reducedMotion) {
@@ -455,8 +481,14 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
           ball.position.y = Math.sin(elapsed * 0.32) * 2.77;
         }
         renderer.render(scene, camera);
-        if (!reducedMotion) requestAnimationFrame(render);
+        if (!reducedMotion && isVisible) frameId = requestAnimationFrame(render);
       };
+      const visibilityObserver = new IntersectionObserver(([entry]) => {
+        isVisible = entry.isIntersecting;
+        cancelAnimationFrame(frameId);
+        if (isVisible && !reducedMotion) frameId = requestAnimationFrame(render);
+      }, { threshold: 0.05 });
+      visibilityObserver.observe(mount);
       render();
 
       if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -475,6 +507,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
 
       document.addEventListener('astro:before-swap', () => {
         observer.disconnect();
+        visibilityObserver.disconnect();
+        cancelAnimationFrame(frameId);
         renderer.dispose();
       }, { once: true });
     }
@@ -493,10 +527,35 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
       perspective:none!important;
       transform:none!important;
     }
-    .casino-home .home-roulette-3d::before,
+    .casino-home .home-roulette-3d::before{
+      content:""!important;
+      display:block!important;
+      position:absolute!important;
+      z-index:-1!important;
+      inset:9%!important;
+      border:0!important;
+      border-radius:50%!important;
+      background:radial-gradient(ellipse at 50% 48%,#d5a65b55 0%,#a66b3930 38%,transparent 72%)!important;
+      filter:blur(28px);
+      box-shadow:none!important;
+      pointer-events:none;
+    }
     .casino-home .home-roulette-3d::after{
-      content:none!important;
-      display:none!important;
+      content:""!important;
+      display:block!important;
+      position:absolute!important;
+      z-index:-2!important;
+      left:13%!important;
+      right:13%!important;
+      bottom:7%!important;
+      height:13%!important;
+      border:0!important;
+      border-radius:50%!important;
+      background:radial-gradient(ellipse,#000b 0%,#0005 42%,transparent 74%)!important;
+      filter:blur(14px);
+      transform:none!important;
+      box-shadow:none!important;
+      pointer-events:none;
     }
     .casino-home .home-roulette-3d{
       animation:none!important;
@@ -508,6 +567,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
       width:100%!important;
       height:100%!important;
       outline:none;
+      opacity:0;
+      animation:homeRouletteReveal .9s .12s ease-out forwards;
     }
     .casino-home .home-wheel-caption{
       position:absolute;
@@ -522,6 +583,10 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
       pointer-events:none;
     }
     .casino-home .home-wheel-caption i{color:#d2a45d;font-style:normal;padding:0 7px}
+    @keyframes homeRouletteReveal{
+      from{opacity:0;transform:translateY(16px) scale(.97)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
     @media(max-width:760px){
       .casino-home .home-roulette-3d{
         width:100%!important;
