@@ -111,3 +111,12 @@ A Content Security Policy has deliberately not been enforced yet. The site uses 
 
 
 A small privacy/performance cleanup removed the duplicate Google Fonts CSS `@import` from the global stylesheet. The shared document layout continues to load the same font family through its existing stylesheet link, so the site's current typography is retained while avoiding the duplicate declaration. This does not make font delivery self-hosted: requests to Google Fonts and its font CDN remain part of the current third-party asset inventory and must be disclosed/assessed in the final privacy notice.
+
+
+## 8. Dependency-maintenance controls — 11 November 2026
+
+The CI workflow's two external GitHub Actions (`actions/checkout` and `actions/setup-node`) are now pinned to the commit SHAs currently referenced by their official `v4` release tags, rather than mutable major-version tags. This reduces the risk that a tag movement silently changes the third-party action code used by CI. The workflow still cannot validate changes while GitHub prevents runner startup for the account's billing/spending-limit restriction.
+
+A weekly npm Dependabot version-update configuration has been added at `.github/dependabot.yml`. It will start monitoring direct dependencies after this configuration reaches the repository's default branch. Dependabot security alerts and automated security update PRs are separate repository settings; verify that the dependency graph, Dependabot alerts and Dependabot security updates are enabled under repository Settings → Security & quality.
+
+**Dependency reproducibility remains open:** no `package-lock.json`, `npm-shrinkwrap.json`, `bun.lock` or other package-manager lockfile exists in the reviewed tree. The hosting build currently resolves packages during each build, and the GitHub workflow uses `npm install`. A committed lockfile and a single consistent package manager / frozen install command should be added once a clean build can be generated and verified; this review did not fabricate a lockfile or claim that dependency versions are fully reproducible.
