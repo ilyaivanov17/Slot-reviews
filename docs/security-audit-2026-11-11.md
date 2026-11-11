@@ -127,3 +127,10 @@ A weekly npm Dependabot version-update configuration has been added at `.github/
 A source review found that the CSS-collapsed mobile navigation panel remained focusable by keyboard while visually closed. The mobile menu now starts with the HTML `inert` attribute and removes it only while expanded, preventing hidden links from receiving keyboard focus or appearing in the accessibility tree. The toggle button is associated with the panel via `aria-controls`; the mobile language links expose the current language using `aria-current="page"`; pressing Escape closes an open menu and returns focus to the toggle button. The visual open/close animation remains unchanged.
 
 The code change is pending the latest Cloudflare Preview build. Browser-based keyboard and screen-reader testing should still be performed on mobile widths after Preview deployment; source markup alone is not a substitute for assistive-technology testing.
+
+
+## 10. Motion-library loading optimisation — 11 November 2026
+
+The shared site-motion module previously statically imported GSAP and ScrollTrigger at module scope. Although the animation code was skipped when `prefers-reduced-motion: reduce` or the browser's Save-Data signal was active, the static imports could still cause the animation library to be included in the common client bundle. The imports are now dynamic and occur only inside the existing motion/data-saving guard. This allows users who request reduced motion or data saving to avoid downloading GSAP and ScrollTrigger altogether. The animation behaviour for users who allow motion is otherwise unchanged.
+
+This is a source-level optimisation; final chunk output and transfer sizes must be confirmed from the latest successful Cloudflare Preview/build. No numeric performance improvement is claimed before measuring the emitted assets.
