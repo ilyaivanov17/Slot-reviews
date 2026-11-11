@@ -12,7 +12,7 @@ export interface MarketSourceLink {
 
 export interface MarketDomainRecord {
   domain: string;
-  statusLabel: string;
+  statusLabel: Record<MarketLocale, string>;
   categories: string[];
   note?: Record<MarketLocale, string>;
   sourceUrl?: string;
@@ -20,7 +20,7 @@ export interface MarketDomainRecord {
 
 export interface MarketActivityRecord {
   label: Record<MarketLocale, string>;
-  statusLabel: string;
+  statusLabel: Record<MarketLocale, string>;
   categories: string[];
   sourceUrl?: string;
 }
@@ -32,7 +32,7 @@ export interface MarketEntry {
   exactDomainStatus: 'listed' | 'related-domain-only' | 'not-listed';
   operator: string | null;
   accountNumber: string | null;
-  licenceStatusLabel: string | null;
+  licenceStatusLabel: Record<MarketLocale, string> | null;
   domains: MarketDomainRecord[];
   activities: MarketActivityRecord[];
   note: Record<MarketLocale, string>;
