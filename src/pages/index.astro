@@ -212,7 +212,7 @@ import { casinos } from '../data/casinos';
 
     if (mount && canvas && !mount.dataset.sceneReady) {
       mount.dataset.sceneReady = 'true';
-
+      try {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
       camera.position.set(0, -6.55, 8.9);
@@ -530,9 +530,40 @@ import { casinos } from '../data/casinos';
         });
         renderer.dispose();
       }, { once: true });
+      } catch (error) {
+        // Keep the homepage usable on browsers where WebGL cannot initialize.
+        console.warn('Homepage roulette could not initialize:', error);
+        mount.dataset.sceneReady = 'fallback';
+        canvas.remove();
+        mount.classList.add('home-roulette-fallback');
+        mount.setAttribute('aria-label', 'Decorative roulette illustration unavailable in this browser');
+      }
     }
   </script>
   <style is:global>
+    .casino-home .home-roulette-fallback{
+      display:grid!important;
+      place-items:center!important;
+      border:1px solid #b58a4c55!important;
+      border-radius:50%!important;
+      background:radial-gradient(circle at 50% 45%,#34271b 0%,#17130f 52%,#090b09 72%)!important;
+      box-shadow:inset 0 0 0 12px #b58a4c18,inset 0 0 0 18px #090909,0 30px 55px #0009!important;
+    }
+    .casino-home .home-roulette-fallback::before{
+      content:"3D ROULETTE UNAVAILABLE";
+      display:grid;
+      place-items:center;
+      width:64%;
+      aspect-ratio:1;
+      border:5px double #c7a36c;
+      border-radius:50%;
+      color:#dfc58e;
+      background:repeating-conic-gradient(from -5deg,#751f24 0deg 9.73deg,#101713 9.73deg 19.46deg);
+      box-shadow:inset 0 0 0 22px #16110d, inset 0 0 0 26px #c7a36c,0 10px 24px #000b;
+      font:700 9px/1 var(--mono);
+      letter-spacing:.16em;
+      text-align:center;
+    }
     .casino-home .home-roulette-3d{
       position:relative!important;
       width:min(100%,620px)!important;
