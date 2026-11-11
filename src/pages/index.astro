@@ -474,13 +474,26 @@ import { casinos } from '../data/casinos';
           ball.position.y = Math.sin(elapsed * 0.32) * 2.77;
         }
         renderer.render(scene, camera);
-        if (!reducedMotion && isVisible) frameId = requestAnimationFrame(render);
+        if (!reducedMotion && isVisible && !document.hidden) frameId = requestAnimationFrame(render);
+      };
+      const canAnimate = () => !reducedMotion && isVisible && !document.hidden;
+      const stopRender = () => {
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+      };
+      const startRender = () => {
+        if (canAnimate() && !frameId) frameId = requestAnimationFrame(render);
       };
       const visibilityObserver = new IntersectionObserver(([entry]) => {
         isVisible = entry.isIntersecting;
-        cancelAnimationFrame(frameId);
-        if (isVisible && !reducedMotion) frameId = requestAnimationFrame(render);
+        if (canAnimate()) startRender();
+        else stopRender();
       }, { threshold: 0.05 });
+      const onDocumentVisibility = () => {
+        if (document.hidden) stopRender();
+        else startRender();
+      };
+      document.addEventListener('visibilitychange', onDocumentVisibility);
       visibilityObserver.observe(mount);
       render();
 
@@ -501,6 +514,7 @@ import { casinos } from '../data/casinos';
       document.addEventListener('astro:before-swap', () => {
         observer.disconnect();
         visibilityObserver.disconnect();
+        document.removeEventListener('visibilitychange', onDocumentVisibility);
         cancelAnimationFrame(frameId);
         renderer.dispose();
       }, { once: true });
