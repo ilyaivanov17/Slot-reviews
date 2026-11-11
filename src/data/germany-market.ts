@@ -13,6 +13,7 @@ export interface GermanyMarketEntry {
   slug: string;
   operator: string | null;
   reviewedDomainNote: 'related-domains-only' | 'no-matching-domain';
+  exactReviewedDomainListed: boolean;
   domains: GermanyDomainPermission[];
   note: {
     en: string;
@@ -42,6 +43,7 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     slug: '888casino',
     operator: '888 Germany Limited',
     reviewedDomainNote: 'related-domains-only',
+    exactReviewedDomainListed: false,
     domains: [
       { domain: '888.de', categories: ['online-poker', 'virtual-slots'] },
       { domain: '888poker.de', categories: ['online-poker'] },
@@ -57,6 +59,7 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     slug: 'betway',
     operator: 'Betway Limited',
     reviewedDomainNote: 'related-domains-only',
+    exactReviewedDomainListed: false,
     domains: [
       { domain: 'betway.de', categories: ['sports-betting', 'virtual-slots'] }
     ],
@@ -69,6 +72,7 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     slug: 'leovegas',
     operator: 'LVSports Limited',
     reviewedDomainNote: 'related-domains-only',
+    exactReviewedDomainListed: false,
     domains: [
       { domain: 'leovegas.de', categories: ['sports-betting', 'virtual-slots'] }
     ],
@@ -81,6 +85,7 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     slug: 'stake',
     operator: null,
     reviewedDomainNote: 'no-matching-domain',
+    exactReviewedDomainListed: false,
     domains: [],
     note: {
       en: 'No matching entry for stake.com was found in the GGL Whitelist snapshot dated 2 November 2026. This is a bounded register-search result, not a court finding or a general legal conclusion about every service that may use the Stake name.',
@@ -91,6 +96,7 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     slug: 'unibet',
     operator: null,
     reviewedDomainNote: 'no-matching-domain',
+    exactReviewedDomainListed: false,
     domains: [],
     note: {
       en: 'No matching entry for the reviewed UK domain unibet.co.uk was found in the GGL Whitelist snapshot dated 2 November 2026. The search did not establish a German Unibet domain or permission for this UK website.',
@@ -101,6 +107,7 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     slug: 'grosvenor',
     operator: null,
     reviewedDomainNote: 'no-matching-domain',
+    exactReviewedDomainListed: false,
     domains: [],
     note: {
       en: 'No matching entry for the reviewed domain grosvenorcasinos.com was found in the GGL Whitelist snapshot dated 2 November 2026. This does not turn the UK and Gibraltar records in the profile into German permissions.',
