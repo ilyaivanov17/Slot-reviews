@@ -23,7 +23,7 @@ import { casinos } from '../../data/casinos';
       </div>
       <div class="review-card-grid review-card-grid-directory">
         {casinos.map((casino,index) => <a class="review-casino-card" href={`/casinos/${casino.slug}/`} aria-label={`Read the ${casino.name} casino profile`}>
-          <div class="review-card-art" aria-hidden="true">
+          <div class={`review-card-art review-card-art--${casino.slug}`} aria-hidden="true">
             {casino.slug === '888casino' && <img src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async" />}
             {casino.slug === 'stake' && <img src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&amp;dl=pexels-shvetsa-6664144.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async" />}
             {casino.slug === 'betway' && <img src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&amp;dl=pexels-siarhei-nester-318033361-28827841.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async" />}
