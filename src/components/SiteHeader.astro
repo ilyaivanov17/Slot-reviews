@@ -24,7 +24,7 @@ const languages: { code: PublishedLocaleCode; label: string; short: string }[] =
   { code: 'de', label: 'Deutsch', short: 'DE' }
 ];
 ---
-<div class="topline">
+<div class={active === 'home' ? 'topline topline--home' : 'topline'}>
   <span class="topline-pulse"></span>
   <span>{copy.topline}</span>
   <span class="topline-divider">/</span>
@@ -32,7 +32,7 @@ const languages: { code: PublishedLocaleCode; label: string; short: string }[] =
   <span class="topline-suits" aria-hidden="true">♠ ♦ ♣ ♥</span>
   <a href={localePath('/methodology/', locale)} class="topline-link">{copy.method} <span>↗</span></a>
 </div>
-<header class="site-header" data-header>
+<header class={active === 'home' ? 'site-header site-header--home' : 'site-header'} data-header>
   <div class="header-inner wrap">
     <a class="brand" href={localePath('/', locale)} aria-label={copy.home}>
       <span class="brand-emblem"><span>SR</span><i></i></span>
