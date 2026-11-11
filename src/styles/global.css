@@ -4500,3 +4500,151 @@ a:focus-visible,button:focus-visible{
   line-height:1.45;
   white-space:normal;
 }
+
+
+/* Cross-locale polish: contain the 888 mark and give every directory card the same art system. */
+/* Keep the typographic 8 centred inside its artwork on small screens. */
+@media(max-width:700px){
+  .casino-profile-hero--888casino .casino-art-888-halo{
+    right:12%;top:56%;width:min(54vw,205px);height:min(54vw,205px);
+  }
+  .casino-profile-hero--888casino .casino-art-888-number{
+    right:calc(12% + 55px);top:56%;
+    font-size:clamp(148px,41vw,166px);line-height:.82;
+    transform:translateY(-54%);
+  }
+  .casino-profile-hero--888casino .casino-art-888-card{
+    right:4%;top:38%;transform:scale(.62) rotate(13deg);
+    transform-origin:top right;
+  }
+  .casino-profile-hero--888casino .casino-art-888-chip{
+    right:37%;bottom:5%;transform:scale(.62);
+  }
+}
+
+/* A single directory-card system is shared by English and German listings. */
+.review-card-grid-directory{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch;gap:20px!important;
+}
+.review-card-grid-directory>.review-casino-card{
+  display:flex!important;flex-direction:column;min-width:0;min-height:418px!important;
+  padding:0 22px 22px!important;overflow:hidden;
+  border:1px solid #c6a86b55;border-radius:9px;
+  background:linear-gradient(155deg,#18291f 0%,#0d1812 78%);
+  box-shadow:0 15px 34px #07110b2b;
+  text-decoration:none;transform:none!important;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.review-card-grid-directory>.review-casino-card:hover{
+  transform:translateY(-4px)!important;border-color:#d9b978;
+  box-shadow:0 22px 44px #07110b40;
+}
+.review-card-grid-directory>.review-casino-card:focus-visible{
+  outline:3px solid #d9b978;outline-offset:4px;
+}
+.review-card-grid-directory>.review-casino-card:before{
+  z-index:0;inset:0;opacity:0;pointer-events:none;
+  background:radial-gradient(460px circle at var(--pointer-x,50%) var(--pointer-y,30%),#d9b97820,transparent 62%);
+}
+.review-card-grid-directory>.review-casino-card:hover:before{opacity:1}
+.review-card-grid-directory>.review-casino-card>*{position:relative;z-index:2}
+.review-card-grid-directory .review-card-art{
+  position:relative!important;inset:auto!important;z-index:1;isolation:isolate;
+  display:block;flex:none;height:166px!important;margin:0 -22px!important;
+  overflow:hidden;background-color:#14231a;
+}
+.review-card-art--888casino{
+  background:radial-gradient(ellipse at 78% 35%,#8b3d3a 0%,#512629 34%,transparent 68%),linear-gradient(120deg,#1a1214,#29191b 55%,#101a14);
+}
+.review-card-art--stake{
+  background:radial-gradient(ellipse at 76% 38%,#6e928b 0%,#2d5148 28%,transparent 66%),linear-gradient(120deg,#101918,#1a302a 60%,#0d1712);
+}
+.review-card-art--betway{
+  background:radial-gradient(ellipse at 78% 35%,#a14c40 0%,#51262a 30%,transparent 67%),linear-gradient(120deg,#170f12,#2d191b 55%,#101a14);
+}
+.review-card-art--leovegas{
+  background:radial-gradient(ellipse at 78% 35%,#667b8b 0%,#2a414d 28%,transparent 68%),linear-gradient(120deg,#10181d,#1d2d34 58%,#101a14);
+}
+.review-card-art--unibet{
+  background:radial-gradient(ellipse at 78% 35%,#8171a0 0%,#3e345a 30%,transparent 68%),linear-gradient(120deg,#14121d,#242039 58%,#101a14);
+}
+.review-card-art--grosvenor{
+  background:radial-gradient(ellipse at 78% 35%,#9a8054 0%,#53422f 30%,transparent 68%),linear-gradient(120deg,#171610,#2b281c 58%,#101a14);
+}
+.review-card-grid-directory .review-card-art:before{
+  content:"";position:absolute;z-index:0;right:34px;top:-88px;width:220px;height:220px;
+  border:1px solid #e2c98955;border-radius:50%;
+  box-shadow:0 0 0 14px #e2c9890d,0 0 0 30px #e2c98908;
+  pointer-events:none;
+}
+.review-card-grid-directory .review-card-art:after{
+  content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#08110b08 25%,#101b14a8 100%),linear-gradient(90deg,#0b110d45,transparent 76%);
+}
+.review-card-grid-directory .review-card-art img{
+  position:relative;z-index:0;display:block;width:100%;height:100%;object-fit:cover;
+  opacity:.78;filter:brightness(.82) saturate(.82) contrast(1.08);
+  transform:scale(1.01)!important;transition:transform .55s ease,filter .55s ease,opacity .55s ease;
+}
+.review-card-grid-directory>.review-casino-card:hover .review-card-art img{
+  transform:scale(1.055)!important;filter:brightness(.9) saturate(.95) contrast(1.06);opacity:.9;
+}
+.review-card-grid-directory .review-card-art>span{
+  position:absolute;z-index:2;left:22px;bottom:14px;
+  color:#f0dfba;font:8px var(--mono);letter-spacing:.12em;
+}
+.review-card-grid-directory .review-card-identity{
+  display:flex;align-items:center;gap:12px;min-width:0;margin:19px 0 0;
+}
+.review-card-grid-directory .review-card-monogram{
+  width:42px;height:42px;flex:none;border-radius:50%;
+  border:1px solid #c3a66b;background:linear-gradient(145deg,#294535,#101a14);
+  color:#f0d79d;font:700 16px var(--display);
+}
+.review-card-grid-directory .review-card-domain{display:flex;flex-direction:column;gap:5px;min-width:0}
+.review-card-grid-directory .review-card-domain span:first-child{
+  color:#bdb293;font:8px var(--mono);letter-spacing:.12em;
+}
+.review-card-grid-directory .review-card-domain .review-card-domain-link{
+  color:#f0d79d;font:600 11px/1.4 var(--sans);letter-spacing:0;overflow-wrap:anywhere;
+}
+.review-card-grid-directory>.review-casino-card h3{
+  margin:17px 0 8px!important;color:#f7f2e7;
+  font:650 clamp(26px,2.35vw,32px)/1.05 var(--display);letter-spacing:-.055em;
+}
+.review-card-grid-directory>.review-casino-card>p{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+  min-height:5.1em;max-width:46ch;margin:0 0 18px!important;overflow:hidden;
+  color:#cbd3c8;font:400 12px/1.7 var(--sans);
+}
+.review-card-grid-directory .review-card-status{
+  align-self:flex-start;margin:auto 0 16px!important;padding:8px 10px;
+  border:1px solid #d9b97850;border-radius:4px;background:#d9b97812;
+  color:#ecd59f;font:8px/1.45 var(--mono);letter-spacing:.045em;
+}
+.review-card-grid-directory .review-card-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:0!important;padding-top:14px;border-top:1px solid #d9b97835;
+  color:#c6c1ad;font:8px/1.5 var(--mono);letter-spacing:.04em;
+}
+.review-card-grid-directory .review-card-bottom>span:last-child{
+  display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 11px;
+  border:1px solid #d9b978;border-radius:4px;background:#d9b978;
+  color:#142016;font:800 8px var(--sans);letter-spacing:.08em;white-space:nowrap;
+}
+.review-card-grid-directory .review-card-bottom>span:last-child:after{content:"↗";font:14px var(--sans)}
+@media(min-width:761px) and (max-width:1040px){
+  .review-card-grid-directory{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  .review-card-grid-directory{grid-template-columns:1fr!important;gap:16px!important}
+  .review-card-grid-directory>.review-casino-card{min-height:0!important;padding:0 20px 20px!important}
+  .review-card-grid-directory .review-card-art{height:180px!important;margin-inline:-20px!important}
+  .review-card-grid-directory .review-card-art>span{left:20px}
+  .review-card-grid-directory>.review-casino-card>p{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .review-card-grid-directory>.review-casino-card,
+  .review-card-grid-directory .review-card-art img{transition:none!important}
+}
