@@ -5,12 +5,6 @@ import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/casino-home.css';
 import { casinos } from '../data/casinos';
 
-const rouletteNumbers = ["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"];
-const rouletteReds = new Set(["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"]);
-const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
-  const colour = number === "0" ? "#08713d" : rouletteReds.has(number) ? "#b52d2b" : "#111713";
-  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
-}).join(", ")})`;
 ---
 <BaseLayout
   title="Online Casino Reviews & Comparisons | Slot Reviews"
@@ -46,7 +40,6 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
             <div class="home-review-row"><b>05</b><span>What is tested — and what remains unverified?</span></div>
             <p class="home-review-foot">A BRAND NAME IS NOT A REVIEW.</p>
           </div>
-          <span class="home-art-caption">37 POCKETS <i>✦</i> SINGLE ZERO <i>✦</i> FACTS FIRST</span>
         </div>
       </div>
       <div class="wrap review-hero-bottom"><span>CASINO REVIEWS / COMPARISONS / PLAYER GUIDES</span><span>18+ · GAMBLE RESPONSIBLY</span></div>
@@ -595,7 +588,8 @@ const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbe
       }
     }
     @media(prefers-reduced-motion:reduce){
-      .casino-home .home-roulette-3d{animation:none!important}
+      .casino-home .home-roulette-3d,
+      .casino-home .home-roulette-canvas{animation:none!important;opacity:1!important}
     }
   </style>
 
