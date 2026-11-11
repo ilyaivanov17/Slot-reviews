@@ -1003,3 +1003,59 @@ body:has(.casino-home) .site-footer .footer-glow{
  .casino-home .roulette-stage{height:310px;min-height:290px}
  .casino-home .roulette-edition-stamp{gap:7px;padding:8px 9px}
 }
+
+
+/* Keep the homepage roulette as a prominent decorative hero object.
+   The playable roulette remains exclusively on /roulette/. */
+.casino-home .review-casino-stage{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 34% 42%,#315d3d 0%,#14291c 42%,#09130d 78%),
+    linear-gradient(145deg,#152d20,#09140e);
+}
+.casino-home .review-casino-stage .roulette-wheel-shell{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  z-index:5!important;
+  left:1%!important;
+  top:48%!important;
+  width:min(66%,500px)!important;
+  aspect-ratio:1;
+  transform:translateY(-50%) rotateX(17deg) rotateZ(-8deg)!important;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 30px 30px #000c)!important;
+}
+.casino-home .review-casino-stage .roulette-wheel{
+  display:block!important;
+  width:100%;
+  height:100%;
+  opacity:1!important;
+  visibility:visible!important;
+  background:
+    radial-gradient(circle at center,#07100a 0 22%,#c59b55 22.4% 23.2%,#17130d 23.5% 27%,transparent 27.5% 37%,#d6b775 37.4% 38.5%,#2a2115 39% 40%,transparent 40.5% 47%,#d8b775 47.3% 48.5%,#17120c 49% 50%,transparent 51%),
+    var(--roulette-pocket-surface);
+}
+.casino-home .review-casino-stage .roulette-number-ring,
+.casino-home .review-casino-stage .roulette-hub,
+.casino-home .review-casino-stage .roulette-spindle,
+.casino-home .review-casino-stage .roulette-ball{visibility:visible;opacity:1}
+.casino-home .review-casino-stage .review-hero-photo{opacity:.12}
+.casino-home .review-casino-stage .review-hero-side{z-index:12!important}
+@media(max-width:760px){
+  .casino-home .review-casino-stage .roulette-wheel-shell{
+    left:50%!important;
+    top:35%!important;
+    width:min(74vw,360px)!important;
+    transform:translate(-50%,-50%) rotateX(13deg) rotateZ(-7deg)!important;
+  }
+  .casino-home .review-casino-stage .review-hero-side{z-index:12!important}
+}
+@media(max-width:480px){
+  .casino-home .review-casino-stage .roulette-wheel-shell{
+    top:33%!important;
+    width:min(74vw,320px)!important;
+  }
+}
