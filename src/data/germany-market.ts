@@ -183,7 +183,7 @@ export const germanyMarketSnapshot: MarketSnapshot = {
       licenceStatusLabel: null,
       domains: entry.domains.map((domain) => ({
         domain: domain.domain,
-        statusLabel: 'Listed in GGL Whitelist',
+        statusLabel: { en: 'Listed in GGL Whitelist', de: 'In der GGL-Whitelist gelistet' },
         categories: domain.categories,
         sourceUrl: germanyMarketSource.sourceUrl
       })),
