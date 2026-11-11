@@ -130,3 +130,29 @@ These are bounded, dated register-search observations for six profile subjects, 
 The GGL Whitelist page displays its own last-updated date. Slot Reviews sets an internal monthly recheck target. The page is static and is not connected live to the regulator. Its data must be rechecked against the official source at least monthly and whenever an official change is detected. Do not imply automated monitoring or real-time synchronisation.
 
 Official source: https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist
+
+
+## 9. Great Britain Market Explorer — UKGC business and domain register
+
+A bilingual Great Britain Market Explorer has been added at `/markets/great-britain/` and `/de/markets/great-britain/`. It uses the UK Gambling Commission's Public Register of gambling businesses and the remote-licence activity guidance. The register page displayed a last-updated date of 10 November 2026; Slot Reviews checked the selected account and domain records on 11 November 2026. The next internal review target is 11 December 2026.
+
+**Territorial scope:** the page is expressly scoped to Great Britain (England, Scotland and Wales), not the entire United Kingdom. The Commission states that gambling regulation under the Gambling Act 2005 in Northern Ireland is devolved and outside its ordinary gambling remit, with the National Lottery as a separate exception.
+
+**Current records in the checked snapshot:**
+- 888 UK Limited (account 39028): active remote casino and other activities; `888casino.com` listed active. The profile host is `www.888casino.com`, which is not separately shown in the domain list.
+- Betway Limited (account 39372): active Casino Remote and remote betting activities; `betway.com` listed active.
+- LeoVegas Gaming PLC (account 39198): active Casino Remote and remote betting activities; `leovegas.co.uk` listed active. The profile uses the www host, which is not a separate row.
+- Platinum Gaming Limited (account 45322): `www.unibet.co.uk` listed active. The Commission's 22 September 2025 decision imposed a £10 million penalty, a warning and additional licence conditions following AML/customer-interaction findings.
+- Rank Interactive (Gibraltar) Limited (account 57924): active Casino Remote and other remote activities; `grosvenorcasinos.com` listed active. The profile uses the www host, which is not a separate row.
+- Stake: no matching `stake.com` domain entry was identified in the checked register search. A separate UKGC notice stated the Stake.uk.com white-label site operated by TGP Europe Limited would close by 11 March 2025. This historical domain is not conflated with stake.com.
+
+The UKGC says domain and trading-name details are supplied by gambling businesses and are not guaranteed by the Commission. The page therefore distinguishes legal-entity account/licence status, domain status and exact profile host. Account-level activities are not inferred to be available on every domain. An active register entry is not an endorsement, a quality rating or a guarantee of availability to a particular user.
+
+Official sources:
+- https://www.gamblingcommission.gov.uk/public-register/businesses
+- https://www.gamblingcommission.gov.uk/licensees-and-businesses/sectors/sector/remote
+- https://www.gamblingcommission.gov.uk/about-us/guide/page/our-role-and-remit-in-northern-ireland
+- https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/291
+- https://www.gamblingcommission.gov.uk/news/article/consumer-information-notice-stake-leaving-gb-market
+
+The shared schema is in `src/data/market-schema.ts`; Germany and Great Britain snapshots are in `src/data/germany-market.ts` and `src/data/great-britain-market.ts`; both language versions use `src/components/MarketExplorer.astro`. The top-level market directory is available at `/markets/` and `/de/markets/`.
