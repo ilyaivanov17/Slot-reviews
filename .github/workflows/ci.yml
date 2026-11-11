@@ -2,9 +2,9 @@ name: Site checks
 
 on:
   push:
-    branches: [main, initial-site, 'feat/**']
+    branches: [main, initial-site, 'feat/**', 'content/**']
   pull_request:
-    branches: [main]
+    branches: ['**']
 
 permissions:
   contents: read
