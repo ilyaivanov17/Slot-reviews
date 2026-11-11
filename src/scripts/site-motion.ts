@@ -1,8 +1,3 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -55,7 +50,14 @@ window.addEventListener('resize', updateProgress);
 updateProgress();
 
 if (!reduceMotion && !saveData) {
-  const homeHero = document.querySelector<HTMLElement>('.review-hero');
+  void (async () => {
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+      import('gsap'),
+      import('gsap/ScrollTrigger')
+    ]);
+    gsap.registerPlugin(ScrollTrigger);
+
+    const homeHero = document.querySelector<HTMLElement>('.review-hero');
   const innerHero = document.querySelector<HTMLElement>('.inner-hero');
 
   if (homeHero) {
@@ -401,4 +403,5 @@ if (!reduceMotion && !saveData && document.querySelector('.review-hero')) {
   });
 
 
+  })();
 }
