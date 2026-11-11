@@ -11,7 +11,7 @@ The source of regulatory-domain claims in the first release is the official Whit
 - Slot Reviews checked the published source: 11 November 2026
 - Planned editorial recheck: no later than 11 December 2026
 
-The GGL states that the Whitelist is updated when necessary and at least monthly. Slot Reviews does not describe this static page as real-time or automatically synchronised.
+The GGL Whitelist page displays its own last-updated date. Slot Reviews applies an internal monthly editorial recheck cycle; this is our review policy, not a claim about the regulator's update cadence. The static page is not real-time or automatically synchronised.
 
 ## Evidence rules
 
