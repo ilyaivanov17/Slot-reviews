@@ -12,6 +12,7 @@ interface Props {
 const { locale, snapshot } = Astro.props;
 const copy = {
   en: {
+    intro: 'Search the exact host, named licensee, register account or recorded activity. Search results and activity filters are limited to the profiles on this page.',
     searchLabel: 'Search brand, domain, operator or account',
     searchPlaceholder: 'e.g. betway.com, 39372 or LeoVegas',
     filterHeading: 'Filter by recorded activity',
@@ -46,6 +47,7 @@ const copy = {
     disclaimer: 'Research information, not legal advice. Always check the regulator’s original record and the precise website host before relying on a status statement.'
   },
   de: {
+    intro: 'Suchen Sie nach dem konkreten Host, dem genannten Lizenzinhaber, dem Registerkonto oder einer eingetragenen Aktivität. Suche und Aktivitätsfilter sind auf die Profile dieser Seite begrenzt.',
     searchLabel: 'Marke, Domain, Betreiber oder Kontonummer suchen',
     searchPlaceholder: 'z. B. betway.com, 39372 oder LeoVegas',
     filterHeading: 'Nach eingetragener Aktivität filtern',
@@ -136,7 +138,7 @@ function formatDate(value: string) {
             <p class="eyebrow light-eyebrow">01 / {copy.filterHeading.toUpperCase()}</p>
             <h2 id="market-explorer-heading">{locale === 'de' ? 'Nicht nur die Marke.' : 'Not just the brand.'}<br/><em>{locale === 'de' ? 'Der Eintrag zählt.' : 'The register entry matters.'}</em></h2>
           </div>
-          <p>{snapshot.scopeNote[locale]}</p>
+          <p>{copy.intro}</p>
         </div>
 
         <div class="market-explorer-controls" data-market-explorer data-locale={locale}>
