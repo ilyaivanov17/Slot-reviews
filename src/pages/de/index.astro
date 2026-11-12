@@ -2,15 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import HomeRouletteHero from '../../components/HomeRouletteHero.astro';
 import '../../styles/casino-home.css';
 import { casinos } from '../../data/casinos';
 
-const rouletteNumbers = ["0","32","15","19","4","21","2","25","17","34","6","27","13","36","11","30","8","23","10","5","24","16","33","1","20","14","31","9","22","18","29","7","28","12","35","3","26"];
-const rouletteReds = new Set(["32","19","21","25","34","27","36","30","23","5","16","1","14","9","18","7","12","3"]);
-const roulettePocketGradient = `conic-gradient(from -4.86486deg, ${rouletteNumbers.map((number, index) => {
-  const colour = number === "0" ? "#08713d" : rouletteReds.has(number) ? "#b52d2b" : "#111713";
-  return `${colour} ${index * 360 / 37}deg ${(index + 1) * 360 / 37}deg`;
-}).join(", ")})`;
 const germanDescriptions: Record<string, string> = {
   '888casino': 'Eine internationale Marke mit unterschiedlichen Betreibergesellschaften und Genehmigungen je nach Markt.',
   'stake': 'Eine internationale Casino- und Sportwettenmarke mit umfangreichen standortbezogenen Einschränkungen.',
@@ -38,27 +33,12 @@ const germanDescriptions: Record<string, string> = {
           <div class="review-hero-actions">
             <a class="button button-lime" href="/de/casinos/">Casino-Profile ansehen <span>↗</span></a>
             <a class="button button-outline" href="/de/compare/">Websites vergleichen <span>↗</span></a>
+            <a class="button button-outline" href="/de/roulette/">Kostenloses Roulette-Demo testen <span>↗</span></a>
           </div>
           <div class="review-hero-meta"><span>INTERNATIONALE MARKEN</span><i></i><span>MARKTBEZOGENE PRÜFUNGEN</span><i></i><span>KEINE ERFUNDENEN BEWERTUNGEN</span></div>
         </div>
-        <div class="review-casino-stage" aria-label="Europäisches Roulette mit 37 Zahlenfeldern">
-          <img class="review-hero-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
-          <div class="roulette-wheel-shell">
-            <div class="roulette-wheel" aria-hidden="true" style={`--roulette-pocket-surface:${roulettePocketGradient}`}>
-              <div class="roulette-number-ring">
-                {rouletteNumbers.map((number, index) => <span class={number === "0" ? "pocket-green" : rouletteReds.has(number) ? "pocket-red" : "pocket-black"} data-number={number} style={`--pocket-index:${index}`}>{number}</span>)}
-              </div>
-              <div class="roulette-hub"><span>✦</span><small>EUROPEAN<br/>ROULETTE</small></div><span class="roulette-spindle" aria-hidden="true"></span>
-            </div>
-            <span class="roulette-ball" aria-hidden="true"></span>
-            <a class="roulette-wheel-hit" href="/de/roulette/" aria-label="Interaktives Roulette öffnen"><span>ROULETTE ÖFFNEN <b>↗</b></span></a>
-          </div>
-          <div class="casino-dice" aria-hidden="true">
-            <div class="casino-die face-five"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="casino-die die-red face-three"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="review-casino-chip chip-gold" aria-hidden="true"><b>18+</b><small>VERANTWORTUNGSVOLL</small></div>
-          <div class="review-casino-chip chip-green" aria-hidden="true"><b>01</b><small>FAKTEN ZUERST</small></div>
+        <div class="review-casino-stage home-hero-art" aria-label="Europäisches Roulette mit 37 Zahlenfeldern">
+          <HomeRouletteHero locale="de" />
           <div class="review-hero-side">
             <div class="hero-side-head"><span>WAS EIN REVIEW KLÄREN SOLLTE</span><span>01 — 05</span></div>
             <div class="hero-question"><b>01</b><span>Welches Unternehmen betreibt die Website?</span></div>
