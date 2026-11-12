@@ -335,9 +335,40 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           }
         };
         
+        let disposed = false;
+        const cleanup = () => {
+          if (disposed) return;
+          disposed = true;
+          stopRender();
+          observer.disconnect();
+          visibilityObserver.disconnect();
+          document.removeEventListener('visibilitychange', onDocumentVisibility);
+          motionPreference.removeEventListener('change', onMotionPreferenceChange);
+          motionToggle?.removeEventListener('click', onMotionToggle);
+          canvas.removeEventListener('webglcontextlost', onContextLost);
+
+          const materials = new Set<THREE.Material>();
+          const textures = new Set<THREE.Texture>();
+          scene.traverse((object) => {
+            if (!(object instanceof THREE.Mesh)) return;
+            object.geometry.dispose();
+            const objectMaterials = Array.isArray(object.material) ? object.material : [object.material];
+            objectMaterials.forEach((material) => {
+              if (materials.has(material)) return;
+              materials.add(material);
+              Object.values(material).forEach((value) => {
+                if (value instanceof THREE.Texture) textures.add(value);
+              });
+              material.dispose();
+            });
+          });
+          textures.forEach((texture) => texture.dispose());
+          renderer.dispose();
+        };
+
         const onContextLost = (event: Event) => {
           event.preventDefault();
-          stopRender();
+          cleanup();
           canvas.remove();
           mount.dataset.sceneReady = 'fallback';
           mount.classList.add('home-roulette-fallback');
@@ -376,32 +407,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           });
         }
         
-        document.addEventListener('astro:before-swap', () => {
-          observer.disconnect();
-          visibilityObserver.disconnect();
-          document.removeEventListener('visibilitychange', onDocumentVisibility);
-        motionPreference.removeEventListener('change', onMotionPreferenceChange);
-        motionToggle?.removeEventListener('click', onMotionToggle);
-        canvas.removeEventListener('webglcontextlost', onContextLost);
-          cancelAnimationFrame(frameId);
-          const disposedMaterials = new Set<THREE.Material>();
-          const disposedTextures = new Set<THREE.Texture>();
-          scene.traverse((object) => {
-            if (!(object instanceof THREE.Mesh)) return;
-            object.geometry.dispose();
-            const materials = Array.isArray(object.material) ? object.material : [object.material];
-            materials.forEach((material) => {
-              if (disposedMaterials.has(material)) return;
-              disposedMaterials.add(material);
-              Object.values(material).forEach((value) => {
-                if (value instanceof THREE.Texture) disposedTextures.add(value);
-              });
-              material.dispose();
-            });
-          });
-          disposedTextures.forEach((texture) => texture.dispose());
-          renderer.dispose();
-        }, { once: true });
+        document.addEventListener('astro:before-swap', cleanup, { once: true });
         
       } catch (error) {
         console.warn('Homepage roulette could not initialize; using the static illustration.', error);
