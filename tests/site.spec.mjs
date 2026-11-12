@@ -166,7 +166,7 @@ test.describe('Homepage roulette regression checks', () => {
       await page.waitForFunction(() => {
         const element = document.querySelector('.home-roulette-3d');
         return element?.dataset.rouletteMode === '3d' || element?.dataset.rouletteMode === 'static';
-      }, { timeout: 8_000 });
+      }, undefined, { timeout: 8_000 });
       const state = await wheel.evaluate((element) => ({
         mode: element.dataset.rouletteMode,
         motion: element.dataset.motionState,
