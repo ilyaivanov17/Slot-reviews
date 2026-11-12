@@ -246,6 +246,24 @@ test.describe('Homepage roulette regression checks', () => {
 });
 
 
+
+test('Homepage does not flash the flat SVG roulette while Three.js is loading', async ({ page }) => {
+  await page.addInitScript(() => {
+    // Hold the lazy scene in its loading state so the first paint can be inspected.
+    window.IntersectionObserver = class {
+      observe() {}
+      disconnect() {}
+      unobserve() {}
+      takeRecords() { return []; }
+    };
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const wheel = page.locator('.home-roulette-3d');
+  await expect(wheel).toHaveAttribute('data-roulette-mode', 'loading');
+  await expect(wheel.locator('.home-roulette-static')).toBeHidden();
+  await expect(wheel.locator('.home-roulette-loading')).toBeVisible();
+});
+
 test.describe('Homepage must not inject floating media popups', () => {
   for (const route of ['/', '/de/']) {
     test(`no embedded video or iframe on ${route}`, async ({ page }) => {
