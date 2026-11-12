@@ -11,7 +11,10 @@
     "build": "astro build && node scripts/generate-sitemap.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "test:css": "node scripts/audit-css.mjs",
+    "test:site": "playwright test",
+    "test": "npm run check && npm run build && npm run test:css && npm run test:site"
   },
   "dependencies": {
     "astro": "7.4.7",
@@ -22,6 +25,8 @@
     "@astrojs/check": "^0.9.4",
     "typescript": "^5.9.3",
     "wrangler": "4.158.0",
-    "@types/three": "0.187.0"
+    "@types/three": "0.187.0",
+    "@playwright/test": "1.65.0",
+    "postcss": "8.5.6"
   }
 }
