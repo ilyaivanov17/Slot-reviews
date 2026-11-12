@@ -181,12 +181,21 @@ test.describe('Homepage roulette regression checks', () => {
     test(`${locale.toUpperCase()} roulette link is keyboard focusable`, async ({ page }) => {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       const link = page.locator('.home-roulette-demo-link');
-      await page.keyboard.press('Tab');
-      await link.focus();
+      await page.locator('body').click({ position: { x: 2, y: 2 } });
+      const focusableCount = await page.locator('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])').count();
+      let reachedByKeyboard = false;
+      for (let index = 0; index < focusableCount + 3; index += 1) {
+        await page.keyboard.press('Tab');
+        if (await link.evaluate((element) => element === document.activeElement)) {
+          reachedByKeyboard = true;
+          break;
+        }
+      }
+      expect(reachedByKeyboard).toBe(true);
       await expect(link).toBeFocused();
       await expect(link).toHaveAttribute('href', expectedDemo);
       const outline = await link.evaluate((element) => getComputedStyle(element).outlineStyle);
-      expect(outline).not.toBe('none');
+      expect(outline).toBe('solid');
     });
   }
 });
