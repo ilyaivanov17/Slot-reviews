@@ -1,0 +1,204 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test, expect } from '@playwright/test';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const distRoot = path.join(repoRoot, 'dist');
+
+function collectRoutes(directory, relative = '') {
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = path.join(directory, entry.name);
+    const childPath = relative ? `${relative}/${entry.name}` : entry.name;
+
+    if (entry.isDirectory()) return collectRoutes(fullPath, childPath);
+    if (!entry.isFile() || !entry.name.endsWith('.html') || entry.name === '404.html') return [];
+
+    const withoutIndex = childPath.replace(/index\\.html$/i, '');
+    const route = `/${withoutIndex.replace(/\\.html$/i, '')}`;
+    return [route.endsWith('/') || route === '/' ? route : `${route}/`];
+  });
+}
+
+const routes = [...new Set(collectRoutes(distRoot))].sort();
+const routeSet = new Set(routes);
+
+function normalizedInternalRoute(href, origin) {
+  if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(href)) return null;
+  let url;
+  try { url = new URL(href, origin); } catch { return null; }
+  if (url.origin !== origin) return null;
+  if (url.pathname.includes('.')) return null; // Assets such as SVG, images, PDFs and downloads.
+  return url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
+}
+
+test.describe('Every generated page: structure, runtime and responsive layout', () => {
+  for (const route of routes) {
+    test(`desktop smoke test: ${route}`, async ({ page, baseURL }) => {
+      const pageErrors = [];
+      const failedFirstPartyResponses = [];
+      page.on('pageerror', (error) => pageErrors.push(error.message));
+      page.on('response', (response) => {
+        if (response.url().startsWith(baseURL) && response.status() >= 400) {
+          failedFirstPartyResponses.push(`${response.status()} ${response.url()}`);
+        }
+      });
+
+      const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status(), `HTTP status for ${route}`).toBe(200);
+      await expect(page.locator('body')).toBeVisible();
+
+      const documentHealth = await page.evaluate(() => {
+        const h1 = document.querySelector('h1');
+        const title = document.title.trim();
+        const lang = document.documentElement.lang;
+        const duplicateIds = [...document.querySelectorAll('[id]')]
+          .map((element) => element.id)
+          .filter((id, index, ids) => ids.indexOf(id) !== index);
+        const imagesWithoutAlt = [...document.images]
+          .filter((image) => !image.hasAttribute('alt'))
+          .map((image) => image.currentSrc || image.src);
+        const unnamedButtons = [...document.querySelectorAll('button')]
+          .filter((button) => !((button.getAttribute('aria-label') || button.innerText || button.title).trim()))
+          .map((button) => button.outerHTML.slice(0, 180));
+        return {
+          title,
+          lang,
+          hasH1: Boolean(h1 && h1.textContent.trim()),
+          duplicateIds,
+          imagesWithoutAlt,
+          unnamedButtons,
+          scrollWidth: document.documentElement.scrollWidth,
+          viewportWidth: window.innerWidth
+        };
+      });
+
+      expect(documentHealth.title, `Page title for ${route}`).not.toBe('');
+      expect(['en', 'de']).toContain(documentHealth.lang);
+      expect(documentHealth.hasH1, `Main heading for ${route}`).toBe(true);
+      expect(documentHealth.duplicateIds, `Duplicate IDs for ${route}`).toEqual([]);
+      expect(documentHealth.imagesWithoutAlt, `Images without alt for ${route}`).toEqual([]);
+      expect(documentHealth.unnamedButtons, `Buttons without accessible names for ${route}`).toEqual([]);
+      expect(documentHealth.scrollWidth, `Horizontal overflow for ${route}`).toBeLessThanOrEqual(documentHealth.viewportWidth + 1);
+      expect(failedFirstPartyResponses, `Failed first-party resources for ${route}`).toEqual([]);
+      expect(pageErrors, `JavaScript runtime errors for ${route}`).toEqual([]);
+    });
+
+    test(`mobile layout test: ${route}`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const pageErrors = [];
+      page.on('pageerror', (error) => pageErrors.push(error.message));
+      const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status(), `HTTP status for mobile ${route}`).toBe(200);
+
+      const layout = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        viewportWidth: window.innerWidth,
+        bodyWidth: document.body.scrollWidth
+      }));
+      expect(layout.scrollWidth, `Document overflow on mobile: ${route}`).toBeLessThanOrEqual(layout.viewportWidth + 1);
+      expect(layout.bodyWidth, `Body overflow on mobile: ${route}`).toBeLessThanOrEqual(layout.viewportWidth + 1);
+      expect(pageErrors, `JavaScript runtime errors on mobile: ${route}`).toEqual([]);
+    });
+  }
+});
+
+test.describe('Homepage roulette regression checks', () => {
+  for (const locale of ['en', 'de']) {
+    const route = locale === 'de' ? '/de/' : '/';
+    const expectedDemo = locale === 'de' ? '/de/roulette/' : '/roulette/';
+
+    test(`${locale.toUpperCase()} roulette shows all 37 numbered pockets on desktop and mobile`, async ({ page }) => {
+      for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
+        await page.setViewportSize(viewport);
+        await page.goto(route, { waitUntil: 'domcontentloaded' });
+        const wheel = page.locator('.home-roulette-3d');
+        await expect(wheel).toBeVisible();
+        await expect(wheel.locator('[data-roulette-pocket]')).toHaveCount(37);
+        await expect(wheel.locator('[data-roulette-pocket="0"]')).toHaveCount(1);
+        await expect(page.locator('.home-roulette-demo-link')).toHaveAttribute('href', expectedDemo);
+
+        await page.waitForFunction(() => {
+          const element = document.querySelector('.home-roulette-3d');
+          return element?.dataset.rouletteMode === '3d' || element?.dataset.rouletteMode === 'static';
+        }, { timeout: 8_000 });
+
+        const state = await wheel.evaluate((element) => {
+          const svg = element.querySelector('.home-roulette-static');
+          const canvas = element.querySelector('.home-roulette-canvas');
+          return {
+            mode: element.dataset.rouletteMode,
+            motion: element.dataset.motionState,
+            svgDisplay: svg ? getComputedStyle(svg).display : 'missing',
+            canvasDisplay: canvas ? getComputedStyle(canvas).display : 'missing',
+            width: element.getBoundingClientRect().width,
+            height: element.getBoundingClientRect().height
+          };
+        });
+        expect(['3d', 'static']).toContain(state.mode);
+        expect(state.width).toBeGreaterThan(240);
+        expect(state.height).toBeGreaterThan(240);
+        if (state.mode === 'static') expect(state.svgDisplay).not.toBe('none');
+        if (state.mode === '3d') expect(state.canvasDisplay).not.toBe('none');
+
+        if (viewport.width > 760 && state.mode === '3d') {
+          const pause = page.locator('.home-roulette-motion-toggle');
+          await expect(pause).toBeVisible();
+          await pause.click();
+          await expect(wheel).toHaveAttribute('data-motion-state', 'paused');
+          await pause.click();
+          await expect(wheel).toHaveAttribute('data-motion-state', 'running');
+        }
+      }
+    });
+
+    test(`${locale.toUpperCase()} roulette remains a full wheel with reduced motion enabled`, async ({ browser }) => {
+      const context = await browser.newContext({
+        viewport: { width: 1280, height: 900 },
+        reducedMotion: 'reduce'
+      });
+      const page = await context.newPage();
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      const wheel = page.locator('.home-roulette-3d');
+      await expect(wheel).toBeVisible();
+      await expect(wheel.locator('[data-roulette-pocket]')).toHaveCount(37);
+      await page.waitForFunction(() => {
+        const element = document.querySelector('.home-roulette-3d');
+        return element?.dataset.rouletteMode === '3d' || element?.dataset.rouletteMode === 'static';
+      }, { timeout: 8_000 });
+      const state = await wheel.evaluate((element) => ({
+        mode: element.dataset.rouletteMode,
+        motion: element.dataset.motionState,
+        svgDisplay: getComputedStyle(element.querySelector('.home-roulette-static')).display,
+        canvasDisplay: getComputedStyle(element.querySelector('.home-roulette-canvas')).display
+      }));
+      expect(['3d', 'static']).toContain(state.mode);
+      expect(state.mode === 'static' ? state.svgDisplay !== 'none' : state.motion === 'reduced').toBe(true);
+      await context.close();
+    });
+
+    test(`${locale.toUpperCase()} roulette link is keyboard focusable`, async ({ page }) => {
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      const link = page.locator('.home-roulette-demo-link');
+      await link.focus();
+      await expect(link).toBeFocused();
+      await expect(link).toHaveAttribute('href', expectedDemo);
+      const outline = await link.evaluate((element) => getComputedStyle(element).outlineStyle);
+      expect(outline).not.toBe('none');
+    });
+  }
+});
+
+test('All internal page links point to a generated page', async ({ page, baseURL }) => {
+  const missing = new Set();
+  for (const route of routes) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    const hrefs = await page.locator('a[href]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    for (const href of hrefs) {
+      const target = normalizedInternalRoute(href, baseURL);
+      if (target && !routeSet.has(target)) missing.add(`${route} -> ${target}`);
+    }
+  }
+  expect([...missing].sort()).toEqual([]);
+});
