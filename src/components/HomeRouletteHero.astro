@@ -1,0 +1,201 @@
+---
+interface Props {
+  locale?: 'en' | 'de';
+}
+
+const { locale = 'en' } = Astro.props;
+const copy = locale === 'de'
+  ? {
+      ariaLabel: 'Dekorative Illustration eines europäischen Roulettes mit einer Null',
+      fallbackLabel: 'EUROPÄISCHES ROULETTE',
+      caption: 'EUROPÄISCHES ROULETTE · EINFACHE NULL',
+      pause: 'Animation pausieren',
+      resume: 'Animation fortsetzen',
+      disclaimer: 'KOSTENLOSE DEMO · NUR VIRTUELLE CREDITS · KEINE EINZAHLUNGEN ODER ECHTGELDPREISE'
+    }
+  : {
+      ariaLabel: 'Decorative three-dimensional European single-zero roulette wheel',
+      fallbackLabel: 'EUROPEAN ROULETTE',
+      caption: 'EUROPEAN ROULETTE · SINGLE ZERO',
+      pause: 'Pause animation',
+      resume: 'Resume animation',
+      disclaimer: 'FREE DEMO · VIRTUAL CREDITS ONLY · NO DEPOSITS OR REAL-MONEY PRIZES'
+    };
+---
+<div class="home-roulette-hero">
+  <div
+    class="home-roulette home-roulette-3d"
+    role="img"
+    aria-label={copy.ariaLabel}
+    data-fallback-label={copy.fallbackLabel}
+    data-pause-label={copy.pause}
+    data-resume-label={copy.resume}
+  >
+    <canvas class="home-roulette-canvas" aria-hidden="true"></canvas>
+    <span class="home-wheel-caption">{copy.caption}</span>
+  </div>
+  <button class="home-roulette-motion-toggle" type="button" hidden aria-pressed="false">
+    {copy.pause}
+  </button>
+  <p class="home-roulette-demo-note">{copy.disclaimer}</p>
+</div>
+
+<script>
+  import '../scripts/home-roulette-hero';
+</script>
+
+<style is:global>
+  .casino-home .home-roulette-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, 640px);
+    margin-inline: auto;
+  }
+  .casino-home .home-roulette-3d {
+    position: relative !important;
+    display: block !important;
+    width: min(100%, 620px) !important;
+    height: clamp(390px, 42vw, 560px) !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    aspect-ratio: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 30px 26px #0009) !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .casino-home .home-roulette-3d::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 10%;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 48%, #b68b4b30 0%, #69452718 42%, transparent 72%);
+    pointer-events: none;
+  }
+  .casino-home .home-roulette-3d::after {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    left: 14%;
+    right: 14%;
+    bottom: 7%;
+    height: 12%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #0009 0%, #0004 48%, transparent 76%);
+    filter: blur(13px);
+    pointer-events: none;
+  }
+  .casino-home .home-roulette-canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    outline: none;
+    opacity: 0;
+    animation: homeRouletteReveal .7s .08s ease-out forwards;
+  }
+  .casino-home .home-wheel-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #d7c08f;
+    font: 700 8px/1.4 var(--mono);
+    letter-spacing: .17em;
+    text-shadow: 0 2px 8px #000;
+    pointer-events: none;
+  }
+  .casino-home .home-roulette-motion-toggle {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    z-index: 12 !important;
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    border: 1px solid #cdb47b99 !important;
+    border-radius: 3px !important;
+    background: #0b130de8 !important;
+    color: #ead6a8 !important;
+    font: 700 8px/1 var(--mono) !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    backdrop-filter: blur(8px);
+  }
+  .casino-home .home-roulette-motion-toggle:hover,
+  .casino-home .home-roulette-motion-toggle:focus-visible {
+    border-color: #f0d79d !important;
+    background: #d9b978 !important;
+    color: #12170f !important;
+  }
+  .casino-home .home-roulette-motion-toggle:focus-visible {
+    outline: 2px solid #f0d79d;
+    outline-offset: 3px;
+  }
+  .casino-home .home-roulette-motion-toggle[hidden] { display: none !important; }
+  .casino-home .home-roulette-demo-note {
+    max-width: 470px;
+    margin: 7px auto 0 !important;
+    text-align: center !important;
+    color: #b6a982 !important;
+    font: 7px/1.7 var(--mono) !important;
+    letter-spacing: .09em !important;
+  }
+  .casino-home .home-roulette-fallback {
+    display: grid !important;
+    place-items: center !important;
+    border: 1px solid #b58a4c55 !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle at 50% 45%, #30251a 0%, #17130f 52%, #090b09 72%) !important;
+    box-shadow: inset 0 0 0 12px #b58a4c18, inset 0 0 0 18px #090909, 0 30px 55px #0009 !important;
+  }
+  .casino-home .home-roulette-fallback::before {
+    content: attr(data-fallback-label) !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 64% !important;
+    aspect-ratio: 1 !important;
+    border: 5px double #c7a36c !important;
+    border-radius: 50% !important;
+    color: #dfc58e !important;
+    background:
+      radial-gradient(circle at 50% 50%, #18281c 0 18%, #d7b978 18.5% 21%, #281b10 21.5% 27%, transparent 27.5% 35%, #d7b978 35.5% 39%, #281b10 39.5% 43%, transparent 43.5% 47%, #c9a66c 47.5% 51%, #25190f 51.5% 55%, transparent 55.5%),
+      repeating-conic-gradient(from -4.86486deg, #8b2228 0deg 9.72973deg, #101713 9.72973deg 19.45946deg) !important;
+    box-shadow: inset 0 0 0 22px #16110d, inset 0 0 0 26px #c7a36c, 0 10px 24px #000b !important;
+    font: 700 8px/1 var(--mono) !important;
+    letter-spacing: .12em !important;
+    text-align: center !important;
+    position: relative !important;
+    inset: auto !important;
+    filter: none !important;
+    z-index: 1 !important;
+  }
+  @keyframes homeRouletteReveal {
+    from { opacity: 0; transform: translateY(12px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @media (max-width: 760px) {
+    .casino-home .home-roulette-hero { width: 100%; }
+    .casino-home .home-roulette-3d {
+      width: 100% !important;
+      height: min(82vw, 390px) !important;
+      min-height: 280px !important;
+    }
+    .casino-home .home-roulette-motion-toggle { top: 8px !important; right: 8px !important; }
+    .casino-home .home-roulette-demo-note { font-size: 6.5px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .casino-home .home-roulette-3d,
+    .casino-home .home-roulette-canvas {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+    .casino-home .home-roulette-motion-toggle { display: none !important; }
+  }
+</style>
