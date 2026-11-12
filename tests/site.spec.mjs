@@ -134,6 +134,15 @@ test.describe('Homepage roulette regression checks', () => {
           const canvas = element.querySelector('.home-roulette-canvas');
           return {
             mode: element.dataset.rouletteMode,
+            legacyClassPresent: element.classList.contains('home-roulette'),
+            wheelTransform: getComputedStyle(element).transform,
+            beforeDisplay: getComputedStyle(element, '::before').display,
+            afterDisplay: getComputedStyle(element, '::after').display,
+            canvasBackground: canvas ? getComputedStyle(canvas).backgroundColor : 'missing',
+            canvasTransform: canvas ? getComputedStyle(canvas).transform : 'missing',
+            canvasOpacity: canvas ? getComputedStyle(canvas).opacity : 'missing',
+            canvasWidth: canvas?.width ?? 0,
+            canvasHeight: canvas?.height ?? 0,
             motion: element.dataset.motionState,
             svgDisplay: svg ? getComputedStyle(svg).display : 'missing',
             canvasDisplay: canvas ? getComputedStyle(canvas).display : 'missing',
@@ -142,6 +151,17 @@ test.describe('Homepage roulette regression checks', () => {
           };
         });
         expect(['3d', 'static']).toContain(state.mode);
+        expect(state.legacyClassPresent).toBe(false);
+        expect(state.wheelTransform).toBe('none');
+        expect(state.beforeDisplay).toBe('none');
+        expect(state.afterDisplay).toBe('none');
+        expect(state.canvasBackground).toBe('rgba(0, 0, 0, 0)');
+        expect(state.canvasTransform).toBe('none');
+        expect(state.canvasOpacity).toBe('1');
+        if (state.mode === '3d') {
+          expect(state.canvasWidth).toBeGreaterThan(0);
+          expect(state.canvasHeight).toBeGreaterThan(0);
+        }
         expect(state.width).toBeGreaterThan(240);
         expect(state.height).toBeGreaterThan(240);
         if (state.mode === 'static') expect(state.svgDisplay).not.toBe('none');
