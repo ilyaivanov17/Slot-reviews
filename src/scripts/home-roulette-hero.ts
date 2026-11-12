@@ -18,7 +18,7 @@ const showStaticFallback = () => {
   mount.dataset.sceneReady = 'fallback';
   canvas?.remove();
   mount.classList.add('home-roulette-fallback');
-  mount.setAttribute('aria-label', 'Static decorative illustration of a European single-zero roulette wheel');
+  mount.setAttribute('aria-label', mount.dataset.fallbackLabel ?? 'Static decorative illustration of a European single-zero roulette wheel');
   if (motionToggle) motionToggle.hidden = true;
 };
 
@@ -50,37 +50,32 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           powerPreference: 'low-power'
         });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        // Use stable, broad lighting and no moving shadow map: thin metallic edges
+        // should not sparkle or shimmer while the wheel rotates.
+        renderer.shadowMap.enabled = false;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.1;
-        
-        scene.add(new THREE.AmbientLight(0xffe6bd, 1.15));
-        const key = new THREE.DirectionalLight(0xffe2ad, 3.1);
+        renderer.toneMappingExposure = 1.04;
+
+        scene.add(new THREE.HemisphereLight(0xffe9d2, 0x24180f, 1.0));
+        const key = new THREE.DirectionalLight(0xffe2ad, 2.15);
         key.position.set(-4, 5, 9);
-        key.castShadow = true;
-        key.shadow.mapSize.set(1024, 1024);
+        key.castShadow = false;
         scene.add(key);
-        const fill = new THREE.PointLight(0x9d4938, 48, 12);
-        fill.position.set(4, -2, 4);
-        scene.add(fill);
-        const rimLight = new THREE.PointLight(0xffd58b, 58, 13);
-        rimLight.position.set(-3, 1, 5);
-        scene.add(rimLight);
         
         const wheel = new THREE.Group();
         wheel.rotation.x = -0.16;
         wheel.rotation.z = -0.12;
         scene.add(wheel);
         
-        const gold = new THREE.MeshStandardMaterial({ color: 0xc69a58, metalness: 0.86, roughness: 0.3 });
-        const brightGold = new THREE.MeshStandardMaterial({ color: 0xf0d49a, metalness: 0.86, roughness: 0.29 });
-        const darkGold = new THREE.MeshStandardMaterial({ color: 0x493019, metalness: 0.78, roughness: 0.31 });
-        const mahogany = new THREE.MeshStandardMaterial({ color: 0x24130d, metalness: 0.28, roughness: 0.3 });
-        const black = new THREE.MeshStandardMaterial({ color: 0x111713, metalness: 0.36, roughness: 0.3 });
-        const red = new THREE.MeshStandardMaterial({ color: 0x9f2428, metalness: 0.22, roughness: 0.32 });
-        const green = new THREE.MeshStandardMaterial({ color: 0x08713d, metalness: 0.25, roughness: 0.3 });
+        // Satin brass and lacquered wood keep the premium look without mirror-like glints.
+        const gold = new THREE.MeshStandardMaterial({ color: 0xc69a58, metalness: 0.58, roughness: 0.48 });
+        const brightGold = new THREE.MeshStandardMaterial({ color: 0xe4c58a, metalness: 0.64, roughness: 0.42 });
+        const darkGold = new THREE.MeshStandardMaterial({ color: 0x493019, metalness: 0.48, roughness: 0.52 });
+        const mahogany = new THREE.MeshStandardMaterial({ color: 0x24130d, metalness: 0.12, roughness: 0.52 });
+        const black = new THREE.MeshStandardMaterial({ color: 0x111713, metalness: 0.18, roughness: 0.48 });
+        const red = new THREE.MeshStandardMaterial({ color: 0x9f2428, metalness: 0.12, roughness: 0.48 });
+        const green = new THREE.MeshStandardMaterial({ color: 0x08713d, metalness: 0.15, roughness: 0.46 });
         
         const plinth = new THREE.Mesh(new THREE.CylinderGeometry(3.08, 3.19, 0.68, 160, 1), mahogany);
         plinth.rotation.x = Math.PI / 2;
@@ -201,7 +196,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         
         const center = new THREE.Mesh(
           new THREE.CylinderGeometry(0.82, 0.91, 0.19, 96),
-          new THREE.MeshStandardMaterial({ color: 0x17251a, metalness: 0.48, roughness: 0.3 })
+          new THREE.MeshStandardMaterial({ color: 0x17251a, metalness: 0.34, roughness: 0.48 })
         );
         center.rotation.x = Math.PI / 2;
         center.position.z = 0.57;
@@ -215,7 +210,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         wheel.add(medallion);
         const centerFace = new THREE.Mesh(
           new THREE.CylinderGeometry(0.48, 0.5, 0.1, 80),
-          new THREE.MeshStandardMaterial({ color: 0x263a29, metalness: 0.55, roughness: 0.25 })
+          new THREE.MeshStandardMaterial({ color: 0x263a29, metalness: 0.4, roughness: 0.42 })
         );
         centerFace.rotation.x = Math.PI / 2;
         centerFace.position.z = 0.77;
@@ -245,7 +240,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         wheel.add(ballTrack);
         const ball = new THREE.Mesh(
           new THREE.SphereGeometry(0.105, 32, 24),
-          new THREE.MeshPhysicalMaterial({ color: 0xfff8e8, metalness: 0.08, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08 })
+          new THREE.MeshPhysicalMaterial({ color: 0xfff8e8, metalness: 0.04, roughness: 0.16, clearcoat: 0.62, clearcoatRoughness: 0.18 })
         );
         ball.position.set(2.77, 0, 0.52);
         ball.castShadow = true;
@@ -293,44 +288,55 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         const observer = new ResizeObserver(resize);
         observer.observe(mount);
         resize();
-        
-        const clock = new THREE.Clock();
+
+        // Advance by frame delta rather than wall-clock elapsed time. This prevents
+        // jumps after a hidden tab, off-screen pause, or user pause/resume.
         let frameId = 0;
+        let lastFrameAt = 0;
         let isVisible = true;
-        const render = () => {
-          const elapsed = clock.getElapsedTime();
-          if (!reducedMotion) {
-            // Rotate the numbered wheel slowly while the ball travels the opposite way.
-            wheel.rotation.z = -0.12 + elapsed * 0.22;
-            ball.position.x = Math.cos(-elapsed * 0.32) * 2.77;
-            ball.position.y = Math.sin(-elapsed * 0.32) * 2.77;
+        const canAnimate = () => !reducedMotion && !userPaused && isVisible && !document.hidden;
+        const render = (timestamp: number) => {
+          frameId = 0;
+          if (disposed) return;
+          const shouldAnimate = canAnimate();
+          if (shouldAnimate) {
+            const delta = lastFrameAt ? Math.min((timestamp - lastFrameAt) / 1000, 0.05) : 0;
+            lastFrameAt = timestamp;
+            wheel.rotation.z = (wheel.rotation.z + delta * 0.32) % (Math.PI * 2);
+            ballOrbit.rotation.z = (ballOrbit.rotation.z - delta * 0.46) % (Math.PI * 2);
           }
           renderer.render(scene, camera);
-          if (!reducedMotion && !userPaused && isVisible && !document.hidden) frameId = requestAnimationFrame(render);
+          if (shouldAnimate && canAnimate()) frameId = requestAnimationFrame(render);
         };
-        const canAnimate = () => !reducedMotion && !userPaused && isVisible && !document.hidden;
         const stopRender = () => {
-          cancelAnimationFrame(frameId);
+          if (frameId) cancelAnimationFrame(frameId);
           frameId = 0;
+          lastFrameAt = 0;
         };
         const startRender = () => {
-          if (canAnimate() && !frameId) frameId = requestAnimationFrame(render);
+          if (canAnimate() && frameId === 0) {
+            lastFrameAt = 0;
+            frameId = requestAnimationFrame(render);
+          }
         };
-        
+
         const updateMotionToggle = () => {
           if (!motionToggle) return;
           motionToggle.hidden = reducedMotion;
-          motionToggle.textContent = userPaused ? 'Resume animation' : 'Pause animation';
+          motionToggle.textContent = userPaused
+            ? (mount.dataset.resumeLabel ?? 'Resume animation')
+            : (mount.dataset.pauseLabel ?? 'Pause animation');
           motionToggle.setAttribute('aria-pressed', String(userPaused));
+          motionToggle.setAttribute('aria-label', motionToggle.textContent);
         };
-        
+
         const onMotionToggle = () => {
           userPaused = !userPaused;
           updateMotionToggle();
           if (userPaused) stopRender();
           else startRender();
         };
-        
+
         const onMotionPreferenceChange = () => {
           reducedMotion = motionPreference.matches;
           updateMotionToggle();
@@ -341,7 +347,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
             startRender();
           }
         };
-        
+
         let disposed = false;
         const cleanup = () => {
           if (disposed) return;
@@ -379,7 +385,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           canvas.remove();
           mount.dataset.sceneReady = 'fallback';
           mount.classList.add('home-roulette-fallback');
-          mount.setAttribute('aria-label', 'Static decorative illustration of a European single-zero roulette wheel');
+          mount.setAttribute('aria-label', mount.dataset.fallbackLabel ?? 'Static decorative illustration of a European single-zero roulette wheel');
           if (motionToggle) motionToggle.hidden = true;
         };
         const visibilityObserver = new IntersectionObserver(([entry]) => {
@@ -396,23 +402,9 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         motionToggle?.addEventListener('click', onMotionToggle);
         canvas.addEventListener('webglcontextlost', onContextLost);
         updateMotionToggle();
+        renderer.render(scene, camera);
         visibilityObserver.observe(mount);
-        render();
-        
-        if (!reducedMotion && !userPaused && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          mount.addEventListener('pointermove', (event) => {
-            const rect = mount.getBoundingClientRect();
-            if (userPaused || reducedMotion) return;
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-            wheel.rotation.x = -0.16 + y * 0.055;
-            wheel.rotation.y = x * 0.055;
-          });
-          mount.addEventListener('pointerleave', () => {
-            wheel.rotation.x = -0.16;
-            wheel.rotation.y = 0;
-          });
-        }
+        startRender();
         
         document.addEventListener('astro:before-swap', cleanup, { once: true });
         
