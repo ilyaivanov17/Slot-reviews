@@ -15,8 +15,8 @@ function collectRoutes(directory, relative = '') {
     if (entry.isDirectory()) return collectRoutes(fullPath, childPath);
     if (!entry.isFile() || !entry.name.endsWith('.html') || entry.name === '404.html') return [];
 
-    const withoutIndex = childPath.replace(/index\\.html$/i, '');
-    const route = `/${withoutIndex.replace(/\\.html$/i, '')}`;
+    const withoutIndex = childPath.replace(/index\.html$/i, '');
+    const route = `/${withoutIndex.replace(/\.html$/i, '')}`;
     return [route.endsWith('/') || route === '/' ? route : `${route}/`];
   });
 }
@@ -122,7 +122,7 @@ test.describe('Homepage roulette regression checks', () => {
         await page.waitForFunction(() => {
           const element = document.querySelector('.home-roulette-3d');
           return element?.dataset.rouletteMode === '3d' || element?.dataset.rouletteMode === 'static';
-        }, { timeout: 8_000 });
+        }, undefined, { timeout: 8_000 });
 
         const state = await wheel.evaluate((element) => {
           const svg = element.querySelector('.home-roulette-static');
