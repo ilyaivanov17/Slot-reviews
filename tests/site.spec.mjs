@@ -117,11 +117,16 @@ test.describe('Homepage roulette regression checks', () => {
         await expect(wheel).toBeVisible();
         await expect(wheel.locator('[data-roulette-pocket]')).toHaveCount(37);
         await expect(wheel.locator('[data-roulette-pocket="0"]')).toHaveCount(1);
+        const displayedOrder = await wheel.locator('[data-roulette-pocket]').evaluateAll((elements) =>
+          elements.map((element) => Number(element.getAttribute('data-roulette-pocket')))
+        );
+        expect(displayedOrder).toEqual([0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26]);
+        await expect(wheel.locator('[data-roulette-ball="true"]')).toHaveCount(1);
         await expect(page.locator('.home-roulette-demo-link')).toHaveAttribute('href', expectedDemo);
 
         await page.waitForFunction(() => {
           const element = document.querySelector('.home-roulette-3d');
-          return element?.dataset.rouletteMode === '3d' || element?.dataset.rouletteMode === 'static';
+          return element?.dataset.sceneReady === 'ready' || element?.dataset.sceneReady === 'fallback';
         }, undefined, { timeout: 8_000 });
 
         const state = await wheel.evaluate((element) => {
@@ -163,9 +168,13 @@ test.describe('Homepage roulette regression checks', () => {
       const wheel = page.locator('.home-roulette-3d');
       await expect(wheel).toBeVisible();
       await expect(wheel.locator('[data-roulette-pocket]')).toHaveCount(37);
+      const displayedOrder = await wheel.locator('[data-roulette-pocket]').evaluateAll((elements) =>
+        elements.map((element) => Number(element.getAttribute('data-roulette-pocket')))
+      );
+      expect(displayedOrder).toEqual([0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26]);
       await page.waitForFunction(() => {
         const element = document.querySelector('.home-roulette-3d');
-        return element?.dataset.rouletteMode === '3d' || element?.dataset.rouletteMode === 'static';
+        return element?.dataset.sceneReady === 'ready' || element?.dataset.sceneReady === 'fallback';
       }, undefined, { timeout: 8_000 });
       const state = await wheel.evaluate((element) => ({
         mode: element.dataset.rouletteMode,
