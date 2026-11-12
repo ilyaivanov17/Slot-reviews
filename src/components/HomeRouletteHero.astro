@@ -23,17 +23,22 @@ const copy = locale === 'de'
     };
 ---
 <div class="home-roulette-hero">
-  <div
-    class="home-roulette home-roulette-3d"
-    role="img"
-    aria-label={copy.ariaLabel}
-    data-fallback-label={copy.fallbackLabel}
-    data-pause-label={copy.pause}
-    data-resume-label={copy.resume}
+  <a
+    class="home-roulette-demo-link"
+    href={locale === 'de' ? '/de/roulette/' : '/roulette/'}
+    aria-label={locale === 'de' ? 'Kostenloses virtuelles Roulette-Demo öffnen' : 'Open the free virtual roulette demo'}
   >
-    <canvas class="home-roulette-canvas" aria-hidden="true"></canvas>
-    <span class="home-wheel-caption">{copy.caption}</span>
-  </div>
+    <div
+      class="home-roulette home-roulette-3d"
+      data-fallback-label={copy.fallbackLabel}
+      data-pause-label={copy.pause}
+      data-resume-label={copy.resume}
+      aria-hidden="true"
+    >
+      <canvas class="home-roulette-canvas" aria-hidden="true"></canvas>
+      <span class="home-wheel-caption">{copy.caption}</span>
+    </div>
+  </a>
   <button class="home-roulette-motion-toggle" type="button" hidden aria-pressed="false">
     {copy.pause}
   </button>
@@ -52,6 +57,20 @@ const copy = locale === 'de'
     align-items: center;
     width: min(100%, 640px);
     margin-inline: auto;
+  }
+  .casino-home .home-roulette-demo-link {
+    display: block;
+    width: 100%;
+    border-radius: 50%;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .casino-home .home-roulette-demo-link:focus-visible {
+    outline: 2px solid #e4c58b;
+    outline-offset: 5px;
+  }
+  .casino-home .home-roulette-demo-link:hover .home-roulette-3d {
+    filter: drop-shadow(0 32px 30px #000a) brightness(1.025) !important;
   }
   .casino-home .home-roulette-3d {
     position: relative !important;
