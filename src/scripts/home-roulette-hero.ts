@@ -247,9 +247,14 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           new THREE.SphereGeometry(0.105, 32, 24),
           new THREE.MeshPhysicalMaterial({ color: 0xfff8e8, metalness: 0.08, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08 })
         );
-        ball.position.set(2.77, 0.28, 0.52);
+        ball.position.set(2.77, 0, 0.52);
         ball.castShadow = true;
-        wheel.add(ball);
+        // Keep the ball independent from the wheel so it can roll in the opposite direction.
+        const ballOrbit = new THREE.Group();
+        ballOrbit.rotation.x = -0.16;
+        ballOrbit.rotation.z = -0.12;
+        scene.add(ballOrbit);
+        ballOrbit.add(ball);
         
         // Floating pointer above the rim.
         const pointer = new THREE.Mesh(
@@ -259,7 +264,8 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         pointer.position.set(0, 2.93, 0.55);
         pointer.rotation.z = Math.PI;
         pointer.castShadow = true;
-        wheel.add(pointer);
+        // The pointer stays fixed while the numbered wheel rotates beneath it.
+        scene.add(pointer);
         
         const floor = new THREE.Mesh(
           new THREE.CircleGeometry(3.48, 128),
@@ -294,10 +300,10 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         const render = () => {
           const elapsed = clock.getElapsedTime();
           if (!reducedMotion) {
-            // Keep the wheel orientation steady to avoid subpixel shimmer on thin metallic edges.
-            wheel.rotation.z = -0.12;
-            ball.position.x = Math.cos(elapsed * 0.32) * 2.77;
-            ball.position.y = Math.sin(elapsed * 0.32) * 2.77;
+            // Rotate the numbered wheel slowly while the ball travels the opposite way.
+            wheel.rotation.z = -0.12 + elapsed * 0.22;
+            ball.position.x = Math.cos(-elapsed * 0.32) * 2.77;
+            ball.position.y = Math.sin(-elapsed * 0.32) * 2.77;
           }
           renderer.render(scene, camera);
           if (!reducedMotion && !userPaused && isVisible && !document.hidden) frameId = requestAnimationFrame(render);
