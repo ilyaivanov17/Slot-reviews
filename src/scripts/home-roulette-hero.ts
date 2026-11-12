@@ -1,0 +1,443 @@
+const mount = document.querySelector<HTMLElement>('.home-roulette-3d');
+const canvas = mount?.querySelector<HTMLCanvasElement>('.home-roulette-canvas');
+const motionToggle = document.querySelector<HTMLButtonElement>('.home-roulette-motion-toggle');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const compactScreen = window.matchMedia('(max-width: 760px)');
+const deviceHints = navigator as Navigator & {
+  deviceMemory?: number;
+  connection?: { saveData?: boolean };
+};
+const isLowPowerDevice =
+  deviceHints.connection?.saveData === true ||
+  (deviceHints.deviceMemory !== undefined && deviceHints.deviceMemory <= 4) ||
+  navigator.hardwareConcurrency <= 4;
+const supportsWebGL = typeof WebGLRenderingContext !== 'undefined' || typeof WebGL2RenderingContext !== 'undefined';
+
+const showStaticFallback = () => {
+  if (!mount) return;
+  mount.dataset.sceneReady = 'fallback';
+  canvas?.remove();
+  mount.classList.add('home-roulette-fallback');
+  mount.setAttribute('aria-label', 'Static decorative illustration of a European single-zero roulette wheel');
+  if (motionToggle) motionToggle.hidden = true;
+};
+
+if (mount && canvas && !mount.dataset.sceneReady) {
+  if (motionPreference.matches || compactScreen.matches || isLowPowerDevice || !supportsWebGL) {
+    showStaticFallback();
+  } else {
+    let started = false;
+    let lazyObserver: IntersectionObserver | null = null;
+
+    const startScene = async () => {
+      if (started || !mount.isConnected) return;
+      started = true;
+      mount.dataset.sceneReady = 'loading';
+      try {
+        const THREE = await import('three');
+        if (!mount.isConnected) return;
+        mount.dataset.sceneReady = 'ready';
+        let userPaused = false;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+        camera.position.set(0, -6.55, 8.9);
+        camera.lookAt(0, 0, 0.15);
+        
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: 'low-power'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+        
+        scene.add(new THREE.AmbientLight(0xffe6bd, 1.15));
+        const key = new THREE.DirectionalLight(0xffe2ad, 3.1);
+        key.position.set(-4, 5, 9);
+        key.castShadow = true;
+        key.shadow.mapSize.set(1024, 1024);
+        scene.add(key);
+        const fill = new THREE.PointLight(0x9d4938, 75, 12);
+        fill.position.set(4, -2, 4);
+        scene.add(fill);
+        const rimLight = new THREE.PointLight(0xffd58b, 95, 13);
+        rimLight.position.set(-3, 1, 5);
+        scene.add(rimLight);
+        
+        const wheel = new THREE.Group();
+        wheel.rotation.x = -0.16;
+        wheel.rotation.z = -0.12;
+        scene.add(wheel);
+        
+        const gold = new THREE.MeshStandardMaterial({ color: 0xc69a58, metalness: 0.88, roughness: 0.23 });
+        const brightGold = new THREE.MeshStandardMaterial({ color: 0xf0d49a, metalness: 0.92, roughness: 0.18 });
+        const darkGold = new THREE.MeshStandardMaterial({ color: 0x493019, metalness: 0.78, roughness: 0.31 });
+        const mahogany = new THREE.MeshStandardMaterial({ color: 0x24130d, metalness: 0.28, roughness: 0.3 });
+        const black = new THREE.MeshStandardMaterial({ color: 0x111713, metalness: 0.36, roughness: 0.3 });
+        const red = new THREE.MeshStandardMaterial({ color: 0x9f2428, metalness: 0.22, roughness: 0.32 });
+        const green = new THREE.MeshStandardMaterial({ color: 0x08713d, metalness: 0.25, roughness: 0.3 });
+        
+        const plinth = new THREE.Mesh(new THREE.CylinderGeometry(3.08, 3.19, 0.68, 160, 1), mahogany);
+        plinth.rotation.x = Math.PI / 2;
+        plinth.position.z = -0.27;
+        plinth.castShadow = true;
+        plinth.receiveShadow = true;
+        wheel.add(plinth);
+        
+        const lowerBand = new THREE.Mesh(new THREE.CylinderGeometry(3.13, 3.18, 0.09, 160), darkGold);
+        lowerBand.rotation.x = Math.PI / 2;
+        lowerBand.position.z = -0.58;
+        lowerBand.castShadow = true;
+        wheel.add(lowerBand);
+        
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(3.05, 3.12, 0.52, 160, 1), darkGold);
+        body.rotation.x = Math.PI / 2;
+        body.position.z = -0.02;
+        body.castShadow = true;
+        body.receiveShadow = true;
+        wheel.add(body);
+        
+        // A polished lower brass pinstripe makes the wheel's physical thickness legible.
+        torus(3.13, 0.035, -0.53, brightGold, 160);
+        
+        function torus(radius, tube, z, material, radialSegments = 128) {
+          const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 12, radialSegments), material);
+          mesh.position.z = z;
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          wheel.add(mesh);
+          return mesh;
+        }
+        
+        torus(3.0, 0.105, 0.23, gold);
+        torus(2.88, 0.035, 0.305, brightGold);
+        torus(2.67, 0.055, 0.245, darkGold);
+        torus(2.56, 0.028, 0.31, brightGold);
+        torus(1.48, 0.075, 0.29, gold);
+        torus(1.39, 0.025, 0.36, brightGold);
+        
+        // Individually modelled numbered pockets, separated by raised brass dividers.
+        const numbers = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+        const reds = new Set([32,19,21,25,34,27,36,30,23,5,16,1,14,9,18,7,12,3]);
+        const step = Math.PI * 2 / 37;
+        const start = -Math.PI / 2 - step / 2;
+        
+        numbers.forEach((number, index) => {
+          const angle = start + index * step;
+          const shape = new THREE.Shape();
+          const inner = 1.52, outer = 2.59, half = step * 0.475;
+          shape.moveTo(inner * Math.cos(-half), inner * Math.sin(-half));
+          shape.lineTo(outer * Math.cos(-half), outer * Math.sin(-half));
+          shape.absarc(0, 0, outer, -half, half, false);
+          shape.lineTo(inner * Math.cos(half), inner * Math.sin(half));
+          shape.absarc(0, 0, inner, half, -half, true);
+          const geometry = new THREE.ExtrudeGeometry(shape, {
+            depth: 0.13,
+            bevelEnabled: true,
+            bevelSegments: 2,
+            bevelSize: 0.018,
+            bevelThickness: 0.025,
+            curveSegments: 3
+          });
+          const material = number === 0 ? green : reds.has(number) ? red : black;
+          const pocket = new THREE.Mesh(geometry, material);
+          pocket.rotation.z = angle;
+          pocket.position.z = 0.29;
+          pocket.castShadow = true;
+          pocket.receiveShadow = true;
+          wheel.add(pocket);
+        
+          const divider = new THREE.Mesh(
+            new THREE.BoxGeometry(0.035, 1.08, 0.11),
+            brightGold
+          );
+          divider.position.set(Math.cos(angle) * 2.05, Math.sin(angle) * 2.05, 0.39);
+          divider.rotation.z = angle + Math.PI / 2;
+          divider.castShadow = true;
+          wheel.add(divider);
+        
+          const labelCanvas = document.createElement('canvas');
+          labelCanvas.width = 128;
+          labelCanvas.height = 160;
+          const ctx = labelCanvas.getContext('2d');
+          ctx.clearRect(0, 0, 128, 160);
+          ctx.fillStyle = number === 0 ? '#e7f4d8' : '#fff0d3';
+          ctx.font = 'bold 76px Georgia';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.shadowColor = '#000';
+          ctx.shadowBlur = 8;
+          ctx.fillText(String(number), 64, 80);
+          const texture = new THREE.CanvasTexture(labelCanvas);
+          texture.colorSpace = THREE.SRGBColorSpace;
+          const label = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.28, 0.36),
+            new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
+          );
+          const radius = 2.28;
+          label.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0.455);
+          label.rotation.z = angle + Math.PI / 2;
+          wheel.add(label);
+        });
+        
+        // Layered central spindle and sculpted brass hub.
+        const hubBase = new THREE.Mesh(new THREE.CylinderGeometry(1.34, 1.43, 0.22, 96), darkGold);
+        hubBase.rotation.x = Math.PI / 2;
+        hubBase.position.z = 0.37;
+        hubBase.castShadow = true;
+        wheel.add(hubBase);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.28, 0.19, 96), gold);
+        hub.rotation.x = Math.PI / 2;
+        hub.position.z = 0.49;
+        hub.castShadow = true;
+        wheel.add(hub);
+        torus(1.13, 0.045, 0.61, brightGold, 96);
+        torus(0.96, 0.025, 0.615, darkGold, 96);
+        
+        const center = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.82, 0.91, 0.19, 96),
+          new THREE.MeshStandardMaterial({ color: 0x17251a, metalness: 0.48, roughness: 0.3 })
+        );
+        center.rotation.x = Math.PI / 2;
+        center.position.z = 0.57;
+        center.castShadow = true;
+        wheel.add(center);
+        
+        const medallion = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.62, 0.12, 80), brightGold);
+        medallion.rotation.x = Math.PI / 2;
+        medallion.position.z = 0.69;
+        medallion.castShadow = true;
+        wheel.add(medallion);
+        const centerFace = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.48, 0.5, 0.1, 80),
+          new THREE.MeshStandardMaterial({ color: 0x263a29, metalness: 0.55, roughness: 0.25 })
+        );
+        centerFace.rotation.x = Math.PI / 2;
+        centerFace.position.z = 0.77;
+        wheel.add(centerFace);
+        
+        // Small engraved SR medallion lettering.
+        const badge = document.createElement('canvas');
+        badge.width = 512; badge.height = 256;
+        const badgeCtx = badge.getContext('2d');
+        badgeCtx.fillStyle = '#ead19a';
+        badgeCtx.font = 'bold 150px Georgia';
+        badgeCtx.textAlign = 'center';
+        badgeCtx.textBaseline = 'middle';
+        badgeCtx.fillText('SR', 256, 128);
+        const badgeTexture = new THREE.CanvasTexture(badge);
+        badgeTexture.colorSpace = THREE.SRGBColorSpace;
+        const badgeMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.68, 0.34),
+          new THREE.MeshBasicMaterial({ map: badgeTexture, transparent: true })
+        );
+        badgeMesh.position.z = 0.835;
+        wheel.add(badgeMesh);
+        
+        // Ivory ball with a real specular highlight and a subtle gold track.
+        const ballTrack = new THREE.Mesh(new THREE.TorusGeometry(2.78, 0.045, 10, 128), brightGold);
+        ballTrack.position.z = 0.4;
+        wheel.add(ballTrack);
+        const ball = new THREE.Mesh(
+          new THREE.SphereGeometry(0.105, 32, 24),
+          new THREE.MeshPhysicalMaterial({ color: 0xfff8e8, metalness: 0.08, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08 })
+        );
+        ball.position.set(2.77, 0.28, 0.52);
+        ball.castShadow = true;
+        wheel.add(ball);
+        
+        // Floating pointer above the rim.
+        const pointer = new THREE.Mesh(
+          new THREE.ConeGeometry(0.13, 0.34, 4),
+          brightGold
+        );
+        pointer.position.set(0, 2.93, 0.55);
+        pointer.rotation.z = Math.PI;
+        pointer.castShadow = true;
+        wheel.add(pointer);
+        
+        const floor = new THREE.Mesh(
+          new THREE.CircleGeometry(3.48, 128),
+          new THREE.MeshStandardMaterial({ color: 0x101a13, metalness: 0.34, roughness: 0.54 })
+        );
+        floor.position.z = -0.66;
+        floor.receiveShadow = true;
+        wheel.add(floor);
+        
+        const outerInlay = new THREE.Mesh(
+          new THREE.TorusGeometry(3.2, 0.018, 8, 160),
+          brightGold
+        );
+        outerInlay.position.z = -0.57;
+        wheel.add(outerInlay);
+        
+        let reducedMotion = motionPreference.matches;
+        const resize = () => {
+          const width = Math.max(1, mount.clientWidth);
+          const height = Math.max(1, mount.clientHeight);
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+        };
+        const observer = new ResizeObserver(resize);
+        observer.observe(mount);
+        resize();
+        
+        const clock = new THREE.Clock();
+        let frameId = 0;
+        let isVisible = true;
+        const render = () => {
+          const elapsed = clock.getElapsedTime();
+          if (!reducedMotion) {
+            wheel.rotation.z = -0.12 + Math.sin(elapsed * 0.12) * 0.025;
+            ball.position.x = Math.cos(elapsed * 0.32) * 2.77;
+            ball.position.y = Math.sin(elapsed * 0.32) * 2.77;
+          }
+          renderer.render(scene, camera);
+          if (!reducedMotion && !userPaused && isVisible && !document.hidden) frameId = requestAnimationFrame(render);
+        };
+        const canAnimate = () => !reducedMotion && !userPaused && isVisible && !document.hidden;
+        const stopRender = () => {
+          cancelAnimationFrame(frameId);
+          frameId = 0;
+        };
+        const startRender = () => {
+          if (canAnimate() && !frameId) frameId = requestAnimationFrame(render);
+        };
+        
+        const updateMotionToggle = () => {
+          if (!motionToggle) return;
+          motionToggle.hidden = reducedMotion;
+          motionToggle.textContent = userPaused ? 'Resume animation' : 'Pause animation';
+          motionToggle.setAttribute('aria-pressed', String(userPaused));
+        };
+        
+        const onMotionToggle = () => {
+          userPaused = !userPaused;
+          updateMotionToggle();
+          if (userPaused) stopRender();
+          else startRender();
+        };
+        
+        const onMotionPreferenceChange = () => {
+          reducedMotion = motionPreference.matches;
+          updateMotionToggle();
+          if (reducedMotion) {
+            stopRender();
+            renderer.render(scene, camera);
+          } else {
+            startRender();
+          }
+        };
+        
+        let disposed = false;
+        const cleanup = () => {
+          if (disposed) return;
+          disposed = true;
+          stopRender();
+          observer.disconnect();
+          visibilityObserver.disconnect();
+          document.removeEventListener('visibilitychange', onDocumentVisibility);
+          motionPreference.removeEventListener('change', onMotionPreferenceChange);
+          motionToggle?.removeEventListener('click', onMotionToggle);
+          canvas.removeEventListener('webglcontextlost', onContextLost);
+
+          const materials = new Set<THREE.Material>();
+          const textures = new Set<THREE.Texture>();
+          scene.traverse((object) => {
+            if (!(object instanceof THREE.Mesh)) return;
+            object.geometry.dispose();
+            const objectMaterials = Array.isArray(object.material) ? object.material : [object.material];
+            objectMaterials.forEach((material) => {
+              if (materials.has(material)) return;
+              materials.add(material);
+              Object.values(material).forEach((value) => {
+                if (value instanceof THREE.Texture) textures.add(value);
+              });
+              material.dispose();
+            });
+          });
+          textures.forEach((texture) => texture.dispose());
+          renderer.dispose();
+        };
+
+        const onContextLost = (event: Event) => {
+          event.preventDefault();
+          cleanup();
+          canvas.remove();
+          mount.dataset.sceneReady = 'fallback';
+          mount.classList.add('home-roulette-fallback');
+          mount.setAttribute('aria-label', 'Static decorative illustration of a European single-zero roulette wheel');
+          if (motionToggle) motionToggle.hidden = true;
+        };
+        const visibilityObserver = new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting;
+          if (canAnimate()) startRender();
+          else stopRender();
+        }, { threshold: 0.05 });
+        const onDocumentVisibility = () => {
+          if (document.hidden) stopRender();
+          else startRender();
+        };
+        document.addEventListener('visibilitychange', onDocumentVisibility);
+        motionPreference.addEventListener('change', onMotionPreferenceChange);
+        motionToggle?.addEventListener('click', onMotionToggle);
+        canvas.addEventListener('webglcontextlost', onContextLost);
+        updateMotionToggle();
+        visibilityObserver.observe(mount);
+        render();
+        
+        if (!reducedMotion && !userPaused && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          mount.addEventListener('pointermove', (event) => {
+            const rect = mount.getBoundingClientRect();
+            if (userPaused || reducedMotion) return;
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            wheel.rotation.x = -0.16 + y * 0.055;
+            wheel.rotation.y = x * 0.055;
+          });
+          mount.addEventListener('pointerleave', () => {
+            wheel.rotation.x = -0.16;
+            wheel.rotation.y = 0;
+          });
+        }
+        
+        document.addEventListener('astro:before-swap', cleanup, { once: true });
+        
+      } catch (error) {
+        console.warn('Homepage roulette could not initialize; using the static illustration.', error);
+        showStaticFallback();
+      }
+    };
+
+    const scheduleScene = () => {
+      const idleWindow = window as Window & {
+        requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      };
+      if (idleWindow.requestIdleCallback) {
+        idleWindow.requestIdleCallback(() => void startScene(), { timeout: 1400 });
+      } else {
+        window.setTimeout(() => void startScene(), 180);
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      lazyObserver = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          lazyObserver?.disconnect();
+          scheduleScene();
+        }
+      }, { rootMargin: '140px 0px', threshold: 0.01 });
+      lazyObserver.observe(mount);
+    } else {
+      scheduleScene();
+    }
+
+    document.addEventListener('astro:before-swap', () => lazyObserver?.disconnect(), { once: true });
+  }
+}
