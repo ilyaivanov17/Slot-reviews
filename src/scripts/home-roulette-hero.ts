@@ -6,7 +6,7 @@ const deviceHints = navigator as Navigator & {
   deviceMemory?: number;
   connection?: { saveData?: boolean };
 };
-const isVeryLowMemory = deviceHints.deviceMemory !== undefined && deviceHints.deviceMemory <= 2;
+const prefersConservativeRender = deviceHints.connection?.saveData === true || (deviceHints.deviceMemory !== undefined && deviceHints.deviceMemory <= 2);
 const supportsWebGL = typeof WebGLRenderingContext !== 'undefined' || typeof WebGL2RenderingContext !== 'undefined';
 
 const showStaticFallback = () => {
@@ -45,7 +45,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           antialias: true,
           powerPreference: 'high-performance'
         });
-        const pixelRatioLimit = isVeryLowMemory ? 1 : (mount.clientWidth < 500 ? 1.25 : 1.7);
+        const pixelRatioLimit = prefersConservativeRender ? 1 : (mount.clientWidth < 500 ? 1.25 : 1.7);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioLimit));
         // Never let a cleared WebGL canvas paint an opaque rectangle over the hero.
         renderer.setClearColor(0x000000, 0);
@@ -66,7 +66,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         
         const wheel = new THREE.Group();
         wheel.rotation.x = -0.16;
-        wheel.rotation.z = -0.12;
+        wheel.rotation.z = 0;
         scene.add(wheel);
         
         // Satin brass and lacquered wood keep the premium look without mirror-like glints.
@@ -122,7 +122,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         const reds = new Set([32,19,21,25,34,27,36,30,23,5,16,1,14,9,18,7,12,3]);
         const step = Math.PI * 2 / 37;
         // The zero pocket sits at 12 o'clock; subsequent pockets proceed clockwise.
-        const start = Math.PI / 2 + step / 2;
+        const start = Math.PI / 2;
         
         numbers.forEach((number, index) => {
           const angle = start - index * step;
