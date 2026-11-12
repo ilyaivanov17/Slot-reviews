@@ -254,7 +254,11 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         ballOrbit.add(ball);
         
         // Fixed, mounted roulette flipper: a tapered, bevelled brass pointer
-        // whose tip meets the green zero pocket at 12 o'clock.
+        // whose tip meets the green zero pocket at 12 o'clock. It shares the
+        // wheel's tilt but not its spin, so the marker remains physically aligned.
+        const pointerAssembly = new THREE.Group();
+        pointerAssembly.rotation.x = wheel.rotation.x;
+        scene.add(pointerAssembly);
         const pointerShape = new THREE.Shape();
         pointerShape.moveTo(0, 2.50);
         pointerShape.lineTo(-0.105, 2.91);
@@ -275,7 +279,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         );
         pointer.position.z = 0.45;
         pointer.castShadow = true;
-        scene.add(pointer);
+        pointerAssembly.add(pointer);
 
         const pointerInsetShape = new THREE.Shape();
         pointerInsetShape.moveTo(0, 2.64);
@@ -288,7 +292,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           darkGold
         );
         pointerInset.position.z = 0.57;
-        scene.add(pointerInset);
+        pointerAssembly.add(pointerInset);
 
         const pointerMount = new THREE.Mesh(
           new THREE.CylinderGeometry(0.125, 0.125, 0.075, 40),
@@ -297,7 +301,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         pointerMount.rotation.x = Math.PI / 2;
         pointerMount.position.set(0, 3.105, 0.51);
         pointerMount.castShadow = true;
-        scene.add(pointerMount);
+        pointerAssembly.add(pointerMount);
 
         const pointerStud = new THREE.Mesh(
           new THREE.CylinderGeometry(0.075, 0.075, 0.035, 32),
@@ -305,7 +309,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         );
         pointerStud.rotation.x = Math.PI / 2;
         pointerStud.position.set(0, 3.105, 0.565);
-        scene.add(pointerStud);
+        pointerAssembly.add(pointerStud);
 
         // The assembly remains in world space while the wheel turns beneath it.
         mount.dataset.pointerAlignment = 'zero';
