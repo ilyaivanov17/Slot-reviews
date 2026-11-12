@@ -2,28 +2,27 @@ const mount = document.querySelector<HTMLElement>('.home-roulette-3d');
 const canvas = mount?.querySelector<HTMLCanvasElement>('.home-roulette-canvas');
 const motionToggle = document.querySelector<HTMLButtonElement>('.home-roulette-motion-toggle');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const compactScreen = window.matchMedia('(max-width: 760px)');
 const deviceHints = navigator as Navigator & {
   deviceMemory?: number;
   connection?: { saveData?: boolean };
 };
 const isLowPowerDevice =
   deviceHints.connection?.saveData === true ||
-  (deviceHints.deviceMemory !== undefined && deviceHints.deviceMemory <= 4) ||
-  navigator.hardwareConcurrency <= 4;
+  (deviceHints.deviceMemory !== undefined && deviceHints.deviceMemory <= 2);
 const supportsWebGL = typeof WebGLRenderingContext !== 'undefined' || typeof WebGL2RenderingContext !== 'undefined';
 
 const showStaticFallback = () => {
   if (!mount) return;
   mount.dataset.sceneReady = 'fallback';
-  canvas?.remove();
+  mount.dataset.rouletteMode = 'static';
+  mount.dataset.motionState = 'static';
   mount.classList.add('home-roulette-fallback');
   mount.setAttribute('aria-label', mount.dataset.fallbackLabel ?? 'Static decorative illustration of a European single-zero roulette wheel');
   if (motionToggle) motionToggle.hidden = true;
 };
 
 if (mount && canvas && !mount.dataset.sceneReady) {
-  if (motionPreference.matches || compactScreen.matches || isLowPowerDevice || !supportsWebGL) {
+  if (isLowPowerDevice || !supportsWebGL) {
     showStaticFallback();
   } else {
     let started = false;
@@ -49,7 +48,8 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           antialias: true,
           powerPreference: 'low-power'
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+        const pixelRatioLimit = mount.clientWidth < 500 ? 1.25 : 1.7;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioLimit));
         // Use stable, broad lighting and no moving shadow map: thin metallic edges
         // should not sparkle or shimmer while the wheel rotates.
         renderer.shadowMap.enabled = false;
@@ -326,6 +326,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           motionToggle.textContent = userPaused
             ? (mount.dataset.resumeLabel ?? 'Resume animation')
             : (mount.dataset.pauseLabel ?? 'Pause animation');
+          mount.dataset.motionState = reducedMotion ? 'reduced' : (userPaused ? 'paused' : 'running');
           motionToggle.setAttribute('aria-pressed', String(userPaused));
           motionToggle.setAttribute('aria-label', motionToggle.textContent);
         };
@@ -339,6 +340,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
 
         const onMotionPreferenceChange = () => {
           reducedMotion = motionPreference.matches;
+          mount.dataset.motionState = reducedMotion ? 'reduced' : (userPaused ? 'paused' : 'running');
           updateMotionToggle();
           if (reducedMotion) {
             stopRender();
@@ -384,6 +386,8 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           cleanup();
           canvas.remove();
           mount.dataset.sceneReady = 'fallback';
+          mount.dataset.rouletteMode = 'static';
+          mount.dataset.motionState = 'static';
           mount.classList.add('home-roulette-fallback');
           mount.setAttribute('aria-label', mount.dataset.fallbackLabel ?? 'Static decorative illustration of a European single-zero roulette wheel');
           if (motionToggle) motionToggle.hidden = true;
@@ -403,13 +407,17 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         canvas.addEventListener('webglcontextlost', onContextLost);
         updateMotionToggle();
         renderer.render(scene, camera);
+        mount.dataset.sceneReady = 'ready';
+        mount.dataset.rouletteMode = '3d';
+        mount.dataset.motionState = reducedMotion ? 'reduced' : 'running';
+        mount.classList.remove('home-roulette-fallback');
         visibilityObserver.observe(mount);
         startRender();
         
         document.addEventListener('astro:before-swap', cleanup, { once: true });
         
       } catch (error) {
-        console.warn('Homepage roulette could not initialize; using the static illustration.', error);
+        console.warn('Homepage roulette could not initialize; using the numbered static wheel.', error);
         showStaticFallback();
       }
     };
