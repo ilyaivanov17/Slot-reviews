@@ -105,3 +105,106 @@ export const germanCasinoCopy: Record<string, GermanCasinoCopy> = {
     enforcement: 'Eine finanzielle Maßnahme über 5.012.261 GBP vom 7. Oktober 2026 gegen eine separate landbasierte Rank-Gesellschaft ist nicht der Online-Gesellschaft Rank Interactive (Gibraltar) Limited zuzuordnen.'
   }
 };
+
+
+export interface GermanMarketNote {
+  market: string;
+  status: string;
+  summary: string;
+}
+
+/** German editorial copy for the market-evidence cards, kept separate from source records. */
+export const germanMarketNotes: Record<string, GermanMarketNote[]> = {
+  '888casino': [
+    {
+      market: 'Großbritannien',
+      status: 'Konkreter britischer Lizenznehmer und Lizenz dokumentiert',
+      summary: 'Der hier geprüfte Eintrag der UK Gambling Commission betrifft 888 UK Limited und Remote Casino. Er darf nicht auf andere 888-Gesellschaften oder Märkte übertragen werden.'
+    },
+    {
+      market: 'Republik Irland',
+      status: 'GRAI-B2C-Register führt 888 EIRE LTD',
+      summary: 'Das GRAI-Register führt 888 EIRE LTD unter dem Eintrag a-1090. Der Betreiber nennt die zugehörige Genehmigung GRAI-1090-RB-26-0001 für Sportwetten. Für Casino und Poker erklärt der Betreiber, dass 888 Eire Limited Gibraltar RGL 112 nutzt. Das aktuell für dieses Profil geprüfte Gibraltar-B2C-Register führt jedoch Virtual Global Digital Services Limited. Die separate Angabe zu Casino und Poker bleibt daher eine Betreiberangabe, die auf Ebene der Gesellschaft nicht abschließend geklärt ist.'
+    },
+    {
+      market: 'Weitere Gebiete',
+      status: 'Gesellschaft und Produktumfang unterscheiden sich',
+      summary: 'Der Betreiber veröffentlicht für verschiedene Gebiete unterschiedliche Gesellschaften und Lizenzen. Dieses Profil behandelt solche Betreiberangaben nicht als unabhängig bestätigten Nachweis der Marktzulassung.'
+    }
+  ],
+  'stake': [
+    {
+      market: 'Niederlande, Vereinigtes Königreich, Deutschland, Frankreich, Spanien, Australien und USA',
+      status: 'In den Betreiberbedingungen als gesperrt aufgeführt',
+      summary: 'Die veröffentlichten Bedingungen von Stake führen diese und weitere Gebiete als „Prohibited Jurisdictions“ auf und untersagen die Umgehung von Standortkontrollen. Dies ist eine Aussage aus den Betreiberbedingungen und keine vollständige rechtliche Bewertung für jedes Gebiet.'
+    }
+  ],
+  'betway': [
+    {
+      market: 'Großbritannien',
+      status: 'Konkreter britischer Lizenznehmer und Lizenz dokumentiert',
+      summary: 'Der hier geprüfte UKGC-Eintrag betrifft Betway Limited und Remote Casino in Großbritannien. Er ist keine weltweit gültige Erlaubnis.'
+    },
+    {
+      market: 'Irland',
+      status: 'GRAI-Wettlizenz und MGA-Spielzertifikat getrennt dokumentiert',
+      summary: 'Die irische Website von Betway nennt Betway Limited und veröffentlicht GRAI-0524-RB-26-0001 für Sportwetten. Das GRAI-Register führt Betway Limited unter dem Eintrag a-0524. Die MGA führt separat die Casino-Zulassung des Unternehmens (Typ 1) und die Website betway.ie auf. Die GRAI-Wettlizenz ist keine Casino-Lizenz; das MGA-Zertifikat allein ist keine allgemeine Aussage zur Zulässigkeit in Irland.'
+    },
+    {
+      market: 'Weitere Gebiete',
+      status: 'In diesem Profil nicht geprüft',
+      summary: 'Betway verwendet länderspezifische Website-Versionen. Die lokale Betreibergesellschaft und die jeweils geltenden Genehmigungen müssen separat geprüft werden, bevor Aussagen zur Verfügbarkeit in einem Markt getroffen werden.'
+    }
+  ],
+  'leovegas': [
+    {
+      market: 'Großbritannien',
+      status: 'Aktiver UKGC-Eintrag für leovegas.co.uk',
+      summary: 'Die britischen Bedingungen und das Register ordnen LeoVegas Gaming PLC und das Konto 39198 Kunden im Vereinigten Königreich zu. Die Domain leovegas.co.uk ist als aktiv aufgeführt.'
+    },
+    {
+      market: 'leovegas.com',
+      status: 'Im geprüften UKGC-Domainregister inaktiv',
+      summary: 'Das UKGC-Domainregister für Konto 39198 führt leovegas.com und www.leovegas.com als inaktiv. Dies ist ein Status im Domainregister und keine Aussage über die Zulassung der .com-Website in einer anderen Rechtsordnung.'
+    }
+  ],
+  'unibet': [
+    {
+      market: 'Großbritannien',
+      status: 'Aktive Lizenz- und Domainangaben; behördliche Maßnahme dokumentiert',
+      summary: 'Das UKGC-Register führt aktive Remote-Lizenzaktivitäten für Platinum Gaming Limited; im zugehörigen Domainregister ist www.unibet.co.uk als aktiv aufgeführt. Gegen dieselbe Gesellschaft wurde am 22. September 2025 eine veröffentlichte Sanktion von 10 Millionen GBP verhängt.'
+    },
+    {
+      market: 'Irland',
+      status: 'Separate irische GRAI-Fernwettenlizenz dokumentiert',
+      summary: 'Das GRAI-Register führt Platinum Gaming Limited unter dem Eintrag a-0890. Die irischen Bedingungen von Unibet nennen GRAI-0890-RB-26-0001 für Kunden in der Republik Irland. Dies ist eine Lizenz für Fernwetten; aus ihr wird in diesem Profil keine irische Casino-Erlaubnis abgeleitet.'
+    },
+    {
+      market: 'Gibraltar / weitere Gebiete',
+      status: 'Gibraltar RGL 91/92 dokumentiert; keine Ableitung des lokalen Marktzugangs',
+      summary: 'Das aktuelle Verzeichnis zugelassener Marken der Gibraltar Gambling Division führt Unibet unter den Lizenzen RGL 91 (Remote Gaming) und RGL 92 (Remote Bookmaker) von Platinum Gaming Limited. Das PDF nennt www.unibet.co.uk, nicht aber unibet.ie. Daraus folgt nicht, dass dieselben Genehmigungen für alle anderen Märkte gelten.'
+    },
+    {
+      market: 'Weitere Gebiete',
+      status: 'In diesem Profil nicht geprüft',
+      summary: 'Aus dem britischen Registereintrag dieses Profils werden keine Aussagen über Vertragspartner, Lizenzierung oder Verfügbarkeit anderer regionaler Unibet-Websites abgeleitet.'
+    }
+  ],
+  'grosvenor': [
+    {
+      market: 'Großbritannien',
+      status: 'Aktiver UKGC-Eintrag und aktive Website-Domain',
+      summary: 'Das UKGC-Register führt aktive Remote-Aktivitäten für Bingo, Casino, Glücksspielsoftware sowie Wetten auf reale und virtuelle Ereignisse für Rank Interactive (Gibraltar) Limited. Das zugehörige Domainregister führt grosvenorcasinos.com als aktiv. Laut der Maßnahmenübersicht der UKGC waren für dieses Konto zum Prüfzeitpunkt keine behördlichen Maßnahmen verzeichnet.'
+    },
+    {
+      market: 'Gibraltar',
+      status: 'RGL 133/134 und die Marke Grosvenor Casinos im Register aufgeführt',
+      summary: 'Die Gibraltar Gambling Division führt Rank Interactive (Gibraltar) Limited als B2C-Anbieter für Remote-Glücksspiel. Der Eintrag zu zugelassenen Marken vom 11. August 2026 weist RGL 133 als Remote Bookmaker und RGL 134 als Remote Gaming aus und nennt Grosvenor Casinos als Marke. Der Betreiber veröffentlicht daneben eigene Angaben zu zulässigen Gebieten. Aus diesem Lizenzdatensatz folgt keine Verfügbarkeit in jedem Land.'
+    },
+    {
+      market: 'Separate stationäre Betreiber der Rank Group',
+      status: 'Gruppenvergleich in Höhe von 5,012 Mio. GBP – getrennt vom Online-Lizenznehmer',
+      summary: 'Am 7. Oktober 2026 teilte die UKGC mit, dass die Rank-Group-Gesellschaften Grosvenor Casinos Limited, Grosvenor Casinos (GC) Limited und Gaming Group Limited zusammen 5 Millionen GBP zahlen sollen. Hintergrund waren Mängel bei der Geldwäscheprävention und der sozialen Verantwortung in 51 stationären Casinos; außerdem wurde ein unabhängiges Audit verlangt. Die separate UKGC-Entscheidung gegen Grosvenor Casinos Limited (Konto 614) dokumentiert eine Zahlung von 5.012.261 GBP anstelle einer Geldstrafe sowie Feststellungen zu Geldwäscheprävention und Kundeninteraktion vor Ort. Dabei handelt es sich um andere juristische Personen innerhalb der Rank Group. Die UKGC-Einträge zu den Konten 614, 34161 und 33465 umfassen sowohl stationäre als auch Remote-Aktivitäten. Keiner davon belegt jedoch den Vertragspartner oder die Domainzuordnung von grosvenorcasinos.com; laut Betreiber ist dies Rank Interactive (Gibraltar) Limited, Konto 57924. Die Maßnahme vom 7. Oktober betrifft den stationären Casino-Betrieb der Gruppe und ist keine behördliche Maßnahme gegen diesen Online-Lizenznehmer.'
+    }
+  ]
+};
