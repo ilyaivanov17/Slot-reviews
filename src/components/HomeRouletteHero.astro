@@ -55,7 +55,7 @@ const pockets = rouletteNumbers.map((number, index) => {
     aria-label={copy.demoLink}
   >
     <div
-      class="home-roulette home-roulette-3d"
+      class="home-roulette-scene home-roulette-3d"
       data-fallback-label={copy.fallbackLabel}
       data-pause-label={copy.pause}
       data-resume-label={copy.resume}
@@ -155,6 +155,11 @@ const pockets = rouletteNumbers.map((number, index) => {
     outline: 2px solid #e4c58b;
     outline-offset: 5px;
   }
+  .casino-home .home-roulette-3d::before,
+  .casino-home .home-roulette-3d::after {
+    content: none !important;
+    display: none !important;
+  }
   .casino-home .home-roulette-3d {
     position: relative !important;
     display: block !important;
@@ -186,6 +191,11 @@ const pockets = rouletteNumbers.map((number, index) => {
     width: 100% !important;
     height: 100% !important;
     outline: none;
+    background: transparent !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
   }
   .casino-home .home-roulette-3d[data-roulette-mode="3d"] .home-roulette-static {
     display: none;
