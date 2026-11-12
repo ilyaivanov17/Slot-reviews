@@ -32,7 +32,7 @@ for (const file of stylesheets) {
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  const inlineStyles = [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/gi)];
+  const inlineStyles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)];
   inlineStyles.forEach(([block, css], index) => {
     try {
       postcss.parse(css, { from: `${file} inline style #${index + 1}` });
