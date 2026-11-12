@@ -247,6 +247,17 @@ test.describe('Homepage roulette regression checks', () => {
 
 
 
+
+test('German homepage uses the same single roulette hero layout as English', async ({ page }) => {
+  await page.goto('/de/', { waitUntil: 'domcontentloaded' });
+
+  await expect(page.locator('.review-hero-visual.home-hero-art')).toHaveCount(1);
+  await expect(page.locator('.review-casino-stage.home-hero-art')).toHaveCount(0);
+  await expect(page.locator('.home-review-card')).toHaveCount(1);
+  await expect(page.locator('.review-roulette-callout')).toHaveCount(0);
+  await expect(page.locator('.home-roulette-demo-link')).toHaveAttribute('href', '/de/roulette/');
+});
+
 test('Homepage does not flash the flat SVG roulette while Three.js is loading', async ({ page }) => {
   await page.addInitScript(() => {
     // Hold the lazy scene in its loading state so the first paint can be inspected.
