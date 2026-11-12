@@ -49,6 +49,10 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         });
         const pixelRatioLimit = mount.clientWidth < 500 ? 1.25 : 1.7;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioLimit));
+        // Never let a cleared WebGL canvas paint an opaque rectangle over the hero.
+        renderer.setClearColor(0x000000, 0);
+        canvas.style.backgroundColor = 'transparent';
+        canvas.style.opacity = '1';
         // Use stable, broad lighting and no moving shadow map: thin metallic edges
         // should not sparkle or shimmer while the wheel rotates.
         renderer.shadowMap.enabled = false;
