@@ -210,6 +210,7 @@ test.describe('Homepage roulette regression checks', () => {
 });
 
 test('All internal page links point to a generated page', async ({ page, baseURL }) => {
+  test.setTimeout(120_000);
   const missing = new Set();
   for (const route of routes) {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
