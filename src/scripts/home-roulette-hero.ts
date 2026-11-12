@@ -6,9 +6,7 @@ const deviceHints = navigator as Navigator & {
   deviceMemory?: number;
   connection?: { saveData?: boolean };
 };
-const isLowPowerDevice =
-  deviceHints.connection?.saveData === true ||
-  (deviceHints.deviceMemory !== undefined && deviceHints.deviceMemory <= 2);
+const isVeryLowMemory = deviceHints.deviceMemory !== undefined && deviceHints.deviceMemory <= 2;
 const supportsWebGL = typeof WebGLRenderingContext !== 'undefined' || typeof WebGL2RenderingContext !== 'undefined';
 
 const showStaticFallback = () => {
@@ -22,7 +20,7 @@ const showStaticFallback = () => {
 };
 
 if (mount && canvas && !mount.dataset.sceneReady) {
-  if (isLowPowerDevice || !supportsWebGL) {
+  if (!supportsWebGL) {
     showStaticFallback();
   } else {
     let started = false;
@@ -45,9 +43,9 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           canvas,
           alpha: true,
           antialias: true,
-          powerPreference: 'low-power'
+          powerPreference: 'high-performance'
         });
-        const pixelRatioLimit = mount.clientWidth < 500 ? 1.25 : 1.7;
+        const pixelRatioLimit = isVeryLowMemory ? 1 : (mount.clientWidth < 500 ? 1.25 : 1.7);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioLimit));
         // Never let a cleared WebGL canvas paint an opaque rectangle over the hero.
         renderer.setClearColor(0x000000, 0);
@@ -123,10 +121,11 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         const numbers = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
         const reds = new Set([32,19,21,25,34,27,36,30,23,5,16,1,14,9,18,7,12,3]);
         const step = Math.PI * 2 / 37;
-        const start = -Math.PI / 2 - step / 2;
+        // The zero pocket sits at 12 o'clock; subsequent pockets proceed clockwise.
+        const start = Math.PI / 2 + step / 2;
         
         numbers.forEach((number, index) => {
-          const angle = start + index * step;
+          const angle = start - index * step;
           const shape = new THREE.Shape();
           const inner = 1.52, outer = 2.59, half = step * 0.475;
           shape.moveTo(inner * Math.cos(-half), inner * Math.sin(-half));
@@ -245,7 +244,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           new THREE.SphereGeometry(0.105, 32, 24),
           new THREE.MeshPhysicalMaterial({ color: 0xfff8e8, metalness: 0.04, roughness: 0.16, clearcoat: 0.62, clearcoatRoughness: 0.18 })
         );
-        ball.position.set(2.77, 0, 0.52);
+        ball.position.set(0.48, 2.74, 0.52);
         ball.castShadow = true;
         // Keep the ball independent from the wheel so it can roll in the opposite direction.
         const ballOrbit = new THREE.Group();
@@ -254,16 +253,63 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         scene.add(ballOrbit);
         ballOrbit.add(ball);
         
-        // Floating pointer above the rim.
+        // Fixed, mounted roulette flipper: a tapered, bevelled brass pointer
+        // whose tip meets the green zero pocket at 12 o'clock.
+        const pointerShape = new THREE.Shape();
+        pointerShape.moveTo(0, 2.50);
+        pointerShape.lineTo(-0.105, 2.91);
+        pointerShape.quadraticCurveTo(-0.15, 3.035, -0.085, 3.12);
+        pointerShape.lineTo(0.085, 3.12);
+        pointerShape.quadraticCurveTo(0.15, 3.035, 0.105, 2.91);
+        pointerShape.closePath();
         const pointer = new THREE.Mesh(
-          new THREE.ConeGeometry(0.13, 0.34, 4),
+          new THREE.ExtrudeGeometry(pointerShape, {
+            depth: 0.105,
+            bevelEnabled: true,
+            bevelSegments: 3,
+            bevelSize: 0.022,
+            bevelThickness: 0.018,
+            curveSegments: 8
+          }),
           brightGold
         );
-        pointer.position.set(0, 2.93, 0.55);
-        pointer.rotation.z = Math.PI;
+        pointer.position.z = 0.45;
         pointer.castShadow = true;
-        // The pointer stays fixed while the numbered wheel rotates beneath it.
         scene.add(pointer);
+
+        const pointerInsetShape = new THREE.Shape();
+        pointerInsetShape.moveTo(0, 2.64);
+        pointerInsetShape.lineTo(-0.035, 2.96);
+        pointerInsetShape.quadraticCurveTo(-0.045, 3.005, 0, 3.055);
+        pointerInsetShape.quadraticCurveTo(0.045, 3.005, 0.035, 2.96);
+        pointerInsetShape.closePath();
+        const pointerInset = new THREE.Mesh(
+          new THREE.ShapeGeometry(pointerInsetShape),
+          darkGold
+        );
+        pointerInset.position.z = 0.57;
+        scene.add(pointerInset);
+
+        const pointerMount = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.125, 0.125, 0.075, 40),
+          darkGold
+        );
+        pointerMount.rotation.x = Math.PI / 2;
+        pointerMount.position.set(0, 3.105, 0.51);
+        pointerMount.castShadow = true;
+        scene.add(pointerMount);
+
+        const pointerStud = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.075, 0.075, 0.035, 32),
+          brightGold
+        );
+        pointerStud.rotation.x = Math.PI / 2;
+        pointerStud.position.set(0, 3.105, 0.565);
+        scene.add(pointerStud);
+
+        // The assembly remains in world space while the wheel turns beneath it.
+        mount.dataset.pointerAlignment = 'zero';
+        mount.dataset.pointerStyle = 'mounted-flipper';
         
         const floor = new THREE.Mesh(
           new THREE.CircleGeometry(3.48, 128),
@@ -430,9 +476,9 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
       };
       if (idleWindow.requestIdleCallback) {
-        idleWindow.requestIdleCallback(() => void startScene(), { timeout: 1400 });
+        idleWindow.requestIdleCallback(() => void startScene(), { timeout: 320 });
       } else {
-        window.setTimeout(() => void startScene(), 180);
+        window.setTimeout(() => void startScene(), 48);
       }
     };
 
@@ -442,7 +488,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           lazyObserver?.disconnect();
           scheduleScene();
         }
-      }, { rootMargin: '140px 0px', threshold: 0.01 });
+      }, { rootMargin: '260px 0px', threshold: 0.01 });
       lazyObserver.observe(mount);
     } else {
       scheduleScene();
