@@ -117,6 +117,7 @@ test.describe('Homepage roulette regression checks', () => {
         await expect(wheel).toBeVisible();
         await expect(wheel.locator('[data-roulette-pocket]')).toHaveCount(37);
         await expect(wheel.locator('[data-roulette-pocket="0"]')).toHaveCount(1);
+        await expect(wheel.locator('[data-roulette-pointer="zero"]')).toHaveCount(1);
         const displayedOrder = await wheel.locator('[data-roulette-pocket]').evaluateAll((elements) =>
           elements.map((element) => Number(element.getAttribute('data-roulette-pocket')))
         );
@@ -164,8 +165,17 @@ test.describe('Homepage roulette regression checks', () => {
         }
         expect(state.width).toBeGreaterThan(240);
         expect(state.height).toBeGreaterThan(240);
-        if (state.mode === 'static') expect(state.svgDisplay).not.toBe('none');
-        if (state.mode === '3d') expect(state.canvasDisplay).not.toBe('none');
+        if (state.mode === 'static') {
+          expect(state.svgDisplay).not.toBe('none');
+          expect(state.staticTransform).not.toBe('none');
+          expect(state.loadingDisplay).toBe('none');
+        }
+        if (state.mode === '3d') {
+          expect(state.canvasDisplay).not.toBe('none');
+          expect(state.pointerAlignment).toBe('zero');
+          expect(state.pointerStyle).toBe('mounted-flipper');
+          expect(state.loadingDisplay).toBe('none');
+        }
 
         if (viewport.width > 760 && state.mode === '3d') {
           const pause = page.locator('.home-roulette-motion-toggle');
