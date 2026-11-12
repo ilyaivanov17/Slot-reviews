@@ -172,9 +172,11 @@ test.describe('Homepage roulette regression checks', () => {
         if (state.mode === 'static') {
           expect(state.svgDisplay).not.toBe('none');
           expect(state.staticTransform).not.toBe('none');
+          expect(state.canvasDisplay).toBe('none');
           expect(state.loadingDisplay).toBe('none');
         }
         if (state.mode === '3d') {
+          expect(state.svgDisplay).toBe('none');
           expect(state.canvasDisplay).not.toBe('none');
           expect(state.pointerAlignment).toBe('zero');
           expect(state.pointerStyle).toBe('mounted-flipper');
