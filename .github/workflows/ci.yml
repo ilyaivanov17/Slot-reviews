@@ -5,6 +5,9 @@ on:
     branches: [main, initial-site, 'feat/**', 'content/**']
   pull_request:
     branches: ['**']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read
