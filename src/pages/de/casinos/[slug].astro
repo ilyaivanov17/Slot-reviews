@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { casinos } from '../../../data/casinos';
-import { germanCasinoCopy } from '../../../i18n/german-casinos';
+import { germanCasinoCopy, germanMarketNotes } from '../../../i18n/german-casinos';
 
 export function getStaticPaths() {
   return casinos.map((profile) => ({
@@ -214,13 +214,16 @@ const uniqueSources = [...new Map(allSources.map((source) => [source.url, source
 
           {profile.marketNotes.length > 0 && <div class="licence-market-notes">
             <div class="licence-market-notes__heading"><span>MARKTUMFANG</span><p>Was die Datensätze belegen – und was nicht.</p></div>
-            {profile.marketNotes.map((note) => <article>
-              <div><h3>{note.market}</h3><b>{localizedDomainStatus(note.statusLabel)}</b></div>
-              <p>{note.summary}</p>
-              <div class="licence-reference-list licence-reference-list--compact">
-                {note.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · GEPRÜFT {formatDate(source.checkedOn).toUpperCase()}</small></span>)}
-              </div>
-            </article>)}
+            {profile.marketNotes.map((note, index) => {
+              const localizedNote = germanMarketNotes[profile.slug]?.[index];
+              return <article>
+                <div><h3>{localizedNote?.market ?? jurisdiction(note.market)}</h3><b>{localizedNote?.status ?? localizedDomainStatus(note.statusLabel)}</b></div>
+                <p>{localizedNote?.summary ?? 'Weitere Angaben zu diesem Markt werden noch redaktionell auf Deutsch übertragen.'}</p>
+                <div class="licence-reference-list licence-reference-list--compact">
+                  {note.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · GEPRÜFT {formatDate(source.checkedOn).toUpperCase()}</small></span>)}
+                </div>
+              </article>;
+            })}
           </div>}
         </section>
 

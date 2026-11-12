@@ -1,0 +1,309 @@
+---
+interface Props {
+  locale?: 'en' | 'de';
+}
+
+const { locale = 'en' } = Astro.props;
+const copy = locale === 'de'
+  ? {
+      fallbackLabel: 'EUROPÄISCHES ROULETTE',
+      caption: 'EUROPÄISCHES ROULETTE · EINFACHE NULL',
+      pause: 'Animation pausieren',
+      resume: 'Animation fortsetzen',
+      demoLink: 'Kostenloses virtuelles Roulette-Demo öffnen',
+      disclaimer: 'KOSTENLOSE DEMO · NUR VIRTUELLE CREDITS · KEINE EINZAHLUNGEN ODER ECHTGELDPREISE'
+    }
+  : {
+      fallbackLabel: 'EUROPEAN ROULETTE',
+      caption: 'EUROPEAN ROULETTE · SINGLE ZERO',
+      pause: 'Pause animation',
+      resume: 'Resume animation',
+      demoLink: 'Open the free virtual roulette demo',
+      disclaimer: 'FREE DEMO · VIRTUAL CREDITS ONLY · NO DEPOSITS OR REAL-MONEY PRIZES'
+    };
+
+const rouletteNumbers = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const redNumbers = new Set([32,19,21,25,34,27,36,30,23,5,16,1,14,9,18,7,12,3]);
+const step = 360 / 37;
+const polar = (radius: number, degrees: number) => ({
+  x: 300 + radius * Math.cos(degrees * Math.PI / 180),
+  y: 300 + radius * Math.sin(degrees * Math.PI / 180)
+});
+const pockets = rouletteNumbers.map((number, index) => {
+  const angle = -90 + index * step;
+  const start = angle - step / 2 + 0.35;
+  const end = angle + step / 2 - 0.35;
+  const outerStart = polar(258, start);
+  const outerEnd = polar(258, end);
+  const innerEnd = polar(158, end);
+  const innerStart = polar(158, start);
+  const label = polar(215, angle);
+  return {
+    number,
+    fill: number === 0 ? '#08713d' : redNumbers.has(number) ? '#9f2428' : '#111713',
+    path: `M ${innerStart.x.toFixed(2)} ${innerStart.y.toFixed(2)} L ${outerStart.x.toFixed(2)} ${outerStart.y.toFixed(2)} A 258 258 0 0 1 ${outerEnd.x.toFixed(2)} ${outerEnd.y.toFixed(2)} L ${innerEnd.x.toFixed(2)} ${innerEnd.y.toFixed(2)} A 158 158 0 0 0 ${innerStart.x.toFixed(2)} ${innerStart.y.toFixed(2)} Z`,
+    x: label.x.toFixed(2),
+    y: label.y.toFixed(2),
+    rotate: (angle + 90).toFixed(2)
+  };
+});
+---
+<div class="home-roulette-hero">
+  <a
+    class="home-roulette-demo-link"
+    href={locale === 'de' ? '/de/roulette/' : '/roulette/'}
+    aria-label={copy.demoLink}
+  >
+    <div
+      class="home-roulette-scene home-roulette-3d"
+      data-fallback-label={copy.fallbackLabel}
+      data-pause-label={copy.pause}
+      data-resume-label={copy.resume}
+      data-roulette-mode="loading"
+      data-motion-state="loading"
+      aria-hidden="true"
+    >
+      <svg class="home-roulette-static" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id={`roulette-wood-${locale}`} cx="36%" cy="27%" r="72%">
+            <stop offset="0%" stop-color="#76502b" />
+            <stop offset="48%" stop-color="#352317" />
+            <stop offset="100%" stop-color="#120d09" />
+          </radialGradient>
+          <radialGradient id={`roulette-hub-${locale}`} cx="32%" cy="25%" r="78%">
+            <stop offset="0%" stop-color="#456447" />
+            <stop offset="55%" stop-color="#18271c" />
+            <stop offset="100%" stop-color="#090e0b" />
+          </radialGradient>
+          <linearGradient id={`roulette-brass-${locale}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f0d69d" />
+            <stop offset="35%" stop-color="#b88d4d" />
+            <stop offset="68%" stop-color="#75552f" />
+            <stop offset="100%" stop-color="#e4c27e" />
+          </linearGradient>
+          <filter id={`roulette-shadow-${locale}`} x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
+        </defs>
+        <ellipse cx="300" cy="318" rx="278" ry="270" fill="#000" opacity=".5" filter={`url(#roulette-shadow-${locale})`} />
+        <circle cx="300" cy="300" r="291" fill="#0b0806" stroke={`url(#roulette-brass-${locale})`} stroke-width="7" />
+        <circle cx="300" cy="300" r="282" fill={`url(#roulette-wood-${locale})`} stroke="#4b351f" stroke-width="5" />
+        <circle cx="300" cy="300" r="270" fill="#15100b" stroke={`url(#roulette-brass-${locale})`} stroke-width="7" />
+        <circle cx="300" cy="300" r="263" fill="#282015" stroke="#6d512d" stroke-width="2" />
+        <circle cx="300" cy="300" r="260" fill="#11140f" stroke="#d3ae69" stroke-width="2" />
+        <g data-roulette-pockets>
+          {pockets.map((pocket) => (
+            <g data-roulette-pocket={pocket.number}>
+              <path d={pocket.path} fill={pocket.fill} stroke="#d2b477" stroke-opacity=".72" stroke-width="1.4" />
+              <text
+                x={pocket.x}
+                y={pocket.y}
+                fill={pocket.number === 0 ? "#eff5d9" : "#fff0d5"}
+                font-family="Georgia, serif"
+                font-size="17"
+                font-weight="700"
+                text-anchor="middle"
+                dominant-baseline="central"
+                transform={`rotate(${pocket.rotate} ${pocket.x} ${pocket.y})`}
+              >{pocket.number}</text>
+            </g>
+          ))}
+        </g>
+        <circle cx="300" cy="300" r="158" fill="#17130d" stroke={`url(#roulette-brass-${locale})`} stroke-width="8" />
+        <circle cx="300" cy="300" r="148" fill="#2a2116" stroke="#100c08" stroke-width="5" />
+        <circle cx="300" cy="300" r="139" fill={`url(#roulette-hub-${locale})`} stroke={`url(#roulette-brass-${locale})`} stroke-width="5" />
+        <circle cx="300" cy="300" r="112" fill="#17251a" stroke="#d1ad6d" stroke-width="3" />
+        <circle cx="300" cy="300" r="92" fill="none" stroke="#a9844d" stroke-width="2" />
+        <circle cx="300" cy="300" r="74" fill={`url(#roulette-hub-${locale})`} stroke="#d5b574" stroke-width="4" />
+        <text x="300" y="291" fill="#e9d4a3" font-family="Georgia,serif" font-size="34" font-weight="700" letter-spacing="2" text-anchor="middle">SR</text>
+        <text x="300" y="326" fill="#d6c293" font-family="Arial,sans-serif" font-size="8" letter-spacing="2" text-anchor="middle">{copy.fallbackLabel}</text>
+        <g data-roulette-pointer="zero">
+          <path d="M 300 53 L 289 19 Q 287 12 294 11 L 306 11 Q 313 12 311 19 Z" fill={`url(#roulette-brass-${locale})`} stroke="#47331d" stroke-width="2" />
+          <path d="M 300 43 L 295 18 L 305 18 Z" fill="#493019" opacity=".88" />
+          <circle cx="291.5" cy="15" r="2.5" fill="#f0d69d" stroke="#634728" stroke-width="1" />
+          <circle cx="308.5" cy="15" r="2.5" fill="#f0d69d" stroke="#634728" stroke-width="1" />
+        </g>
+        <circle data-roulette-ball="true" cx="331" cy="67" r="8" fill="#fff8e8" stroke="#a98249" stroke-width="3" />
+        <circle cx="328.5" cy="64.5" r="2.4" fill="#fff" />
+      </svg>
+      <canvas class="home-roulette-canvas" aria-hidden="true"></canvas>
+      <span class="home-roulette-loading" aria-hidden="true"><span></span></span>
+      <span class="home-wheel-caption">{copy.caption}</span>
+    </div>
+  </a>
+  <button class="home-roulette-motion-toggle" type="button" hidden aria-pressed="false">
+    {copy.pause}
+  </button>
+  <p class="home-roulette-demo-note">{copy.disclaimer}</p>
+</div>
+
+<script>
+  import '../scripts/home-roulette-hero';
+</script>
+
+<style is:global>
+  .casino-home .home-roulette-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, 640px);
+    margin-inline: auto;
+  }
+  .casino-home .home-roulette-demo-link {
+    display: block;
+    width: 100%;
+    border-radius: 50%;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .casino-home .home-roulette-demo-link:focus-visible {
+    outline: 2px solid #e4c58b;
+    outline-offset: 5px;
+  }
+  .casino-home .home-roulette-3d::before,
+  .casino-home .home-roulette-3d::after {
+    content: none !important;
+    display: none !important;
+  }
+  .casino-home .home-roulette-3d {
+    position: relative !important;
+    display: block !important;
+    width: min(100%, 620px) !important;
+    height: clamp(390px, 42vw, 560px) !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    aspect-ratio: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 30px 26px #0009) !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .casino-home .home-roulette-static {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 22px 24px #000b);
+    transform: perspective(1200px) rotateX(19deg) rotateZ(-7deg) scale(.96);
+    transform-origin: 50% 48%;
+    transition: opacity .24s ease;
+  }
+  .casino-home .home-roulette-canvas {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    outline: none;
+    background: transparent !important;
+    transform: none !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+  .casino-home .home-roulette-3d[data-roulette-mode="loading"] .home-roulette-static,
+  .casino-home .home-roulette-3d[data-roulette-mode="3d"] .home-roulette-static {
+    display: none;
+  }
+  .casino-home .home-roulette-3d[data-roulette-mode="3d"] .home-roulette-canvas {
+    display: block;
+  }
+  .casino-home .home-roulette-3d[data-roulette-mode="3d"] .home-roulette-canvas {
+    opacity: 1;
+    transition: opacity .24s ease;
+  }
+  .casino-home .home-roulette-3d[data-roulette-mode="static"] .home-roulette-static {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+  }
+  .casino-home .home-roulette-3d[data-roulette-mode="3d"] .home-roulette-loading,
+  .casino-home .home-roulette-3d[data-roulette-mode="static"] .home-roulette-canvas,
+  .casino-home .home-roulette-3d[data-roulette-mode="static"] .home-roulette-loading {
+    display: none;
+  }
+  .casino-home .home-roulette-loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+  .casino-home .home-roulette-loading > span {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #c6a66a44;
+    border-top-color: #e4c58a;
+    border-radius: 50%;
+    animation: home-roulette-loading-spin .8s linear infinite;
+  }
+  @keyframes home-roulette-loading-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .casino-home .home-roulette-loading > span { animation: none; }
+  }
+  .casino-home .home-wheel-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #d7c08f;
+    font: 700 8px/1.4 var(--mono);
+    letter-spacing: .17em;
+    text-shadow: 0 2px 8px #000;
+    pointer-events: none;
+  }
+  .casino-home .home-roulette-motion-toggle {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    z-index: 12 !important;
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    border: 1px solid #cdb47b99 !important;
+    border-radius: 3px !important;
+    background: #0b130de8 !important;
+    color: #ead6a8 !important;
+    font: 700 8px/1 var(--mono) !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    backdrop-filter: blur(8px);
+  }
+  .casino-home .home-roulette-motion-toggle:hover,
+  .casino-home .home-roulette-motion-toggle:focus-visible {
+    border-color: #f0d79d !important;
+    background: #d9b978 !important;
+    color: #12170f !important;
+  }
+  .casino-home .home-roulette-motion-toggle:focus-visible {
+    outline: 2px solid #f0d79d;
+    outline-offset: 3px;
+  }
+  .casino-home .home-roulette-motion-toggle[hidden] { display: none !important; }
+  .casino-home .home-roulette-demo-note {
+    max-width: 470px;
+    margin: 7px auto 0 !important;
+    text-align: center !important;
+    color: #b6a982 !important;
+    font: 7px/1.7 var(--mono) !important;
+    letter-spacing: .09em !important;
+  }
+  @media (max-width: 760px) {
+    .casino-home .home-roulette-hero { width: 100%; }
+    .casino-home .home-roulette-3d {
+      width: 100% !important;
+      height: min(88vw, 420px) !important;
+      min-height: 300px !important;
+    }
+    .casino-home .home-roulette-motion-toggle { top: 8px !important; right: 8px !important; }
+    .casino-home .home-roulette-demo-note { font-size: 6.5px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .casino-home .home-roulette-motion-toggle { display: none !important; }
+  }
+</style>
