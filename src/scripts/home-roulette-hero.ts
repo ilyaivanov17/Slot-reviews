@@ -35,7 +35,6 @@ if (mount && canvas && !mount.dataset.sceneReady) {
       try {
         const THREE = await import('three');
         if (!mount.isConnected) return;
-        mount.dataset.sceneReady = 'ready';
         let userPaused = false;
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
