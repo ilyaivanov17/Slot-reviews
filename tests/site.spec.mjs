@@ -181,6 +181,7 @@ test.describe('Homepage roulette regression checks', () => {
     test(`${locale.toUpperCase()} roulette link is keyboard focusable`, async ({ page }) => {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       const link = page.locator('.home-roulette-demo-link');
+      await page.keyboard.press('Tab');
       await link.focus();
       await expect(link).toBeFocused();
       await expect(link).toHaveAttribute('href', expectedDemo);
