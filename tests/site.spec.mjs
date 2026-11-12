@@ -229,6 +229,22 @@ test.describe('Homepage roulette regression checks', () => {
   }
 });
 
+
+test.describe('Homepage must not inject floating media popups', () => {
+  for (const route of ['/', '/de/']) {
+    test(`no embedded video or iframe on ${route}`, async ({ page }) => {
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('iframe, video, audio')).toHaveCount(0);
+      const fixedMedia = await page.locator('iframe, video, audio, [data-floating-video], [data-picture-in-picture]')
+        .evaluateAll((elements) => elements.filter((element) => {
+          const style = getComputedStyle(element);
+          return style.position === 'fixed' && style.display !== 'none' && style.visibility !== 'hidden';
+        }).length);
+      expect(fixedMedia).toBe(0);
+    });
+  }
+});
+
 test('All internal page links point to a generated page', async ({ page, baseURL }) => {
   test.setTimeout(120_000);
   const missing = new Set();
