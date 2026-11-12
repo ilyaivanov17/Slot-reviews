@@ -28,4 +28,4 @@ npm run test:site -- --grep "roulette"
 npm run test:site -- --headed
 ```
 
-GitHub Actions runs the same checks for every pull request. A failed check should be treated as a release blocker; review the failed route and fix the root cause rather than weakening the assertion. The browser suite uses Chromium and checks structural/responsive regressions; it does not guarantee that every visual design issue is detectable automatically, so review the saved failure screenshots and Preview before merging.
+GitHub Actions runs the same checks for every pull request, on pushes to the main/fix/content/feature branches, once daily at 04:17 UTC, and on manual `workflow_dispatch` from the Actions tab. A failed check should be treated as a release blocker; review the failed route and fix the root cause rather than weakening the assertion. The browser suite uses Chromium and checks structural/responsive regressions; it does not guarantee that every visual design issue is detectable automatically, so review the saved failure screenshots and Preview before merging.
