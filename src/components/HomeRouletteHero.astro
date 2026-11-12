@@ -6,7 +6,6 @@ interface Props {
 const { locale = 'en' } = Astro.props;
 const copy = locale === 'de'
   ? {
-      ariaLabel: 'Dekorative Illustration eines europäischen Roulettes mit einer Null',
       fallbackLabel: 'EUROPÄISCHES ROULETTE',
       caption: 'EUROPÄISCHES ROULETTE · EINFACHE NULL',
       pause: 'Animation pausieren',
@@ -15,7 +14,6 @@ const copy = locale === 'de'
       disclaimer: 'KOSTENLOSE DEMO · NUR VIRTUELLE CREDITS · KEINE EINZAHLUNGEN ODER ECHTGELDPREISE'
     }
   : {
-      ariaLabel: 'Decorative three-dimensional European single-zero roulette wheel',
       fallbackLabel: 'EUROPEAN ROULETTE',
       caption: 'EUROPEAN ROULETTE · SINGLE ZERO',
       pause: 'Pause animation',
@@ -120,7 +118,7 @@ const pockets = rouletteNumbers.map((number, index) => {
         <text x="300" y="291" fill="#e9d4a3" font-family="Georgia,serif" font-size="34" font-weight="700" letter-spacing="2" text-anchor="middle">SR</text>
         <text x="300" y="326" fill="#d6c293" font-family="Arial,sans-serif" font-size="8" letter-spacing="2" text-anchor="middle">{copy.fallbackLabel}</text>
         <path d="M 300 7 L 288 36 L 312 36 Z" fill={`url(#roulette-brass-${locale})`} stroke="#47331d" stroke-width="2" />
-        <circle cx="300" cy="34" r="8" fill="#fff8e8" stroke="#a98249" stroke-width="3" />
+        <circle data-roulette-ball="true" cx="300" cy="34" r="8" fill="#fff8e8" stroke="#a98249" stroke-width="3" />
         <circle cx="297" cy="31" r="2.4" fill="#fff" />
       </svg>
       <canvas class="home-roulette-canvas" aria-hidden="true"></canvas>
