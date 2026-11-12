@@ -54,7 +54,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.25;
+        renderer.toneMappingExposure = 1.1;
         
         scene.add(new THREE.AmbientLight(0xffe6bd, 1.15));
         const key = new THREE.DirectionalLight(0xffe2ad, 3.1);
@@ -62,10 +62,10 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         key.castShadow = true;
         key.shadow.mapSize.set(1024, 1024);
         scene.add(key);
-        const fill = new THREE.PointLight(0x9d4938, 75, 12);
+        const fill = new THREE.PointLight(0x9d4938, 48, 12);
         fill.position.set(4, -2, 4);
         scene.add(fill);
-        const rimLight = new THREE.PointLight(0xffd58b, 95, 13);
+        const rimLight = new THREE.PointLight(0xffd58b, 58, 13);
         rimLight.position.set(-3, 1, 5);
         scene.add(rimLight);
         
@@ -74,8 +74,8 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         wheel.rotation.z = -0.12;
         scene.add(wheel);
         
-        const gold = new THREE.MeshStandardMaterial({ color: 0xc69a58, metalness: 0.88, roughness: 0.23 });
-        const brightGold = new THREE.MeshStandardMaterial({ color: 0xf0d49a, metalness: 0.92, roughness: 0.18 });
+        const gold = new THREE.MeshStandardMaterial({ color: 0xc69a58, metalness: 0.86, roughness: 0.3 });
+        const brightGold = new THREE.MeshStandardMaterial({ color: 0xf0d49a, metalness: 0.86, roughness: 0.29 });
         const darkGold = new THREE.MeshStandardMaterial({ color: 0x493019, metalness: 0.78, roughness: 0.31 });
         const mahogany = new THREE.MeshStandardMaterial({ color: 0x24130d, metalness: 0.28, roughness: 0.3 });
         const black = new THREE.MeshStandardMaterial({ color: 0x111713, metalness: 0.36, roughness: 0.3 });
@@ -294,7 +294,8 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         const render = () => {
           const elapsed = clock.getElapsedTime();
           if (!reducedMotion) {
-            wheel.rotation.z = -0.12 + Math.sin(elapsed * 0.12) * 0.025;
+            // Keep the wheel orientation steady to avoid subpixel shimmer on thin metallic edges.
+            wheel.rotation.z = -0.12;
             ball.position.x = Math.cos(elapsed * 0.32) * 2.77;
             ball.position.y = Math.sin(elapsed * 0.32) * 2.77;
           }
