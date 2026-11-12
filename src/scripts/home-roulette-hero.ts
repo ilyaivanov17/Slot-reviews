@@ -299,7 +299,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
             ball.position.y = Math.sin(elapsed * 0.32) * 2.77;
           }
           renderer.render(scene, camera);
-          if (!reducedMotion && isVisible && !document.hidden) frameId = requestAnimationFrame(render);
+          if (!reducedMotion && !userPaused && isVisible && !document.hidden) frameId = requestAnimationFrame(render);
         };
         const canAnimate = () => !reducedMotion && !userPaused && isVisible && !document.hidden;
         const stopRender = () => {
@@ -364,6 +364,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         if (!reducedMotion && !userPaused && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
           mount.addEventListener('pointermove', (event) => {
             const rect = mount.getBoundingClientRect();
+            if (userPaused || reducedMotion) return;
             const x = (event.clientX - rect.left) / rect.width - 0.5;
             const y = (event.clientY - rect.top) / rect.height - 0.5;
             wheel.rotation.x = -0.16 + y * 0.055;
@@ -383,18 +384,22 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         motionToggle?.removeEventListener('click', onMotionToggle);
         canvas.removeEventListener('webglcontextlost', onContextLost);
           cancelAnimationFrame(frameId);
+          const disposedMaterials = new Set<THREE.Material>();
+          const disposedTextures = new Set<THREE.Texture>();
           scene.traverse((object) => {
-            if (!object.isMesh) return;
-            object.geometry?.dispose();
+            if (!(object instanceof THREE.Mesh)) return;
+            object.geometry.dispose();
             const materials = Array.isArray(object.material) ? object.material : [object.material];
             materials.forEach((material) => {
-              if (!material) return;
+              if (disposedMaterials.has(material)) return;
+              disposedMaterials.add(material);
               Object.values(material).forEach((value) => {
-                if (value?.isTexture) value.dispose();
+                if (value instanceof THREE.Texture) disposedTextures.add(value);
               });
               material.dispose();
             });
           });
+          disposedTextures.forEach((texture) => texture.dispose());
           renderer.dispose();
         }, { once: true });
         
