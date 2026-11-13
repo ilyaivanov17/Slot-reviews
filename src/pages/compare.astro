@@ -90,34 +90,37 @@ import { casinos } from '../data/casinos';
   </main>
   <SiteFooter />
   <script>
-    const comparisonTool = document.querySelector('[data-comparison-tool]');
+    const comparisonTool = document.querySelector<HTMLElement>('[data-comparison-tool]');
     if (comparisonTool) {
-      const searchInput = comparisonTool.querySelector('#compare-search');
-      const authoritySelect = comparisonTool.querySelector('#compare-authority');
-      const evidenceSelect = comparisonTool.querySelector('#compare-evidence');
-      const rows = Array.from(comparisonTool.querySelectorAll('[data-compare-row]'));
-      const count = comparisonTool.querySelector('[data-comparison-count]');
-      const empty = comparisonTool.querySelector('[data-comparison-empty]');
-      const updateComparison = () => {
-        const query = searchInput.value.trim().toLocaleLowerCase();
-        const authority = authoritySelect.value;
-        const evidence = evidenceSelect.value;
-        let visible = 0;
-        rows.forEach((row) => {
-          const matchesSearch = !query || row.dataset.search.toLocaleLowerCase().includes(query);
-          const matchesAuthority = authority === 'all' || row.dataset.authority === authority;
-          const matchesEvidence = evidence === 'all' || row.dataset.evidence.split(' ').includes(evidence);
-          const show = matchesSearch && matchesAuthority && matchesEvidence;
-          row.hidden = !show;
-          if (show) visible += 1;
-        });
-        count.textContent = `${visible} of ${rows.length} profiles shown`;
-        empty.hidden = visible !== 0;
-      };
-      searchInput.addEventListener('input', updateComparison);
-      authoritySelect.addEventListener('change', updateComparison);
-      evidenceSelect.addEventListener('change', updateComparison);
-      updateComparison();
+      const searchInput = comparisonTool.querySelector<HTMLInputElement>('#compare-search');
+      const authoritySelect = comparisonTool.querySelector<HTMLSelectElement>('#compare-authority');
+      const evidenceSelect = comparisonTool.querySelector<HTMLSelectElement>('#compare-evidence');
+      const rows = Array.from(comparisonTool.querySelectorAll<HTMLTableRowElement>('[data-compare-row]'));
+      const count = comparisonTool.querySelector<HTMLElement>('[data-comparison-count]');
+      const empty = comparisonTool.querySelector<HTMLElement>('[data-comparison-empty]');
+
+      if (searchInput && authoritySelect && evidenceSelect && count && empty) {
+        const updateComparison = () => {
+          const query = searchInput.value.trim().toLocaleLowerCase();
+          const authority = authoritySelect.value;
+          const evidence = evidenceSelect.value;
+          let visible = 0;
+          rows.forEach((row) => {
+            const matchesSearch = !query || (row.dataset.search ?? '').toLocaleLowerCase().includes(query);
+            const matchesAuthority = authority === 'all' || row.dataset.authority === authority;
+            const matchesEvidence = evidence === 'all' || (row.dataset.evidence ?? '').split(' ').includes(evidence);
+            const show = matchesSearch && matchesAuthority && matchesEvidence;
+            row.hidden = !show;
+            if (show) visible += 1;
+          });
+          count.textContent = `${visible} of ${rows.length} profiles shown`;
+          empty.hidden = visible !== 0;
+        };
+        searchInput.addEventListener('input', updateComparison);
+        authoritySelect.addEventListener('change', updateComparison);
+        evidenceSelect.addEventListener('change', updateComparison);
+        updateComparison();
+      }
     }
   </script>
   <style>

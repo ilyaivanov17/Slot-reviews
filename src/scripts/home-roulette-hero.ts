@@ -1,3 +1,5 @@
+import type { Material, Texture } from 'three';
+
 const mount = document.querySelector<HTMLElement>('.home-roulette-3d');
 const canvas = mount?.querySelector<HTMLCanvasElement>('.home-roulette-canvas');
 const motionToggle = document.querySelector<HTMLButtonElement>('.home-roulette-motion-toggle');
@@ -101,7 +103,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         // A polished lower brass pinstripe makes the wheel's physical thickness legible.
         torus(3.13, 0.035, -0.53, brightGold, 160);
         
-        function torus(radius, tube, z, material, radialSegments = 128) {
+        function torus(radius: number, tube: number, z: number, material: Material, radialSegments = 128) {
           const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 12, radialSegments), material);
           mesh.position.z = z;
           mesh.castShadow = true;
@@ -162,6 +164,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           labelCanvas.width = 128;
           labelCanvas.height = 160;
           const ctx = labelCanvas.getContext('2d');
+          if (!ctx) throw new Error('Canvas 2D context is unavailable');
           ctx.clearRect(0, 0, 128, 160);
           ctx.fillStyle = number === 0 ? '#e7f4d8' : '#fff0d3';
           ctx.font = 'bold 76px Georgia';
@@ -222,6 +225,7 @@ if (mount && canvas && !mount.dataset.sceneReady) {
         const badge = document.createElement('canvas');
         badge.width = 512; badge.height = 256;
         const badgeCtx = badge.getContext('2d');
+        if (!badgeCtx) throw new Error('Canvas 2D context is unavailable');
         badgeCtx.fillStyle = '#ead19a';
         badgeCtx.font = 'bold 150px Georgia';
         badgeCtx.textAlign = 'center';
@@ -415,8 +419,8 @@ if (mount && canvas && !mount.dataset.sceneReady) {
           motionToggle?.removeEventListener('click', onMotionToggle);
           canvas.removeEventListener('webglcontextlost', onContextLost);
 
-          const materials = new Set<THREE.Material>();
-          const textures = new Set<THREE.Texture>();
+          const materials = new Set<Material>();
+          const textures = new Set<Texture>();
           scene.traverse((object) => {
             if (!(object instanceof THREE.Mesh)) return;
             object.geometry.dispose();
