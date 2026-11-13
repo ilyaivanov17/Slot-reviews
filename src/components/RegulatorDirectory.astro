@@ -242,7 +242,8 @@ const directorySchema = {
                 const tone = statusTone(record.statusLabel);
                 const searchText = [
                   record.authority, record.jurisdiction, record.licenceNumber, record.productScope,
-                  record.statusLabel, record.summary, entity.name, entity.role, ...profiles.map((item) => item.name),
+                  record.statusLabel, statusLabel(record.statusLabel), record.summary, entity.name, entity.role, entityRoleLabel(entity),
+                  jurisdictionLabel(record.jurisdiction), ...profiles.map((item) => item.name),
                   ...domains.map((item) => item.domain), ...sources.map((item) => item.label)
                 ].join(' ').toLocaleLowerCase();
                 return (
