@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { getLocaleFromPath, hasLocaleRoute, stripLocalePrefix, languageEditions } from '../i18n/locales';
-type PublishedEdition = Extract<(typeof languageEditions)[number], { status: 'published' }>;
+type LocaleEdition = (typeof languageEditions)[number];
 
 interface Props {
   title?: string;
@@ -21,11 +21,8 @@ const cleanPath = stripLocalePrefix(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, 'https://slot-reviews.com').toString();
 const socialImage = new URL(image, 'https://slot-reviews.com').toString();
 const pageLocale = ['de', 'es', 'fr'].includes(lang) ? lang : 'en';
-const publishedEditions = languageEditions.filter(
-  (edition): edition is PublishedEdition => edition.status === 'published'
-);
-const localeAlternates: PublishedEdition[] = hasLocaleRoute(cleanPath)
-  ? publishedEditions
+const localeAlternates: LocaleEdition[] = hasLocaleRoute(cleanPath)
+  ? languageEditions.filter((edition) => edition.status === 'published')
   : [];
 const englishAlternate = new URL(cleanPath, 'https://slot-reviews.com').toString();
 const ogLocale: Record<string, string> = { en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' };
