@@ -99,7 +99,7 @@ const copy = isGerman
       readProfile: 'Rechercheprofil öffnen',
       all: 'Alle Unternehmen',
       licencePrefix: 'Lizenznummer',
-      scope: 'Genehmigter Tätigkeitsumfang',
+      scope: 'Genehmigter Tätigkeitsumfang (Registerwortlaut)',
       checked: 'Quelle geprüft',
       evidence: 'Nachweisart',
       evidenceTypes: {
@@ -205,10 +205,10 @@ const directorySchema = {
           <p>{copy.note}</p>
         </div>
         <div class="company-card-grid" id="company-list">
-          {companies.map((company) => (
+          {companies.map((company, index) => (
             <article class="company-card" id={`company-${company.entity.id}`} data-company-card>
               <div class="company-card-top">
-                <span class="company-id">{company.entity.id.toUpperCase()}</span>
+                <span class="company-id">{isGerman ? 'GESELLSCHAFTSDATENSATZ' : 'COMPANY RECORD'} · {String(index + 1).padStart(2, '0')}</span>
                 <span class="company-jurisdiction">{jurisdictionLabel(company.entity.jurisdiction)}</span>
               </div>
               <h2>{company.entity.name}</h2>
@@ -233,8 +233,9 @@ const directorySchema = {
                     {company.licences.map(({ record, profileName }) => (
                       <div class="company-licence">
                         <div class="company-licence-head"><strong>{record.authority}</strong><span>{statusLabel(record.statusLabel)}</span></div>
-                        <p>{record.jurisdiction} · {record.productScope}</p>
+                        <p>{jurisdictionLabel(record.jurisdiction)}</p>
                         <dl>
+                          <div><dt>{copy.scope}</dt><dd>{record.productScope}</dd></div>
                           <div><dt>{copy.licencePrefix}</dt><dd>{record.licenceNumber}</dd></div>
                           <div><dt>{copy.checked}</dt><dd>{record.checkedOn}</dd></div>
                           <div><dt>{copy.evidence}</dt><dd>{copy.evidenceTypes[record.evidenceLevel] ?? record.evidenceLevel}</dd></div>
