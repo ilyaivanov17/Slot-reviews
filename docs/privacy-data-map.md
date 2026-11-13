@@ -51,3 +51,21 @@ Before removing `noindex,nofollow` from the privacy notice:
 7. Keep the notice out of the index until the missing controller and processing details are verified.
 
 Re-run this inventory whenever analytics, advertising, contact forms, user accounts, embedded third-party widgets or new client-side storage are added.
+
+## Public privacy notice update — 13 November 2026
+
+The bilingual visitor-facing notice is maintained in:
+- `src/pages/privacy.astro`
+- `src/pages/de/privacy.astro`
+
+The notice now describes the observed static-site functionality, technical request data, Cloudflare Workers delivery and Workers Logs, Google Fonts, Pexels, email correspondence, data-subject rights and the Saxon supervisory authority. The internal draft banners and internal editorial checklist wording have been removed from the public page. Both routes intentionally retain `noindex,nofollow` until the owner completes the applicable review.
+
+Cloudflare's current Workers Logs documentation states a maximum retention of 3 days for Workers Free and 7 days for Workers Paid. This describes Workers Logs only; it must not be presented as the retention period for every category of Cloudflare edge, security or account data. The live Worker configuration enables `observability`, but the account-specific plan and service settings have not been independently inspected in this source review.
+
+Still to verify internally before treating the privacy programme as fully reviewed:
+1. Confirm the actual Cloudflare account plan, Workers Logs settings, any additional security/logging products, and the applicable customer DPA/subprocessor configuration.
+2. Identify the provider hosting `info@slot-reviews.com` and review its processing terms and mailbox retention settings.
+3. Perform a live Production browser/network/storage review on desktop and mobile, including actual cookie/storage state and external requests.
+4. Confirm the processing purposes, legal bases and transfer safeguards against the actual deployed configuration and obtain qualified review where appropriate.
+
+The public policy is a visitor-facing disclosure based on the currently inspected implementation and published provider documentation; this internal inventory remains the operational source for follow-up checks. A successful build or the removal of internal draft labels is not a legal compliance certification.
