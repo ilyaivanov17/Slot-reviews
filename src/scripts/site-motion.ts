@@ -1,3 +1,5 @@
+import type { TweenVars } from 'gsap';
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -118,7 +120,7 @@ if (!reduceMotion && !saveData) {
     }
 
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    const addIntroFrom = (selector: string, vars: Parameters<typeof intro.from>[1], position?: Parameters<typeof intro.from>[2]) => {
+    const addIntroFrom = (selector: string, vars: TweenVars, position?: string | number) => {
       const targets = gsap.utils.toArray<HTMLElement>(selector);
       if (targets.length) intro.from(targets, vars, position);
     };
