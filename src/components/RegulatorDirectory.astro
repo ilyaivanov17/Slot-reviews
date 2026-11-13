@@ -206,34 +206,76 @@ const directorySchema = {
   <div id="top"></div>
   <SiteHeader active="regulators" />
   <main class="inner-page regulator-directory-page">
-    <section class="inner-hero">
-      <div class="wrap">
-        <p class="eyebrow"><span class="eyebrow-line"></span> {copy.eyebrow}</p>
-        <h1>{copy.h1}<br/><em>{copy.h1em}</em></h1>
-        <p class="inner-lede">{copy.intro}</p>
-        <div class="inner-hero-meta">
-          <span><i></i> {regulators.length} {isGerman ? 'AUFSICHTSBEHÖRDEN' : 'REGULATORS'}</span>
-          <span>{totalRecords} {isGerman ? 'LIZENZEINTRÄGE' : 'LICENCE RECORDS'}</span>
-          <span>{isGerman ? 'QUELLENVERLINKTE DATENSÄTZE' : 'SOURCE-LINKED RECORDS'}</span>
+    <section class="inner-hero regulator-hero">
+      <div class="wrap regulator-hero-layout">
+        <div class="regulator-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> {copy.eyebrow}</p>
+          <h1>{copy.h1}<br/><em>{copy.h1em}</em></h1>
+          <p class="inner-lede">{copy.intro}</p>
+          <div class="inner-hero-meta">
+            <span><i></i> {regulators.length} {isGerman ? 'AUFSICHTSBEHÖRDEN' : 'REGULATORS'}</span>
+            <span>{totalRecords} {isGerman ? 'LIZENZEINTRÄGE' : 'LICENCE RECORDS'}</span>
+            <span>{isGerman ? 'QUELLENVERLINKTE DATENSÄTZE' : 'SOURCE-LINKED RECORDS'}</span>
+          </div>
+        </div>
+        <div class="regulator-hero-art" aria-hidden="true">
+          <div class="regulator-hero-art-grid"></div>
+          <div class="regulator-hero-orbit regulator-hero-orbit--one"></div>
+          <div class="regulator-hero-orbit regulator-hero-orbit--two"></div>
+          <div class="regulator-hero-seal">
+            <span>INDEPENDENT</span>
+            <strong>SR</strong>
+            <small>RESEARCH ARCHIVE</small>
+          </div>
+          <div class="regulator-hero-float regulator-hero-float--top">
+            <span>{isGerman ? 'AUFSICHTEN' : 'AUTHORITIES'}</span>
+            <strong>{String(regulators.length).padStart(2, '0')}</strong>
+            <small>{isGerman ? 'REGULATORISCHE STELLEN' : 'REGULATORY BODIES'}</small>
+          </div>
+          <div class="regulator-hero-float regulator-hero-float--bottom">
+            <span>{isGerman ? 'ERFASSTE EINTRÄGE' : 'RECORDS MAPPED'}</span>
+            <strong>{String(totalRecords).padStart(2, '0')}</strong>
+            <small>{isGerman ? 'QUELLENVERKNÜPFTE DATEN' : 'SOURCE-LINKED DATA'}</small>
+          </div>
+          <div class="regulator-hero-art-foot">
+            <span>SR / REGISTRY</span>
+            <span>{isGerman ? 'RECHERCHE · NACHWEISE · KONTEXT' : 'RESEARCH · EVIDENCE · CONTEXT'}</span>
+          </div>
         </div>
       </div>
     </section>
     <section class="regulator-directory-body section-light">
       <div class="wrap regulator-directory-wrap">
+        <nav class="regulator-quick-nav" aria-label={isGerman ? 'Aufsichtsbehörden auf dieser Seite' : 'Regulators on this page'}>
+          {regulators.map((group, index) => (
+            <a href={`#regulator-${index + 1}`} data-regulator-nav={`regulator-${index + 1}`}>
+              <span>{group.name}</span><b>{String(group.records.length).padStart(2, '0')}</b>
+            </a>
+          ))}
+        </nav>
         <div class="regulator-search-panel">
-          <label for="regulator-search">{copy.search}</label>
-          <input id="regulator-search" type="search" placeholder={copy.placeholder} autocomplete="off" />
+          <div class="regulator-search-heading">
+            <label for="regulator-search">{copy.search}</label>
+            <span>{isGerman ? 'FINDEN SIE EINEN EINTRAG IM REGISTER' : 'FIND A RECORD IN THE REGISTER'}</span>
+          </div>
+          <div class="regulator-search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input id="regulator-search" type="search" placeholder={copy.placeholder} autocomplete="off" />
+          </div>
           <p id="regulator-count" aria-live="polite">{copy.count(totalRecords, totalRecords, regulators.length)}</p>
         </div>
         <div class="regulator-directory-note">
-          <span>{copy.noteTitle}</span>
-          <p>{copy.note}</p>
+          <span class="regulator-note-mark" aria-hidden="true">i</span>
+          <div><span>{copy.noteTitle}</span><p>{copy.note}</p></div>
         </div>
         {regulators.map((group, index) => (
           <section class="regulator-group" id={`regulator-${index + 1}`} data-regulator-group>
             <div class="regulator-group-heading">
-              <div><span>{isGerman ? 'AUFSICHTSBEHÖRDE' : 'REGULATORY AUTHORITY'} · {String(index + 1).padStart(2, '0')}</span><h2>{group.name}</h2></div>
-              <span class="regulator-group-count">{copy.groupCount(group.records.length)}</span>
+              <div class="regulator-group-title">
+                <span>{isGerman ? 'AUFSICHTSBEHÖRDE' : 'REGULATORY AUTHORITY'} <i>/{String(index + 1).padStart(2, '0')}</i></span>
+                <h2>{group.name}</h2>
+              </div>
+              <span class="regulator-group-count"><b>{String(group.records.length).padStart(2, '0')}</b>{copy.groupCount(group.records.length)}</span>
             </div>
             <div class="regulator-record-grid">
               {group.records.map(({ record, entity, profiles }) => {
@@ -252,10 +294,12 @@ const directorySchema = {
                       <span class="regulator-record-id">{record.id.toUpperCase()}</span>
                       <span class="regulator-record-market">{jurisdictionLabel(record.jurisdiction)}</span>
                     </div>
-                    <h3>{entity.name}</h3>
-                    <div class:list={['regulator-status', `regulator-status--${tone}`]}>{statusLabel(record.statusLabel)}</div>
+                    <div class="regulator-record-heading">
+                      <h3>{entity.name}</h3>
+                      <div class:list={['regulator-status', `regulator-status--${tone}`]}>{statusLabel(record.statusLabel)}</div>
+                    </div>
                     <div class="regulator-record-data">
-                      <div><span>{copy.licenceNumber}</span><strong>{record.licenceNumber}</strong></div>
+                      <div class="regulator-record-license"><span>{copy.licenceNumber}</span><strong>{record.licenceNumber}</strong></div>
                       <div><span>{copy.scope}</span><strong>{record.productScope}</strong></div>
                       <div><span>{copy.checked}</span><strong>{record.checkedOn}</strong></div>
                       <div><span>{copy.evidence}</span><strong>{evidenceLabel(record.evidenceLevel)}</strong></div>
@@ -318,6 +362,8 @@ const directorySchema = {
       }
       for (const group of groups) {
         group.hidden = !group.querySelector('[data-regulator-record]:not([hidden])');
+        const navLink = document.querySelector<HTMLElement>(`[data-regulator-nav="${group.id}"]`);
+        if (navLink) navLink.hidden = group.hidden;
       }
       count.textContent = isGerman
         ? visible + ' von ' + records.length + ' Lizenzeinträgen · ' + groups.filter((group) => !group.hidden).length + ' Aufsichtsbehörden'
@@ -329,56 +375,157 @@ const directorySchema = {
 </script>
 
 <style>
-  .regulator-directory-body{padding:clamp(42px,6vw,76px) 0 96px;background:linear-gradient(180deg,#f0eee5,#e8e4d9)}
-  .regulator-directory-wrap{max-width:1200px}
-  .regulator-search-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 22px;align-items:center;padding:23px 25px;border:1px solid #c6b58d;border-radius:8px;background:linear-gradient(135deg,#fbf9f2,#e9e4d7);box-shadow:0 14px 32px #1420180d}
-  .regulator-search-panel label{grid-column:1/-1;color:#896f43;font:8px var(--mono);letter-spacing:.15em}
-  .regulator-search-panel input{width:100%;min-width:0;min-height:50px;padding:13px 15px;border:1px solid #c8c1b1;border-radius:4px;background:#fffefa;color:#1b2b20;font:500 13px var(--sans);outline-offset:2px}
-  .regulator-search-panel input:focus{outline:2px solid #a88b56}
-  .regulator-search-panel>p{margin:0;color:#7b806f;font:8px var(--mono);white-space:nowrap}
-  .regulator-directory-note{margin:22px 0 36px;padding:17px 19px;border-left:3px solid #b58c4a;background:#e4dfd1}
-  .regulator-directory-note>span{color:#896f43;font:8px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-  .regulator-directory-note>p{margin:8px 0 0;color:#697367;font-size:10px;line-height:1.85}
-  .regulator-group{margin:0 0 48px;scroll-margin-top:110px}
-  .regulator-group-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #cfc5ae}
-  .regulator-group-heading>div>span{color:#94784a;font:8px var(--mono);letter-spacing:.14em}
-  .regulator-group-heading h2{margin:8px 0 0;color:#1b3022;font:600 clamp(25px,3vw,34px)/1.08 var(--display);letter-spacing:-.05em}
-  .regulator-group-count{flex:none;color:#7b806f;font:8px var(--mono)}
-  .regulator-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-  .regulator-record-card{min-width:0;padding:21px;border:1px solid #d5cbb7;border-radius:6px;background:#faf8f1;box-shadow:0 10px 24px #1320170a}
+  .regulator-directory-page{background:#0a120d}
+  .regulator-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,8vw,112px) 0 clamp(64px,7vw,88px);background:radial-gradient(ellipse at 76% 45%,#1b4730 0%,#11271b 34%,#0a140e 72%,#080d0a 100%)}
+  .regulator-hero:after{right:-170px;top:-310px;width:780px;height:780px;border-color:#d9b97820;box-shadow:0 0 0 42px #d9b97808,0 0 0 88px #d9b97805,0 0 0 138px #d9b97803}
+  .regulator-hero-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(330px,.82fr);gap:clamp(28px,5vw,68px);align-items:center}
+  .regulator-hero-copy{position:relative;z-index:2;max-width:760px}
+  .regulator-hero .eyebrow{color:#d7c18e}
+  .regulator-hero .eyebrow-line{background:#d9b978;box-shadow:0 0 12px #d9b97880}
+  .regulator-hero h1{margin:25px 0 27px;color:#f6f3e9;font:700 clamp(56px,7.1vw,94px)/.91 var(--display);letter-spacing:-.085em}
+  .regulator-hero h1 em{display:inline-block;margin-top:7px;color:#d9b978;font:italic 400 1.08em var(--serif);letter-spacing:-.055em}
+  .regulator-hero .inner-lede{max-width:630px;color:#c0cbbd;font-size:14px;line-height:1.9}
+  .regulator-hero .inner-hero-meta{gap:10px 12px;margin-top:34px}
+  .regulator-hero .inner-hero-meta span{padding:10px 12px;border:1px solid #b8d0b52b;border-radius:5px;background:#ecf7ed08;color:#c7d2c2;font-size:8px;letter-spacing:.11em}
+  .regulator-hero .inner-hero-meta span:first-child i{background:#b5d78b;box-shadow:0 0 12px #b5d78b}
+  .regulator-hero-art{position:relative;isolation:isolate;min-height:410px;overflow:hidden;border:1px solid #d7c18e30;border-radius:22px;background:radial-gradient(circle at 53% 48%,#d9b9781a,transparent 34%),linear-gradient(145deg,#ffffff0c,#ffffff02 62%),#0d1d13aa;box-shadow:0 28px 80px #02080466,inset 0 1px #ffffff12}
+  .regulator-hero-art-grid{position:absolute;inset:0;opacity:.24;background-image:linear-gradient(#c0d2b40c 1px,transparent 1px),linear-gradient(90deg,#c0d2b40c 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(135deg,#000 0%,transparent 82%)}
+  .regulator-hero-orbit{position:absolute;left:50%;top:48%;border:1px solid #d9b97830;border-radius:50%;pointer-events:none}
+  .regulator-hero-orbit--one{width:320px;height:320px;transform:translate(-50%,-50%) rotate(-27deg) scaleX(.72)}
+  .regulator-hero-orbit--two{width:390px;height:235px;transform:translate(-50%,-50%) rotate(33deg);border-color:#9fca9b26}
+  .regulator-hero-seal{position:absolute;left:50%;top:47%;display:flex;width:190px;height:190px;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid #d9b978a0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#314c34,#14251a 58%,#0b160f);box-shadow:0 0 0 9px #d9b9780c,0 0 0 19px #d9b97808,0 20px 60px #0008;transform:translate(-50%,-50%)}
+  .regulator-hero-seal:before{position:absolute;inset:9px;border:1px solid #d9b9784d;border-radius:50%;content:""}
+  .regulator-hero-seal span,.regulator-hero-seal small{position:relative;color:#d9c99e;font:8px var(--mono);letter-spacing:.2em}
+  .regulator-hero-seal strong{position:relative;color:#f6e8c5;font:700 70px/.9 var(--display);letter-spacing:-.11em;text-shadow:0 0 30px #d9b97845}
+  .regulator-hero-seal small{font-size:7px;letter-spacing:.16em}
+  .regulator-hero-float{position:absolute;z-index:2;display:flex;min-width:155px;flex-direction:column;gap:5px;padding:13px 15px;border:1px solid #d9b97852;border-radius:8px;background:linear-gradient(145deg,#1b3123ed,#0c1811ee);box-shadow:0 14px 34px #02080480;backdrop-filter:blur(12px)}
+  .regulator-hero-float span{color:#d5bf8d;font:8px var(--mono);letter-spacing:.14em}
+  .regulator-hero-float strong{color:#fff4d8;font:600 34px/.95 var(--display);letter-spacing:-.07em}
+  .regulator-hero-float small{color:#9cad9c;font:7px var(--mono);letter-spacing:.09em}
+  .regulator-hero-float--top{top:12%;left:5%}
+  .regulator-hero-float--bottom{right:5%;bottom:15%}
+  .regulator-hero-art-foot{position:absolute;right:17px;bottom:15px;left:17px;display:flex;justify-content:space-between;gap:12px;color:#aab9a8;font:7px var(--mono);letter-spacing:.12em}
+  .regulator-directory-body{padding:30px 0 104px;background:radial-gradient(ellipse at 50% 0%,#172a1d 0%,#0c1710 48%,#09110c 100%)}
+  .regulator-directory-wrap{max-width:1240px}
+  .regulator-quick-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:0 0 18px}
+  .regulator-quick-nav>a{display:flex;min-width:0;min-height:62px;align-items:center;justify-content:space-between;gap:9px;padding:12px 14px;border:1px solid #a9c09c30;border-radius:7px;background:linear-gradient(145deg,#1a2a20,#101c14);color:#e6e6d8;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+  .regulator-quick-nav>a:hover{transform:translateY(-2px);border-color:#d9b978a0;background:linear-gradient(145deg,#263b2b,#122016)}
+  .regulator-quick-nav>a span{min-width:0;font:600 10px/1.35 var(--sans)}
+  .regulator-quick-nav>a b{display:grid;width:28px;height:28px;flex:none;place-items:center;border:1px solid #d9b97865;border-radius:50%;color:#e7cd94;font:9px var(--mono)}
+  .regulator-quick-nav>a[hidden]{display:none}
+  .regulator-search-panel{display:grid;grid-template-columns:minmax(185px,.78fr) minmax(280px,1.5fr) auto;gap:20px;align-items:center;padding:19px 22px;border:1px solid #d9b9786b;border-radius:9px;background:linear-gradient(120deg,#1d3022,#14251a 62%,#111e15);box-shadow:0 16px 40px #02080435}
+  .regulator-search-heading{display:flex;flex-direction:column;gap:6px}
+  .regulator-search-heading label{color:#f0dfb7;font:800 10px var(--sans);letter-spacing:.12em}
+  .regulator-search-heading>span{color:#93a392;font:7px var(--mono);letter-spacing:.1em}
+  .regulator-search-field{position:relative;min-width:0}
+  .regulator-search-field svg{position:absolute;top:50%;left:15px;width:18px;height:18px;fill:none;stroke:#687767;stroke-width:1.8;stroke-linecap:round;transform:translateY(-50%);pointer-events:none}
+  .regulator-search-field input{width:100%;min-width:0;min-height:49px;padding:13px 15px 13px 44px;border:1px solid #d4cbb5;border-radius:5px;background:#f8f5eb;color:#1b2b20;font:500 12px var(--sans);outline-offset:3px}
+  .regulator-search-field input::placeholder{color:#888d80}
+  .regulator-search-field input:focus{outline:2px solid #d9b978}
+  .regulator-search-panel>p{margin:0;color:#d1c49e;font:8px/1.6 var(--mono);text-align:right;white-space:nowrap}
+  .regulator-directory-note{display:grid;grid-template-columns:36px minmax(0,1fr);gap:13px;margin:18px 0 53px;padding:18px 20px;border:1px solid #9db49626;border-left:3px solid #d9b978;border-radius:7px;background:linear-gradient(100deg,#18281d,#122016);box-shadow:0 10px 26px #02080420}
+  .regulator-note-mark{display:grid;width:30px;height:30px;place-items:center;border:1px solid #d9b9788a;border-radius:50%;color:#e9d39f;font:italic 18px var(--serif)}
+  .regulator-directory-note>div>span{color:#e6d2a2;font:800 9px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .regulator-directory-note>div>p{max-width:105ch;margin:7px 0 0;color:#aab8a8;font-size:10px;line-height:1.8}
+  .regulator-group{margin:0 0 54px;scroll-margin-top:110px}
+  .regulator-group-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:19px;padding-bottom:15px;border-bottom:1px solid #d9b97840}
+  .regulator-group-title>span{color:#b8c6b0;font:8px var(--mono);letter-spacing:.16em}
+  .regulator-group-title>span i{color:#d9b978;font-style:normal}
+  .regulator-group-heading h2{margin:8px 0 0;color:#f2efe4;font:600 clamp(27px,3vw,37px)/1.05 var(--display);letter-spacing:-.055em}
+  .regulator-group-count{display:flex;align-items:center;gap:10px;color:#aebba8;font:8px var(--mono);letter-spacing:.08em}
+  .regulator-group-count b{display:grid;width:36px;height:36px;place-items:center;border:1px solid #d9b97888;border-radius:50%;color:#f0d69d;font:600 13px var(--display)}
+  .regulator-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+  .regulator-record-card{position:relative;min-width:0;overflow:hidden;padding:22px 23px 20px;border:1px solid #d3c8af;border-radius:10px;background:linear-gradient(155deg,#fcfaf3 0%,#f3f0e6 100%);box-shadow:0 14px 35px #02080430;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+  .regulator-record-card:before{position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,#a4bf83,#d9b978 48%,#718c68);content:""}
+  .regulator-record-card:after{position:absolute;top:-70px;right:-70px;width:170px;height:170px;border:1px solid #c3b38c38;border-radius:50%;box-shadow:0 0 0 14px #c3b38c0b,0 0 0 29px #c3b38c08;content:"";pointer-events:none}
+  .regulator-record-card:hover{transform:translateY(-4px);border-color:#b59b66;box-shadow:0 22px 42px #02080445}
   .regulator-record-card[hidden],.regulator-group[hidden]{display:none}
-  .regulator-record-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-  .regulator-record-id{color:#a18450;font:8px var(--mono);letter-spacing:.1em}
-  .regulator-record-market{padding:5px 8px;border:1px solid #d8cfbc;border-radius:2px;color:#586756;font:8px var(--mono)}
-  .regulator-record-card h3{margin:13px 0 10px;color:#192d20;font:600 clamp(20px,2.1vw,26px)/1.12 var(--display);letter-spacing:-.04em;overflow-wrap:anywhere}
-  .regulator-status{display:inline-flex;max-width:100%;padding:7px 9px;border:1px solid #d6d0c1;border-radius:3px;color:#586756;background:#eeece2;font-size:8px;font-weight:800;line-height:1.5}
+  .regulator-record-top{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+  .regulator-record-id{padding:6px 8px;border:1px solid #d9ceb4;border-radius:3px;background:#f0ecdf;color:#887347;font:8px var(--mono);letter-spacing:.1em}
+  .regulator-record-market{padding:6px 9px;border:1px solid #c7d0bc;border-radius:3px;background:#e9eee3;color:#506747;font:8px var(--mono)}
+  .regulator-record-heading{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:17px}
+  .regulator-record-card h3{margin:0;color:#192d20;font:650 clamp(21px,2vw,27px)/1.12 var(--display);letter-spacing:-.045em;overflow-wrap:anywhere}
+  .regulator-status{display:inline-flex;max-width:100%;align-items:flex-start;gap:7px;padding:7px 10px;border:1px solid #d6d0c1;border-radius:4px;color:#586756;background:#eeece2;font-size:9px;font-weight:800;line-height:1.45}
+  .regulator-status:before{width:6px;height:6px;flex:none;margin-top:3px;border-radius:50%;background:#829078;content:""}
   .regulator-status--recorded{border-color:#bdc8a9;background:#edf1e5;color:#4f653a}
+  .regulator-status--recorded:before{background:#6c934b;box-shadow:0 0 7px #6c934b55}
   .regulator-status--operator{border-color:#d7c69e;background:#f5efdf;color:#806a3f}
+  .regulator-status--operator:before{background:#c19b4c}
   .regulator-status--conflict{border-color:#d9b4a3;background:#f5eae4;color:#85533d}
-  .regulator-record-data{display:grid;gap:10px;margin-top:17px}
-  .regulator-record-data>div{display:grid;gap:4px;padding-bottom:9px;border-bottom:1px solid #e5dece}
-  .regulator-record-data>div>span,.regulator-record-context>span,.regulator-record-summary>span,.regulator-record-domains>span,.regulator-record-profiles>span{color:#94784a;font:8px var(--mono);letter-spacing:.1em}
-  .regulator-record-data>div>strong{color:#3f5042;font-size:10px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
-  .regulator-record-context,.regulator-record-summary,.regulator-record-domains,.regulator-record-profiles{margin-top:15px}
-  .regulator-record-context>p,.regulator-record-summary>p{margin:7px 0 0;color:#667266;font-size:9px;line-height:1.8}
-  .regulator-record-summary{padding:12px;border-left:2px solid #bca06c;background:#f1eee4}
+  .regulator-status--conflict:before{background:#b86b4e;box-shadow:0 0 7px #b86b4e55}
+  .regulator-record-data{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+  .regulator-record-data>div{display:grid;min-width:0;gap:5px;padding:10px 11px;border:1px solid #e4dece;border-radius:5px;background:#f5f2e9}
+  .regulator-record-data>div>span,.regulator-record-context>span,.regulator-record-summary>span,.regulator-record-domains>span,.regulator-record-profiles>span{color:#907548;font:8px var(--mono);letter-spacing:.1em}
+  .regulator-record-data>div>strong{color:#3f5042;font-size:10px;font-weight:750;line-height:1.6;overflow-wrap:anywhere}
+  .regulator-record-data>.regulator-record-license{grid-column:1/-1;padding:12px 14px;border-color:#c9c5a7;background:linear-gradient(100deg,#e9eddf,#f5f0df)}
+  .regulator-record-data>.regulator-record-license>strong{color:#1d3424;font:700 19px/1.25 var(--display);letter-spacing:-.025em}
+  .regulator-record-context,.regulator-record-summary,.regulator-record-domains,.regulator-record-profiles{position:relative;z-index:1;margin-top:15px}
+  .regulator-record-context>p,.regulator-record-summary>p{margin:7px 0 0;color:#667266;font-size:10px;line-height:1.75}
+  .regulator-record-summary{padding:12px 13px;border:1px solid #e2dac7;border-left:3px solid #bca06c;border-radius:4px;background:#f1eee4}
   .regulator-record-summary>p{margin-bottom:0}
-  .regulator-record-domains>p{display:grid;gap:4px;margin:7px 0 0;padding:9px 10px;border:1px solid #e2dac9;background:#f5f2e9}
+  .regulator-record-domains>p{display:grid;gap:4px;margin:7px 0 0;padding:10px 11px;border:1px solid #e2dac9;border-radius:4px;background:#f5f2e9}
   .regulator-record-domains>p strong{color:#40543e;font-size:10px}
-  .regulator-record-domains>p small{color:#758071;font-size:8px;line-height:1.55}
-  .regulator-record-profiles{display:grid;gap:6px}
-  .regulator-record-profiles>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:9px 10px;border:1px solid #e1dacb;background:#f4f1e8;color:#344536}
+  .regulator-record-domains>p small{color:#758071;font-size:9px;line-height:1.55}
+  .regulator-record-profiles{display:grid;gap:7px}
+  .regulator-record-profiles>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:10px 11px;border:1px solid #ded8c8;border-radius:4px;background:#f4f1e8;color:#344536;transition:border-color .18s,background .18s}
   .regulator-record-profiles>a:hover{border-color:#b99a60;background:#fffdf7}
   .regulator-record-profiles>a strong{font-size:10px}
   .regulator-record-profiles>a small{grid-column:1;color:#7a8579;font:8px var(--mono)}
   .regulator-record-profiles>a b{grid-column:2;grid-row:1/3;color:#9b7944}
-  .regulator-record-sources{margin-top:16px;padding-top:12px;border-top:1px solid #e1dacb}
-  .regulator-record-sources summary{display:flex;justify-content:space-between;gap:10px;color:#465b41;font-size:9px;font-weight:800;cursor:pointer}
+  .regulator-record-sources{position:relative;z-index:1;margin-top:17px;padding-top:13px;border-top:1px solid #ded8c8}
+  .regulator-record-sources summary{display:flex;justify-content:space-between;gap:10px;color:#344d37;font-size:10px;font-weight:800;cursor:pointer;list-style:none}
+  .regulator-record-sources summary::-webkit-details-marker{display:none}
+  .regulator-record-sources summary:after{color:#a18048;content:"+";font:16px var(--sans);line-height:1}
+  .regulator-record-sources[open] summary:after{content:"−"}
   .regulator-record-sources summary span{color:#94784a;font:8px var(--mono)}
   .regulator-record-sources ul{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
   .regulator-record-sources li{display:grid;gap:3px;padding-bottom:8px;border-bottom:1px solid #e9e3d6}
-  .regulator-record-sources li a{color:#536a48;font-size:9px;line-height:1.5;text-decoration:underline;text-decoration-color:#b9c1ab;text-underline-offset:3px}
+  .regulator-record-sources li a{color:#536a48;font-size:10px;line-height:1.5;text-decoration:underline;text-decoration-color:#b9c1ab;text-underline-offset:3px}
   .regulator-record-sources li small{color:#8a9185;font:8px var(--mono)}
-  .regulator-empty{margin:16px 0;padding:25px;border:1px dashed #bba983;color:#697367;text-align:center;font-size:12px}
-  @media(max-width:760px){.regulator-search-panel{grid-template-columns:1fr;gap:9px;padding:18px}.regulator-search-panel label{grid-column:auto}.regulator-search-panel>p{white-space:normal}.regulator-record-grid{grid-template-columns:1fr}.regulator-group-heading{align-items:start;flex-direction:column;gap:7px}}
+  .regulator-empty{margin:16px 0;padding:30px;border:1px dashed #bba983;border-radius:8px;color:#d6d6c7;text-align:center;font-size:12px}
+  @media(max-width:1050px){
+    .regulator-hero-layout{grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);gap:25px}
+    .regulator-hero-art{min-height:360px}
+    .regulator-quick-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .regulator-search-panel{grid-template-columns:minmax(160px,.7fr) minmax(220px,1.3fr)}
+    .regulator-search-panel>p{grid-column:2;text-align:left}
+  }
+  @media(max-width:760px){
+    .regulator-hero{padding:68px 0 58px}
+    .regulator-hero-layout{grid-template-columns:1fr;gap:28px}
+    .regulator-hero h1{font-size:clamp(53px,12vw,76px)}
+    .regulator-hero-art{min-height:285px;max-width:540px;width:100%;margin:0 auto}
+    .regulator-hero-seal{width:142px;height:142px}
+    .regulator-hero-seal strong{font-size:54px}
+    .regulator-hero-orbit--one{width:250px;height:250px}
+    .regulator-hero-orbit--two{width:300px;height:185px}
+    .regulator-hero-float{min-width:125px;padding:10px 11px}
+    .regulator-hero-float strong{font-size:28px}
+    .regulator-hero-float--top{top:9%;left:4%}
+    .regulator-hero-float--bottom{right:4%;bottom:15%}
+    .regulator-hero-art-foot{font-size:6px}
+    .regulator-directory-body{padding:22px 0 76px}
+    .regulator-quick-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+    .regulator-quick-nav>a{min-width:190px;scroll-snap-align:start}
+    .regulator-search-panel{grid-template-columns:1fr;gap:12px;padding:16px}
+    .regulator-search-panel>p{grid-column:auto;text-align:left;white-space:normal}
+    .regulator-directory-note{margin-bottom:40px;padding:15px;grid-template-columns:30px minmax(0,1fr);gap:10px}
+    .regulator-group{margin-bottom:44px}
+    .regulator-group-heading{align-items:flex-start;flex-direction:column;gap:11px}
+    .regulator-group-count{align-self:flex-start}
+    .regulator-record-grid{grid-template-columns:1fr;gap:13px}
+  }
+  @media(max-width:420px){
+    .regulator-hero .inner-hero-meta span{font-size:7px;padding:8px 9px}
+    .regulator-hero-art{min-height:255px}
+    .regulator-hero-float--top{top:7%;left:3%}
+    .regulator-hero-float--bottom{right:3%;bottom:14%}
+    .regulator-hero-float span{font-size:7px}
+    .regulator-record-card{padding:19px 17px 17px}
+    .regulator-record-data{grid-template-columns:1fr}
+    .regulator-record-data>.regulator-record-license{grid-column:auto}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .regulator-quick-nav>a,.regulator-record-card,.regulator-record-profiles>a{transition:none}
+  }
 </style>
