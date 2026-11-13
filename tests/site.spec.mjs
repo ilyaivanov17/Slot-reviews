@@ -391,3 +391,39 @@ test.describe('Source-led bilingual company directory', () => {
     });
   }
 });
+
+
+test.describe('Source-led bilingual regulator and licence directory', () => {
+  const regulatorPages = [
+    { route: '/regulators/', query: 'OGL/2024/1451/0918', expectedVisible: 'licence-stake-cga-1451', expectedHidden: 'licence-888-ukgc-39028', canonical: 'https://slot-reviews.com/regulators/' },
+    { route: '/de/regulators/', query: 'OGL/2024/1451/0918', expectedVisible: 'licence-stake-cga-1451', expectedHidden: 'licence-888-ukgc-39028', canonical: 'https://slot-reviews.com/de/regulators/' }
+  ];
+
+  for (const item of regulatorPages) {
+    test(`${item.route} renders source-linked regulator records and working search`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', item.canonical);
+      await expect(page.locator('[data-regulator-record]')).toHaveCount(17);
+      await expect(page.locator('[data-regulator-group]')).toHaveCount(5);
+      await expect(page.locator('.regulator-record-sources summary').first()).toBeVisible();
+
+      const directory = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+        scripts.map((script) => {
+          try { return JSON.parse(script.textContent || 'null'); } catch { return null; }
+        }).find((entry) => entry?.['@type'] === 'CollectionPage')
+      );
+      expect(directory?.mainEntity?.numberOfItems).toBe(17);
+      expect(directory?.mainEntity?.itemListElement).toHaveLength(17);
+
+      await page.locator('#regulator-search').fill(item.query);
+      await expect(page.locator(`#${item.expectedVisible}`)).toBeVisible();
+      await expect(page.locator(`#${item.expectedHidden}`)).toBeHidden();
+
+      await page.locator('#regulator-search').fill('no-matching-regulator-record');
+      await expect(page.locator('#regulator-empty')).toBeVisible();
+    });
+  }
+});
