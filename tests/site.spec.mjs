@@ -104,6 +104,26 @@ test.describe('Every generated page: structure, runtime and responsive layout', 
   }
 });
 
+
+test.describe('Public privacy notices', () => {
+  const privacyPages = [
+    { route: '/privacy/', forbidden: /preliminary draft|not a final legal notice|draft notice|not ready for publication/i },
+    { route: '/de/privacy/', forbidden: /vorläufiger entwurf|keine finale datenschutzerklärung|noch nicht veröffentlichungsreif/i }
+  ];
+
+  for (const item of privacyPages) {
+    test(`${item.route} presents visitor-facing privacy information`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('main h1')).toBeVisible();
+      const bodyText = await page.locator('main').innerText();
+      expect(bodyText).not.toMatch(item.forbidden);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
+      await expect(page.locator('a[href="mailto:info@slot-reviews.com"]')).toBeVisible();
+    });
+  }
+});
+
 test.describe('Homepage roulette regression checks', () => {
   for (const locale of ['en', 'de']) {
     const route = locale === 'de' ? '/de/' : '/';
