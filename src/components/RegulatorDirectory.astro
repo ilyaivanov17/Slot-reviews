@@ -1,0 +1,383 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { casinos } from '../data/casinos';
+
+interface Props {
+  locale?: 'en' | 'de';
+}
+type EntityRecord = (typeof casinos)[number]['entities'][number];
+type LicenceRecord = (typeof casinos)[number]['licenceRecords'][number];
+interface LicenceEntry {
+  record: LicenceRecord;
+  entity: EntityRecord;
+  profiles: { slug: string; name: string; domain: string }[];
+}
+interface RegulatorGroup {
+  name: string;
+  records: LicenceEntry[];
+}
+
+const { locale = 'en' } = Astro.props;
+const isGerman = locale === 'de';
+
+// Keep the directory derived from the same evidence records shown in brand profiles.
+// A missing entity link is a build error rather than an invitation to guess.
+const recordsById = new Map<string, LicenceEntry>();
+for (const profile of casinos) {
+  for (const record of profile.licenceRecords) {
+    const entity = profile.entities.find((item) => item.id === record.entityId);
+    if (!entity) {
+      throw new Error(`Licence record ${record.id} has no matching entity ${record.entityId} in ${profile.slug}`);
+    }
+    const existing = recordsById.get(record.id);
+    if (existing) {
+      if (existing.entity.id !== entity.id || existing.record.licenceNumber !== record.licenceNumber) {
+        throw new Error(`Licence record ID ${record.id} is reused for conflicting evidence`);
+      }
+      if (!existing.profiles.some((item) => item.slug === profile.slug)) {
+        existing.profiles.push({ slug: profile.slug, name: profile.name, domain: new URL(profile.homepage).hostname });
+      }
+    } else {
+      recordsById.set(record.id, {
+        record,
+        entity,
+        profiles: [{ slug: profile.slug, name: profile.name, domain: new URL(profile.homepage).hostname }]
+      });
+    }
+  }
+}
+
+const groupsByAuthority = new Map<string, LicenceEntry[]>();
+for (const entry of recordsById.values()) {
+  const group = groupsByAuthority.get(entry.record.authority) ?? [];
+  group.push(entry);
+  groupsByAuthority.set(entry.record.authority, group);
+}
+const regulators: RegulatorGroup[] = [...groupsByAuthority.entries()]
+  .map(([name, records]) => ({ name, records }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+const entries = regulators.flatMap((group) => group.records);
+const totalRecords = entries.length;
+
+const germanJurisdictions: Record<string, string> = {
+  'Great Britain': 'Großbritannien',
+  'Malta': 'Malta',
+  'Gibraltar': 'Gibraltar',
+  'Ireland': 'Irland',
+  'Curaçao': 'Curaçao'
+};
+const germanEntityRoles: Record<string, string> = {
+  '888-uk': 'Vertragspartner und lizenzierte Gesellschaft für den von UKGC-Konto 39028 erfassten Umfang in Großbritannien.',
+  '888-vds': 'Von der MGA als lizenzierter B2C-Betreiber geführte Gesellschaft; laut Betreiber für bestimmte Gebiete des Europäischen Binnenmarkts zuständig, vorbehaltlich lokaler Lizenzen.',
+  '888-vgds': 'Von Gibraltar als B2C-Fernanbieter geführte Gesellschaft. Der genehmigte Markeneintrag nennt RGL 112 für Glücksspielbetrieb, RGL 113 für Buchmacher und 888 Casino.',
+  '888-eire': 'In Gibraltar gegründete Gesellschaft, die der Betreiber für irische Sportwetten- und Casino-/Pokerangebote nennt. Der GRAI-Eintrag belegt eine eigene irische Wettzulassung; der Gibraltar-Eintrag für Virtual Global Digital Services Limited belegt keine Lizenz dieser konkreten Gesellschaft.',
+  'stake-medium-rare': 'Gesellschaft, die im aktuellen Zertifikat der Curaçao Gaming Authority als Betreiber von stake.com genannt wird. Das Zertifikat belegt weder eine Verfügbarkeit noch eine Erlaubnis in anderen Rechtsgebieten.',
+  'betway-limited': 'Von der UKGC für Großbritannien erfasste Gesellschaft; außerdem im irischen GRAI-B2C-Register und bei der MGA unter MGA/CRP/130/2006 für Spieldienstleistungen geführt.',
+  'leovegas-uk-plc': 'In den britischen Nutzungsbedingungen von leovegas.co.uk genannte Vertragspartnerin; UKGC-Konto 39198.',
+  'unibet-platinum': 'UKGC-Lizenzinhaber für unibet.co.uk; bei GRAI unter Eintrag a-0890 für irische B2C-Wettaktivitäten und in Gibraltar als B2C-Fernanbieter unter RGL 91 und RGL 92 geführt.',
+  'grosvenor-rank-interactive': 'In den Online-Bedingungen von Grosvenor für grosvenorcasinos.com genannte Vertragspartnerin; bei UKGC unter Konto 57924 und in Gibraltar als B2C-Fernanbieter unter RGL 133 und RGL 134 geführt.',
+  'grosvenor-landbased-limited': 'Separate Gesellschaft der Rank Group für stationäre Casinoaktivitäten und UKGC-Konto 614. Sie ist nicht die Vertragspartnerin für grosvenorcasinos.com.',
+  'grosvenor-gc-limited': 'Separate Rank-Group-Lizenznehmerin, die der Betreiber mit stationären Grosvenor-Casinos verbindet. Sie ist nicht als Vertragspartnerin für grosvenorcasinos.com ausgewiesen.',
+  'grosvenor-gaming-group-limited': 'Separate Rank-Group-Lizenznehmerin, die der Betreiber mit stationären Grosvenor-Casinos verbindet. Sie ist nicht als Vertragspartnerin für grosvenorcasinos.com ausgewiesen.'
+};
+const germanStatuses: Record<string, string> = {
+  'Active — regulator register': 'Aktiv — Aufsichtsregister',
+  'Licensed — MGA register': 'Lizenziert — MGA-Register',
+  'Listed — Gibraltar B2C remote licence register': 'Im Gibraltar-B2C-Fernlizenzregister aufgeführt',
+  'Operator-published — scope not independently rechecked': 'Vom Betreiber veröffentlicht — Umfang nicht unabhängig erneut geprüft',
+  'Licensee listed — GRAI register; number and activity stated by operator': 'Lizenznehmer im GRAI-Register aufgeführt; Nummer und Tätigkeit vom Betreiber angegeben',
+  'Licensee listed — GRAI register; number and activity in Irish operator disclosure': 'Lizenznehmer im GRAI-Register aufgeführt; Nummer und Tätigkeit in irischer Betreiberangabe',
+  'Licensee listed — GRAI register; number and activity in Unibet Ireland disclosure': 'Lizenznehmer im GRAI-Register aufgeführt; Nummer und Tätigkeit in der irischen Unibet-Angabe',
+  'Conflicting regulator records — certificate Active; register Assessment in progress / expiry 9 June 2026': 'Widersprüchliche Aufsichtsunterlagen — Zertifikat: aktiv; Register: Prüfung läuft / Ablauf 9. Juni 2026',
+  'Active — separate Rank Group entity; not the website operator': 'Aktiv — separate Rank-Group-Gesellschaft; nicht Betreiber der Website'
+};
+const copy = isGerman
+  ? {
+      title: 'Glücksspielaufsichten & Lizenzregister | Slot Reviews',
+      description: 'Quellenbasierter Überblick über Aufsichtsbehörden, Lizenznummern, Tätigkeitsbereiche, Statusangaben und zugeordnete Casino-Unternehmen.',
+      eyebrow: 'AUFSICHTSBEHÖRDEN & LIZENZEN',
+      h1: 'Wer reguliert',
+      h1em: 'welches Angebot?',
+      intro: 'Ein nach Aufsichtsbehörden geordneter Überblick über Lizenz- und Registereinträge aus unseren recherchierten Unternehmensprofilen. Jeder Eintrag bleibt mit der genannten Gesellschaft, dem Produktumfang, dem Markt und den Quellen verknüpft.',
+      search: 'LIZENZREGISTER DURCHSUCHEN',
+      placeholder: 'Aufsicht, Unternehmen, Marke, Land, Lizenznummer oder Status suchen',
+      count: (shown: number, total: number, groupCount: number) => shown + ' von ' + total + ' Lizenzeinträgen · ' + groupCount + ' Aufsichtsbehörden',
+      groupCount: (n: number) => n + ' Lizenzeinträge',
+      entity: 'GENANNTE RECHTLICHE EINHEIT',
+      status: 'REGISTER- / STATUSANGABE',
+      scope: 'TÄTIGKEITSUMFANG (REGISTERWORTLAUT)',
+      licenceNumber: 'LIZENZ- / KONTONUMMER',
+      checked: 'QUELLE GEPRÜFT',
+      evidence: 'NACHWEISART',
+      evidenceTypes: {
+        'regulator-register': 'Aufsichtsregister',
+        'operator-published': 'Angabe des Betreibers',
+        'mixed-regulator-and-operator': 'Aufsichtsregister und Betreiberangabe'
+      } as Record<string, string>,
+      domains: 'ZUGEORDNETE DOMAINS',
+      brands: 'VERBUNDENE MARKENPROFILE',
+      sources: 'Quellen und Register öffnen',
+      sourcesCount: (n: number) => n + ' Quellen',
+      summary: 'QUELLENHINWEIS (ORIGINALSPRACHE)',
+      entityRole: 'EINORDNUNG DER GESELLSCHAFT',
+      noteTitle: 'So sind die Angaben zu lesen',
+      note: 'Ein Registereintrag ist keine pauschale Erlaubnis für jedes Land oder jede Domain einer Marke. Einträge können unterschiedliche Produkte betreffen, etwa Casino oder Sportwetten. Wo eine Nummer oder ein Umfang nur vom Betreiber veröffentlicht wurde, kennzeichnen wir das ausdrücklich. Widersprüchliche Registerangaben bleiben als solche sichtbar. Die Daten sind Momentaufnahmen zum angegebenen Prüfdatum und kein vollständiges amtliches Lizenzregister.',
+      noResults: 'Keine passenden Lizenz- oder Registereinträge gefunden. Ändern Sie den Suchbegriff.',
+      sourceLabel: 'Quelle',
+      readProfile: 'Profil öffnen'
+    }
+  : {
+      title: 'Gambling Regulators & Licence Records | Slot Reviews',
+      description: 'A source-led directory of gambling regulators, licence numbers, authorised product scopes, status records and associated casino companies.',
+      eyebrow: 'REGULATORS & LICENCE RECORDS',
+      h1: 'Who regulates',
+      h1em: 'which service?',
+      intro: 'A regulator-led directory of licence and register records drawn from our researched company profiles. Each entry stays connected to the named entity, product scope, market and underlying sources.',
+      search: 'SEARCH LICENCE RECORDS',
+      placeholder: 'Search a regulator, company, brand, country, licence number or status',
+      count: (shown: number, total: number, groupCount: number) => shown + ' of ' + total + ' licence records · ' + groupCount + ' regulators',
+      groupCount: (n: number) => n + ' licence records',
+      entity: 'NAMED LEGAL ENTITY',
+      status: 'REGISTER / STATUS RECORD',
+      scope: 'AUTHORISED ACTIVITY SCOPE (REGISTER WORDING)',
+      licenceNumber: 'LICENCE / ACCOUNT NUMBER',
+      checked: 'SOURCE CHECKED',
+      evidence: 'EVIDENCE TYPE',
+      evidenceTypes: {
+        'regulator-register': 'Regulator register',
+        'operator-published': 'Operator-published information',
+        'mixed-regulator-and-operator': 'Regulator register and operator information'
+      } as Record<string, string>,
+      domains: 'ASSOCIATED DOMAINS',
+      brands: 'RELATED BRAND PROFILES',
+      sources: 'Open sources and registers',
+      sourcesCount: (n: number) => n + ' sources',
+      summary: 'SOURCE NOTE',
+      entityRole: 'ENTITY CONTEXT',
+      noteTitle: 'How to read these records',
+      note: 'A register entry is not blanket permission for every country or every domain used by a brand. Records can relate to different products, such as casino or sports betting. Where a number or scope is published only by the operator, we label that explicitly. Conflicting register information remains visible as a conflict. These records are snapshots on the stated check date, not a complete official licensing register.',
+      noResults: 'No matching licence or register records found. Try another search term.',
+      sourceLabel: 'Source',
+      readProfile: 'Open profile'
+    };
+
+function jurisdictionLabel(value: string): string {
+  return isGerman ? (germanJurisdictions[value] ?? value) : value;
+}
+function entityRoleLabel(entity: EntityRecord): string {
+  return isGerman ? (germanEntityRoles[entity.id] ?? entity.role) : entity.role;
+}
+function statusLabel(value: string): string {
+  return isGerman ? (germanStatuses[value] ?? value) : value;
+}
+function statusTone(value: string): string {
+  if (/Conflicting|Widersprüchliche/i.test(value)) return 'conflict';
+  if (/Operator-published|Vom Betreiber/i.test(value)) return 'operator';
+  if (/Active|Licensed|Listed|Licensee listed|Aktiv|Lizenziert|aufgeführt|Lizenznehmer/i.test(value)) return 'recorded';
+  return 'neutral';
+}
+function evidenceLabel(value: string): string {
+  return copy.evidenceTypes[value] ?? value;
+}
+
+const pageUrl = `https://slot-reviews.com/${isGerman ? 'de/' : ''}regulators/`;
+const directorySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: copy.title,
+  description: copy.description,
+  url: pageUrl,
+  inLanguage: locale,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: totalRecords,
+    itemListElement: entries.map(({ record, entity }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: `${record.authority} — ${record.licenceNumber} — ${entity.name}`,
+      url: `${pageUrl}#licence-${record.id}`
+    }))
+  }
+};
+---
+<BaseLayout title={copy.title} description={copy.description} lang={locale}>
+  <div id="top"></div>
+  <SiteHeader active="regulators" />
+  <main class="inner-page regulator-directory-page">
+    <section class="inner-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> {copy.eyebrow}</p>
+        <h1>{copy.h1}<br/><em>{copy.h1em}</em></h1>
+        <p class="inner-lede">{copy.intro}</p>
+        <div class="inner-hero-meta">
+          <span><i></i> {regulators.length} {isGerman ? 'AUFSICHTSBEHÖRDEN' : 'REGULATORS'}</span>
+          <span>{totalRecords} {isGerman ? 'LIZENZEINTRÄGE' : 'LICENCE RECORDS'}</span>
+          <span>{isGerman ? 'QUELLENVERLINKTE DATENSÄTZE' : 'SOURCE-LINKED RECORDS'}</span>
+        </div>
+      </div>
+    </section>
+    <section class="regulator-directory-body section-light">
+      <div class="wrap regulator-directory-wrap">
+        <div class="regulator-search-panel">
+          <label for="regulator-search">{copy.search}</label>
+          <input id="regulator-search" type="search" placeholder={copy.placeholder} autocomplete="off" />
+          <p id="regulator-count" aria-live="polite">{copy.count(totalRecords, totalRecords, regulators.length)}</p>
+        </div>
+        <div class="regulator-directory-note">
+          <span>{copy.noteTitle}</span>
+          <p>{copy.note}</p>
+        </div>
+        {regulators.map((group, index) => (
+          <section class="regulator-group" id={`regulator-${index + 1}`} data-regulator-group>
+            <div class="regulator-group-heading">
+              <div><span>{isGerman ? 'AUFSICHTSBEHÖRDE' : 'REGULATORY AUTHORITY'} · {String(index + 1).padStart(2, '0')}</span><h2>{group.name}</h2></div>
+              <span class="regulator-group-count">{copy.groupCount(group.records.length)}</span>
+            </div>
+            <div class="regulator-record-grid">
+              {group.records.map(({ record, entity, profiles }) => {
+                const sources = record.sources;
+                const domains = record.domains ?? [];
+                const tone = statusTone(record.statusLabel);
+                const searchText = [
+                  record.authority, record.jurisdiction, record.licenceNumber, record.productScope,
+                  record.statusLabel, record.summary, entity.name, entity.role, ...profiles.map((item) => item.name),
+                  ...domains.map((item) => item.domain), ...sources.map((item) => item.label)
+                ].join(' ').toLocaleLowerCase();
+                return (
+                  <article class="regulator-record-card" id={`licence-${record.id}`} data-regulator-record data-search={searchText}>
+                    <div class="regulator-record-top">
+                      <span class="regulator-record-id">{record.id.toUpperCase()}</span>
+                      <span class="regulator-record-market">{jurisdictionLabel(record.jurisdiction)}</span>
+                    </div>
+                    <h3>{entity.name}</h3>
+                    <div class:list={['regulator-status', `regulator-status--${tone}`]}>{statusLabel(record.statusLabel)}</div>
+                    <div class="regulator-record-data">
+                      <div><span>{copy.licenceNumber}</span><strong>{record.licenceNumber}</strong></div>
+                      <div><span>{copy.scope}</span><strong>{record.productScope}</strong></div>
+                      <div><span>{copy.checked}</span><strong>{record.checkedOn}</strong></div>
+                      <div><span>{copy.evidence}</span><strong>{evidenceLabel(record.evidenceLevel)}</strong></div>
+                    </div>
+                    <div class="regulator-record-context">
+                      <span>{copy.entityRole}</span>
+                      <p>{entityRoleLabel(entity)}</p>
+                    </div>
+                    {record.summary && <div class="regulator-record-summary"><span>{copy.summary}</span><p>{record.summary}</p></div>}
+                    {domains.length > 0 && (
+                      <div class="regulator-record-domains">
+                        <span>{copy.domains}</span>
+                        {domains.map((domain) => <p><strong>{domain.domain}</strong><small>{domain.statusLabel}</small>{domain.note && <small>{domain.note}</small>}</p>)}
+                      </div>
+                    )}
+                    <div class="regulator-record-profiles">
+                      <span>{copy.brands}</span>
+                      {profiles.map((profile) => (
+                        <a href={`/${isGerman ? 'de/' : ''}casinos/${profile.slug}/`}>
+                          <strong>{profile.name}</strong><small>{profile.domain}</small><b aria-hidden="true">↗</b>
+                        </a>
+                      ))}
+                    </div>
+                    <details class="regulator-record-sources">
+                      <summary>{copy.sources} <span>{copy.sourcesCount(sources.length)}</span></summary>
+                      <ul>
+                        {sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a><small>{source.checkedOn}</small></li>)}
+                      </ul>
+                    </details>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+        <p class="regulator-empty" id="regulator-empty" hidden>{copy.noResults}</p>
+      </div>
+    </section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(directorySchema)} />
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#regulator-search');
+  const records = Array.from(document.querySelectorAll<HTMLElement>('[data-regulator-record]'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-regulator-group]'));
+  const count = document.querySelector<HTMLElement>('#regulator-count');
+  const empty = document.querySelector<HTMLElement>('#regulator-empty');
+  const isGerman = document.documentElement.lang === 'de';
+
+  if (search && count && empty) {
+    const updateRegulators = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const record of records) {
+        const matches = !query || (record.dataset.search ?? '').includes(query);
+        record.hidden = !matches;
+        if (matches) visible += 1;
+      }
+      for (const group of groups) {
+        group.hidden = !group.querySelector('[data-regulator-record]:not([hidden])');
+      }
+      count.textContent = isGerman
+        ? visible + ' von ' + records.length + ' Lizenzeinträgen · ' + groups.filter((group) => !group.hidden).length + ' Aufsichtsbehörden'
+        : visible + ' of ' + records.length + ' licence records · ' + groups.filter((group) => !group.hidden).length + ' regulators';
+      empty.hidden = visible > 0;
+    };
+    search.addEventListener('input', updateRegulators);
+  }
+</script>
+
+<style>
+  .regulator-directory-body{padding:clamp(42px,6vw,76px) 0 96px;background:linear-gradient(180deg,#f0eee5,#e8e4d9)}
+  .regulator-directory-wrap{max-width:1200px}
+  .regulator-search-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 22px;align-items:center;padding:23px 25px;border:1px solid #c6b58d;border-radius:8px;background:linear-gradient(135deg,#fbf9f2,#e9e4d7);box-shadow:0 14px 32px #1420180d}
+  .regulator-search-panel label{grid-column:1/-1;color:#896f43;font:8px var(--mono);letter-spacing:.15em}
+  .regulator-search-panel input{width:100%;min-width:0;min-height:50px;padding:13px 15px;border:1px solid #c8c1b1;border-radius:4px;background:#fffefa;color:#1b2b20;font:500 13px var(--sans);outline-offset:2px}
+  .regulator-search-panel input:focus{outline:2px solid #a88b56}
+  .regulator-search-panel>p{margin:0;color:#7b806f;font:8px var(--mono);white-space:nowrap}
+  .regulator-directory-note{margin:22px 0 36px;padding:17px 19px;border-left:3px solid #b58c4a;background:#e4dfd1}
+  .regulator-directory-note>span{color:#896f43;font:8px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+  .regulator-directory-note>p{margin:8px 0 0;color:#697367;font-size:10px;line-height:1.85}
+  .regulator-group{margin:0 0 48px;scroll-margin-top:110px}
+  .regulator-group-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #cfc5ae}
+  .regulator-group-heading>div>span{color:#94784a;font:8px var(--mono);letter-spacing:.14em}
+  .regulator-group-heading h2{margin:8px 0 0;color:#1b3022;font:600 clamp(25px,3vw,34px)/1.08 var(--display);letter-spacing:-.05em}
+  .regulator-group-count{flex:none;color:#7b806f;font:8px var(--mono)}
+  .regulator-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .regulator-record-card{min-width:0;padding:21px;border:1px solid #d5cbb7;border-radius:6px;background:#faf8f1;box-shadow:0 10px 24px #1320170a}
+  .regulator-record-card[hidden],.regulator-group[hidden]{display:none}
+  .regulator-record-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+  .regulator-record-id{color:#a18450;font:8px var(--mono);letter-spacing:.1em}
+  .regulator-record-market{padding:5px 8px;border:1px solid #d8cfbc;border-radius:2px;color:#586756;font:8px var(--mono)}
+  .regulator-record-card h3{margin:13px 0 10px;color:#192d20;font:600 clamp(20px,2.1vw,26px)/1.12 var(--display);letter-spacing:-.04em;overflow-wrap:anywhere}
+  .regulator-status{display:inline-flex;max-width:100%;padding:7px 9px;border:1px solid #d6d0c1;border-radius:3px;color:#586756;background:#eeece2;font-size:8px;font-weight:800;line-height:1.5}
+  .regulator-status--recorded{border-color:#bdc8a9;background:#edf1e5;color:#4f653a}
+  .regulator-status--operator{border-color:#d7c69e;background:#f5efdf;color:#806a3f}
+  .regulator-status--conflict{border-color:#d9b4a3;background:#f5eae4;color:#85533d}
+  .regulator-record-data{display:grid;gap:10px;margin-top:17px}
+  .regulator-record-data>div{display:grid;gap:4px;padding-bottom:9px;border-bottom:1px solid #e5dece}
+  .regulator-record-data>div>span,.regulator-record-context>span,.regulator-record-summary>span,.regulator-record-domains>span,.regulator-record-profiles>span{color:#94784a;font:8px var(--mono);letter-spacing:.1em}
+  .regulator-record-data>div>strong{color:#3f5042;font-size:10px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
+  .regulator-record-context,.regulator-record-summary,.regulator-record-domains,.regulator-record-profiles{margin-top:15px}
+  .regulator-record-context>p,.regulator-record-summary>p{margin:7px 0 0;color:#667266;font-size:9px;line-height:1.8}
+  .regulator-record-summary{padding:12px;border-left:2px solid #bca06c;background:#f1eee4}
+  .regulator-record-summary>p{margin-bottom:0}
+  .regulator-record-domains>p{display:grid;gap:4px;margin:7px 0 0;padding:9px 10px;border:1px solid #e2dac9;background:#f5f2e9}
+  .regulator-record-domains>p strong{color:#40543e;font-size:10px}
+  .regulator-record-domains>p small{color:#758071;font-size:8px;line-height:1.55}
+  .regulator-record-profiles{display:grid;gap:6px}
+  .regulator-record-profiles>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:9px 10px;border:1px solid #e1dacb;background:#f4f1e8;color:#344536}
+  .regulator-record-profiles>a:hover{border-color:#b99a60;background:#fffdf7}
+  .regulator-record-profiles>a strong{font-size:10px}
+  .regulator-record-profiles>a small{grid-column:1;color:#7a8579;font:8px var(--mono)}
+  .regulator-record-profiles>a b{grid-column:2;grid-row:1/3;color:#9b7944}
+  .regulator-record-sources{margin-top:16px;padding-top:12px;border-top:1px solid #e1dacb}
+  .regulator-record-sources summary{display:flex;justify-content:space-between;gap:10px;color:#465b41;font-size:9px;font-weight:800;cursor:pointer}
+  .regulator-record-sources summary span{color:#94784a;font:8px var(--mono)}
+  .regulator-record-sources ul{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+  .regulator-record-sources li{display:grid;gap:3px;padding-bottom:8px;border-bottom:1px solid #e9e3d6}
+  .regulator-record-sources li a{color:#536a48;font-size:9px;line-height:1.5;text-decoration:underline;text-decoration-color:#b9c1ab;text-underline-offset:3px}
+  .regulator-record-sources li small{color:#8a9185;font:8px var(--mono)}
+  .regulator-empty{margin:16px 0;padding:25px;border:1px dashed #bba983;color:#697367;text-align:center;font-size:12px}
+  @media(max-width:760px){.regulator-search-panel{grid-template-columns:1fr;gap:9px;padding:18px}.regulator-search-panel label{grid-column:auto}.regulator-search-panel>p{white-space:normal}.regulator-record-grid{grid-template-columns:1fr}.regulator-group-heading{align-items:start;flex-direction:column;gap:7px}}
+</style>
