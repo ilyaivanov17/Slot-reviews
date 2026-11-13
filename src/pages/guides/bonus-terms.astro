@@ -69,48 +69,50 @@ import GuideEditorialMeta from '../../components/GuideEditorialMeta.astro';
     </div></section>
   </main><SiteFooter />
   <script>
-    const calculator = document.querySelector('[data-bonus-calculator]');
+    const calculator = document.querySelector<HTMLElement>('[data-bonus-calculator]');
     if (calculator) {
-      const bonusInput = calculator.querySelector('#bonus-calc-bonus');
-      const depositInput = calculator.querySelector('#bonus-calc-deposit');
-      const multiplierInput = calculator.querySelector('#bonus-calc-multiplier');
-      const basisInput = calculator.querySelector('#bonus-calc-basis');
-      const result = calculator.querySelector('#bonus-calc-result');
-      const explanation = calculator.querySelector('#bonus-calc-explanation');
+      const bonusInput = calculator.querySelector<HTMLInputElement>('#bonus-calc-bonus');
+      const depositInput = calculator.querySelector<HTMLInputElement>('#bonus-calc-deposit');
+      const multiplierInput = calculator.querySelector<HTMLInputElement>('#bonus-calc-multiplier');
+      const basisInput = calculator.querySelector<HTMLSelectElement>('#bonus-calc-basis');
+      const result = calculator.querySelector<HTMLElement>('#bonus-calc-result');
+      const explanation = calculator.querySelector<HTMLElement>('#bonus-calc-explanation');
       const numberFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
 
-      const calculate = () => {
-        const bonus = bonusInput.valueAsNumber;
-        const deposit = depositInput.valueAsNumber;
-        const multiplier = multiplierInput.valueAsNumber;
-        depositInput.disabled = basisInput.value === 'bonus';
+      if (bonusInput && depositInput && multiplierInput && basisInput && result && explanation) {
+        const calculate = () => {
+          const bonus = bonusInput.valueAsNumber;
+          const deposit = depositInput.valueAsNumber;
+          const multiplier = multiplierInput.valueAsNumber;
+          depositInput.disabled = basisInput.value === 'bonus';
 
-        if (![bonus, deposit, multiplier].every((value) => Number.isFinite(value) && value >= 0)) {
-          result.textContent = 'Check the values';
-          explanation.textContent = 'Enter zero or a positive number in each field.';
-          return;
-        }
+          if (![bonus, deposit, multiplier].every((value) => Number.isFinite(value) && value >= 0)) {
+            result.textContent = 'Check the values';
+            explanation.textContent = 'Enter zero or a positive number in each field.';
+            return;
+          }
 
-        const base = basisInput.value === 'combined' ? bonus + deposit : bonus;
-        const turnover = base * multiplier;
-        if (!Number.isFinite(turnover)) {
-          result.textContent = 'Value too large';
-          explanation.textContent = 'Use smaller values to calculate this example.';
-          return;
-        }
+          const base = basisInput.value === 'combined' ? bonus + deposit : bonus;
+          const turnover = base * multiplier;
+          if (!Number.isFinite(turnover)) {
+            result.textContent = 'Value too large';
+            explanation.textContent = 'Use smaller values to calculate this example.';
+            return;
+          }
 
-        result.textContent = numberFormat.format(turnover) + ' units';
-        const basisLabel = basisInput.value === 'combined'
-          ? 'the deposit plus bonus (' + numberFormat.format(base) + ' units)'
-          : 'the bonus amount (' + numberFormat.format(base) + ' units)';
-        explanation.textContent = numberFormat.format(multiplier) + '× ' + basisLabel + '.';
-      };
+          result.textContent = numberFormat.format(turnover) + ' units';
+          const basisLabel = basisInput.value === 'combined'
+            ? 'the deposit plus bonus (' + numberFormat.format(base) + ' units)'
+            : 'the bonus amount (' + numberFormat.format(base) + ' units)';
+          explanation.textContent = numberFormat.format(multiplier) + '× ' + basisLabel + '.';
+        };
 
-      [bonusInput, depositInput, multiplierInput, basisInput].forEach((field) => {
-        field.addEventListener('input', calculate);
-        field.addEventListener('change', calculate);
-      });
-      calculate();
+        [bonusInput, depositInput, multiplierInput, basisInput].forEach((field) => {
+          field.addEventListener('input', calculate);
+          field.addEventListener('change', calculate);
+        });
+        calculate();
+      }
     }
   </script>
   <style>
