@@ -20,6 +20,7 @@ import { casinos } from '../../data/casinos';
         <strong>Germany: check the exact domain and product</strong>
         <p>A brand may use several companies and websites. A German permission for one specific domain or product does not automatically cover an international domain or another game category. Our dated Market Explorer checks the six profiles in this directory against the official GGL Whitelist.</p>
         <p><a href="/markets/germany/">Open the Germany Market Explorer ↗</a> · <a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist" target="_blank" rel="noopener noreferrer">Official GGL Whitelist ↗</a></p>
+        <p>To see the legal entities behind these brands, <a href="/companies/">explore the company directory ↗</a>.</p>
       </div>
       <div class="review-card-grid review-card-grid-directory">
         {casinos.map((casino,index) => <a class="review-casino-card" href={`/casinos/${casino.slug}/`} aria-label={`Read the ${casino.name} casino profile`}>
