@@ -21,6 +21,7 @@ export const translatedRoutes = [
   '/editorial-standards/',
   '/editorial-updates/',
   '/guides/',
+  '/glossary/',
   '/guides/how-to-read-a-casino-review/',
   '/guides/check-casino-licence/',
   '/guides/withdrawal-terms/',
