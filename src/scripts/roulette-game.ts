@@ -676,7 +676,8 @@ if (root) {
       resizeObserver = new ResizeObserver(updateStageSize);
       resizeObserver.observe(stage);
       const render = (time: number) => animateScene(time);
-      if (renderer) renderer.setAnimationLoop(render);
+      const activeRenderer = renderer as THREE.WebGLRenderer;
+      activeRenderer.setAnimationLoop(render);
     } else {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       spinButton.dataset.fallback = 'true';
