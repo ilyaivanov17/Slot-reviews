@@ -323,3 +323,36 @@ test('All internal page links point to a generated page', async ({ page, baseURL
   }
   expect([...missing].sort()).toEqual([]);
 });
+
+
+test.describe('Searchable bilingual glossary', () => {
+  const glossaryPages = [
+    { route: '/glossary/', query: 'wagering', expectedVisible: 'wagering-requirement', expectedHidden: 'return-to-player', canonical: 'https://slot-reviews.com/glossary/' },
+    { route: '/de/glossary/', query: 'Umsatz', expectedVisible: 'wagering-requirement', expectedHidden: 'return-to-player', canonical: 'https://slot-reviews.com/de/glossary/' }
+  ];
+
+  for (const item of glossaryPages) {
+    test(`${item.route} renders an indexable glossary with working search`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', item.canonical);
+      await expect(page.locator('[data-glossary-term]')).toHaveCount(22);
+
+      const termSet = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+        scripts.map((script) => {
+          try { return JSON.parse(script.textContent || 'null'); } catch { return null; }
+        }).find((entry) => entry?.['@type'] === 'DefinedTermSet')
+      );
+      expect(termSet?.hasDefinedTerm).toHaveLength(22);
+
+      await page.locator('#glossary-search').fill(item.query);
+      await expect(page.locator(`#${item.expectedVisible}`)).toBeVisible();
+      await expect(page.locator(`#${item.expectedHidden}`)).toBeHidden();
+
+      await page.locator('#glossary-search').fill('no-matching-glossary-term');
+      await expect(page.locator('#glossary-empty')).toBeVisible();
+    });
+  }
+});
