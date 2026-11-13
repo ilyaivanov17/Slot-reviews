@@ -13,6 +13,7 @@ export type PublishedLocaleCode = Extract<LocaleCode, 'en' | 'de'>;
 export const translatedRoutes = [
   '/',
   '/casinos/',
+  '/companies/',
   '/compare/',
   '/markets/',
   '/markets/germany/',
