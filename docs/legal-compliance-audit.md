@@ -8,7 +8,7 @@
 
 The German edition can be improved without inventing publisher identity or contractual facts. The German casino directory now includes an explicit GGL whitelist snapshot and the German operator profiles no longer link directly to the international operator homepage as a call to action. The pages distinguish an international research subject from a German-authorised offer.
 
-**The website is not yet ready to be described as fully legally compliant.** Two material publisher-side requirements remain open because they depend on facts unavailable in the repository: the identity and contact details of the publisher for the legal notice, and the actual data-processing / cookie / hosting configuration for the final privacy notice.
+**The website is not yet ready to be described as fully legally compliant.** The publisher identity and contact channel have been supplied, but the relationship between the provider named in the Impressum and a reported Handelsregister entry still needs to be resolved. The actual production data-processing / cookie / hosting configuration also requires an account-level and live-browser review.
 
 ## 1. Publisher identity / Impressum — blocking
 
@@ -24,18 +24,18 @@ For a business digital service within the scope of German DDG §5, provider info
 
 MStV §18(1) separately requires the name and address of a non-personal/family telemedia provider. The current §18(2) text in Saxony is narrower than a general rule for every site with editorial articles: it applies to journalistically/editorially designed telemedia offers in which, in particular, content from periodical print publications is reproduced wholly or partly. The current reviewed Slot Reviews pages are original research and guides; no reproduction of periodical print publication content was identified. No separate §18(2) responsible-person line has therefore been added on the current facts. Reassess this if such content is later reproduced or the publication model changes.
 
-**Publisher facts confirmed by the publisher on 11 November 2026:** Mark Aveli is the publisher's real full name; Slot Reviews is operated from Germany as an `Einzelunternehmen`; the business designation is Slot Reviews (not a separate legal entity); the public email is `info@slot-reviews.com`; the address is Stübelallee 9B, Büro 52, 01307 Dresden, Germany; and the publisher confirms that official correspondence is accepted at that office. The publisher also confirms there are currently no casino-operator affiliate agreements and no commission/referral payments. The publisher-confirmed name, sole-proprietor status, Dresden office address and public contact email are now present in bilingual Impressum drafts in this branch.
+**Publisher facts confirmed by the publisher on 11 November 2026:** Mark Aveli is the publisher's real full name; Slot Reviews is operated from Germany as an `Einzelunternehmen`; the business designation is Slot Reviews; the public email is `info@slot-reviews.com`; the address is Stübelallee 9B, Büro 52, 01307 Dresden, Germany; and the publisher confirms that official correspondence is accepted at that office. The publisher also confirms there are currently no casino-operator affiliate agreements and no commission/referral payments. The bilingual public Impressum pages display the publisher name, business designation, address and contact email.
 
-**Still to confirm before finalising the Impressum:** whether the sole proprietor has a Handelsregister entry (for example, as e.K.) and the exact business identifier(s) actually issued. Under DDG §5(1) no. 4, the register and number must be stated if the provider is entered in a register. Under §5(1) no. 6, the USt-IdNr. or W-IdNr. must be stated if held. BZSt confirms that a W-IdNr. is separate from the personal Steuer-ID and Steuernummer and that a W-IdNr. should be stated in a website Impressum where held. Do not publish a private tax identification number (`Steuer-ID`) or tax number (`Steuernummer`) in its place. The W-IdNr. value has not yet been supplied for insertion into the draft.
+**Owner update (13 November 2026):** the publisher says a Handelsregister entry exists but does not want register details displayed publicly at this stage. The exact registered legal entity and its relationship to the provider identified above have not been verified. No register number or tax identifier has been added to the public Impressum. DDG §5(1) no. 4 requires the register name and number if the provider itself is entered in a register; this remains an owner/counsel sign-off item. Do not add a number belonging to another entity, infer the provider's legal form from an unverified register match, or describe the legal notice as complete until this is resolved. Under §5(1) no. 6, the applicable USt-IdNr. or W-IdNr. must also be stated if held. Never substitute a private `Steuer-ID` or `Steuernummer`.
 
 Official texts:
 - DDG §5: https://www.gesetze-im-internet.de/ddg/__5.html
 - MStV §18, current Saxony text: https://revosax.sachsen.de/vorschrift/18790.6
 - BZSt FAQ on W-IdNr. (updated 13 August 2026): https://bzst.de/DE/Unternehmen/Identifikationsnummern/Wirtschafts-Identifikationsnummer/FAQ/faq_widnr.html
 
-## 2. Privacy / GDPR — draft remains noindex
+## 2. Privacy / GDPR — public-facing notice remains noindex pending final review
 
-Both English and German privacy notices are intentionally marked `noindex,nofollow` and clearly labelled preliminary. The controller's identity, sole-proprietor status, office address and public email are now confirmed and reflected in the drafts. The processing purposes, legal bases, recipients/processors, retention, transfer safeguards and live browser/Cloudflare configuration still need verification.
+Both English and German privacy notices are intentionally marked `noindex,nofollow`; they are now written as visitor-facing policies rather than internal drafts. The pages describe the inspected static-site functionality, Cloudflare Workers delivery/observability, Google Fonts, Pexels, email correspondence, rights and published transfer documentation. The live Production browser/storage/network state, account-specific Cloudflare configuration and email provider still require owner-side verification. The policy update is not a legal compliance certification.
 
 Source-code inventory found:
 - static Astro pages served as Cloudflare Workers assets;
@@ -108,7 +108,7 @@ The existing profiles continue to identify desk research separately from hands-o
 
 ## 6. Release checklist — what remains before final legal sign-off
 
-1. The bilingual Impressum draft now contains the publisher-confirmed name, Einzelunternehmer status, business designation, Dresden office address and public email. Confirm whether a Handelsregister entry exists; obtain the exact W-IdNr. (and USt-IdNr. if held) for insertion because DDG §5(1) no. 6 requires the relevant number where held.
+1. The bilingual Impressum pages contain the publisher name, stated Einzelunternehmer status, business designation, Dresden office address and public email. The publisher reports that a Handelsregister entry exists but has not approved publication of its details; verify the exact registered entity/provider relationship and the legal requirements with qualified counsel before making any public change. Also determine whether a USt-IdNr. or W-IdNr. is held and is required under DDG §5(1) no. 6. Do not add an unverified or unrelated number.
 2. Review the limited scope of MStV §18(2) against the site's actual publication model; reassess if material from periodical print publications is reproduced.
 3. **Complete a live production browser audit** of cookies, local/session storage, third-party requests, Cloudflare security/logging and any consent state.
 4. Confirm Cloudflare's contractual role, data-processing terms, log fields, storage region, retention, subprocessors and transfer safeguards.
