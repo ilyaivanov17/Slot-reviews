@@ -1,0 +1,340 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { casinos } from '../data/casinos';
+
+interface CompanySource {
+  label: string;
+  url: string;
+  checkedOn: string;
+}
+type EntityRecord = (typeof casinos)[number]['entities'][number];
+type LicenceRecord = (typeof casinos)[number]['licenceRecords'][number];
+interface CompanyEntry {
+  entity: EntityRecord;
+  roles: string[];
+  profiles: { slug: string; name: string; domain: string }[];
+  licences: { record: LicenceRecord; profileName: string; profileSlug: string }[];
+  sources: CompanySource[];
+}
+
+interface Props {
+  locale?: 'en' | 'de';
+}
+const { locale = 'en' } = Astro.props;
+const isGerman = locale === 'de';
+
+const companyMap = new Map<string, CompanyEntry>();
+for (const profile of casinos) {
+  for (const entity of profile.entities) {
+    let entry = companyMap.get(entity.id);
+    if (!entry) {
+      entry = { entity, roles: [], profiles: [], licences: [], sources: [] };
+      companyMap.set(entity.id, entry);
+    }
+    if (!entry.roles.includes(entity.role)) entry.roles.push(entity.role);
+    if (!entry.profiles.some((item) => item.slug === profile.slug)) {
+      entry.profiles.push({ slug: profile.slug, name: profile.name, domain: new URL(profile.homepage).hostname });
+    }
+    for (const record of profile.licenceRecords.filter((item) => item.entityId === entity.id)) {
+      if (!entry.licences.some((item) => item.profileSlug === profile.slug && item.record.id === record.id)) {
+        entry.licences.push({ record, profileName: profile.name, profileSlug: profile.slug });
+      }
+      for (const source of record.sources) {
+        if (!entry.sources.some((item) => item.url === source.url)) entry.sources.push(source);
+      }
+    }
+    for (const source of entity.sources) {
+      if (!entry.sources.some((item) => item.url === source.url)) entry.sources.push(source);
+    }
+  }
+}
+const companies = [...companyMap.values()].sort((a, b) => a.entity.name.localeCompare(b.entity.name));
+
+const germanJurisdictions: Record<string, string> = {
+  'Great Britain': 'Großbritannien',
+  'Gibraltar / Ireland': 'Gibraltar / Irland',
+  'Malta / Great Britain / Ireland licence scopes': 'Malta / Großbritannien / Irland (Lizenzbereiche)',
+  'Malta / Great Britain licensing scope': 'Malta / Großbritannien (Lizenzbereich)',
+  'Gibraltar / Great Britain / Ireland licence scopes': 'Gibraltar / Großbritannien / Irland (Lizenzbereiche)',
+  'Gibraltar / Great Britain licensing scope': 'Gibraltar / Großbritannien (Lizenzbereich)'
+};
+const germanRoles: Record<string, string> = {
+  '888-uk': 'Vertragspartner und lizenzierte Gesellschaft für den von UKGC-Konto 39028 erfassten Umfang in Großbritannien.',
+  '888-vds': 'Von der MGA als lizenzierter B2C-Betreiber geführte Gesellschaft; laut Betreiber für bestimmte Gebiete des Europäischen Binnenmarkts zuständig, vorbehaltlich lokaler Lizenzen.',
+  '888-vgds': 'Von Gibraltar als B2C-Fernanbieter geführte Gesellschaft. Der genehmigte Markeneintrag nennt RGL 112 für Glücksspielbetrieb, RGL 113 für Buchmacher und 888 Casino.',
+  '888-eire': 'In Gibraltar gegründete Gesellschaft, die der Betreiber für irische Sportwetten- und Casino-/Pokerangebote nennt. Das GRAI-Register führt 888 EIRE LTD unter Eintrag a-1090; der Gibraltar-Eintrag für Virtual Global Digital Services Limited belegt keine Lizenz dieser konkreten Gesellschaft.',
+  'stake-medium-rare': 'Gesellschaft, die im aktuellen Zertifikat der Curaçao Gaming Authority als Betreiber von stake.com genannt wird. Das Zertifikat belegt weder eine Verfügbarkeit noch eine Erlaubnis in anderen Rechtsgebieten.',
+  'betway-limited': 'Von der UKGC für Großbritannien erfasste Gesellschaft; außerdem im irischen GRAI-B2C-Register und bei der MGA unter MGA/CRP/130/2006 für Spieldienstleistungen geführt.',
+  'leovegas-uk-plc': 'In den britischen Nutzungsbedingungen von leovegas.co.uk genannte Vertragspartnerin; UKGC-Konto 39198.',
+  'unibet-platinum': 'UKGC-Lizenzinhaber für unibet.co.uk; bei GRAI unter Eintrag a-0890 für irische B2C-Wettaktivitäten und in Gibraltar als B2C-Fernanbieter unter RGL 91 und RGL 92 geführt.',
+  'grosvenor-rank-interactive': 'In den Online-Bedingungen von Grosvenor für grosvenorcasinos.com genannte Vertragspartnerin; bei UKGC unter Konto 57924 und in Gibraltar als B2C-Fernanbieter unter RGL 133 und RGL 134 geführt.',
+  'grosvenor-landbased-limited': 'Separate Gesellschaft der Rank Group für stationäre Casinoaktivitäten und UKGC-Konto 614. Sie ist nicht die Vertragspartnerin für grosvenorcasinos.com; behördliche Maßnahmen gegen diese Gesellschaft dürfen nicht dem Online-Lizenzinhaber zugerechnet werden.',
+  'grosvenor-gc-limited': 'Separate Rank-Group-Lizenznehmerin, die der Betreiber mit stationären Grosvenor-Casinos verbindet. UKGC-Konto 34161 führt aktive nicht-ferne und ferne Lizenzaktivitäten. Sie ist nicht als Vertragspartnerin für grosvenorcasinos.com ausgewiesen.',
+  'grosvenor-gaming-group-limited': 'Separate Rank-Group-Lizenznehmerin, die der Betreiber mit stationären Grosvenor-Casinos verbindet. UKGC-Konto 33465 führt aktive nicht-ferne und ferne Lizenzaktivitäten. Sie ist nicht als Vertragspartnerin für grosvenorcasinos.com ausgewiesen.'
+};
+const copy = isGerman
+  ? {
+      title: 'Unternehmen hinter Casino-Marken | Slot Reviews',
+      description: 'Quellenbasierter Überblick über Betreibergesellschaften, Lizenzinhaber und verbundene Unternehmen hinter recherchierten Casino-Websites.',
+      eyebrow: 'DAS UNTERNEHMENSVERZEICHNIS',
+      h1: 'Wer steht hinter',
+      h1em: 'der Website?',
+      intro: 'Ein quellenbasierter Überblick über rechtliche Einheiten, die in Betreiberbedingungen und Aufsichtsregistern genannt werden. Wir unterscheiden Vertragspartner, Lizenzinhaber und verbundene Konzerngesellschaften.',
+      search: 'UNTERNEHMEN DURCHSUCHEN',
+      placeholder: 'Unternehmen, Marke, Land, Aufsicht oder Lizenznummer suchen',
+      count: (shown: number, total: number) => shown + ' von ' + total + ' Einträgen angezeigt',
+      role: 'ROLLE IN UNSERER RECHERCHE',
+      licences: 'LIZENZ- UND REGISTERANGABEN',
+      sources: 'Quellen und Register öffnen',
+      profiles: 'ZUGEORDNETE RECHERCHEPROFILE',
+      noLicences: 'Für diese Gesellschaft ist in den aktuell erfassten Profilen kein separater Lizenzdatensatz zugeordnet.',
+      noResults: 'Keine passenden Unternehmen gefunden. Ändern Sie den Suchbegriff.',
+      noteTitle: 'Was dieses Verzeichnis zeigt — und was nicht',
+      note: 'Eine gemeinsame Marke bedeutet nicht, dass alle aufgeführten Unternehmen dieselbe Website betreiben oder dieselbe Lizenz halten. Einige Einträge betreffen verbundene oder stationäre Gesellschaften. Jede Rolle ist auf die genannten Quellen und den jeweiligen Markt begrenzt. Dies ist kein vollständiges amtliches Handels- oder Lizenzregister.',
+      sourceCount: (n: number) => n + ' Quellen',
+      licenceCount: (n: number) => n + ' zugeordnete Registereinträge',
+      marketCount: 'Markt und Zuständigkeit',
+      readProfile: 'Rechercheprofil öffnen',
+      all: 'Alle Unternehmen',
+      licencePrefix: 'Lizenznummer',
+      scope: 'Genehmigter Tätigkeitsumfang (Registerwortlaut)',
+      checked: 'Quelle geprüft',
+      evidence: 'Nachweisart',
+      evidenceTypes: {
+        'regulator-register': 'Aufsichtsregister',
+        'operator-published': 'Angabe des Betreibers',
+        'mixed-regulator-and-operator': 'Aufsichtsregister und Betreiberangabe'
+      } as Record<string, string>
+    }
+  : {
+      title: 'Companies Behind Online Casino Brands | Slot Reviews',
+      description: 'A source-led directory of operating companies, licence holders and related entities named in researched casino website records.',
+      eyebrow: 'THE COMPANY DIRECTORY',
+      h1: 'Who stands behind',
+      h1em: 'the website?',
+      intro: 'A source-led directory of legal entities named in operator terms and regulator records. We distinguish contracting parties, licence holders and related group companies.',
+      search: 'SEARCH COMPANIES',
+      placeholder: 'Search a company, brand, country, regulator or licence number',
+      count: (shown: number, total: number) => shown + ' of ' + total + ' entries shown',
+      role: 'ROLE IN OUR RESEARCH',
+      licences: 'LICENCE & REGISTER RECORDS',
+      sources: 'Open sources and registers',
+      profiles: 'RELATED RESEARCH PROFILES',
+      noLicences: 'No separate licence record for this entity is linked in the profiles currently in our dataset.',
+      noResults: 'No matching companies found. Try another search term.',
+      noteTitle: 'What this directory does — and does not — show',
+      note: 'A shared brand does not mean every listed company operates the same website or holds the same licence. Some entries relate to group or land-based companies. Each role is limited to the named sources and relevant market. This is not a complete official company or licence register.',
+      sourceCount: (n: number) => n + ' sources',
+      licenceCount: (n: number) => n + ' linked register records',
+      marketCount: 'Market and jurisdiction',
+      readProfile: 'Open research profile',
+      all: 'All companies',
+      licencePrefix: 'Licence number',
+      scope: 'Authorised activity scope',
+      checked: 'Source checked',
+      evidence: 'Evidence type',
+      evidenceTypes: {
+        'regulator-register': 'Regulator register',
+        'operator-published': 'Operator-published information',
+        'mixed-regulator-and-operator': 'Regulator register and operator information'
+      } as Record<string, string>
+    };
+
+function jurisdictionLabel(value: string): string {
+  return isGerman ? (germanJurisdictions[value] ?? value) : value;
+}
+function roleLabel(id: string, value: string): string {
+  return isGerman ? (germanRoles[id] ?? value) : value;
+}
+function statusLabel(value: string): string {
+  if (!isGerman) return value;
+  return value
+    .replace(/^Active\b/, 'Aktiv')
+    .replace(/^Licensed\b/, 'Lizenziert')
+    .replace(/^Inactive\b/, 'Inaktiv')
+    .replace(/^Suspended\b/, 'Ausgesetzt')
+    .replace(/^Revoked\b/, 'Widerrufen');
+}
+const pageUrl = `https://slot-reviews.com/${isGerman ? 'de/' : ''}companies/`;
+const directorySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: copy.title,
+  description: copy.description,
+  url: pageUrl,
+  inLanguage: locale,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: companies.length,
+    itemListElement: companies.map((company, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: company.entity.name,
+      url: `${pageUrl}#company-${company.entity.id}`
+    }))
+  }
+};
+---
+<BaseLayout title={copy.title} description={copy.description} lang={locale}>
+  <div id="top"></div>
+  <SiteHeader active="companies" />
+  <main class="inner-page company-directory-page">
+    <section class="inner-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> {copy.eyebrow}</p>
+        <h1>{copy.h1}<br/><em>{copy.h1em}</em></h1>
+        <p class="inner-lede">{copy.intro}</p>
+        <div class="inner-hero-meta">
+          <span><i></i> {companies.length} {isGerman ? 'ERFASSTE GESELLSCHAFTEN' : 'RECORDED ENTITIES'}</span>
+          <span>{casinos.length} {isGerman ? 'MARKENPROFILE' : 'BRAND PROFILES'}</span>
+          <span>{isGerman ? 'MIT QUELLEN BELEGT' : 'SOURCE-LINKED RECORDS'}</span>
+        </div>
+      </div>
+    </section>
+    <section class="company-directory-body section-light">
+      <div class="wrap company-directory-wrap">
+        <div class="company-search-panel">
+          <label for="company-search">{copy.search}</label>
+          <input id="company-search" type="search" placeholder={copy.placeholder} autocomplete="off" />
+          <p id="company-count" aria-live="polite">{copy.count(companies.length, companies.length)}</p>
+        </div>
+        <div class="company-directory-note">
+          <span>{copy.noteTitle}</span>
+          <p>{copy.note}</p>
+        </div>
+        <div class="company-card-grid" id="company-list">
+          {companies.map((company, index) => (
+            <article class="company-card" id={`company-${company.entity.id}`} data-company-card>
+              <div class="company-card-top">
+                <span class="company-id">{isGerman ? 'GESELLSCHAFTSDATENSATZ' : 'COMPANY RECORD'} · {String(index + 1).padStart(2, '0')}</span>
+                <span class="company-jurisdiction">{jurisdictionLabel(company.entity.jurisdiction)}</span>
+              </div>
+              <h2>{company.entity.name}</h2>
+              <div class="company-card-section">
+                <span class="company-section-label">{copy.role}</span>
+                {company.roles.map((role) => <p>{roleLabel(company.entity.id, role)}</p>)}
+              </div>
+              <div class="company-card-section">
+                <span class="company-section-label">{copy.profiles}</span>
+                <div class="company-profile-links">
+                  {company.profiles.map((profile) => (
+                    <a href={`/${isGerman ? 'de/' : ''}casinos/${profile.slug}/`}>
+                      <strong>{profile.name}</strong><small>{profile.domain}</small><span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div class="company-card-section">
+                <span class="company-section-label">{copy.licences}</span>
+                {company.licences.length > 0 ? (
+                  <div class="company-licence-list">
+                    {company.licences.map(({ record, profileName }) => (
+                      <div class="company-licence">
+                        <div class="company-licence-head"><strong>{record.authority}</strong><span>{statusLabel(record.statusLabel)}</span></div>
+                        <p>{jurisdictionLabel(record.jurisdiction)}</p>
+                        <dl>
+                          <div><dt>{copy.scope}</dt><dd>{record.productScope}</dd></div>
+                          <div><dt>{copy.licencePrefix}</dt><dd>{record.licenceNumber}</dd></div>
+                          <div><dt>{copy.checked}</dt><dd>{record.checkedOn}</dd></div>
+                          <div><dt>{copy.evidence}</dt><dd>{copy.evidenceTypes[record.evidenceLevel] ?? record.evidenceLevel}</dd></div>
+                        </dl>
+                        <small>{isGerman ? 'Zugeordnetes Profil:' : 'Associated profile:'} {profileName}</small>
+                      </div>
+                    ))}
+                  </div>
+                ) : <p class="company-no-licence">{copy.noLicences}</p>}
+              </div>
+              <details class="company-sources">
+                <summary>{copy.sources} <span>{copy.sourceCount(company.sources.length)}</span></summary>
+                <ul>
+                  {company.sources.map((source) => (
+                    <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a><small>{source.checkedOn}</small></li>
+                  ))}
+                </ul>
+              </details>
+            </article>
+          ))}
+        </div>
+        <p class="company-empty" id="company-empty" hidden>{copy.noResults}</p>
+      </div>
+    </section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(directorySchema)} />
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#company-search');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-company-card]'));
+  const count = document.querySelector<HTMLElement>('#company-count');
+  const empty = document.querySelector<HTMLElement>('#company-empty');
+  const isGerman = document.documentElement.lang === 'de';
+
+  if (search && count && empty) {
+    const updateCompanies = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const matches = !query || (card.textContent ?? '').toLocaleLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      }
+      count.textContent = isGerman
+        ? visible + ' von ' + cards.length + ' Einträgen angezeigt'
+        : visible + ' of ' + cards.length + ' entries shown';
+      empty.hidden = visible > 0;
+    };
+    search.addEventListener('input', updateCompanies);
+  }
+</script>
+
+<style>
+  .company-directory-body{padding:clamp(42px,6vw,76px) 0 96px;background:linear-gradient(180deg,#f0eee5,#e8e4d9)}
+  .company-directory-wrap{max-width:1180px}
+  .company-search-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 22px;align-items:center;padding:23px 25px;border:1px solid #c6b58d;border-radius:8px;background:linear-gradient(135deg,#fbf9f2,#e9e4d7);box-shadow:0 14px 32px #1420180d}
+  .company-search-panel label{grid-column:1/-1;color:#896f43;font:8px var(--mono);letter-spacing:.15em}
+  .company-search-panel input{width:100%;min-width:0;min-height:50px;padding:13px 15px;border:1px solid #c8c1b1;border-radius:4px;background:#fffefa;color:#1b2b20;font:500 13px var(--sans);outline-offset:2px}
+  .company-search-panel input:focus{outline:2px solid #a88b56}
+  .company-search-panel>p{margin:0;color:#7b806f;font:8px var(--mono);white-space:nowrap}
+  .company-directory-note{margin:22px 0 28px;padding:17px 19px;border-left:3px solid #b58c4a;background:#e4dfd1}
+  .company-directory-note>span{color:#896f43;font:8px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+  .company-directory-note>p{margin:8px 0 0;color:#697367;font-size:10px;line-height:1.85}
+  .company-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .company-card{min-width:0;padding:22px;border:1px solid #d5cbb7;border-radius:6px;background:#faf8f1;box-shadow:0 10px 24px #1320170a}
+  .company-card[hidden]{display:none}
+  .company-card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .company-id{color:#a18450;font:8px var(--mono);letter-spacing:.12em}
+  .company-jurisdiction{padding:5px 8px;border:1px solid #d8cfbc;border-radius:2px;color:#586756;font:8px var(--mono);text-align:right}
+  .company-card h2{margin:14px 0 19px;color:#192d20;font:600 clamp(23px,2.5vw,30px)/1.08 var(--display);letter-spacing:-.045em;overflow-wrap:anywhere}
+  .company-card-section{margin-top:18px;padding-top:15px;border-top:1px solid #e1dacb}
+  .company-section-label{display:block;margin-bottom:9px;color:#94784a;font:8px var(--mono);letter-spacing:.12em}
+  .company-card-section>p{margin:0;color:#5c695d;font-size:10px;line-height:1.85}
+  .company-profile-links{display:grid;gap:6px}
+  .company-profile-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;padding:9px 10px;border:1px solid #e1dacb;background:#f4f1e8;color:#344536}
+  .company-profile-links a:hover{border-color:#b99a60;background:#fffdf7}
+  .company-profile-links strong{font-size:10px}
+  .company-profile-links small{grid-column:1;color:#7a8579;font:8px var(--mono)}
+  .company-profile-links a>span{grid-column:2;grid-row:1/3;color:#9b7944}
+  .company-licence-list{display:grid;gap:8px}
+  .company-licence{padding:11px 12px;border:1px solid #e0d8c7;background:#f5f2e9}
+  .company-licence-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#263b2b;font-size:10px}
+  .company-licence-head span{color:#687b4b;font-size:9px;font-weight:800}
+  .company-licence>p{margin:7px 0;color:#667266;font-size:9px;line-height:1.65}
+  .company-licence dl{display:grid;gap:5px;margin:9px 0}
+  .company-licence dl>div{display:grid;grid-template-columns:minmax(90px,.6fr) minmax(0,1fr);gap:8px;font-size:8px;line-height:1.6}
+  .company-licence dt{color:#8b7958}
+  .company-licence dd{margin:0;color:#445347;overflow-wrap:anywhere}
+  .company-licence>small{color:#849080;font-size:8px}
+  .company-no-licence{color:#7a8377;font-size:9px;line-height:1.7}
+  .company-sources{margin-top:16px;padding-top:12px;border-top:1px solid #e1dacb}
+  .company-sources summary{display:flex;justify-content:space-between;gap:10px;color:#465b41;font-size:9px;font-weight:800;cursor:pointer}
+  .company-sources summary span{color:#94784a;font:8px var(--mono)}
+  .company-sources ul{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+  .company-sources li{display:grid;gap:3px;padding-bottom:8px;border-bottom:1px solid #e9e3d6}
+  .company-sources li a{color:#536a48;font-size:9px;line-height:1.5;text-decoration:underline;text-decoration-color:#b9c1ab;text-underline-offset:3px}
+  .company-sources li small{color:#8a9185;font:8px var(--mono)}
+  .company-empty{margin:16px 0;padding:25px;border:1px dashed #bba983;color:#697367;text-align:center;font-size:12px}
+  @media(max-width:760px){.company-search-panel{grid-template-columns:1fr;gap:9px;padding:18px}.company-search-panel label{grid-column:auto}.company-search-panel>p{white-space:normal}.company-card-grid{grid-template-columns:1fr}}
+</style>
