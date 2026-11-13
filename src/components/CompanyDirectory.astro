@@ -98,6 +98,7 @@ const copy = isGerman
       marketCount: 'Markt und Zuständigkeit',
       readProfile: 'Rechercheprofil öffnen',
       all: 'Alle Unternehmen',
+      regulatorsLink: 'Aufsichts- und Lizenzeinträge ansehen',
       licencePrefix: 'Lizenznummer',
       scope: 'Genehmigter Tätigkeitsumfang (Registerwortlaut)',
       checked: 'Quelle geprüft',
@@ -131,6 +132,7 @@ const copy = isGerman
       marketCount: 'Market and jurisdiction',
       readProfile: 'Open research profile',
       all: 'All companies',
+      regulatorsLink: 'Explore regulator and licence records',
       licencePrefix: 'Licence number',
       scope: 'Authorised activity scope',
       checked: 'Source checked',
@@ -203,6 +205,7 @@ const directorySchema = {
         <div class="company-directory-note">
           <span>{copy.noteTitle}</span>
           <p>{copy.note}</p>
+          <p><a href={isGerman ? '/de/regulators/' : '/regulators/'}>{copy.regulatorsLink} ↗</a></p>
         </div>
         <div class="company-card-grid" id="company-list">
           {companies.map((company, index) => (
