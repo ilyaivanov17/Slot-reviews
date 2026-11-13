@@ -379,7 +379,7 @@ if (root) {
       return texture;
     };
 
-    const createWheelScene = () => {
+    const createWheelScene = (): THREE.WebGLRenderer | null => {
       try {
         scene = new THREE.Scene();
         scene.background = new THREE.Color(0x070a08);
@@ -388,20 +388,21 @@ if (root) {
         camera.position.set(0, 10.4, 12.2);
         camera.lookAt(0, 0.05, 0);
 
-        renderer = new THREE.WebGLRenderer({
+        const activeRenderer = new THREE.WebGLRenderer({
           antialias: window.devicePixelRatio <= 1.5,
           alpha: false,
           powerPreference: 'high-performance'
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.55));
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFShadowMap;
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
-        renderer.domElement.className = 'roulette-three-canvas';
-        renderer.domElement.setAttribute('aria-label', (isGerman ? 'Interaktives dreidimensionales europäisches Roulette-Rad' : 'Interactive three-dimensional European roulette wheel'));
-        stage.insertBefore(renderer.domElement, stage.firstChild);
+        renderer = activeRenderer;
+        activeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.55));
+        activeRenderer.shadowMap.enabled = true;
+        activeRenderer.shadowMap.type = THREE.PCFShadowMap;
+        activeRenderer.outputColorSpace = THREE.SRGBColorSpace;
+        activeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        activeRenderer.toneMappingExposure = 1.15;
+        activeRenderer.domElement.className = 'roulette-three-canvas';
+        activeRenderer.domElement.setAttribute('aria-label', (isGerman ? 'Interaktives dreidimensionales europäisches Roulette-Rad' : 'Interactive three-dimensional European roulette wheel'));
+        stage.insertBefore(activeRenderer.domElement, stage.firstChild);
 
         const hemisphere = new THREE.HemisphereLight(0xffe9c7, 0x102019, 2.05);
         scene.add(hemisphere);
@@ -581,7 +582,7 @@ if (root) {
         updateStageSize();
         fallback?.classList.add('is-hidden');
         if (loader) loader.hidden = true;
-        return true;
+        return activeRenderer;
       } catch (error) {
         console.error('Roulette WebGL initialisation failed:', error);
         resizeObserver?.disconnect();
@@ -595,7 +596,7 @@ if (root) {
           fallback.querySelector('.roulette-fallback-caption small')!.textContent = isGerman ? '3D-ANSICHT NICHT VERFÜGBAR · 2D-TISCH AKTIV' : '3D VIEW UNAVAILABLE · 2D TABLE ACTIVE';
         }
         if (loader) loader.hidden = true;
-        return false;
+        return null;
       }
     };
 
@@ -671,12 +672,11 @@ if (root) {
       }
     });
 
-    const webglAvailable = createWheelScene();
-    if (webglAvailable && stage) {
+    const activeRenderer = createWheelScene();
+    if (activeRenderer && stage) {
       resizeObserver = new ResizeObserver(updateStageSize);
       resizeObserver.observe(stage);
       const render = (time: number) => animateScene(time);
-      const activeRenderer = renderer as THREE.WebGLRenderer;
       activeRenderer.setAnimationLoop(render);
     } else {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
