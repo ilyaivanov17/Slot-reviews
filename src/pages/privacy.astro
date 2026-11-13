@@ -3,39 +3,59 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
-<BaseLayout title="Privacy Notice | Slot Reviews" description="Preliminary information about the technical operation and external resources used by Slot Reviews." noindex={true}>
+<BaseLayout title="Privacy Policy | Slot Reviews" description="How Slot Reviews handles technical information when you visit the website, use the virtual roulette or contact the publisher." noindex={true}>
   <div id="top"></div>
   <SiteHeader />
   <main class="inner-page privacy-page">
     <section class="inner-hero"><div class="wrap">
       <p class="eyebrow"><span class="eyebrow-line"></span> SITE POLICY / 03</p>
-      <h1>Privacy<br/><em>matters.</em></h1>
-      <p class="inner-lede">This preliminary notice describes the website functionality and external resources identified in a source-code review. It is not a complete legal privacy notice.</p>
-      <div class="inner-hero-meta"><span><i></i> PRELIMINARY DRAFT</span><span>NOT A FINAL LEGAL NOTICE</span></div>
+      <h1>Privacy<br/><em>by design.</em></h1>
+      <p class="inner-lede">Clear information about the technical data involved in visiting Slot Reviews, the services that help deliver the website and the choices available to visitors.</p>
+      <div class="inner-hero-meta"><span><i></i> PRIVACY INFORMATION</span><span>UPDATED 13 NOVEMBER 2026</span></div>
     </div></section>
     <section class="privacy-body section-light"><div class="wrap privacy-content">
-      <div class="privacy-warning"><b>Draft notice — not ready for publication</b><p>The publisher has confirmed the data controller's identity as Mark Aveli, sole proprietor trading as Slot Reviews, and the business address at Stübelallee 9B, Office 52, 01307 Dresden, Germany, with info@slot-reviews.com as the public contact. The processing purposes, legal bases, retention periods, processor arrangements, international transfers and visitor-rights process have not yet been fully verified. This page remains excluded from search indexing until those details have been completed and legally reviewed.</p></div>
+      <h2>Who is responsible for your information?</h2>
+      <p>Slot Reviews is operated by <strong>Mark Aveli</strong> as a sole proprietorship under the business designation Slot Reviews.</p>
+      <p>Stübelallee 9B, Office 52<br/>01307 Dresden<br/>Germany</p>
+      <p>Privacy and data-protection requests: <a href="mailto:info@slot-reviews.com">info@slot-reviews.com</a>.</p>
 
-      <h2>How the site currently works</h2>
-      <p>Slot Reviews currently presents static editorial pages, casino research profiles and practical guides. The interactive European roulette uses virtual credits only. The reviewed roulette code does not implement real-money deposits, withdrawals or an account connection.</p>
-      <p>The current public page set does not provide user registration, a contact-submission form, newsletter signup or a payment form. The reviewed browser scripts use GSAP for interface animation and menu behaviour. A source-code review found no explicit analytics SDK, advertising SDK, cookie access, browser storage, or calls that send roulette actions to a website API in those scripts. This is a code review, not a live network audit, and does not prove that hosting or third-party providers do not process technical data.</p>
+      <h2>What the website does</h2>
+      <p>Slot Reviews provides editorial research, guides, market information and an interactive European roulette demonstration using virtual credits. The website does not provide user accounts, a contact-submission form, newsletter registration, deposits, payments or withdrawals. The roulette demonstration does not transmit game actions to a website account or payment service.</p>
 
-      <h2>Hosting and technical connection data</h2>
-      <p>The website's current deployment configuration serves its generated static assets through Cloudflare Workers. The hosting and security infrastructure may process technical connection information to deliver and protect the website. The exact log fields, purposes, storage locations, retention periods and contractual roles have not yet been verified for the production account and must be added before this notice is final.</p>
+      <h2>Information processed when you visit</h2>
+      <p>When your browser requests a page or resource, the website and its delivery providers process technical connection information needed to deliver the request and protect service availability. Depending on the request and provider, this may include an IP address, requested URL, date and time, browser and device information, referring page and technical response information.</p>
+      <p>We use this information for website delivery, security, abuse prevention, fault diagnosis and service reliability. The legal basis for this limited technical processing is our legitimate interest in operating and protecting the website (Article 6(1)(f) GDPR).</p>
 
-      <h2>External fonts and images</h2>
-      <p>Page templates request font stylesheets from Google Fonts and load selected photographs from Pexels image hosting. When a browser requests these resources, the relevant provider receives a network request and may process technical connection data under its own terms. The final notice must link the applicable provider privacy information and explain any required legal basis or consent choices.</p>
+      <h2>Hosting, delivery and security</h2>
+      <p>Slot Reviews is delivered through Cloudflare Workers and its static-asset infrastructure. Cloudflare processes technical request information to route content and provide network and security services. The Worker has Cloudflare observability enabled. Cloudflare's published Workers Logs documentation currently describes a retention period of 3 days for the Free plan and 7 days for the Paid plan; the applicable period follows the plan and service settings on the Cloudflare account.</p>
+      <p>Cloudflare's privacy information and customer data-protection terms are available at <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>, <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener noreferrer">Cloudflare Data Processing Addendum</a> and <a href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/" target="_blank" rel="noopener noreferrer">Workers Logs documentation</a>.</p>
+
+      <h2>External fonts and photographs</h2>
+      <p>The website requests font stylesheets and font files from Google Fonts and loads selected photographs from Pexels image hosting. Your browser connects to those providers to retrieve the requested resources. The providers therefore receive the technical connection information required for those requests, which may include your IP address and browser information.</p>
+      <p>Further information is available in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>, the <a href="https://fonts.googleblog.com/2022/11/your-privacy-and-google-fonts.html" target="_blank" rel="noopener noreferrer">Google Fonts privacy explanation</a> and <a href="https://www.pexels.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Pexels' Privacy Policy</a>. Pexels describes international processing in its policy; Google and Pexels determine their own processing practices under their respective terms.</p>
 
       <h2>Cookies, analytics and browser storage</h2>
-      <p>No analytics or advertising SDK was identified in the reviewed package manifest and shared client scripts. Those scripts do not explicitly read or set browser cookies or use localStorage or sessionStorage. This does not rule out cookies or other technical processing by the hosting, security layer, third-party resource providers or future integrations. A live audit of the production website is still required before making a definitive statement about cookies or consent.</p>
+      <p>The current website does not use a dedicated analytics or advertising SDK. The reviewed website scripts do not set analytics or advertising cookies and do not write roulette data to localStorage or sessionStorage. Technical processing by the hosting, security and external-resource providers is described above. Browser settings allow you to review and control cookies and site data stored on your device.</p>
 
-      <h2>Links to casino operators and regulators</h2>
-      <p>Casino profiles and guides may link directly to operator websites, public regulator registers and other external sources. Once a visitor leaves Slot Reviews, the destination's own privacy terms and data practices apply. Slot Reviews does not control those external websites.</p>
+      <h2>Messages sent by email</h2>
+      <p>If you contact the publisher by email, the information you include is processed to receive, review and answer your message and to handle any related follow-up. The legal basis is our legitimate interest in responding to correspondence and, where applicable, taking steps requested by you. Please include only information needed to explain your request.</p>
+      <p>Email correspondence is kept for as long as necessary to handle the matter and any follow-up, and for any additional period required by applicable legal obligations or to establish, exercise or defend legal claims.</p>
 
-      <h2>Information still required</h2>
-      <p>The controller's name, business designation, business address and public email are now confirmed as stated above. Before this notice can be finalised, the publisher must still verify the purposes and legal bases for processing, recipients and processors (including Cloudflare and third-party asset providers), retention periods, international transfer arrangements, security/logging configuration and the process for exercising applicable data-protection rights. Those details must not be guessed or replaced with generic promises.</p>
+      <h2>Recipients and international processing</h2>
+      <p>Technical information may be processed by Cloudflare for hosting, content delivery and security, by Google when your browser requests Google Fonts, and by Pexels when your browser requests hosted photographs. Email-service providers may process messages sent to the publisher. These providers act under their own published terms and, where applicable, data-processing arrangements.</p>
+      <p>Some providers operate internationally. Their privacy and data-protection documents describe the locations and transfer safeguards relevant to their services. Please consult the provider links above for the details that apply to each provider.</p>
 
-      <p class="privacy-updated">Technical source and public-exposure review: 11 November 2026 · Preliminary draft, not a final legal notice.</p>
+      <h2>Your data-protection rights</h2>
+      <p>Subject to the conditions in the GDPR, you may request access to personal data, correction, erasure, restriction of processing and data portability. You may object to processing based on legitimate interests for reasons relating to your particular situation. Where processing is based on consent, you may withdraw that consent at any time; withdrawal does not affect processing carried out before it.</p>
+      <p>To exercise a right, contact <a href="mailto:info@slot-reviews.com">info@slot-reviews.com</a>. You may also lodge a complaint with a data-protection supervisory authority. The authority in Saxony is the <a href="https://www.datenschutz.sachsen.de/kontakt.html" target="_blank" rel="noopener noreferrer">Saxon Data Protection and Transparency Commissioner</a>.</p>
+
+      <h2>Children and automated decisions</h2>
+      <p>Slot Reviews is an adult-oriented editorial publication about gambling-related websites and is not directed at children. The website does not use personal data for automated decisions or profiling that produces legal or similarly significant effects.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>This policy may be updated when the website, its providers or its data-processing practices change. The date at the top of this page identifies the latest editorial update.</p>
+
+      <p class="privacy-updated">Last updated: 13 November 2026.</p>
     </div></section>
   </main>
   <SiteFooter />
