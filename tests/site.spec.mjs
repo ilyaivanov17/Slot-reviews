@@ -119,7 +119,7 @@ test.describe('Public privacy notices', () => {
       const bodyText = await page.locator('main').innerText();
       expect(bodyText).not.toMatch(item.forbidden);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
-      await expect(page.locator('a[href="mailto:info@slot-reviews.com"]')).toBeVisible();
+      await expect(page.locator('a[href="mailto:info@slot-reviews.com"]').first()).toBeVisible();
     });
   }
 });
