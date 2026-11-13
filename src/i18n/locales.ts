@@ -14,6 +14,7 @@ export const translatedRoutes = [
   '/',
   '/casinos/',
   '/companies/',
+  '/regulators/',
   '/compare/',
   '/markets/',
   '/markets/germany/',
