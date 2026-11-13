@@ -356,3 +356,38 @@ test.describe('Searchable bilingual glossary', () => {
     });
   }
 });
+
+
+test.describe('Source-led bilingual company directory', () => {
+  const companyPages = [
+    { route: '/companies/', query: '888 UK Limited', expectedVisible: 'company-888-uk', expectedHidden: 'company-stake-medium-rare', canonical: 'https://slot-reviews.com/companies/' },
+    { route: '/de/companies/', query: '888 UK Limited', expectedVisible: 'company-888-uk', expectedHidden: 'company-stake-medium-rare', canonical: 'https://slot-reviews.com/de/companies/' }
+  ];
+
+  for (const item of companyPages) {
+    test(`${item.route} renders source-linked company records and working search`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', item.canonical);
+      await expect(page.locator('[data-company-card]')).toHaveCount(12);
+      await expect(page.locator('.company-sources summary').first()).toBeVisible();
+
+      const directory = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+        scripts.map((script) => {
+          try { return JSON.parse(script.textContent || 'null'); } catch { return null; }
+        }).find((entry) => entry?.['@type'] === 'CollectionPage')
+      );
+      expect(directory?.mainEntity?.numberOfItems).toBe(12);
+      expect(directory?.mainEntity?.itemListElement).toHaveLength(12);
+
+      await page.locator('#company-search').fill(item.query);
+      await expect(page.locator(`#${item.expectedVisible}`)).toBeVisible();
+      await expect(page.locator(`#${item.expectedHidden}`)).toBeHidden();
+
+      await page.locator('#company-search').fill('no-matching-company-record');
+      await expect(page.locator('#company-empty')).toBeVisible();
+    });
+  }
+});
