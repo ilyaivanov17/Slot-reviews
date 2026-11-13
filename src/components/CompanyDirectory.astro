@@ -246,7 +246,7 @@ const directorySchema = {
                 <span class="company-jurisdiction">{jurisdictionLabel(company.entity.jurisdiction)}</span>
               </div>
               <div class="company-card-identity">
-                <div class="company-monogram">{company.entity.name.split(/\\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()}</div>
+                <div class="company-monogram">{company.entity.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()}</div>
                 <div><h2>{company.entity.name}</h2><p>{company.profiles.length} {isGerman ? 'verbundene Markenprofile' : 'associated brand profiles'} <i>·</i> {company.licences.length} {isGerman ? 'Registerverknüpfungen' : 'linked records'}</p></div>
               </div>
               <div class="company-card-section">
