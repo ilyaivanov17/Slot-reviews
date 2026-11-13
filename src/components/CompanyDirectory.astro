@@ -186,6 +186,16 @@ const directorySchema = {
   <SiteHeader active="companies" />
   <main class="inner-page company-directory-page">
     <section class="inner-hero company-hero">
+      <div class="company-hero-photo" aria-hidden="true">
+        <img
+          src="https://images.pexels.com/photos/33520363/pexels-photo-33520363.jpeg?cs=srgb&amp;dl=pexels-tim-diercks-719708976-33520363.jpg&amp;fm=jpg"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="company-hero-overlay" aria-hidden="true"></div>
       <div class="wrap company-hero-layout">
         <div class="company-hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> {copy.eyebrow}</p>
@@ -196,20 +206,27 @@ const directorySchema = {
             <span>{totalLicenceRecords} {isGerman ? 'LIZENZEINTRÄGE' : 'LICENCE RECORDS'}</span>
             <span>{casinos.length} {isGerman ? 'MARKENPROFILE' : 'BRAND PROFILES'}</span>
           </div>
-        </div>
-        <div class="company-hero-art" aria-hidden="true">
-          <div class="company-network-grid"></div>
-          <div class="company-network-line company-network-line--one"></div>
-          <div class="company-network-line company-network-line--two"></div>
-          <div class="company-network-line company-network-line--three"></div>
-          <div class="company-network-core">
-            <span>SLOT REVIEWS</span><strong>SR</strong><small>{isGerman ? 'UNTERNEHMENS-ARCHIV' : 'ENTITY ARCHIVE'}</small>
+          <div class="company-hero-proof">
+            <span class="company-proof-mark" aria-hidden="true">✓</span>
+            <span>{isGerman ? 'Jede Verbindung mit Quellen belegt' : 'Every relationship linked to source evidence'}</span>
           </div>
-          <div class="company-network-node company-network-node--one"><i></i><span>{isGerman ? 'GESELLSCHAFT' : 'LEGAL ENTITY'}</span><b>01</b></div>
-          <div class="company-network-node company-network-node--two"><i></i><span>{isGerman ? 'MARKE' : 'BRAND'}</span><b>02</b></div>
-          <div class="company-network-node company-network-node--three"><i></i><span>{isGerman ? 'LIZENZ' : 'LICENCE'}</span><b>03</b></div>
-          <div class="company-network-art-foot"><span>SR / ENTITY MAP</span><span>{totalSourceRecords} {isGerman ? 'QUELLEN' : 'SOURCES INDEXED'}</span></div>
         </div>
+        <div class="company-hero-index-panel">
+          <div class="company-index-panel-top"><span>SR / ENTITY INDEX</span><i></i><span>{isGerman ? 'QUELLENBASIERT' : 'SOURCE-LED'}</span></div>
+          <div class="company-index-panel-main">
+            <strong>{String(companies.length).padStart(2, '0')}</strong>
+            <div><span>{isGerman ? 'ERFASSTE GESELLSCHAFTEN' : 'RECORDED LEGAL ENTITIES'}</span><small>{isGerman ? 'VERBUNDEN MIT MARKEN & LIZENZEN' : 'CONNECTED TO BRANDS & LICENCES'}</small></div>
+          </div>
+          <div class="company-index-panel-stats">
+            <div><strong>{String(totalLicenceRecords).padStart(2, '0')}</strong><span>{isGerman ? 'LIZENZEINTRÄGE' : 'LICENCE RECORDS'}</span></div>
+            <div><strong>{String(totalSourceRecords).padStart(2, '0')}</strong><span>{isGerman ? 'QUELLEN' : 'SOURCES'}</span></div>
+          </div>
+          <div class="company-index-panel-flow"><span>{isGerman ? 'GESELLSCHAFT' : 'ENTITY'}</span><b>→</b><span>{isGerman ? 'MARKE' : 'BRAND'}</span><b>→</b><span>{isGerman ? 'LIZENZ' : 'LICENCE'}</span></div>
+        </div>
+      </div>
+      <div class="company-hero-photo-credit">
+        <span>{isGerman ? 'BEISPIELHAFTE UNTERNEHMENSARCHITEKTUR · HAMBURG' : 'ILLUSTRATIVE CORPORATE ARCHITECTURE · HAMBURG'}</span>
+        <a href="https://www.pexels.com/photo/modern-office-building-in-hamburg-at-dusk-33520363/" target="_blank" rel="noopener noreferrer">Photo: Tim Diercks / Pexels ↗</a>
       </div>
     </section>
     <section class="company-directory-body section-light">
@@ -331,37 +348,40 @@ const directorySchema = {
 
 <style>
   .company-directory-page{background:#0a120d}
-  .company-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,8vw,112px) 0 clamp(64px,7vw,88px);background:radial-gradient(ellipse at 76% 45%,#1b4730 0%,#11271b 34%,#0a140e 72%,#080d0a 100%)}
-  .company-hero:after{right:-170px;top:-310px;width:780px;height:780px;border-color:#d9b97820;box-shadow:0 0 0 42px #d9b97808,0 0 0 88px #d9b97805,0 0 0 138px #d9b97803}
-  .company-hero-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);gap:clamp(28px,5vw,68px);align-items:center}
+  .company-hero{position:relative;isolation:isolate;display:flex;min-height:clamp(590px,62vw,735px);align-items:center;overflow:hidden;padding:clamp(105px,10vw,140px) 0 clamp(92px,9vw,122px);background:#08110c}
+  .company-hero-photo{position:absolute;z-index:-3;inset:0;overflow:hidden;background:#101c16}
+  .company-hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 49%;filter:brightness(.72) saturate(.78) contrast(1.08);transform:scale(1.025)}
+  .company-hero-overlay{position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,#07110c 0%,#07110cf5 18%,#07110cde 38%,#07110c91 59%,#07110c36 100%),linear-gradient(0deg,#07110cf2 0%,#07110c60 18%,transparent 51%),linear-gradient(180deg,#07110c66 0%,transparent 22%,transparent 75%,#07110c88 100%)}
+  .company-hero:after{position:absolute;z-index:-1;inset:0;border:1px solid #d9b97818;content:"";pointer-events:none}
+  .company-hero-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,.72fr);gap:clamp(32px,6vw,90px);align-items:center}
   .company-hero-copy{position:relative;z-index:2;max-width:740px}
   .company-hero .eyebrow{color:#d7c18e}
   .company-hero .eyebrow-line{background:#d9b978;box-shadow:0 0 12px #d9b97880}
-  .company-hero h1{margin:25px 0 27px;color:#f6f3e9;font:700 clamp(56px,7vw,92px)/.91 var(--display);letter-spacing:-.085em}
-  .company-hero h1 em{display:inline-block;margin-top:7px;color:#d9b978;font:italic 400 1.08em var(--serif);letter-spacing:-.055em}
-  .company-hero .inner-lede{max-width:620px;color:#c0cbbd;font-size:14px;line-height:1.9}
+  .company-hero h1{margin:25px 0 27px;color:#f6f3e9;font:700 clamp(56px,7vw,92px)/.91 var(--display);letter-spacing:-.085em;text-shadow:0 5px 25px #0006}
+  .company-hero h1 em{display:inline-block;margin-top:7px;color:#e0c17e;font:italic 400 1.08em var(--serif);letter-spacing:-.055em}
+  .company-hero .inner-lede{max-width:620px;color:#d0d8cd;font-size:14px;line-height:1.9;text-shadow:0 2px 12px #0008}
   .company-hero .inner-hero-meta{gap:10px 12px;margin-top:34px}
-  .company-hero .inner-hero-meta span{padding:10px 12px;border:1px solid #b8d0b52b;border-radius:5px;background:#ecf7ed08;color:#c7d2c2;font-size:8px;letter-spacing:.11em}
+  .company-hero .inner-hero-meta span{padding:10px 12px;border:1px solid #d8c99b52;border-radius:5px;background:#0b1712b8;color:#e5e0cf;font-size:8px;letter-spacing:.11em;backdrop-filter:blur(8px)}
   .company-hero .inner-hero-meta span:first-child i{background:#b5d78b;box-shadow:0 0 12px #b5d78b}
-  .company-hero-art{position:relative;isolation:isolate;min-height:420px;overflow:hidden;border:1px solid #d7c18e30;border-radius:22px;background:radial-gradient(circle at 50% 46%,#d9b97816,transparent 33%),linear-gradient(145deg,#ffffff0c,#ffffff02 62%),#0d1d13aa;box-shadow:0 28px 80px #02080466,inset 0 1px #ffffff12}
-  .company-network-grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#c0d2b40c 1px,transparent 1px),linear-gradient(90deg,#c0d2b40c 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(135deg,#000 0%,transparent 82%)}
-  .company-network-line{position:absolute;left:50%;top:48%;height:1px;width:250px;background:linear-gradient(90deg,transparent,#d9b9788a,transparent);transform-origin:left center}
-  .company-network-line--one{transform:rotate(-145deg)}
-  .company-network-line--two{transform:rotate(-25deg)}
-  .company-network-line--three{transform:rotate(90deg)}
-  .company-network-core{position:absolute;left:50%;top:48%;display:flex;width:174px;height:174px;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid #d9b978a0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#314c34,#14251a 58%,#0b160f);box-shadow:0 0 0 9px #d9b9780c,0 0 0 19px #d9b97808,0 20px 60px #0008;transform:translate(-50%,-50%)}
-  .company-network-core:before{position:absolute;inset:9px;border:1px solid #d9b9784d;border-radius:50%;content:""}
-  .company-network-core span,.company-network-core small{position:relative;color:#d9c99e;font:7px var(--mono);letter-spacing:.18em}
-  .company-network-core strong{position:relative;color:#f6e8c5;font:700 67px/.9 var(--display);letter-spacing:-.11em;text-shadow:0 0 30px #d9b97845}
-  .company-network-core small{font-size:7px}
-  .company-network-node{position:absolute;z-index:2;display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:8px;min-width:132px;padding:11px 12px;border:1px solid #d9b97852;border-radius:7px;background:linear-gradient(145deg,#1b3123ed,#0c1811ee);box-shadow:0 14px 34px #02080480;backdrop-filter:blur(12px)}
-  .company-network-node i{width:7px;height:7px;border-radius:50%;background:#d9b978;box-shadow:0 0 9px #d9b9788a}
-  .company-network-node span{color:#c7d5bf;font:7px var(--mono);letter-spacing:.1em}
-  .company-network-node b{color:#f0d69d;font:10px var(--mono)}
-  .company-network-node--one{top:16%;left:5%}
-  .company-network-node--two{top:21%;right:5%}
-  .company-network-node--three{bottom:19%;left:50%;transform:translateX(-50%)}
-  .company-network-art-foot{position:absolute;right:17px;bottom:15px;left:17px;display:flex;justify-content:space-between;gap:12px;color:#aab9a8;font:7px var(--mono);letter-spacing:.12em}
+  .company-hero-proof{display:flex;align-items:center;gap:10px;margin-top:25px;color:#d3d7c7;font-size:10px;letter-spacing:.015em}
+  .company-proof-mark{display:grid;width:22px;height:22px;flex:none;place-items:center;border:1px solid #d9b9788a;border-radius:50%;color:#e4ce9c;font-size:11px}
+  .company-hero-index-panel{position:relative;z-index:2;justify-self:end;width:min(100%,390px);padding:22px 23px 18px;border:1px solid #e2cc936e;border-radius:10px;background:linear-gradient(145deg,#11241bdc,#0a1711d9);box-shadow:0 25px 70px #0008,inset 0 1px #ffffff1c;backdrop-filter:blur(14px)}
+  .company-hero-index-panel:before{position:absolute;top:-1px;left:22px;width:76px;height:2px;background:linear-gradient(90deg,#b3cf91,#e0bd74);content:""}
+  .company-index-panel-top{display:flex;align-items:center;gap:9px;color:#c5c8b5;font:7px var(--mono);letter-spacing:.12em}
+  .company-index-panel-top i{width:4px;height:4px;margin-left:auto;border-radius:50%;background:#a8c985;box-shadow:0 0 8px #a8c985}
+  .company-index-panel-main{display:flex;align-items:center;gap:16px;margin:25px 0 22px;padding-bottom:22px;border-bottom:1px solid #d9b97840}
+  .company-index-panel-main>strong{color:#f3dfae;font:600 82px/.85 var(--display);letter-spacing:-.09em}
+  .company-index-panel-main>div{display:flex;flex-direction:column;gap:6px}
+  .company-index-panel-main>div>span{color:#f0ecdf;font:800 9px/1.4 var(--mono);letter-spacing:.1em}
+  .company-index-panel-main small{color:#9cac99;font:7px/1.5 var(--mono);letter-spacing:.08em}
+  .company-index-panel-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .company-index-panel-stats>div{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #c0c6a32d;border-radius:5px;background:#ffffff08}
+  .company-index-panel-stats strong{color:#e8d19b;font:600 26px/.95 var(--display)}
+  .company-index-panel-stats span{color:#b2bba9;font:7px var(--mono);letter-spacing:.1em}
+  .company-index-panel-flow{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid #d9b97835;color:#d7c38f;font:7px var(--mono);letter-spacing:.08em}
+  .company-index-panel-flow b{color:#829b70;font:12px var(--sans)}
+  .company-hero-photo-credit{position:absolute;right:clamp(22px,4vw,58px);bottom:22px;left:clamp(22px,4vw,58px);display:flex;justify-content:space-between;gap:14px;color:#b8c1b1;font:7px var(--mono);letter-spacing:.08em}
+  .company-hero-photo-credit a{color:#e7d3a3;text-decoration:underline;text-decoration-color:#d9b97877;text-underline-offset:3px}
   .company-directory-body{padding:30px 0 104px;background:radial-gradient(ellipse at 50% 0%,#172a1d 0%,#0c1710 48%,#09110c 100%)}
   .company-directory-wrap{max-width:1240px}
   .company-index-nav{display:flex;gap:8px;margin:0 0 18px;overflow-x:auto;padding:2px 2px 9px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#9b8457 transparent}
@@ -433,24 +453,22 @@ const directorySchema = {
   .company-sources li small{color:#8a9185;font:8px var(--mono)}
   .company-empty{margin:16px 0;padding:30px;border:1px dashed #bba983;border-radius:8px;color:#d6d6c7;text-align:center;font-size:12px}
   @media(max-width:1050px){
-    .company-hero-layout{grid-template-columns:minmax(0,1fr) minmax(290px,.8fr);gap:25px}
-    .company-hero-art{min-height:370px}
+    .company-hero{min-height:620px}
+    .company-hero-layout{grid-template-columns:minmax(0,1fr) minmax(275px,.72fr);gap:28px}
+    .company-hero-index-panel{padding:19px}
     .company-search-panel{grid-template-columns:minmax(165px,.7fr) minmax(220px,1.3fr)}
     .company-search-panel>p{grid-column:2;text-align:left}
   }
   @media(max-width:760px){
-    .company-hero{padding:68px 0 58px}
+    .company-hero{min-height:0;padding:76px 0 92px}
+    .company-hero-photo img{object-position:66% 50%;filter:brightness(.56) saturate(.72) contrast(1.08)}
+    .company-hero-overlay{background:linear-gradient(90deg,#07110cf2 0%,#07110ccf 62%,#07110c7a 100%),linear-gradient(0deg,#07110cf7 0%,#07110c70 28%,transparent 72%)}
     .company-hero-layout{grid-template-columns:1fr;gap:28px}
     .company-hero h1{font-size:clamp(53px,12vw,76px)}
-    .company-hero-art{min-height:290px;max-width:540px;width:100%;margin:0 auto}
-    .company-network-core{width:142px;height:142px}
-    .company-network-core strong{font-size:54px}
-    .company-network-node{min-width:112px;padding:9px 10px;gap:6px}
-    .company-network-node span{font-size:6px}
-    .company-network-node--one{top:12%;left:3%}
-    .company-network-node--two{top:13%;right:3%}
-    .company-network-node--three{bottom:18%}
-    .company-network-line{width:180px}
+    .company-hero-index-panel{width:min(100%,430px);justify-self:start;padding:17px}
+    .company-index-panel-main{margin:18px 0 15px;padding-bottom:16px}
+    .company-index-panel-main>strong{font-size:66px}
+    .company-hero-photo-credit{bottom:17px;flex-wrap:wrap;gap:5px 14px;font-size:6px}
     .company-directory-body{padding:22px 0 76px}
     .company-search-panel{grid-template-columns:1fr;gap:12px;padding:16px}
     .company-search-panel>p{grid-column:auto;text-align:left;white-space:normal}
@@ -460,8 +478,9 @@ const directorySchema = {
   }
   @media(max-width:430px){
     .company-hero .inner-hero-meta span{padding:8px 9px;font-size:7px}
-    .company-hero-art{min-height:260px}
-    .company-network-node span{letter-spacing:.04em}
+    .company-hero-photo-credit{right:16px;left:16px;letter-spacing:.035em}
+    .company-hero-index-panel{border-radius:8px}
+    .company-index-panel-flow{font-size:6px}
     .company-card-identity{align-items:flex-start;gap:11px}
     .company-monogram{width:46px;height:46px;border-radius:12px;font-size:17px}
     .company-card h2{font-size:22px}
