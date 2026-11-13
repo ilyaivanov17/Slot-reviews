@@ -5,14 +5,13 @@ import SiteFooter from './SiteFooter.astro';
 import '../styles/casino-home.css';
 import { casinos } from '../data/casinos';
 import { translations } from '../i18n/es-fr-content';
-import type { PublishedLocaleCode } from '../i18n/locales';
 
 interface Props { locale: 'es' | 'fr'; }
 const { locale } = Astro.props;
 const c = translations[locale].home;
 const words = translations[locale];
 const guideCards = words.guideIndex.cards;
-const descriptions: Record<string, Record<string,string>> = {
+const descriptions: Record<string, string> = {
   es: {
     '888casino':'Marca internacional con varias sociedades operadoras y licencias que dependen del mercado.',
     stake:'Marca internacional de casino y apuestas con restricciones territoriales importantes.',
