@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import GuideEditorialMeta from '../../components/GuideEditorialMeta.astro';
+import GuideRelatedReading from '../../components/GuideRelatedReading.astro';
 ---
 <BaseLayout title="How to Understand Casino Withdrawal Terms | Slot Reviews" description="Read beyond a payout-speed claim: verification, limits, fees, processing periods and payment restrictions.">
   <div id="top"></div><SiteHeader active="guides" />
@@ -16,6 +17,8 @@ import GuideEditorialMeta from '../../components/GuideEditorialMeta.astro';
       <h2>Understand identity verification</h2><p>Review which documents may be requested, when checks take place and whether a withdrawal can remain pending while verification is completed. Do not assume that depositing successfully means a later withdrawal will be immediate.</p>
       <h2>Check the payment-method rules</h2><p>Some operators require withdrawals to be returned to the original deposit method or apply different rules to cards, bank transfers and e-wallets. Record the exact rule and any exceptions.</p>
       <div class="article-callout"><strong>What our review records</strong><p>We link the payment policy, record its last-checked date and distinguish published operator terms from timings observed in a real test. We do not invent a payout speed when we have not tested one.</p></div>
+    <h2 data-editorial-topic="withdrawal-status">Ask what each status means while you wait</h2><p>Terms such as “pending”, “processing” and “sent to the payment provider” may describe different stages. Check whether the operator explains how a customer can see the current stage, whether additional information can pause the request and which event starts the provider's transfer time. A published estimate does not automatically tell you when funds will arrive.</p>
+    <GuideRelatedReading locale="en" current="withdrawal-terms" />
     </div></section>
   </main><SiteFooter />
 </BaseLayout>
