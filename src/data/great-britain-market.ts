@@ -239,15 +239,14 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       ],
       activities: [],
       note: {
-        en: 'No matching stake.com domain entry was identified in the UKGC business-register search checked on 11 November 2026. Separately, the Commission published a consumer notice on 12 February 2025 stating that TGP Europe Limited would close the Stake.uk.com white-label site by 11 March 2025. These are different domains and arrangements; the historical notice is not evidence of a current licence for stake.com.',
-        de: 'In der am 11. November 2026 geprüften Suche des UKGC-Unternehmensregisters wurde kein passender Domain-Eintrag für stake.com ermittelt. Davon getrennt veröffentlichte die Kommission am 12. Februar 2025 einen Verbraucherhinweis, wonach TGP Europe Limited die White-Label-Website Stake.uk.com bis zum 11. März 2025 schließen werde. Dies sind unterschiedliche Domains und Vertragsmodelle; der historische Hinweis ist kein Nachweis einer aktuellen Lizenz für stake.com.'
+        en: 'No matching stake.com domain entry was identified in the UKGC business-register search checked on 16 November 2026. Separately, the Commission published a consumer notice on 12 February 2025 stating that TGP Europe Limited would close the Stake.uk.com white-label site by 11 March 2025. These are different domains and arrangements; the historical notice is not evidence of a current licence for stake.com.',
+        de: 'In der am 16. November 2026 geprüften Suche des UKGC-Unternehmensregisters wurde kein passender Domain-Eintrag für stake.com ermittelt. Davon getrennt veröffentlichte die Kommission am 12. Februar 2025 einen Verbraucherhinweis, wonach TGP Europe Limited die White-Label-Website Stake.uk.com bis zum 11. März 2025 schließen werde. Dies sind unterschiedliche Domains und Vertragsmodelle; der historische Hinweis ist kein Nachweis einer aktuellen Lizenz für stake.com.'
       },
       sources: [
         { label: 'UKGC public-register search for stake.com', url: 'https://www.gamblingcommission.gov.uk/public-register/businesses/results?business-search=stake.com' },
         { label: 'UKGC consumer notice — Stake leaving the Great Britain market', url: 'https://www.gamblingcommission.gov.uk/news/article/consumer-information-notice-stake-leaving-gb-market' }
       ]
-    }
-    ,
+    },
     {
       slug: 'pokerstars',
       name: 'PokerStars',
