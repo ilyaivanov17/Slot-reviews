@@ -326,7 +326,7 @@ const pageSchema = {
           <p class="watch-result-count" id="watch-count" aria-live="polite">{copy.count(records.length, records.length)}</p>
 
           <div class="watch-record-grid" id="watch-records">
-            {records.map(({ profile, record, entity, state, searchText }) => (
+            {records.map(({ profile, record, entity, state, searchText, checkedOnIso, nextReviewIso }) => (
               <article
                 class:list={['watch-record-card', 'watch-record-card--' + state]}
                 id={'watch-' + record.id}
