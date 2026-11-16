@@ -225,7 +225,6 @@ const records = casinos.flatMap((profile) => profile.licenceRecords.map((record)
 const authorities = [...new Set(records.map((item) => item.record.authority))].sort((a, b) => a.localeCompare(b));
 const followUpRecords = records.filter((item) => item.state !== 'register');
 const latestCheck = records[0]?.record.checkedOn ?? '';
-const earliestNextReview = records.reduce((earliest, item) => item.nextReviewIso < earliest ? item.nextReviewIso : earliest, records[0]?.nextReviewIso ?? '');
 const pagePath = '/regulatory-watch/';
 const pageUrl = 'https://slot-reviews.com' + (isGerman ? '/de' : '') + pagePath;
 const pageSchema = {
@@ -403,7 +402,6 @@ const pageSchema = {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
       for (const record of watchRecords) {
-        const checkedOn = record.dataset.checkedOn ?? '';
         const recheckOn = record.dataset.recheckOn ?? '';
         const recheckTime = Date.parse(recheckOn + 'T00:00:00');
         const daysUntil = Math.ceil((recheckTime - today) / 86_400_000);
