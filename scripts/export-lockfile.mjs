@@ -25,7 +25,8 @@ const manifest = {
   lockfileVersion: lock.lockfileVersion,
   requires: lock.requires,
   packageCount: entries.length,
-  chunks
+  chunks,
+  buildInstallStrategy: 'npm ci'
 };
 writeFileSync(directory + '/manifest.json', JSON.stringify(manifest));
 console.log('Exported ' + entries.length + ' lockfile package entries in ' + chunks.length + ' chunks.');
