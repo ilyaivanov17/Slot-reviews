@@ -20,6 +20,10 @@ const copy = {
     exact: 'Exact domain listed',
     related: 'Related domain / host only',
     notListed: 'No exact domain entry found',
+    statusGuideHeading: 'What the domain labels mean',
+    exactMeaning: 'The exact website host being reviewed appears in this dated register snapshot. This confirms only the recorded entry and activities, not every product or market.',
+    relatedMeaning: 'A different but associated domain or host appears in the register. The reviewed host is not shown as an exact match, so permission must not be transferred between them.',
+    notListedMeaning: 'No exact entry for the reviewed host was found in the snapshot searched. This bounded search is not a court finding or a complete legal conclusion.',
     reviewed: 'Website host in our profile',
     operator: 'Registered licensee',
     account: 'Register account',
@@ -56,6 +60,10 @@ const copy = {
     exact: 'Exakte Domain gelistet',
     related: 'Nur verwandte Domain / Host gelistet',
     notListed: 'Kein exakter Domain-Eintrag gefunden',
+    statusGuideHeading: 'Was die Domain-Kennzeichnungen bedeuten',
+    exactMeaning: 'Der konkret geprüfte Website-Host erscheint in diesem datierten Registerstand. Das bestätigt nur den aufgeführten Eintrag und dessen Aktivitäten, nicht jedes Produkt oder jeden Markt.',
+    relatedMeaning: 'Eine andere, aber zugehörige Domain oder ein anderer Host ist im Register aufgeführt. Der geprüfte Host ist kein exakter Treffer; eine Erlaubnis darf nicht zwischen beiden übertragen werden.',
+    notListedMeaning: 'Für den geprüften Host wurde im untersuchten Datenstand kein exakter Eintrag gefunden. Diese begrenzte Suche ist weder eine gerichtliche Feststellung noch eine vollständige rechtliche Bewertung.',
     reviewed: 'Website-Host in unserem Profil',
     operator: 'Eingetragener Lizenzinhaber',
     account: 'Registerkonto',
@@ -153,6 +161,15 @@ function formatDate(value: string) {
           </div>
           <p class="market-result-count" role="status" aria-live="polite" data-market-count>{copy.result(entries.length, entries.length)}</p>
         </div>
+
+        <section class="market-status-guide" aria-labelledby="market-status-guide-heading">
+          <h3 id="market-status-guide-heading">{copy.statusGuideHeading}</h3>
+          <div class="market-status-guide__grid">
+            <article><strong>{copy.exact}</strong><p>{copy.exactMeaning}</p></article>
+            <article><strong>{copy.related}</strong><p>{copy.relatedMeaning}</p></article>
+            <article><strong>{copy.notListed}</strong><p>{copy.notListedMeaning}</p></article>
+          </div>
+        </section>
 
         <div class="market-entry-grid" data-market-results>
           {entries.map((entry) => <article
@@ -320,6 +337,12 @@ function formatDate(value: string) {
   .market-explorer-intro h2{font:700 clamp(39px,5vw,62px)/.98 var(--display);letter-spacing:-.065em;margin:16px 0 0;color:#111713}
   .market-explorer-intro h2 em{font:italic 400 1.08em var(--serif);color:#47734e}
   .market-explorer-intro>p{color:#596258;font-size:13px;line-height:1.85;margin:0}
+  .market-status-guide{margin:1.25rem 0 1.5rem;padding:1.25rem 1.4rem;border:1px solid #dfe2d9;background:#f7f8f3}
+  .market-status-guide>h3{margin:0 0 .85rem;color:#1b261e;font:700 1rem/1.35 var(--display)}
+  .market-status-guide__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+  .market-status-guide__grid article{min-width:0;padding:.9rem;border:1px solid #e0e3da;background:#fff}
+  .market-status-guide__grid strong{display:block;color:#29362b;font-size:.76rem;line-height:1.45}
+  .market-status-guide__grid p{margin:.4rem 0 0;color:#606b60;font-size:.72rem;line-height:1.65}
   .market-explorer-controls{padding:25px;background:#111713;color:#eef1e9;border:1px solid #c8ad7750;margin-bottom:12px}
   .market-search-label,.market-filter-heading{display:block;color:#d7c49d;font:700 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
   .market-search{display:block;width:100%;max-width:560px;padding:13px 14px;border:1px solid #60695f;background:#080d0a;color:#f5f3eb;border-radius:2px;font:13px var(--body);outline-offset:3px}
@@ -383,6 +406,7 @@ function formatDate(value: string) {
   .market-source-links{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
   .market-source-links a{color:#e5cf9e;font-size:11px;text-decoration:underline;text-underline-offset:4px}
   .market-source-links a:hover{color:#fff}
+  @media(max-width:760px){.market-status-guide__grid{grid-template-columns:1fr}.market-status-guide{padding:1rem}}
   @media(max-width:760px){
     .market-explorer-body{padding:54px 0 64px}
     .market-explorer-intro,.market-explorer-notes,.market-source-block{grid-template-columns:1fr;gap:20px}
