@@ -181,6 +181,12 @@ function addDaysIso(value: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
+function initialReviewTiming(days: number): string {
+  if (days > 0) return copy.daysLeft(days);
+  if (days === 0) return copy.dueToday;
+  return copy.daysOverdue(Math.abs(days));
+}
+
 function formatDate(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
@@ -202,13 +208,15 @@ const records = casinos.flatMap((profile) => profile.licenceRecords.map((record)
   }
   const checkedOnIso = toIsoDate(record.checkedOn);
   const nextReviewIso = addDaysIso(checkedOnIso, reviewCycleDays);
+  const initialDaysUntil = Math.ceil((Date.parse(nextReviewIso + 'T00:00:00.000Z') - Date.parse(currentBuildIso + 'T00:00:00.000Z')) / 86_400_000);
   return {
     profile,
     record,
     entity,
     checkedOnIso,
     nextReviewIso,
-    initialFreshness: nextReviewIso <= currentBuildIso ? 'due' : 'current',
+    initialDaysUntil,
+    initialFreshness: initialDaysUntil <= 0 ? 'due' : 'current',
     state: reviewState(record),
     searchText: [
       profile.name,
@@ -330,7 +338,7 @@ const pageSchema = {
           <p class="watch-result-count" id="watch-count" aria-live="polite">{copy.count(records.length, records.length)}</p>
 
           <div class="watch-record-grid" id="watch-records">
-            {records.map(({ profile, record, entity, state, searchText, checkedOnIso, nextReviewIso, initialFreshness }) => (
+            {records.map(({ profile, record, entity, state, searchText, checkedOnIso, nextReviewIso, initialDaysUntil, initialFreshness }) => (
               <article
                 class:list={['watch-record-card', 'watch-record-card--' + state]}
                 id={'watch-' + record.id}
@@ -349,7 +357,7 @@ const pageSchema = {
                 </div>
                 <div class={`watch-review-deadline ${initialFreshness === 'due' ? 'is-due' : ''}`} data-watch-review>
                   <div><span>{copy.reviewSourceLabel}</span><strong data-watch-freshness-label>{initialFreshness === 'due' ? copy.freshnessDue : copy.freshnessCurrent}</strong></div>
-                  <small data-watch-recheck-date>{copy.nextReview}: {formatDate(nextReviewIso)}</small>
+                  <small data-watch-recheck-date>{copy.nextReview}: {formatDate(nextReviewIso)} · {initialReviewTiming(initialDaysUntil)}</small>
                 </div>
                 <div class="watch-record-title">
                   <div><span>{copy.legalEntity}</span><h3>{entity.name}</h3></div>
