@@ -25,20 +25,20 @@ export interface GermanyMarketEntry {
 }
 
 /**
- * A dated comparison of the six casino websites currently profiled by Slot Reviews
+ * A dated comparison of the seven casino websites currently profiled by Slot Reviews
  * against the official GGL Whitelist. This is not a complete list of German licensees.
  *
- * Source snapshot: GGL Whitelist, last updated 2 November 2026.
- * Slot Reviews checked the published snapshot on 11 November 2026.
+ * Source snapshot: GGL Whitelist, last updated 15 November 2026.
+ * Slot Reviews checked the published snapshot on 16 November 2026.
  * No permission is inferred from a brand name, foreign licence or related domain.
  */
 export const germanyMarketSource = {
   authority: 'Gemeinsame Glücksspielbehörde der Länder (GGL)',
   sourceLabel: 'Official GGL Whitelist',
   sourceUrl: 'https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist',
-  sourceSnapshotDate: '2026-11-02',
-  checkedOn: '2026-11-11',
-  nextReview: '2026-12-11'
+  sourceSnapshotDate: '2026-11-15',
+  checkedOn: '2026-11-16',
+  nextReview: '2026-12-15'
 } as const;
 
 export const germanyMarketEntries: GermanyMarketEntry[] = [
@@ -118,6 +118,20 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
       de: 'In der GGL-Whitelist mit Stand 2. November 2026 wurde kein passender Eintrag für die recherchierte Domain grosvenorcasinos.com gefunden. Die im Profil dokumentierten britischen und Gibraltar-bezogenen Einträge werden dadurch nicht zu deutschen Erlaubnissen.'
     }
   }
+  {
+    slug: 'pokerstars',
+    operator: 'Reel Germany Limited',
+    reviewedDomainNote: 'related-domains-only',
+    exactReviewedDomainListed: false,
+    domains: [
+      { domain: 'pokerstars.de', categories: ['online-poker'] },
+      { domain: 'pokerstars.de/vegas', categories: ['virtual-slots'] }
+    ],
+    note: {
+      en: 'The GGL Whitelist snapshot dated 15 November 2026 lists Reel Germany Limited for online poker at pokerstars.de and virtual slots at pokerstars.de/vegas; both entries show a first permission date of 22 March 2023. The Slot Reviews profile reviewed here is the Great Britain host www.pokerstars.uk, which is not one of these German domain records. Reel Germany Limited and the German domains are separate from the UK entities and UKGC record described in the Great Britain profile. No permission is transferred between these markets or domains.',
+      de: 'Die GGL-Whitelist mit Stand 15. November 2026 führt Reel Germany Limited für Online-Poker auf pokerstars.de und virtuelle Automatenspiele auf pokerstars.de/vegas; für beide Einträge ist der 22. März 2023 als erstmaliges Erlaubnisdatum angegeben. Das hier recherchierte Slot-Reviews-Profil betrifft den britischen Host www.pokerstars.uk, der nicht zu diesen deutschen Domaineinträgen gehört. Reel Germany Limited und die deutschen Domains sind von den britischen Gesellschaften und dem UKGC-Registereintrag im Großbritannien-Profil zu unterscheiden. Erlaubnisse werden nicht zwischen Märkten oder Domains übertragen.'
+    }
+  },
 ];
 
 
@@ -141,8 +155,8 @@ export const germanyMarketSnapshot: MarketSnapshot = {
     de: 'Deutschland: Glücksspiel-Marktcheck | Slot Reviews'
   },
   description: {
-    en: 'A dated, source-linked check of six casino website profiles against the official German GGL Whitelist. Domains and product permissions are kept separate.',
-    de: 'Datierter Abgleich von sechs Casino-Website-Profilen mit der amtlichen GGL-Whitelist. Domains und Erlaubniskategorien werden getrennt ausgewiesen.'
+    en: 'A dated, source-linked check of seven casino website profiles against the official German GGL Whitelist. Domains and product permissions are kept separate.',
+    de: 'Datierter Abgleich von sieben Casino-Website-Profilen mit der amtlichen GGL-Whitelist. Domains und Erlaubniskategorien werden getrennt ausgewiesen.'
   },
   eyebrow: { en: 'MARKET EXPLORER / GERMANY', de: 'MARKT-EXPLORER / DEUTSCHLAND' },
   headingFirst: { en: 'One market.', de: 'Ein Markt.' },
@@ -160,8 +174,8 @@ export const germanyMarketSnapshot: MarketSnapshot = {
   nextReview: germanyMarketSource.nextReview,
   categories: Object.entries(germanCategoryLabels).map(([id, label]) => ({ id, label })),
   scopeNote: {
-    en: 'This comparison covers only the six casino website profiles currently in the Slot Reviews directory. A Whitelist entry is tied to the exact domain, named operator and product category shown by the GGL. It does not automatically apply to a related international domain, another company in the same group or another product category.',
-    de: 'Dieser Abgleich umfasst nur die sechs Casino-Website-Profile des aktuellen Slot-Reviews-Verzeichnisses. Ein Whitelist-Eintrag ist an die von der GGL genannte konkrete Domain, den Veranstalter und die Spielart gebunden. Er gilt nicht automatisch für eine verwandte internationale Domain, eine andere Gesellschaft derselben Gruppe oder eine andere Spielart.'
+    en: 'This comparison covers only the seven casino website profiles currently in the Slot Reviews directory. A Whitelist entry is tied to the exact domain, named operator and product category shown by the GGL. It does not automatically apply to a related international domain, another company in the same group or another product category.',
+    de: 'Dieser Abgleich umfasst nur die sieben Casino-Website-Profile des aktuellen Slot-Reviews-Verzeichnisses. Ein Whitelist-Eintrag ist an die von der GGL genannte konkrete Domain, den Veranstalter und die Spielart gebunden. Er gilt nicht automatisch für eine verwandte internationale Domain, eine andere Gesellschaft derselben Gruppe oder eine andere Spielart.'
   },
   sourceLimitations: {
     en: '“No matching entry found” means we did not find the exact reviewed domain in this dated Whitelist snapshot. It is not a court decision or a definitive legal finding about every service using the same brand. A related .de domain does not extend permission to a .com or .co.uk domain.',
