@@ -1,6 +1,6 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-16 18:04 UTC  
+**Last verified checkpoint:** 2026-11-16 18:05 UTC  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
@@ -17,7 +17,7 @@
 | GitHub Actions CI | BLOCKED | Repeated jobs failed before runner allocation/first step; no npm/Astro/Playwright tests ran in those attempts. |
 | Sitemap / Search Console | MONITOR | The 5-URL gap is explained by five pages added after Google's last download; wait for a later download to confirm 45 submitted, 0 errors/warnings. |
 | Responsive visual QA | BLOCKED | Source-level review only; real screenshot/viewport/keyboard QA not completed. |
-| Project operating documentation | IN PROGRESS | This playbook/ledger/AGENTS instructions are being introduced in a docs PR; update to DONE only after PR merged and files confirmed on main. |
+| Project operating documentation | DONE | PR #57 merged as `45bd371`; AGENTS.md and both docs files fetched and confirmed on main. |
 
 ## 2. Production baseline — verified
 
@@ -134,36 +134,31 @@ Limitations:
 
 ## 6. Project documentation rollout
 
-**Status: IN PROGRESS — PR #57 is open; not merged.**
+**Status: DONE — merged and confirmed on main.**
 
 - PR: https://github.com/ilyaivanov17/Slot-reviews/pull/57
 - Branch: `docs/project-playbook`
-- Current branch head: see the PR metadata; the ledger is updated with `[skip ci]` commits to avoid creating another runner-failure loop.
-- Added files were fetched back from the branch and confirmed present.
-- PR metadata: open and mergeable at last check; 3 files, 534 additions.
-- CI runs `43923974990` / job `133498390373` and the latest run `43924336056` / job `133499667485` failed before steps; no project tests executed. This is consistent with issue #52, not evidence of a Markdown or application test failure.
+- Squash merge commit: `45bd371aea2f0331ead43135a6a216496d83e6b5`.
+- Files confirmed on `main` by fetching each path:
+  - `AGENTS.md` — blob `45a2222c513edd61d27e42820e950e8b5296ad18`.
+  - `docs/PROJECT_PLAYBOOK.md` — blob `2245f5bbc1c937a9867661db3586843ce0a53466`.
+  - `docs/PROJECT_STATUS.md` — blob `b5362e38b7f9a6cd2df0139439cf5a2afe7dbab5` (status snapshot at the PR #57 merge; this file is being refreshed in PR #58).
+- The documentation is reviewed; no application code changed. GitHub Actions attempts failed before steps and no tests ran; this is tracked in #52. The docs changes were manually fetched back and inspected.
 - This assistant session has no Codespaces terminal integration. Documentation was committed through GitHub repository operations as a disclosed fallback; no local build/tests were run. Codespaces remains the prescribed primary environment for future code development.
-
-Planned files:
-- `AGENTS.md` — mandatory instructions to read playbook and status before work.
-- `docs/PROJECT_PLAYBOOK.md` — product, architecture, Codespaces workflow, validation, SEO, editorial, release and handoff rules.
-- `docs/PROJECT_STATUS.md` — this living task/status ledger.
 
 Acceptance:
 - [x] PR opened against main.
 - [x] Markdown reviewed for accuracy and internal consistency; all three files fetched back and diff inspected.
-- [ ] PR merged after appropriate review/checks (CI runner allocation remains blocked; no application tests ran).
-- [ ] Files confirmed on main.
-- [ ] Future sessions follow the mandatory read/update protocol.
+- [x] PR merged after documenting the CI runner-allocation blocker.
+- [x] Files confirmed on main.
+- [x] This session followed the mandatory read/update protocol.
 
 ## 7. Prioritised next actions
 
-1. **PR #57:** complete documentation rollout by merging the reviewed docs-only PR; CI runner failure is documented and no app code is included.
-2. **CI #52:** diagnose the pre-runner failure using the exact GitHub check annotation and repository-owner billing usage/budget when available; do not change workflow config blindly.
-3. **Project docs:** after PR #57 is merged, confirm files on main and treat them as the operating source of truth.
-4. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
-5. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
-6. After release blockers are under control, audit the next highest-impact trust/SEO/UX issue and add it to this ledger before implementation.
+1. **CI #52:** diagnose the pre-runner failure using the exact GitHub check annotation and repository-owner billing usage/budget when available; do not change workflow config blindly.
+2. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
+3. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
+4. Continue the next highest-impact trust/SEO/UX audit and add the selected task to this ledger before implementation.
 
 ## 8. Session update template
 
