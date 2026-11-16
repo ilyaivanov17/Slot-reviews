@@ -12,9 +12,10 @@
     "preview": "astro preview",
     "check": "astro check",
     "deploy": "npm run build && wrangler deploy",
+    "test:seo": "node scripts/audit-seo.mjs",
     "test:css": "node scripts/audit-css.mjs",
     "test:site": "playwright test",
-    "test": "npm run check && npm run build && npm run test:css && npm run test:site"
+    "test": "npm run check && npm run build && npm run test:seo && npm run test:css && npm run test:site"
   },
   "dependencies": {
     "astro": "7.4.7",
