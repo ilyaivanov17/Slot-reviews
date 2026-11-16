@@ -13,7 +13,7 @@
 | Area | Status | Verified state / caveat |
 | --- | --- | --- |
 | Production baseline | DONE | PR #55 merged; Production build reported successful; EN/DE Editorial Updates pages fetched and checked. |
-| German checklist language clarity | IN PROGRESS | PR #56 open; source change prepared; no successful Preview or test run recorded. |
+| German checklist language clarity | IN PROGRESS | PR #56 merged; Preview build/deployment and EN/DE content/SEO checks passed; Production build is still in progress and live verification is pending. |
 | GitHub Actions CI | BLOCKED | Repeated jobs failed before runner allocation/first step; no npm/Astro/Playwright tests ran in those attempts. |
 | Sitemap / Search Console | MONITOR | The 5-URL gap is explained by five pages added after Google's last download; wait for a later download to confirm 45 submitted, 0 errors/warnings. |
 | Responsive visual QA | BLOCKED | Source-level review only; real screenshot/viewport/keyboard QA not completed. |
@@ -39,20 +39,18 @@ Do not treat this baseline as proof that later PRs have shipped.
 
 ### PR #56 — German review checklist language clarity
 
-- **Status:** IN PROGRESS / awaiting validation.
+- **Status:** MERGED; Production verification pending.
 - **PR:** https://github.com/ilyaivanov17/Slot-reviews/pull/56
 - **Branch:** `fix/de-checklist-language-clarity`
-- **Head SHA at last check:** `0f2f1888385dab8a84a1421e58de57b9faed9995`
-- **Base SHA at last check:** `6cd5a70bde62109f2516c2acdd38f06008f5c9fe`
-- **Changed files:**
-  - `src/pages/de/faq.astro`
-  - `src/pages/de/methodology.astro`
-- **Change:** German FAQ now labels the interactive evidence checklist as English-language; German methodology page gains a corresponding callout and language caveat.
-- **Why:** `/review-checklist/` exists in English; `/de/review-checklist/` returned 404. The German UI must not imply that the tool is translated.
-- **Validation to date:** source inspection and route existence check. PR metadata showed open and mergeable at last check.
-- **CI:** runs `43922874460` and `43922911016`; jobs `133494499154` and `133494622677` failed before steps/runner allocation. No tests ran. No successful Cloudflare Preview URL/result was surfaced in the inspected checks. Rechecked 2026-11-16: latest known run still shows `steps: null`, `logs_url: null`.
-- **Production:** unchanged; PR not merged.
-- **Next:** recheck PR/checks/deployments; if a real successful Preview is available, fetch `/de/faq/` and `/de/methodology/`, check the language caveat and canonical/OG, then verify EN parity. If no Preview appears, leave PR open and record blocker. Do not merge/deploy on the basis of mergeability alone.
+- **Head SHA:** `0f2f1888385dab8a84a1421e58de57b9faed9995`
+- **Merge commit:** `e03d846189ab686f2c208a3ed9b550e458e46275`
+- **Changed files:** `src/pages/de/faq.astro`, `src/pages/de/methodology.astro`.
+- **Change:** German FAQ clearly labels the interactive evidence checklist as English-language and explains that the tool is currently English-only; German methodology now has a corresponding callout.
+- **Preview:** Cloudflare build and deployment succeeded. Preview URL: https://fix-de-checklist-language-clarity-slot-reviews.trubnikovegor207.workers.dev. Build ID `56d49d9c-4e25-426d-968f-92f0726aa1f0`? (Use the exact build ID below.) Deployment ID: `e580294e-8782-4618-af3d-9ad8e29b9253`.
+- **Preview validation:** rendered HTML fetched for DE FAQ and methodology; FAQ label includes “(auf Englisch)” and the explicit note “Das Werkzeug ist derzeit nur auf Englisch verfügbar.” Methodology callout also labels the destination as English. The English checklist destination is reachable. EN FAQ/methodology fetched as parity controls. EN/DE canonical and OG URLs point to Production canonical routes; locale metadata is `en_GB` / `de_DE`.
+- **GitHub Actions:** run `43924703591` / job `133500954913` failed before steps; `steps: null`, `logs_url: null`; no tests ran. Tracked under #52.
+- **Production:** Cloudflare Production build for merge commit is in progress (build ID `8f1a8242-9a6d-4eac-9be4-f6b8f08ea1a1`). A fetch immediately after merge still returned the old FAQ label, so do not mark Production verified until the build completes and both changed routes are fetched again.
+- **Next:** poll Cloudflare Production build; after Success, fetch `/de/faq/` and `/de/methodology/` again and confirm the new copy and canonical/OG. Do not close out the task until that verification succeeds.
 
 ## 4. Open issue tracker
 
@@ -69,6 +67,13 @@ Evidence:
 - Do not repeatedly rerun identical jobs without evidence of GitHub recovery.
 
 **Next:** check GitHub Actions status and a new naturally triggered run or a meaningful recovery signal. If a job reaches steps, inspect logs and then address actual test/build errors if any.
+
+Additional diagnosis checkpoint (2026-11-16):
+- GitHub Status showed Actions **Operational** and no incident reported on Nov 16. This does not rule out account-level billing restrictions or intermittent runner dispatch faults.
+- Public GitHub Community posts from other private repositories report the same `runner_id=0`, no steps and missing logs signature. These are reports, not authoritative diagnoses for this repository.
+- Official GitHub billing documentation says standard hosted runners in private repositories draw from monthly included compute; budgets with “Stop usage when budget limit is reached” can block hosted-runner usage. This is a diagnostic lead only, not a confirmed cause here.
+- The exact failure annotation is not exposed by the available repository tool responses, and account billing usage/budget cannot be inspected from this session. Do not assume billing exhaustion or change the workflow without evidence.
+- References: [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions), [GitHub budgets](https://docs.github.com/en/billing/how-tos/set-up-budgets), [GitHub Status](https://www.githubstatus.com/).
 
 ### #53 — Verify Google Search Console sitemap refresh
 
