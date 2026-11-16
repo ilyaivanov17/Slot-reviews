@@ -135,7 +135,7 @@ Limitations:
 
 - PR: https://github.com/ilyaivanov17/Slot-reviews/pull/57
 - Branch: `docs/project-playbook`
-- Head SHA at last check: `6f54c6e89dceab8d52672ad77c1bb64518782bac`
+- Current branch head: see the PR metadata; the ledger is updated with `[skip ci]` commits to avoid creating another runner-failure loop.
 - Added files were fetched back from the branch and confirmed present.
 - PR metadata: open and mergeable at last check; 3 files, 534 additions.
 - CI runs `43923974990` / job `133498390373` and the latest run `43924336056` / job `133499667485` failed before steps; no project tests executed. This is consistent with issue #52, not evidence of a Markdown or application test failure.
@@ -155,7 +155,7 @@ Acceptance:
 
 ## 7. Prioritised next actions
 
-1. **PR #56:** recheck status, CI, Cloudflare deployment checks and Preview availability. If Preview exists, validate both changed German routes and EN parity. Keep open if no Preview.
+1. **PR #56:** after the in-progress Cloudflare Production build completes, fetch the live DE FAQ and methodology again; only then mark the release fully verified.
 2. **PR #57:** complete documentation review and decide merge only after the runner-allocation failure is explicitly accounted for; the PR is documentation-only and all three files were fetched back from its branch.
 3. **CI #52:** monitor for a run that reaches runner steps; do not repeat identical pre-runner failures.
 4. **Project docs:** after PR #57 is merged, confirm files on main and treat them as the operating source of truth.
