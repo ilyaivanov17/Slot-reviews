@@ -10,6 +10,7 @@ interface Props {
 
 const { locale = 'en' } = Astro.props;
 const isGerman = locale === 'de';
+const reviewCycleDays = 30;
 
 const copy = isGerman ? {
   title: 'Regulatory Watch: Lizenzregister & Prüfstände | Slot Reviews',
@@ -27,6 +28,18 @@ const copy = isGerman ? {
   followUpConflict: 'Widersprüchliche Quellen',
   followUpOperator: 'Betreiberangabe',
   followUpMixed: 'Register + Betreiberangabe',
+  reviewCycleLabel: '30-TAGE-REDAKTIONSPRÜFUNG',
+  reviewCycleNote: 'Jeder Nachweis erhält ein internes Prüfziel von 30 Tagen. Dieses Datum ist eine redaktionelle Erinnerung, kein Ablaufdatum einer Lizenz und keine Aussage über ihren aktuellen Rechtsstatus.',
+  reviewSourceLabel: 'REDAKTIONELLE QUELLENPRÜFUNG',
+  freshnessAll: 'Alle Prüfzeitpunkte',
+  freshnessWithin: 'Innerhalb des Prüfzeitraums',
+  freshnessDueFilter: 'Nachprüfung fällig',
+  freshnessCurrent: 'Innerhalb des 30-Tage-Prüfzeitraums',
+  freshnessDue: 'Redaktionelle Nachprüfung fällig',
+  nextReview: 'NÄCHSTE QUELLENPRÜFUNG',
+  daysLeft: (n: number) => 'noch ' + n + ' Tage',
+  daysOverdue: (n: number) => n === 1 ? 'seit 1 Tag fällig' : 'seit ' + n + ' Tagen fällig',
+  dueToday: 'heute fällig',
   searchLabel: 'DATENSÄTZE DURCHSUCHEN',
   searchPlaceholder: 'Aufsicht, Gesellschaft, Marke, Domain oder Lizenznummer',
   regulatorLabel: 'AUFSICHTSBEHÖRDE',
@@ -74,6 +87,18 @@ const copy = isGerman ? {
   followUpConflict: 'Conflicting sources',
   followUpOperator: 'Operator-published',
   followUpMixed: 'Register + operator information',
+  reviewCycleLabel: '30-DAY EDITORIAL REVIEW',
+  reviewCycleNote: 'Every evidence record has an internal 30-day review target. This date is an editorial reminder, not a licence expiry date or a statement about current legal status.',
+  reviewSourceLabel: 'EDITORIAL SOURCE REVIEW',
+  freshnessAll: 'All review states',
+  freshnessWithin: 'Within review window',
+  freshnessDueFilter: 'Recheck due',
+  freshnessCurrent: 'Within the 30-day review window',
+  freshnessDue: 'Editorial recheck due',
+  nextReview: 'NEXT SOURCE REVIEW',
+  daysLeft: (n: number) => n === 1 ? '1 day left' : n + ' days left',
+  daysOverdue: (n: number) => n === 1 ? '1 day overdue' : n + ' days overdue',
+  dueToday: 'Due today',
   searchLabel: 'SEARCH THE RECORDS',
   searchPlaceholder: 'Regulator, company, brand, domain or licence number',
   regulatorLabel: 'REGULATOR',
@@ -144,6 +169,24 @@ function reviewState(record: (typeof casinos)[number]['licenceRecords'][number])
   return 'register';
 }
 
+function toIsoDate(value: string): string {
+  const date = new Date(value + ' UTC');
+  if (Number.isNaN(date.getTime())) throw new Error('Invalid source check date: ' + value);
+  return date.toISOString().slice(0, 10);
+}
+
+function addDaysIso(value: string, days: number): string {
+  const date = new Date(value + 'T00:00:00.000Z');
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function initialReviewTiming(days: number): string {
+  if (days > 0) return copy.daysLeft(days);
+  if (days === 0) return copy.dueToday;
+  return copy.daysOverdue(Math.abs(days));
+}
+
 function formatDate(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
@@ -155,15 +198,25 @@ function formatDate(value: string): string {
   }).format(date);
 }
 
+const currentBuildDate = new Date();
+const currentBuildIso = currentBuildDate.getFullYear() + '-' + String(currentBuildDate.getMonth() + 1).padStart(2, '0') + '-' + String(currentBuildDate.getDate()).padStart(2, '0');
+
 const records = casinos.flatMap((profile) => profile.licenceRecords.map((record) => {
   const entity = profile.entities.find((item) => item.id === record.entityId);
   if (!entity) {
     throw new Error('Licence record ' + record.id + ' has no matching entity in ' + profile.slug);
   }
+  const checkedOnIso = toIsoDate(record.checkedOn);
+  const nextReviewIso = addDaysIso(checkedOnIso, reviewCycleDays);
+  const initialDaysUntil = Math.ceil((Date.parse(nextReviewIso + 'T00:00:00.000Z') - Date.parse(currentBuildIso + 'T00:00:00.000Z')) / 86_400_000);
   return {
     profile,
     record,
     entity,
+    checkedOnIso,
+    nextReviewIso,
+    initialDaysUntil,
+    initialFreshness: initialDaysUntil <= 0 ? 'due' : 'current',
     state: reviewState(record),
     searchText: [
       profile.name,
@@ -258,7 +311,9 @@ const pageSchema = {
             <p>{isGerman ? 'Die Suche umfasst Gesellschaften, Marken, Aufsichten, Länder, Lizenznummern und den Originalwortlaut der Nachweise.' : 'Search across companies, brands, regulators, markets, licence numbers and the original wording of the evidence.'}</p>
           </div>
 
-          <div class="watch-filters">
+          <div class="watch-cycle-strip"><span>{copy.reviewCycleLabel}</span><p>{copy.reviewCycleNote}</p><b>{reviewCycleDays} {isGerman ? 'TAGE' : 'DAYS'}</b></div>
+
+        <div class="watch-filters">
             <label class="watch-search-field" for="watch-search"><span>{copy.searchLabel}</span><input id="watch-search" type="search" placeholder={copy.searchPlaceholder} autocomplete="off" /></label>
             <label for="watch-authority"><span>{copy.regulatorLabel}</span>
               <select id="watch-authority"><option value="all">{copy.allAuthorities}</option>{authorities.map((authority) => <option value={authority}>{authority}</option>)}</select>
@@ -271,6 +326,9 @@ const pageSchema = {
                 <option value="mixed-regulator-and-operator">{copy.evidenceMixed}</option>
               </select>
             </label>
+            <label for="watch-freshness"><span>{copy.reviewSourceLabel}</span>
+              <select id="watch-freshness"><option value="all">{copy.freshnessAll}</option><option value="current">{copy.freshnessWithin}</option><option value="due">{copy.freshnessDueFilter}</option></select>
+            </label>
             <label for="watch-state"><span>{copy.stateLabel}</span>
               <select id="watch-state"><option value="all">{copy.allStates}</option><option value="register">{copy.stateRegister}</option><option value="follow-up">{copy.stateFollowUp}</option></select>
             </label>
@@ -280,7 +338,7 @@ const pageSchema = {
           <p class="watch-result-count" id="watch-count" aria-live="polite">{copy.count(records.length, records.length)}</p>
 
           <div class="watch-record-grid" id="watch-records">
-            {records.map(({ profile, record, entity, state, searchText }) => (
+            {records.map(({ profile, record, entity, state, searchText, checkedOnIso, nextReviewIso, initialDaysUntil, initialFreshness }) => (
               <article
                 class:list={['watch-record-card', 'watch-record-card--' + state]}
                 id={'watch-' + record.id}
@@ -289,10 +347,17 @@ const pageSchema = {
                 data-authority={record.authority}
                 data-evidence={record.evidenceLevel}
                 data-state={state === 'register' ? 'register' : 'follow-up'}
+                data-checked-on={checkedOnIso}
+                data-recheck-on={nextReviewIso}
+                data-freshness={initialFreshness}
               >
                 <div class="watch-record-card__top">
                   <span>{record.authority}</span>
                   <b class={'watch-record-status watch-record-status--' + state}>{localizedStatus(record.statusLabel)}</b>
+                </div>
+                <div class={`watch-review-deadline ${initialFreshness === 'due' ? 'is-due' : ''}`} data-watch-review>
+                  <div><span>{copy.reviewSourceLabel}</span><strong data-watch-freshness-label>{initialFreshness === 'due' ? copy.freshnessDue : copy.freshnessCurrent}</strong></div>
+                  <small data-watch-recheck-date>{copy.nextReview}: {formatDate(nextReviewIso)} · {initialReviewTiming(initialDaysUntil)}</small>
                 </div>
                 <div class="watch-record-title">
                   <div><span>{copy.legalEntity}</span><h3>{entity.name}</h3></div>
@@ -338,18 +403,57 @@ const pageSchema = {
   const watchAuthority = document.querySelector<HTMLSelectElement>('#watch-authority');
   const watchEvidence = document.querySelector<HTMLSelectElement>('#watch-evidence');
   const watchState = document.querySelector<HTMLSelectElement>('#watch-state');
+  const watchFreshness = document.querySelector<HTMLSelectElement>('#watch-freshness');
   const watchReset = document.querySelector<HTMLButtonElement>('#watch-reset');
   const watchRecords = Array.from(document.querySelectorAll<HTMLElement>('[data-watch-record]'));
   const watchCount = document.querySelector<HTMLElement>('#watch-count');
   const watchEmpty = document.querySelector<HTMLElement>('#watch-empty');
   const germanWatch = document.documentElement.lang === 'de';
+  const freshnessCopy = germanWatch ? {
+    current: 'Innerhalb des 30-Tage-Prüfzeitraums',
+    due: 'Redaktionelle Nachprüfung fällig',
+    next: 'NÄCHSTE QUELLENPRÜFUNG',
+    daysLeft: (n: number) => 'noch ' + n + ' Tage',
+    daysOverdue: (n: number) => n === 1 ? 'seit 1 Tag fällig' : 'seit ' + n + ' Tagen fällig',
+    dueToday: 'heute fällig'
+  } : {
+    current: 'Within the 30-day review window',
+    due: 'Editorial recheck due',
+    next: 'NEXT SOURCE REVIEW',
+    daysLeft: (n: number) => n === 1 ? '1 day left' : n + ' days left',
+    daysOverdue: (n: number) => n === 1 ? '1 day overdue' : n + ' days overdue',
+    dueToday: 'Due today'
+  };
 
-  if (watchSearch && watchAuthority && watchEvidence && watchState && watchReset && watchCount && watchEmpty) {
+  if (watchSearch && watchAuthority && watchEvidence && watchState && watchFreshness && watchReset && watchCount && watchEmpty) {
+    const updateFreshness = () => {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      for (const record of watchRecords) {
+        const recheckOn = record.dataset.recheckOn ?? '';
+        const recheckTime = Date.parse(recheckOn + 'T00:00:00');
+        const daysUntil = Math.ceil((recheckTime - today) / 86_400_000);
+        const due = daysUntil <= 0;
+        record.dataset.freshness = due ? 'due' : 'current';
+        const label = record.querySelector<HTMLElement>('[data-watch-freshness-label]');
+        const deadline = record.querySelector<HTMLElement>('[data-watch-recheck-date]');
+        if (label) label.textContent = due ? freshnessCopy.due : freshnessCopy.current;
+        if (deadline) {
+          const formatted = new Intl.DateTimeFormat(germanWatch ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(recheckTime));
+          const timing = daysUntil > 0 ? freshnessCopy.daysLeft(daysUntil) : daysUntil === 0 ? freshnessCopy.dueToday : freshnessCopy.daysOverdue(Math.abs(daysUntil));
+          deadline.textContent = freshnessCopy.next + ': ' + formatted + ' · ' + timing;
+        }
+        const badge = record.querySelector<HTMLElement>('.watch-review-deadline');
+        if (badge) badge.classList.toggle('is-due', due);
+      }
+    };
+
     const updateWatch = () => {
       const query = watchSearch.value.trim().toLocaleLowerCase();
       const authority = watchAuthority.value;
       const evidence = watchEvidence.value;
       const state = watchState.value;
+      const freshness = watchFreshness.value;
       let visible = 0;
 
       for (const record of watchRecords) {
@@ -357,7 +461,8 @@ const pageSchema = {
         const matchesAuthority = authority === 'all' || record.dataset.authority === authority;
         const matchesEvidence = evidence === 'all' || record.dataset.evidence === evidence;
         const matchesState = state === 'all' || record.dataset.state === state;
-        const show = matchesSearch && matchesAuthority && matchesEvidence && matchesState;
+        const matchesFreshness = freshness === 'all' || record.dataset.freshness === freshness;
+        const show = matchesSearch && matchesAuthority && matchesEvidence && matchesState && matchesFreshness;
         record.hidden = !show;
         if (show) visible += 1;
       }
@@ -372,11 +477,16 @@ const pageSchema = {
     watchAuthority.addEventListener('change', updateWatch);
     watchEvidence.addEventListener('change', updateWatch);
     watchState.addEventListener('change', updateWatch);
+    watchFreshness.addEventListener('change', updateWatch);
+    window.addEventListener('focus', () => { updateFreshness(); updateWatch(); });
+    document.addEventListener('visibilitychange', () => { updateFreshness(); updateWatch(); });
+    updateFreshness();
     watchReset.addEventListener('click', () => {
       watchSearch.value = '';
       watchAuthority.value = 'all';
       watchEvidence.value = 'all';
       watchState.value = 'all';
+      watchFreshness.value = 'all';
       updateWatch();
       watchSearch.focus();
     });
@@ -472,4 +582,19 @@ const pageSchema = {
     .watch-search-field{grid-column:auto}
     .watch-record-card{padding:17px}
   }
+
+  .watch-cycle-strip{display:grid;grid-template-columns:minmax(190px,.38fr) 1fr auto;gap:18px;align-items:center;margin:-35px 0 45px;padding:15px 18px;border:1px solid #c9b988;border-radius:6px;background:#f7f4eb}
+  .watch-cycle-strip>span,.watch-cycle-strip>b{color:#8b7143;font:8px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .watch-cycle-strip>p{margin:0;color:#687368;font-size:10px;line-height:1.75}
+  .watch-cycle-strip>b{padding:7px 10px;border:1px solid #d6c79f;border-radius:3px;background:#fffaf0}
+  .watch-filters{grid-template-columns:minmax(210px,1.35fr) repeat(4,minmax(135px,1fr)) auto}
+  .watch-review-deadline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0 0;padding:10px 12px;border:1px solid #d5ddce;border-radius:4px;background:#f0f4ed}
+  .watch-review-deadline>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .watch-review-deadline span{color:#7c8877;font:7px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .watch-review-deadline strong{color:#4d684d;font:700 9px/1.45 var(--sans)}
+  .watch-review-deadline>small{color:#788174;font:8px/1.5 var(--mono);text-align:right}
+  .watch-review-deadline.is-due{border-color:#d7b58d;background:#fff4e7}
+  .watch-review-deadline.is-due strong{color:#936031}
+  @media(max-width:900px){.watch-cycle-strip{grid-template-columns:1fr auto;gap:8px 14px}.watch-cycle-strip>p{grid-column:1/-1;grid-row:2}.watch-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:700px){.watch-cycle-strip{grid-template-columns:1fr auto;margin:-18px 0 34px;padding:13px}.watch-cycle-strip>p{grid-column:1/-1;grid-row:2}.watch-filters{grid-template-columns:1fr}.watch-review-deadline{align-items:flex-start;flex-direction:column}.watch-review-deadline>small{text-align:left}}
 </style>
