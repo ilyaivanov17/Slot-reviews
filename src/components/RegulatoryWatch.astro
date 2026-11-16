@@ -185,7 +185,7 @@ const authorities = [...new Set(records.map((item) => item.record.authority))].s
 const followUpRecords = records.filter((item) => item.state !== 'register');
 const latestCheck = records[0]?.record.checkedOn ?? '';
 const pagePath = '/regulatory-watch/';
-const pageUrl = 'https://slot-reviews.com/' + (isGerman ? 'de' : '') + pagePath;
+const pageUrl = 'https://slot-reviews.com' + (isGerman ? '/de' : '') + pagePath;
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
