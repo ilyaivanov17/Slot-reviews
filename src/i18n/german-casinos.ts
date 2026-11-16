@@ -103,9 +103,23 @@ export const germanCasinoCopy: Record<string, GermanCasinoCopy> = {
     saferPlay: 'Die konkrete Funktionsweise von Limits, Auszeiten und Ausschlusswerkzeugen wurde nicht praktisch getestet.',
     languages: 'Eine unabhängige Vollprüfung der verfügbaren Sprachfassungen wurde nicht vorgenommen.',
     enforcement: 'Eine finanzielle Maßnahme über 5.012.261 GBP vom 7. Oktober 2026 gegen eine separate landbasierte Rank-Gesellschaft ist nicht der Online-Gesellschaft Rank Interactive (Gibraltar) Limited zuzuordnen.'
+  },
+  'pokerstars': {
+    intro: 'Ein auf die britische Website pokerstars.uk begrenztes Rechercheprofil. Die Vertragspartner für Echtgeld- und Spielgeldangebote werden vom im UKGC-Register genannten Lizenzinhaber unterschieden.',
+    operator: 'Die PokerStars-UK-Bedingungen, Version 1.4 mit Wirkung ab dem 24. September 2026, nennen TSG Interactive Plc (Malta, C53434) als Vertragspartner für Echtgeldspiele und Stars Mobile Limited (Isle of Man, 008457V) für Spielgeldspiele. Die UK Gambling Commission führt dagegen Stars Interactive Limited als Lizenzinhaber unter Konto 39108. Die Bedingungen erklären, dass TSG die Echtgeldspiele unter dieser Lizenz bereitstellt; die drei Gesellschaften und ihre Rollen sind nicht gleichzusetzen.',
+    regulatorStatus: 'Aktive UKGC-Lizenzaktivitäten und aktive pokerstars.uk-Domain für Stars Interactive Limited',
+    regulatorySummary: 'Das öffentliche Register der UK Gambling Commission führt Stars Interactive Limited unter Konto 39108 mit fünf aktiven Remote-Aktivitäten: Casino Remote, Gambling Software Remote, General Betting Standard – Real Event Remote, General Betting Standard – Virtual Event Remote und Pool Betting Remote. Das zugehörige Domainregister führt www.pokerstars.uk als aktiv. Die Prüfung bezieht sich auf diesen Registereintrag und Großbritannien.',
+    scopeNote: 'Der Lizenzinhaber im UKGC-Konto 39108 ist Stars Interactive Limited. Die britischen PokerStars-Bedingungen nennen TSG Interactive Plc als Vertragspartner für Echtgeldspiele und Stars Mobile Limited für Spielgeldspiele. TSG stellt Echtgeldspiele laut Bedingungen unter Bezug auf Konto 39108 bereit. Daraus wird weder eine Gleichsetzung der Gesellschaften noch eine Genehmigung für andere Länder oder regionale Websites abgeleitet.',
+    product: 'Die britischen Bedingungen beziehen sich auf Poker-Dienste, Casinospielregeln und Sportregeln. Dies beschreibt die in den Bedingungen genannten Produktbereiche; das aktuelle Angebot, die Verfügbarkeit und der Kontoablauf wurden nicht unabhängig praktisch getestet.',
+    games: 'Die Bedingungen nennen Poker-, Turnier- und Casinospielregeln. Einzelne Spieletitel, Anbieter, Versionen, RTP-Werte und die Verfügbarkeit bestimmter Spiele wurden nicht unabhängig geprüft.',
+    payments: 'Die Bedingungen behandeln Einzahlungen, Guthaben, Verifizierung und Auszahlungsbedingungen. Es wurde kein Konto eröffnet und keine Einzahlung oder Auszahlung getestet; Zahlungsmethoden, Gebühren, Limits und tatsächliche Bearbeitungszeiten sind daher nicht als eigene Testergebnisse ausgewiesen.',
+    bonuses: 'Die Bedingungen verweisen auf allgemeine Promotionsbedingungen und auf Angebotsdetails für einzelne Aktionen. Ein konkreter Bonusbetrag wird nicht genannt, da Teilnahmeberechtigung und aktuelle Aktionsbedingungen nicht über ein Konto geprüft wurden.',
+    support: 'Die britische Website verweist auf Hilfe und Support. Reaktionszeiten, Lösungsqualität und die tatsächliche Erreichbarkeit des Kundendienstes wurden nicht praktisch getestet.',
+    saferPlay: 'Die Website verweist auf Responsible Gaming und Set Limits; die Bedingungen beschreiben außerdem Kontobeschränkungen und Selbstausschluss. Die praktische Funktion von Limits, Auszeiten und Ausschlusswerkzeugen wurde nicht getestet.',
+    languages: 'Dieses Profil prüft ausschließlich die englischsprachigen britischen Bedingungen. Es enthält keine Aussage zur Sprachverfügbarkeit oder Benutzerfreundlichkeit anderer PokerStars-Websites.',
+    enforcement: 'Das UKGC-Register weist für Stars Interactive Limited unter Konto 39108 zum Prüfzeitpunkt keine behördlichen Maßnahmen aus. Diese Aussage gilt ausschließlich für den genannten Registereintrag und ist keine allgemeine Bestätigung für PokerStars, die Flutter Group oder andere Gesellschaften und Märkte.'
   }
 };
-
 
 export interface GermanMarketNote {
   market: string;
@@ -205,6 +219,23 @@ export const germanMarketNotes: Record<string, GermanMarketNote[]> = {
       market: 'Separate stationäre Betreiber der Rank Group',
       status: 'Gruppenvergleich in Höhe von 5,012 Mio. GBP – getrennt vom Online-Lizenznehmer',
       summary: 'Am 7. Oktober 2026 teilte die UKGC mit, dass die Rank-Group-Gesellschaften Grosvenor Casinos Limited, Grosvenor Casinos (GC) Limited und Gaming Group Limited zusammen 5 Millionen GBP zahlen sollen. Hintergrund waren Mängel bei der Geldwäscheprävention und der sozialen Verantwortung in 51 stationären Casinos; außerdem wurde ein unabhängiges Audit verlangt. Die separate UKGC-Entscheidung gegen Grosvenor Casinos Limited (Konto 614) dokumentiert eine Zahlung von 5.012.261 GBP anstelle einer Geldstrafe sowie Feststellungen zu Geldwäscheprävention und Kundeninteraktion vor Ort. Dabei handelt es sich um andere juristische Personen innerhalb der Rank Group. Die UKGC-Einträge zu den Konten 614, 34161 und 33465 umfassen sowohl stationäre als auch Remote-Aktivitäten. Keiner davon belegt jedoch den Vertragspartner oder die Domainzuordnung von grosvenorcasinos.com; laut Betreiber ist dies Rank Interactive (Gibraltar) Limited, Konto 57924. Die Maßnahme vom 7. Oktober betrifft den stationären Casino-Betrieb der Gruppe und ist keine behördliche Maßnahme gegen diesen Online-Lizenznehmer.'
+    }
+  ],
+  'pokerstars': [
+    {
+      market: 'Großbritannien',
+      status: 'Fünf aktive UKGC-Remote-Aktivitäten und aktive pokerstars.uk-Domain',
+      summary: 'Das UKGC-Register führt Stars Interactive Limited unter Konto 39108 mit fünf aktiven Remote-Aktivitäten; das zugehörige Domainregister führt www.pokerstars.uk als aktiv. Die britischen Bedingungen nennen TSG Interactive Plc als Vertragspartner für Echtgeldspiele und Stars Mobile Limited für Spielgeldspiele. Der Registereintrag bleibt auf Großbritannien und die genannte Gesellschaft begrenzt.'
+    },
+    {
+      market: 'USA und Gebiete unter anwendbaren Sanktionen',
+      status: 'In den britischen Anbieterbedingungen als verbotene Jurisdiktionen aufgeführt',
+      summary: 'Die PokerStars-UK-Bedingungen nennen die Vereinigten Staaten und Gebiete, die einschlägigen Handels- oder Wirtschaftssanktionen unterliegen, als verbotene Jurisdiktionen. Dies ist eine Aussage aus den Anbieterbedingungen und keine vollständige rechtliche Bewertung anderer Länder.'
+    },
+    {
+      market: 'Weitere Gebiete und regionale Websites',
+      status: 'In diesem britischen Profil nicht geprüft',
+      summary: 'Die Prüfung von UKGC-Konto 39108 und pokerstars.uk erlaubt keine Aussage über pokerstars.com oder andere regionale PokerStars-Websites. Dort können andere Vertragspartner, Aufsichtsbehörden, Lizenzen und Bedingungen gelten.'
     }
   ]
 };
