@@ -130,6 +130,76 @@ async function audit() {
 
   const findPage = (route) => path.join(outputDirectory, route.replace(/^\/+/, ''), 'index.html');
 
+  // Keep the bilingual Editorial Updates timelines, navigation and correction policy in sync.
+  const changeLogChecks = [
+    {
+      route: '/editorial-updates/',
+      locale: 'en',
+      correctionPhrases: [
+        'For contact details, use the contact channel published',
+        'We do not publish unverified allegations or personal information'
+      ],
+      methodologyHref: '/methodology/'
+    },
+    {
+      route: '/de/editorial-updates/',
+      locale: 'de',
+      correctionPhrases: [
+        'Verwenden Sie für Kontaktdaten den Kontaktweg',
+        'keine unbestätigten Vorwürfe oder personenbezogenen Daten'
+      ],
+      methodologyHref: '/de/methodology/'
+    }
+  ];
+  const changeLogArticleSets = [];
+
+  for (const check of changeLogChecks) {
+    const html = htmlByPath.get(findPage(check.route));
+    if (!html) {
+      errors.push('Missing Editorial Updates page ' + check.route);
+      continue;
+    }
+
+    const articleIds = [...html.matchAll(/<article\\b[^>]*\\bid="([^"]+)"/gi)].map((match) => match[1]);
+    changeLogArticleSets.push({ route: check.route, articleIds });
+
+    const navMatch = html.match(/<aside\\b[^>]*class="[^"]*change-log-index[^"]*"[^>]*>[\\s\\S]*?<nav\\b[^>]*>([\\s\\S]*?)<\\/nav>/i);
+    const navIds = [...(navMatch?.[1] ?? '').matchAll(/href="#([^"]+)"/gi)].map((match) => match[1]);
+    if (!navMatch) {
+      errors.push(check.route + ': editorial timeline navigation is missing');
+    }
+    for (const articleId of articleIds) {
+      if (!navIds.includes(articleId)) {
+        errors.push(check.route + ': timeline navigation is missing #' + articleId);
+      }
+    }
+    if (!navIds.includes('change-log-corrections')) {
+      errors.push(check.route + ': timeline navigation is missing the correction section');
+    }
+
+    const correctionMatch = html.match(/<div\\b[^>]*\\bid="change-log-corrections"[^>]*>([\\s\\S]*?)<\\/div>/i);
+    if (!correctionMatch) {
+      errors.push(check.route + ': correction guidance section is missing');
+    } else {
+      const correctionText = correctionMatch[1].replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ');
+      for (const phrase of check.correctionPhrases) {
+        if (!correctionText.includes(phrase)) {
+          errors.push(check.route + ': correction guidance is missing parity text: ' + phrase);
+        }
+      }
+    }
+
+    const regulatoryEntry = html.match(/<article\\b[^>]*\\bid="entry-regulatory-audit"[^>]*>([\\s\\S]*?)<\\/article>/i);
+    if (!regulatoryEntry?.[1].includes('href="' + check.methodologyHref + '"')) {
+      errors.push(check.route + ': regulatory source audit entry is missing its methodology link');
+    }
+  }
+
+  if (changeLogArticleSets.length === 2 &&
+      JSON.stringify(changeLogArticleSets[0].articleIds) !== JSON.stringify(changeLogArticleSets[1].articleIds)) {
+    errors.push('English and German Editorial Updates pages must contain the same dated entries in the same order');
+  }
+
   for (const [topic, enRoute, deRoute] of parityTopics) {
     for (const route of [enRoute, deRoute]) {
       const html = htmlByPath.get(findPage(route));
@@ -226,7 +296,7 @@ async function audit() {
   console.log(
     'Editorial and internal-link audit passed: ' + files.length + ' HTML files, ' +
     checkedLinks.size + ' internal links, 7 bilingual guide topic pairs, 12 related-reading blocks, ' +
-    'methodology evidence/scoring parity, four market-status guides and four landing-page navigation sets.'
+    'methodology evidence/scoring parity, bilingual change-log entry/navigation/correction parity, four market-status guides and four landing-page navigation sets.'
   );
 }
 
