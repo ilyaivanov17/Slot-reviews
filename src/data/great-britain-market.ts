@@ -20,7 +20,8 @@ const accounts = {
   betway: '39372',
   leovegas: '39198',
   unibet: '45322',
-  grosvenor: '57924'
+  grosvenor: '57924',
+  pokerstars: '39108'
 };
 
 const activities = {
@@ -48,8 +49,8 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
     de: 'Glücksspiel-Marktcheck Großbritannien | Slot Reviews'
   },
   description: {
-    en: 'A dated check of six casino website profiles against the UK Gambling Commission business, licence and domain registers. The scope is Great Britain: England, Scotland and Wales.',
-    de: 'Datierter Abgleich von sechs Casino-Website-Profilen mit den Unternehmens-, Lizenz- und Domainregistern der UK Gambling Commission. Der Geltungsbereich ist Großbritannien: England, Schottland und Wales.'
+    en: 'A dated check of seven casino website profiles against the UK Gambling Commission business, licence and domain registers. The scope is Great Britain: England, Scotland and Wales.',
+    de: 'Datierter Abgleich von sieben Casino-Website-Profilen mit den Unternehmens-, Lizenz- und Domainregistern der UK Gambling Commission. Der Geltungsbereich ist Großbritannien: England, Schottland und Wales.'
   },
   eyebrow: { en: 'MARKET EXPLORER / GREAT BRITAIN', de: 'MARKT-EXPLORER / GROSSBRITANNIEN' },
   headingFirst: { en: 'The licence matters.', de: 'Die Lizenz zählt.' },
@@ -62,9 +63,9 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
   authorityShort: 'UKGC',
   registerName: 'Public Register of gambling businesses',
   sourceUrl: businessRegister,
-  sourceLastUpdated: '2026-11-10',
-  checkedOn: '2026-11-11',
-  nextReview: '2026-12-11',
+  sourceLastUpdated: '2026-11-15',
+  checkedOn: '2026-11-16',
+  nextReview: '2026-12-15',
   categories: Object.entries(licenceCategories).map(([id, label]) => ({ id, label })),
   scopeNote: {
     en: 'The Gambling Commission states that its Gambling Act 2005 jurisdiction covers England, Scotland and Wales. Gambling regulation in Northern Ireland is devolved and is outside the Commission’s ordinary gambling remit (the National Lottery is a separate exception). This page must therefore be read as a Great Britain check, not a United Kingdom-wide licence search.',
@@ -244,6 +245,29 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       sources: [
         { label: 'UKGC public-register search for stake.com', url: 'https://www.gamblingcommission.gov.uk/public-register/businesses/results?business-search=stake.com' },
         { label: 'UKGC consumer notice — Stake leaving the Great Britain market', url: 'https://www.gamblingcommission.gov.uk/news/article/consumer-information-notice-stake-leaving-gb-market' }
+      ]
+    }
+    ,
+    {
+      slug: 'pokerstars',
+      name: 'PokerStars',
+      reviewedDomain: profileDomain('pokerstars'),
+      exactDomainStatus: 'listed',
+      operator: 'Stars Interactive Limited',
+      accountNumber: accounts.pokerstars,
+      licenceStatusLabel: { en: 'Active', de: 'Aktiv' },
+      domains: [
+        { domain: 'www.pokerstars.uk', statusLabel: { en: 'Active', de: 'Aktiv' }, categories: [], sourceUrl: domainUrl(accounts.pokerstars) }
+      ],
+      activities: [activities.casino, activities.software, activities.real, activities.virtual, activities.pool],
+      note: {
+        en: 'The UKGC register records Stars Interactive Limited (account 39108) with five active remote activities and lists www.pokerstars.uk as an active domain. The operator’s UK terms identify TSG Interactive Plc as the contracting party for Real Money Games and Stars Mobile Limited for Play Money Games; neither should be substituted for the UKGC licensee named in account 39108. This record is specific to Great Britain and is not a product-quality assessment or an endorsement.',
+        de: 'Das UKGC-Register führt Stars Interactive Limited (Konto 39108) mit fünf aktiven Remote-Aktivitäten und listet www.pokerstars.uk als aktive Domain. Die britischen Anbieterbedingungen nennen TSG Interactive Plc als Vertragspartner für Echtgeldspiele und Stars Mobile Limited für Spielgeldspiele; keine dieser Gesellschaften darf anstelle des im UKGC-Konto 39108 genannten Lizenzinhabers eingesetzt werden. Dieser Eintrag bezieht sich ausschließlich auf Großbritannien und ist weder eine Produktqualitätsbewertung noch eine Empfehlung.'
+      },
+      sources: [
+        { label: 'UKGC licence summary — account 39108', url: businessUrl(accounts.pokerstars) },
+        { label: 'UKGC domain names — account 39108', url: domainUrl(accounts.pokerstars) },
+        { label: 'UKGC regulatory actions — account 39108', url: actionsUrl(accounts.pokerstars) }
       ]
     }
   ]
