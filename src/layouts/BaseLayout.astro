@@ -21,7 +21,7 @@ const cleanPath = stripLocalePrefix(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, 'https://slot-reviews.com').toString();
 const socialImage = new URL(image, 'https://slot-reviews.com').toString();
 const pageLocale = ['de', 'es', 'fr'].includes(lang) ? lang : 'en';
-const localeAlternates: LocaleEdition[] = hasLocaleRoute(cleanPath)
+const localeAlternates: LocaleEdition[] = !noindex && hasLocaleRoute(cleanPath)
   ? languageEditions.filter((edition) => edition.status === 'published')
   : [];
 const englishAlternate = new URL(cleanPath, 'https://slot-reviews.com').toString();
