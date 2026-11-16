@@ -319,7 +319,7 @@ const pageSchema = {
               </select>
             </label>
             <label for="watch-freshness"><span>{copy.reviewSourceLabel}</span>
-              <select id="watch-freshness"><option value="all">{copy.freshnessAll}</option><option value="current">{copy.freshnessWithin}</option><option value="due">{freshnessCopy.dueFilter}</option></select>
+              <select id="watch-freshness"><option value="all">{copy.freshnessAll}</option><option value="current">{copy.freshnessWithin}</option><option value="due">{copy.freshnessDueFilter}</option></select>
             </label>
             <label for="watch-state"><span>{copy.stateLabel}</span>
               <select id="watch-state"><option value="all">{copy.allStates}</option><option value="register">{copy.stateRegister}</option><option value="follow-up">{copy.stateFollowUp}</option></select>
@@ -348,8 +348,8 @@ const pageSchema = {
                   <b class={'watch-record-status watch-record-status--' + state}>{localizedStatus(record.statusLabel)}</b>
                 </div>
                 <div class={`watch-review-deadline ${initialFreshness === 'due' ? 'is-due' : ''}`} data-watch-review>
-                  <div><span>{copy.reviewSourceLabel}</span><strong data-watch-freshness-label>{initialFreshness === 'due' ? freshnessCopy.due : freshnessCopy.current}</strong></div>
-                  <small data-watch-recheck-date>{freshnessCopy.next}: {formatDate(nextReviewIso)}</small>
+                  <div><span>{copy.reviewSourceLabel}</span><strong data-watch-freshness-label>{initialFreshness === 'due' ? copy.freshnessDue : copy.freshnessCurrent}</strong></div>
+                  <small data-watch-recheck-date>{copy.nextReview}: {formatDate(nextReviewIso)}</small>
                 </div>
                 <div class="watch-record-title">
                   <div><span>{copy.legalEntity}</span><h3>{entity.name}</h3></div>
