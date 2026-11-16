@@ -160,10 +160,10 @@ async function audit() {
       continue;
     }
 
-    const articleIds = [...html.matchAll(/<article\\b[^>]*\\bid="([^"]+)"/gi)].map((match) => match[1]);
+    const articleIds = [...html.matchAll(/<article\b[^>]*\bid="([^"]+)"/gi)].map((match) => match[1]);
     changeLogArticleSets.push({ route: check.route, articleIds });
 
-    const navMatch = html.match(/<aside\\b[^>]*class="[^"]*change-log-index[^"]*"[^>]*>[\\s\\S]*?<nav\\b[^>]*>([\\s\\S]*?)<\\/nav>/i);
+    const navMatch = html.match(/<aside\b[^>]*class="[^"]*change-log-index[^"]*"[^>]*>[\s\S]*?<nav\b[^>]*>([\s\S]*?)<\/nav>/i);
     const navIds = [...(navMatch?.[1] ?? '').matchAll(/href="#([^"]+)"/gi)].map((match) => match[1]);
     if (!navMatch) {
       errors.push(check.route + ': editorial timeline navigation is missing');
@@ -177,11 +177,11 @@ async function audit() {
       errors.push(check.route + ': timeline navigation is missing the correction section');
     }
 
-    const correctionMatch = html.match(/<div\\b[^>]*\\bid="change-log-corrections"[^>]*>([\\s\\S]*?)<\\/div>/i);
+    const correctionMatch = html.match(/<div\b[^>]*\bid="change-log-corrections"[^>]*>([\s\S]*?)<\/div>/i);
     if (!correctionMatch) {
       errors.push(check.route + ': correction guidance section is missing');
     } else {
-      const correctionText = correctionMatch[1].replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ');
+      const correctionText = correctionMatch[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
       for (const phrase of check.correctionPhrases) {
         if (!correctionText.includes(phrase)) {
           errors.push(check.route + ': correction guidance is missing parity text: ' + phrase);
@@ -189,7 +189,7 @@ async function audit() {
       }
     }
 
-    const regulatoryEntry = html.match(/<article\\b[^>]*\\bid="entry-regulatory-audit"[^>]*>([\\s\\S]*?)<\\/article>/i);
+    const regulatoryEntry = html.match(/<article\b[^>]*\bid="entry-regulatory-audit"[^>]*>([\s\S]*?)<\/article>/i);
     if (!regulatoryEntry?.[1].includes('href="' + check.methodologyHref + '"')) {
       errors.push(check.route + ': regulatory source audit entry is missing its methodology link');
     }
