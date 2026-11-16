@@ -6,10 +6,22 @@ import { casinos } from '../../../data/casinos';
 import { germanCasinoCopy, germanMarketNotes } from '../../../i18n/german-casinos';
 
 export function getStaticPaths() {
-  return casinos.map((profile) => ({
-    params: { slug: profile.slug },
-    props: { profile, copy: germanCasinoCopy[profile.slug] }
-  }));
+  const requiredCopyFields = [
+    'intro', 'operator', 'regulatorStatus', 'regulatorySummary', 'scopeNote',
+    'product', 'games', 'payments', 'bonuses', 'support', 'saferPlay', 'languages'
+  ] as const;
+
+  return casinos.map((profile) => {
+    const copy = germanCasinoCopy[profile.slug];
+    if (!copy || requiredCopyFields.some((field) => !copy[field]?.trim())) {
+      throw new Error(`Missing or incomplete German casino copy for ${profile.slug}.`);
+    }
+
+    return {
+      params: { slug: profile.slug },
+      props: { profile, copy }
+    };
+  });
 }
 const { profile, copy } = Astro.props;
 const searchMetadata: Record<string, { title: string; description: string }> = {
