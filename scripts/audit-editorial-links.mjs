@@ -173,12 +173,12 @@ async function audit() {
       continue;
     }
     const visibleText = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+    const compactText = visibleText.replace(/\s+/g, '');
     for (const item of expected) {
       if (!html.includes(item)) errors.push(route + ': missing methodology item ' + item);
     }
     for (const weight of ['20', '15', '10']) {
-      const pattern = new RegExp('\\\\b' + weight + '\\\\s*%');
-      if (!pattern.test(visibleText)) errors.push(route + ': review scoring table is missing weight ' + weight + '%');
+      if (!compactText.includes(weight + '%')) errors.push(route + ': review scoring table is missing weight ' + weight + '%');
     }
   }
 
