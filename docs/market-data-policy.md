@@ -60,7 +60,7 @@ For each review cycle:
 - Do not offer or link to an unlisted international domain as an alternative way to access gambling.
 - Include the GGL primary-source link and a plain-language note that the check is informational, bounded and dated.
 - Keep player-protection information visible and avoid promotional copy or inducements in the Market Explorer.
-- The filter is limited to the seven Slot Reviews profiles in the current directory. Zero results in a category do not mean that the entire German market has zero licensees in that category. Zero results in a category do not mean that the entire German market has zero licensees in that category.
+- The filter is limited to the seven Slot Reviews profiles in the current directory. Zero results in a category do not mean that the entire German market has zero licensees in that category.
 
 
 ## Great Britain — Gambling Commission Public Register
