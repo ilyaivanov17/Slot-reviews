@@ -167,8 +167,9 @@ This follow-up updates the dated public-source market records after PokerStars b
 The GGL Whitelist showed a snapshot date of 15 November 2026 and was checked by Slot Reviews on 16 November 2026. It lists Reel Germany Limited for:
 - Online-Poker — `pokerstars.de` (first permission date 22 March 2023).
 - Virtuelle Automatenspiele — `pokerstars.de/vegas` (first permission date 22 March 2023).
+- A separate entry names Cyan Blue International Limited for Sportwetten at `pokerstars.de/sports` (first permission date 17 June 2024). This is a distinct legal entity and is not attributed to Reel Germany Limited.
 
-The Slot Reviews PokerStars profile is limited to the Great Britain host `www.pokerstars.uk`. The German domain entries belong to Reel Germany Limited and are not applied to the UK host or to the separate UKGC licensee record.
+The Slot Reviews PokerStars profile is limited to the Great Britain host `www.pokerstars.uk`. The German online-poker and virtual-slots domain entries belong to Reel Germany Limited; the sports domain entry belongs to Cyan Blue International Limited. These entities and their domains are not applied to the UK host or to the separate UKGC licensee record.
 
 ### Great Britain — UK Gambling Commission
 
