@@ -34,8 +34,7 @@ function decodeEntities(value) {
 }
 
 function getAttribute(tag, attributeName) {
-  const escapedName = attributeName.replace(/[.*+?^\u005c\u005c{}()|[\u005c\u005c]]/g, '\\$&');
-  const pattern = new RegExp('(?:^|\\s)' + escapedName + '\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27|([^\\s>]+))', 'i');
+  const pattern = new RegExp('(?:^|\\s)' + attributeName + '\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27|([^\\s>]+))', 'i');
   const match = tag.match(pattern);
   return match ? decodeEntities(match[1] ?? match[2] ?? match[3] ?? '') : null;
 }
@@ -45,23 +44,34 @@ function getTags(html, name) {
 }
 
 function getMetaContent(html, name) {
-  return getTags(html, 'meta').find((tag) => getAttribute(tag, 'name')?.toLowerCase() === name.toLowerCase())
-    ? getAttribute(getTags(html, 'meta').find((tag) => getAttribute(tag, 'name')?.toLowerCase() === name.toLowerCase()), 'content')
-    : null;
+  const tag = getTags(html, 'meta').find((item) =>
+    getAttribute(item, 'name')?.toLowerCase() === name.toLowerCase()
+  );
+  return tag ? getAttribute(tag, 'content') : null;
 }
 
 function getPropertyContent(html, property) {
-  const tag = getTags(html, 'meta').find((item) => getAttribute(item, 'property')?.toLowerCase() === property.toLowerCase());
+  const tag = getTags(html, 'meta').find((item) =>
+    getAttribute(item, 'property')?.toLowerCase() === property.toLowerCase()
+  );
   return tag ? getAttribute(tag, 'content') : null;
 }
 
 function routeFromRelativePath(relativePath) {
   if (relativePath === 'index.html') return '/';
-  return '/' + relativePath.replace(/index\\.html$/i, '');
+  return '/' + relativePath.replace(/index\.html$/i, '');
 }
 
 function issue(route, message) {
   errors.push(route + ': ' + message);
+}
+
+function parseUrl(value) {
+  try {
+    return value ? new URL(value) : null;
+  } catch {
+    return null;
+  }
 }
 
 async function audit() {
@@ -82,22 +92,28 @@ async function audit() {
     routes.add(route);
 
     const html = await readFile(item.filePath, 'utf8');
-    const titleMatches = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\\/title>/gi)];
-    const descriptions = getTags(html, 'meta').filter((tag) => getAttribute(tag, 'name')?.toLowerCase() === 'description');
-    const canonicalTags = getTags(html, 'link').filter((tag) =>
-      (getAttribute(tag, 'rel') ?? '').toLowerCase().split(/\\s+/).includes('canonical')
+    const titleMatches = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
+    const metaTags = getTags(html, 'meta');
+    const descriptions = metaTags.filter((tag) =>
+      getAttribute(tag, 'name')?.toLowerCase() === 'description'
     );
-    const robots = (getMetaContent(html, 'robots') ?? '').toLowerCase().split(/[\\s,]+/).filter(Boolean);
+    const canonicalTags = getTags(html, 'link').filter((tag) =>
+      (getAttribute(tag, 'rel') ?? '').toLowerCase().split(/\s+/).includes('canonical')
+    );
+    const robots = (getMetaContent(html, 'robots') ?? '').toLowerCase().split(/[\s,]+/).filter(Boolean);
     const noindex = robots.includes('noindex');
     const htmlTag = getTags(html, 'html')[0] ?? '';
     const lang = getAttribute(htmlTag, 'lang');
     const canonicalValue = canonicalTags.length === 1 ? getAttribute(canonicalTags[0], 'href') : null;
-    const canonical = canonicalValue ? new URL(canonicalValue) : null;
+    const canonical = parseUrl(canonicalValue);
     const description = descriptions.length === 1 ? getAttribute(descriptions[0], 'content') : null;
     const ogUrl = getPropertyContent(html, 'og:url');
     const alternates = getTags(html, 'link')
-      .filter((tag) => (getAttribute(tag, 'rel') ?? '').toLowerCase().split(/\\s+/).includes('alternate'))
-      .map((tag) => ({ hreflang: getAttribute(tag, 'hreflang')?.toLowerCase() ?? null, href: getAttribute(tag, 'href') }));
+      .filter((tag) => (getAttribute(tag, 'rel') ?? '').toLowerCase().split(/\s+/).includes('alternate'))
+      .map((tag) => ({
+        hreflang: getAttribute(tag, 'hreflang')?.toLowerCase() ?? null,
+        href: getAttribute(tag, 'href')
+      }));
 
     if (titleMatches.length !== 1 || !titleMatches[0][1].replace(/<[^>]+>/g, '').trim()) {
       issue(route, 'expected exactly one non-empty <title>');
@@ -105,8 +121,8 @@ async function audit() {
     if (descriptions.length !== 1 || !description?.trim()) {
       issue(route, 'expected exactly one non-empty meta description');
     }
-    if (canonicalTags.length !== 1 || !canonicalValue) {
-      issue(route, 'expected exactly one non-empty canonical link');
+    if (canonicalTags.length !== 1 || !canonicalValue || !canonical) {
+      issue(route, 'expected exactly one valid canonical link');
     } else {
       if (canonical.origin !== siteOrigin) issue(route, 'canonical must use ' + siteOrigin);
       if (canonical.pathname !== route || canonical.search || canonical.hash) {
@@ -116,19 +132,19 @@ async function audit() {
 
     const expectedLang = route === '/de' || route.startsWith('/de/') ? 'de' : 'en';
     if (lang !== expectedLang) issue(route, 'html lang should be "' + expectedLang + '"');
-    if (!ogUrl || !canonical || ogUrl !== canonical.href) issue(route, 'og:url must match the canonical URL');
+    if (!ogUrl || !canonical || ogUrl !== canonical.href) {
+      issue(route, 'og:url must match the canonical URL');
+    }
 
     if (noindex && !robots.includes('nofollow')) {
       issue(route, 'noindex pages should also include nofollow under the current site policy');
     }
-
     if (noindex && alternates.length > 0) {
       issue(route, 'noindex pages must not emit hreflang alternates');
     }
 
     pages.push({
       route,
-      html,
       noindex,
       lang,
       canonical: canonical?.href ?? null,
@@ -160,17 +176,16 @@ async function audit() {
         issue(page.route, 'hreflang alternate is missing hreflang or href');
         continue;
       }
-      if (alternateMap.has(alternate.hreflang)) issue(page.route, 'duplicate hreflang "' + alternate.hreflang + '"');
+      if (alternateMap.has(alternate.hreflang)) {
+        issue(page.route, 'duplicate hreflang "' + alternate.hreflang + '"');
+      }
       alternateMap.set(alternate.hreflang, alternate.href);
 
-      let target;
-      try {
-        target = new URL(alternate.href);
-      } catch {
+      const target = parseUrl(alternate.href);
+      if (!target) {
         issue(page.route, 'invalid hreflang URL for "' + alternate.hreflang + '"');
         continue;
       }
-
       if (target.origin !== siteOrigin || target.search || target.hash) {
         issue(page.route, 'hreflang URLs must be clean URLs on the production origin');
         continue;
@@ -180,7 +195,6 @@ async function audit() {
       if (!targetPage || targetPage.noindex || targetPage.canonical !== target.href) {
         issue(page.route, 'hreflang "' + alternate.hreflang + '" must point to an indexable canonical page');
       }
-
       if (alternate.hreflang === 'en' && target.pathname.startsWith('/de/')) {
         issue(page.route, 'hreflang="en" must point to the English edition');
       }
@@ -207,7 +221,9 @@ async function audit() {
           issue(page.route, 'expected hreflang="' + code + '" to point to ' + href);
         }
       }
-      if (alternateMap.size !== 3) issue(page.route, 'expected exactly en, de and x-default hreflang links');
+      if (alternateMap.size !== 3) {
+        issue(page.route, 'expected exactly en, de and x-default hreflang links');
+      }
 
       const counterpart = page.lang === 'de' ? englishPage : germanPage;
       const reciprocalCode = page.lang === 'de' ? 'en' : 'de';
@@ -230,20 +246,18 @@ async function audit() {
     throw new Error('dist/sitemap.xml is missing. The build must generate the sitemap.');
   }
 
-  const sitemapUrls = [...sitemapXml.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/gi)]
+  const sitemapUrls = [...sitemapXml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)]
     .map((match) => decodeEntities(match[1].trim()));
   const sitemapSet = new Set(sitemapUrls);
 
   if (sitemapUrls.length !== sitemapSet.size) {
     issue('/sitemap.xml', 'contains duplicate URLs');
   }
-
   for (const page of indexablePages) {
     if (page.canonical && !sitemapSet.has(page.canonical)) {
       issue('/sitemap.xml', 'is missing indexable page ' + page.canonical);
     }
   }
-
   for (const url of sitemapSet) {
     if (!indexablePages.some((page) => page.canonical === url)) {
       issue('/sitemap.xml', 'contains a URL that is not an indexable page: ' + url);
