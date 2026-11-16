@@ -212,6 +212,7 @@ const directorySchema = {
           <p class="eyebrow"><span class="eyebrow-line"></span> {copy.eyebrow}</p>
           <h1>{copy.h1}<br/><em>{copy.h1em}</em></h1>
           <p class="inner-lede">{copy.intro}</p>
+          <a class="regulator-watch-cta" href={'/' + (isGerman ? 'de/' : '') + 'regulatory-watch/'}>{isGerman ? 'Regulatory Watch – alle Prüfstände ansehen ↗' : 'Open Regulatory Watch – browse every checked record ↗'}</a>
           <div class="inner-hero-meta">
             <span><i></i> {regulators.length} {isGerman ? 'AUFSICHTSBEHÖRDEN' : 'REGULATORS'}</span>
             <span>{totalRecords} {isGerman ? 'LIZENZEINTRÄGE' : 'LICENCE RECORDS'}</span>
@@ -528,4 +529,7 @@ const directorySchema = {
   @media(prefers-reduced-motion:reduce){
     .regulator-quick-nav>a,.regulator-record-card,.regulator-record-profiles>a{transition:none}
   }
+  .regulator-watch-cta{display:inline-flex;align-items:center;gap:9px;margin-top:16px;color:#d8be84;font:700 10px/1.5 var(--mono);text-decoration:underline;text-decoration-color:#8f794c;text-underline-offset:5px}
+  .regulator-watch-cta:hover{color:#f0deb1}
+  .regulator-watch-cta:focus-visible{outline:2px solid #d8be84;outline-offset:4px}
 </style>

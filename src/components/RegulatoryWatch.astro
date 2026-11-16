@@ -1,0 +1,475 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { casinos } from '../data/casinos';
+
+interface Props {
+  locale?: 'en' | 'de';
+}
+
+const { locale = 'en' } = Astro.props;
+const isGerman = locale === 'de';
+
+const copy = isGerman ? {
+  title: 'Regulatory Watch: Lizenzregister & Prüfstände | Slot Reviews',
+  description: 'Datierte Recherche zu Casino-Lizenzen, Aufsichtsregistern, Betreibergesellschaften und offenen Nachweisfragen – mit direkten Quellenlinks.',
+  eyebrow: 'REGULATORY WATCH / QUELLENARCHIV',
+  h1: 'Was die Register',
+  h1em: 'wirklich zeigen.',
+  intro: 'Ein durchsuchbarer Überblick über die Lizenz- und Registereinträge in unseren recherchierten Casino-Profilen. Jeder Datensatz nennt die Gesellschaft, den Tätigkeitsumfang, den Nachweistyp und das Datum der Quellenprüfung.',
+  latest: 'LETZTE QUELLENPRÜFUNG',
+  authorityCount: 'AUFSICHTSBEHÖRDEN',
+  recordCount: 'LIZENZDATENSÄTZE',
+  followUpCount: 'DATENSÄTZE MIT WEITEREM PRÜFBEDARF',
+  followUpTitle: 'Wo wir genauer hinsehen.',
+  followUpIntro: 'Diese Einträge enthalten widersprüchliche Registerangaben oder beruhen teilweise auf Informationen des Betreibers. Das ist eine redaktionelle Kennzeichnung des Nachweisstands – keine Feststellung über die Gültigkeit einer Lizenz oder das Verhalten eines Unternehmens.',
+  followUpConflict: 'Widersprüchliche Quellen',
+  followUpOperator: 'Betreiberangabe',
+  followUpMixed: 'Register + Betreiberangabe',
+  searchLabel: 'DATENSÄTZE DURCHSUCHEN',
+  searchPlaceholder: 'Aufsicht, Gesellschaft, Marke, Domain oder Lizenznummer',
+  regulatorLabel: 'AUFSICHTSBEHÖRDE',
+  allAuthorities: 'Alle Aufsichtsbehörden',
+  evidenceLabel: 'NACHWEISART',
+  allEvidence: 'Alle Nachweisarten',
+  evidenceRegister: 'Aufsichtsregister',
+  evidenceOperator: 'Angabe des Betreibers',
+  evidenceMixed: 'Register + Betreiberangabe',
+  stateLabel: 'PRÜFSTATUS',
+  allStates: 'Alle Prüfstände',
+  stateRegister: 'Registereintrag dokumentiert',
+  stateFollowUp: 'Weitere Bestätigung erforderlich',
+  reset: 'Filter zurücksetzen',
+  count: (shown: number, total: number) => shown + ' von ' + total + ' Datensätzen angezeigt',
+  empty: 'Keine passenden Datensätze gefunden. Ändern Sie die Suche oder setzen Sie die Filter zurück.',
+  legalEntity: 'JURISTISCHE PERSON',
+  authority: 'AUFSICHTSBEHÖRDE',
+  jurisdiction: 'MARKT / GEBIET',
+  licenceNumber: 'LIZENZ- / KONTONUMMER',
+  scope: 'TÄTIGKEITSUMFANG (ORIGINALWORTLAUT)',
+  checked: 'QUELLE GEPRÜFT',
+  brand: 'ZUGEORDNETES MARKENPROFIL',
+  openProfile: 'Profil öffnen',
+  sources: 'Quellen öffnen',
+  sourceCount: (n: number) => n + (n === 1 ? ' Quelle' : ' Quellen'),
+  sourceNote: 'QUELLENHINWEIS (ORIGINALSPRACHE)',
+  noteTitle: 'Momentaufnahme statt Live-Feed',
+  note: 'Regulatory Watch ist eine redaktionelle Rechercheansicht, kein automatischer Echtzeit-Feed einer Aufsichtsbehörde. Die angezeigten Daten spiegeln die jeweils genannten Prüfzeitpunkte wider. Für den aktuellen Rechtsstatus öffnen Sie bitte das verlinkte Originalregister. Eine Lizenz gilt nur für die genannte Gesellschaft, Tätigkeit, Domain und Jurisdiktion.',
+  linkRegulators: 'Alle Registereinträge ansehen',
+  linkUpdates: 'Änderungsprotokoll lesen'
+} : {
+  title: 'Regulatory Watch: Casino Licence & Register Checks | Slot Reviews',
+  description: 'Dated research into casino licences, regulator registers, operating companies and open evidence questions, with direct links to primary sources.',
+  eyebrow: 'REGULATORY WATCH / SOURCE ARCHIVE',
+  h1: 'What the registers',
+  h1em: 'actually show.',
+  intro: 'A searchable view of the licence and register records in our researched casino profiles. Each record identifies the company, activity scope, evidence type and date the source was checked.',
+  latest: 'LATEST SOURCE CHECK',
+  authorityCount: 'REGULATORS',
+  recordCount: 'LICENCE RECORDS',
+  followUpCount: 'RECORDS NEEDING FURTHER REVIEW',
+  followUpTitle: 'Where we look more closely.',
+  followUpIntro: 'These entries contain conflicting regulator records or rely in part on operator-published information. This is an editorial description of the evidence available – not a finding about licence validity or company conduct.',
+  followUpConflict: 'Conflicting sources',
+  followUpOperator: 'Operator-published',
+  followUpMixed: 'Register + operator information',
+  searchLabel: 'SEARCH THE RECORDS',
+  searchPlaceholder: 'Regulator, company, brand, domain or licence number',
+  regulatorLabel: 'REGULATOR',
+  allAuthorities: 'All regulators',
+  evidenceLabel: 'EVIDENCE TYPE',
+  allEvidence: 'All evidence types',
+  evidenceRegister: 'Regulator register',
+  evidenceOperator: 'Operator-published',
+  evidenceMixed: 'Register + operator information',
+  stateLabel: 'REVIEW STATUS',
+  allStates: 'All review states',
+  stateRegister: 'Register record documented',
+  stateFollowUp: 'Further confirmation needed',
+  reset: 'Reset filters',
+  count: (shown: number, total: number) => shown + ' of ' + total + ' records shown',
+  empty: 'No records match these filters. Change the search or reset the filters.',
+  legalEntity: 'LEGAL ENTITY',
+  authority: 'REGULATOR',
+  jurisdiction: 'MARKET / TERRITORY',
+  licenceNumber: 'LICENCE / ACCOUNT NUMBER',
+  scope: 'ACTIVITY SCOPE (SOURCE WORDING)',
+  checked: 'SOURCE CHECKED',
+  brand: 'RELATED BRAND PROFILE',
+  openProfile: 'Open profile',
+  sources: 'Open sources',
+  sourceCount: (n: number) => n + (n === 1 ? ' source' : ' sources'),
+  sourceNote: 'SOURCE NOTE (ORIGINAL LANGUAGE)',
+  noteTitle: 'A dated snapshot, not a live feed',
+  note: 'Regulatory Watch is an editorial research view, not an automated real-time feed from a regulator. The records reflect the specific source-check dates shown on each entry. For current legal status, open the linked original register. A licence applies only to the named company, activity, domain and jurisdiction.',
+  linkRegulators: 'Browse all regulator records',
+  linkUpdates: 'Read the editorial change log'
+};
+
+const jurisdictionLabels: Record<string, string> = {
+  'Great Britain': 'Great Britain',
+  'Malta': 'Malta',
+  'Gibraltar': 'Gibraltar',
+  'Ireland': isGerman ? 'Irland' : 'Ireland',
+  'Curaçao': 'Curaçao'
+};
+
+function localizedStatus(value: string): string {
+  if (!isGerman) return value;
+  const labels: Record<string, string> = {
+    'Active — regulator register': 'Aktiv — Aufsichtsregister',
+    'Licensed — MGA register': 'Lizenziert — MGA-Register',
+    'Listed — Gibraltar B2C remote licence register': 'Im Gibraltar-B2C-Fernlizenzregister aufgeführt',
+    'Operator-published — scope not independently rechecked': 'Vom Betreiber veröffentlicht — Umfang nicht unabhängig erneut geprüft',
+    'Licensee listed — GRAI register; number and activity stated by operator': 'Lizenznehmer im GRAI-Register; Nummer und Tätigkeit vom Betreiber angegeben',
+    'Licensee listed — GRAI register; number and activity in Irish operator disclosure': 'Lizenznehmer im GRAI-Register; Nummer und Tätigkeit in irischer Betreiberangabe',
+    'Licensee listed — GRAI register; number and activity in Unibet Ireland disclosure': 'Lizenznehmer im GRAI-Register; Nummer und Tätigkeit in der irischen Unibet-Angabe',
+    'Conflicting regulator records — certificate Active; register Assessment in progress / expiry 9 June 2026': 'Widersprüchliche Aufsichtsunterlagen — Zertifikat aktiv; Register: Prüfung läuft / Ablauf 9. Juni 2026',
+    'Active — separate Rank Group entity; not the website operator': 'Aktiv — separate Rank-Group-Gesellschaft; nicht Betreiber der Website'
+  };
+  return labels[value] ?? value;
+}
+
+function evidenceLabel(value: string): string {
+  if (value === 'regulator-register') return copy.evidenceRegister;
+  if (value === 'operator-published') return copy.evidenceOperator;
+  return copy.evidenceMixed;
+}
+
+function reviewState(record: (typeof casinos)[number]['licenceRecords'][number]): 'conflict' | 'operator' | 'mixed' | 'register' {
+  if (/conflict|widersprüchlich/i.test(record.statusLabel)) return 'conflict';
+  if (record.evidenceLevel === 'operator-published') return 'operator';
+  if (record.evidenceLevel === 'mixed-regulator-and-operator') return 'mixed';
+  return 'register';
+}
+
+function formatDate(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat(isGerman ? 'de-DE' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC'
+  }).format(date);
+}
+
+const records = casinos.flatMap((profile) => profile.licenceRecords.map((record) => {
+  const entity = profile.entities.find((item) => item.id === record.entityId);
+  if (!entity) {
+    throw new Error('Licence record ' + record.id + ' has no matching entity in ' + profile.slug);
+  }
+  return {
+    profile,
+    record,
+    entity,
+    state: reviewState(record),
+    searchText: [
+      profile.name,
+      profile.homepage,
+      entity.name,
+      entity.jurisdiction,
+      record.authority,
+      record.jurisdiction,
+      record.licenceNumber,
+      record.productScope,
+      record.statusLabel,
+      record.summary,
+      ...record.sources.map((source) => source.label)
+    ].join(' ').toLocaleLowerCase()
+  };
+})).sort((a, b) => new Date(b.record.checkedOn).getTime() - new Date(a.record.checkedOn).getTime());
+
+const authorities = [...new Set(records.map((item) => item.record.authority))].sort((a, b) => a.localeCompare(b));
+const followUpRecords = records.filter((item) => item.state !== 'register');
+const latestCheck = records[0]?.record.checkedOn ?? '';
+const pagePath = '/regulatory-watch/';
+const pageUrl = 'https://slot-reviews.com' + (isGerman ? '/de' : '') + pagePath;
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: copy.title,
+  description: copy.description,
+  url: pageUrl,
+  inLanguage: locale,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: records.length,
+    itemListElement: records.map(({ record, entity, profile }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: record.authority + ' — ' + record.licenceNumber + ' — ' + entity.name,
+      url: pageUrl + '#watch-' + record.id
+    }))
+  }
+};
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={locale}>
+  <div id="top"></div>
+  <SiteHeader active="regulators" />
+  <main class="inner-page regulatory-watch-page">
+    <section class="inner-hero watch-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> {copy.eyebrow}</p>
+        <h1>{copy.h1}<br/><em>{copy.h1em}</em></h1>
+        <p class="inner-lede">{copy.intro}</p>
+        <div class="inner-hero-meta">
+          <span><i></i> {records.length} {copy.recordCount}</span>
+          <span>{authorities.length} {copy.authorityCount}</span>
+          <span>{copy.latest} · {formatDate(latestCheck)}</span>
+        </div>
+      </div>
+      <div class="wrap watch-summary-grid">
+        <article class="watch-summary-card"><span>{copy.recordCount}</span><strong>{String(records.length).padStart(2, '0')}</strong><small>{isGerman ? 'MIT QUELLEN VERKNÜPFT' : 'LINKED TO PRIMARY SOURCES'}</small></article>
+        <article class="watch-summary-card"><span>{copy.authorityCount}</span><strong>{String(authorities.length).padStart(2, '0')}</strong><small>{isGerman ? 'IN DEN PROFILEN ERFASST' : 'COVERED IN OUR PROFILES'}</small></article>
+        <article class="watch-summary-card watch-summary-card--review"><span>{copy.followUpCount}</span><strong>{String(followUpRecords.length).padStart(2, '0')}</strong><small>{isGerman ? 'BETREIBERANGABEN ODER OFFENE FRAGEN' : 'OPERATOR CLAIMS OR OPEN QUESTIONS'}</small></article>
+      </div>
+    </section>
+
+    <section class="watch-body section-light">
+      <div class="wrap watch-wrap">
+        <section class="watch-follow-up" aria-labelledby="watch-follow-up-title">
+          <div class="watch-follow-up__head">
+            <div><span>{isGerman ? 'REDAKTIONELLE NACHPRÜFUNG' : 'EDITORIAL FOLLOW-UP'}</span><h2 id="watch-follow-up-title">{copy.followUpTitle}</h2></div>
+            <p>{copy.followUpIntro}</p>
+          </div>
+          <div class="watch-follow-up__grid">
+            {followUpRecords.map(({ profile, record, entity, state }) => (
+              <article class:list={['watch-follow-card', 'watch-follow-card--' + state]}>
+                <span>{state === 'conflict' ? copy.followUpConflict : state === 'operator' ? copy.followUpOperator : copy.followUpMixed}</span>
+                <strong>{profile.name} / {entity.name}</strong>
+                <small>{record.authority} · {record.licenceNumber}</small>
+                <a href={'/' + (isGerman ? 'de/' : '') + 'casinos/' + profile.slug + '/'}>{copy.openProfile} ↗</a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div class="watch-notice">
+          <span aria-hidden="true">i</span>
+          <div><strong>{copy.noteTitle}</strong><p>{copy.note}</p></div>
+        </div>
+
+        <section class="watch-database" aria-label={isGerman ? 'Durchsuchbare Lizenzdatenbank' : 'Searchable licence database'}>
+          <div class="watch-filter-heading">
+            <div><span>{isGerman ? 'QUELLENVERKNÜPFTE DATENBANK' : 'SOURCE-LINKED DATABASE'}</span><h2>{isGerman ? 'Alle Einträge im Überblick.' : 'Every record, in context.'}</h2></div>
+            <p>{isGerman ? 'Die Suche umfasst Gesellschaften, Marken, Aufsichten, Länder, Lizenznummern und den Originalwortlaut der Nachweise.' : 'Search across companies, brands, regulators, markets, licence numbers and the original wording of the evidence.'}</p>
+          </div>
+
+          <div class="watch-filters">
+            <label class="watch-search-field" for="watch-search"><span>{copy.searchLabel}</span><input id="watch-search" type="search" placeholder={copy.searchPlaceholder} autocomplete="off" /></label>
+            <label for="watch-authority"><span>{copy.regulatorLabel}</span>
+              <select id="watch-authority"><option value="all">{copy.allAuthorities}</option>{authorities.map((authority) => <option value={authority}>{authority}</option>)}</select>
+            </label>
+            <label for="watch-evidence"><span>{copy.evidenceLabel}</span>
+              <select id="watch-evidence">
+                <option value="all">{copy.allEvidence}</option>
+                <option value="regulator-register">{copy.evidenceRegister}</option>
+                <option value="operator-published">{copy.evidenceOperator}</option>
+                <option value="mixed-regulator-and-operator">{copy.evidenceMixed}</option>
+              </select>
+            </label>
+            <label for="watch-state"><span>{copy.stateLabel}</span>
+              <select id="watch-state"><option value="all">{copy.allStates}</option><option value="register">{copy.stateRegister}</option><option value="follow-up">{copy.stateFollowUp}</option></select>
+            </label>
+            <button id="watch-reset" type="button">{copy.reset}</button>
+          </div>
+
+          <p class="watch-result-count" id="watch-count" aria-live="polite">{copy.count(records.length, records.length)}</p>
+
+          <div class="watch-record-grid" id="watch-records">
+            {records.map(({ profile, record, entity, state, searchText }) => (
+              <article
+                class:list={['watch-record-card', 'watch-record-card--' + state]}
+                id={'watch-' + record.id}
+                data-watch-record
+                data-search={searchText}
+                data-authority={record.authority}
+                data-evidence={record.evidenceLevel}
+                data-state={state === 'register' ? 'register' : 'follow-up'}
+              >
+                <div class="watch-record-card__top">
+                  <span>{record.authority}</span>
+                  <b class={'watch-record-status watch-record-status--' + state}>{localizedStatus(record.statusLabel)}</b>
+                </div>
+                <div class="watch-record-title">
+                  <div><span>{copy.legalEntity}</span><h3>{entity.name}</h3></div>
+                  <small>{jurisdictionLabels[record.jurisdiction] ?? record.jurisdiction}</small>
+                </div>
+                <div class="watch-record-facts">
+                  <div><span>{copy.licenceNumber}</span><strong>{record.licenceNumber}</strong></div>
+                  <div><span>{copy.scope}</span><strong>{record.productScope}</strong></div>
+                  <div><span>{copy.checked}</span><strong>{formatDate(record.checkedOn)}</strong></div>
+                  <div><span>{copy.evidenceLabel}</span><strong>{evidenceLabel(record.evidenceLevel)}</strong></div>
+                </div>
+                <div class="watch-record-context">
+                  <span>{copy.brand}</span>
+                  <a href={'/' + (isGerman ? 'de/' : '') + 'casinos/' + profile.slug + '/'}><strong>{profile.name}</strong><small>{new URL(profile.homepage).hostname}</small><b aria-hidden="true">↗</b></a>
+                </div>
+                <details class="watch-record-note">
+                  <summary>{copy.sourceNote}</summary>
+                  <p>{record.summary}</p>
+                </details>
+                <details class="watch-record-sources">
+                  <summary>{copy.sources} <span>{copy.sourceCount(record.sources.length)}</span></summary>
+                  <ul>{record.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a><small>{formatDate(source.checkedOn)}</small></li>)}</ul>
+                </details>
+              </article>
+            ))}
+          </div>
+          <p class="watch-empty" id="watch-empty" hidden>{copy.empty}</p>
+        </section>
+
+        <div class="watch-bottom-links">
+          <a href={'/' + (isGerman ? 'de/' : '') + 'regulators/'}>{copy.linkRegulators} ↗</a>
+          <a href={'/' + (isGerman ? 'de/' : '') + 'editorial-updates/'}>{copy.linkUpdates} ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const watchSearch = document.querySelector<HTMLInputElement>('#watch-search');
+  const watchAuthority = document.querySelector<HTMLSelectElement>('#watch-authority');
+  const watchEvidence = document.querySelector<HTMLSelectElement>('#watch-evidence');
+  const watchState = document.querySelector<HTMLSelectElement>('#watch-state');
+  const watchReset = document.querySelector<HTMLButtonElement>('#watch-reset');
+  const watchRecords = Array.from(document.querySelectorAll<HTMLElement>('[data-watch-record]'));
+  const watchCount = document.querySelector<HTMLElement>('#watch-count');
+  const watchEmpty = document.querySelector<HTMLElement>('#watch-empty');
+  const germanWatch = document.documentElement.lang === 'de';
+
+  if (watchSearch && watchAuthority && watchEvidence && watchState && watchReset && watchCount && watchEmpty) {
+    const updateWatch = () => {
+      const query = watchSearch.value.trim().toLocaleLowerCase();
+      const authority = watchAuthority.value;
+      const evidence = watchEvidence.value;
+      const state = watchState.value;
+      let visible = 0;
+
+      for (const record of watchRecords) {
+        const matchesSearch = !query || (record.dataset.search ?? '').includes(query);
+        const matchesAuthority = authority === 'all' || record.dataset.authority === authority;
+        const matchesEvidence = evidence === 'all' || record.dataset.evidence === evidence;
+        const matchesState = state === 'all' || record.dataset.state === state;
+        const show = matchesSearch && matchesAuthority && matchesEvidence && matchesState;
+        record.hidden = !show;
+        if (show) visible += 1;
+      }
+
+      watchCount.textContent = germanWatch
+        ? visible + ' von ' + watchRecords.length + ' Datensätzen angezeigt'
+        : visible + ' of ' + watchRecords.length + ' records shown';
+      watchEmpty.hidden = visible > 0;
+    };
+
+    watchSearch.addEventListener('input', updateWatch);
+    watchAuthority.addEventListener('change', updateWatch);
+    watchEvidence.addEventListener('change', updateWatch);
+    watchState.addEventListener('change', updateWatch);
+    watchReset.addEventListener('click', () => {
+      watchSearch.value = '';
+      watchAuthority.value = 'all';
+      watchEvidence.value = 'all';
+      watchState.value = 'all';
+      updateWatch();
+      watchSearch.focus();
+    });
+    updateWatch();
+  }
+</script>
+
+<style>
+  .watch-hero{position:relative;overflow:hidden;padding-bottom:64px;background:radial-gradient(ellipse at 86% 20%,#294d35 0,transparent 39%),linear-gradient(122deg,#08120c,#102318 65%,#0b160f);color:#f4efe4}
+  .watch-hero:before{position:absolute;inset:0;background-image:linear-gradient(#c9b27b0a 1px,transparent 1px),linear-gradient(90deg,#c9b27b0a 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(90deg,transparent,#000 80%);content:""}
+  .watch-hero>.wrap:first-child{position:relative;z-index:1;padding-top:clamp(4rem,8vw,7.5rem)}
+  .watch-hero h1{max-width:900px;margin:22px 0 18px;font:600 clamp(48px,7vw,88px)/.92 var(--display);letter-spacing:-.075em}
+  .watch-hero h1 em{font:italic 400 1.05em var(--serif);color:#d6ba7a}
+  .watch-hero .inner-lede{max-width:680px;color:#c5cec4}
+  .watch-hero .inner-hero-meta{margin-top:34px;color:#c6b17f}
+  .watch-summary-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:45px}
+  .watch-summary-card{display:flex;flex-direction:column;gap:12px;padding:21px 23px;border:1px solid #c2a66d65;border-radius:7px;background:linear-gradient(145deg,#ffffff0e,#ffffff04);backdrop-filter:blur(12px)}
+  .watch-summary-card>span,.watch-summary-card>small{color:#c3cbbb;font:8px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+  .watch-summary-card>strong{color:#f0d89e;font:600 42px/.9 var(--display);letter-spacing:-.06em}
+  .watch-summary-card--review>strong{color:#e7c58c}
+  .watch-body{padding:clamp(3rem,7vw,6rem) 0}
+  .watch-wrap{max-width:1180px}
+  .watch-follow-up{padding:clamp(22px,4vw,38px);border:1px solid #c9b988;border-radius:9px;background:#f7f4eb;box-shadow:0 16px 40px #1523160b}
+  .watch-follow-up__head{display:grid;grid-template-columns:minmax(250px,.75fr) minmax(280px,1fr);gap:35px;align-items:end;margin-bottom:25px}
+  .watch-follow-up__head>div>span,.watch-filter-heading>div>span{color:#8d7449;font:8px var(--mono);letter-spacing:.13em}
+  .watch-follow-up__head h2,.watch-filter-heading h2{margin:11px 0 0;color:#203326;font:600 clamp(28px,3.5vw,42px)/1.02 var(--display);letter-spacing:-.055em}
+  .watch-follow-up__head>p,.watch-filter-heading>p{margin:0;color:#687368;font-size:11px;line-height:1.85}
+  .watch-follow-up__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .watch-follow-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px 18px;border:1px solid #ddd4bf;border-radius:5px;background:#fffefa}
+  .watch-follow-card>span{color:#8c7142;font:8px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+  .watch-follow-card>strong{color:#23372a;font:700 14px/1.4 var(--sans)}
+  .watch-follow-card>small{color:#7a8176;font:9px/1.6 var(--mono)}
+  .watch-follow-card>a{margin-top:3px;color:#6a623e;font-size:10px;font-weight:700;text-decoration:underline;text-decoration-color:#cabb99;text-underline-offset:4px}
+  .watch-follow-card--conflict{border-color:#c7a276;background:#fffaf1}
+  .watch-follow-card--conflict>span{color:#98602e}
+  .watch-notice{display:grid;grid-template-columns:30px 1fr;gap:14px;margin:22px 0 60px;padding:19px 21px;border-left:3px solid #a98c54;background:#ece9de}
+  .watch-notice>span{display:grid;place-items:center;width:25px;height:25px;border:1px solid #9b8458;border-radius:50%;color:#856b3e;font:700 12px var(--serif)}
+  .watch-notice strong{display:block;color:#26392d;font-size:12px}
+  .watch-notice p{margin:5px 0 0;color:#697368;font-size:10px;line-height:1.8}
+  .watch-filter-heading{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(250px,1fr);gap:30px;align-items:end;margin-bottom:25px}
+  .watch-filter-heading h2{font-size:clamp(33px,4vw,48px)}
+  .watch-filters{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(3,minmax(145px,1fr)) auto;gap:11px;align-items:end;padding:17px;border:1px solid #d4c9ad;border-radius:7px;background:#f8f6ef}
+  .watch-filters label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#747b70;font:8px var(--mono);letter-spacing:.1em}
+  .watch-filters input,.watch-filters select{width:100%;min-width:0;min-height:43px;padding:10px 11px;border:1px solid #c9c3b2;border-radius:4px;background:#fffefa;color:#1b2a20;font:500 11px var(--sans);letter-spacing:0}
+  .watch-filters input:focus,.watch-filters select:focus{outline:2px solid #8a9d5b;outline-offset:2px}
+  .watch-filters button{min-height:43px;padding:0 13px;border:1px solid #a98c54;border-radius:4px;background:#1b3022;color:#eddfc3;font:8px var(--mono);letter-spacing:.03em;cursor:pointer}
+  .watch-filters button:hover{background:#294432}
+  .watch-result-count{margin:14px 0;color:#8b7449;font:9px var(--mono);letter-spacing:.06em}
+  .watch-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .watch-record-card{display:flex;flex-direction:column;min-width:0;padding:22px;border:1px solid #d7cfbd;border-radius:7px;background:#fffefa;box-shadow:0 10px 28px #1c2d2008}
+  .watch-record-card[hidden]{display:none}
+  .watch-record-card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:13px;border-bottom:1px solid #e3ddcf}
+  .watch-record-card__top>span{color:#8b7449;font:8px/1.6 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+  .watch-record-status{max-width:58%;padding:5px 8px;border:1px solid #cbd4c5;border-radius:3px;background:#eff3eb;color:#536a50;font:8px/1.55 var(--mono);text-align:right}
+  .watch-record-status--conflict{border-color:#d3b28e;background:#faf0df;color:#87582f}
+  .watch-record-status--operator,.watch-record-status--mixed{border-color:#d6c99f;background:#f5f0e1;color:#806a3e}
+  .watch-record-title{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;margin:17px 0}
+  .watch-record-title>div>span,.watch-record-facts>div>span,.watch-record-context>span{display:block;color:#818579;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .watch-record-title h3{margin:6px 0 0;color:#213328;font:700 19px/1.15 var(--display);letter-spacing:-.035em;overflow-wrap:anywhere}
+  .watch-record-title>small{flex:none;color:#81734e;font:9px var(--mono);text-align:right}
+  .watch-record-facts{display:grid;grid-template-columns:1fr 1fr;gap:15px 17px;padding:16px 0;border-top:1px solid #e5dfd2;border-bottom:1px solid #e5dfd2}
+  .watch-record-facts>div{min-width:0}
+  .watch-record-facts>div>strong{display:block;margin-top:6px;color:#354439;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+  .watch-record-context{margin:15px 0 10px}
+  .watch-record-context>a{display:flex;align-items:center;gap:10px;margin-top:7px;color:#26392d;text-decoration:none}
+  .watch-record-context>a>strong{font-size:11px}
+  .watch-record-context>a>small{color:#898676;font:8px var(--mono)}
+  .watch-record-context>a>b{margin-left:auto;color:#967a48}
+  .watch-record-note,.watch-record-sources{margin-top:11px;padding-top:10px;border-top:1px solid #e5dfd2}
+  .watch-record-note summary,.watch-record-sources summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;color:#78653f;font:8px var(--mono);letter-spacing:.06em}
+  .watch-record-note p{margin:10px 0 2px;color:#6b746a;font-size:10px;line-height:1.8}
+  .watch-record-sources ul{display:grid;gap:10px;margin:11px 0 0;padding:0;list-style:none}
+  .watch-record-sources li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .watch-record-sources a{color:#344c39;font-size:10px;line-height:1.55;text-decoration:underline;text-decoration-color:#c7b58d;text-underline-offset:3px}
+  .watch-record-sources small{flex:none;color:#8b887a;font:8px var(--mono)}
+  .watch-empty{padding:35px;text-align:center;color:#73796f;font-size:12px}
+  .watch-empty[hidden]{display:none}
+  .watch-bottom-links{display:flex;flex-wrap:wrap;gap:15px 27px;margin-top:35px;padding-top:20px;border-top:1px solid #d8d0bd}
+  .watch-bottom-links a{color:#344b38;font-size:11px;font-weight:700;text-decoration:underline;text-decoration-color:#bdab7d;text-underline-offset:5px}
+  @media(max-width:900px){
+    .watch-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .watch-search-field{grid-column:1/-1}
+    .watch-filters button{min-width:130px}
+  }
+  @media(max-width:700px){
+    .watch-hero{padding-bottom:39px}
+    .watch-summary-grid{grid-template-columns:1fr;gap:9px;margin-top:29px}
+    .watch-summary-card{padding:15px 17px;gap:7px}
+    .watch-summary-card>strong{font-size:34px}
+    .watch-follow-up__head,.watch-filter-heading{grid-template-columns:1fr;gap:12px}
+    .watch-follow-up__grid,.watch-record-grid{grid-template-columns:1fr}
+    .watch-filters{grid-template-columns:1fr;padding:13px}
+    .watch-search-field{grid-column:auto}
+    .watch-record-card{padding:17px}
+  }
+</style>
