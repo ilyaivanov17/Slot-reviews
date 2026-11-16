@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import GuideEditorialMeta from '../../../components/GuideEditorialMeta.astro';
+import GuideRelatedReading from '../../../components/GuideRelatedReading.astro';
 ---
 <BaseLayout title="Auszahlungsbedingungen im Online-Casino verstehen | Slot Reviews" description="Prüfen Sie Identitätskontrollen, Limits, Gebühren, Bearbeitungszeiten und Zahlungsmethoden statt pauschalen Versprechen schneller Auszahlungen zu vertrauen." lang="de">
   <div id="top"></div><SiteHeader active="guides" />
@@ -15,8 +16,9 @@ import GuideEditorialMeta from '../../../components/GuideEditorialMeta.astro';
       <h2>Prüfen Sie Mindestbeträge, Höchstbeträge und Gebühren</h2><p>Notieren Sie die Mindestauszahlung, das Limit je Transaktion, Tages- oder Monatsgrenzen, Währungsumrechnung und mögliche Gebühren. Unterschiedliche Zahlungsmethoden können unterschiedlichen Regeln unterliegen.</p>
       <h2>Verstehen Sie die Identitätsprüfung</h2><p>Lesen Sie, welche Dokumente angefordert werden können, wann die Prüfung stattfindet und ob eine Auszahlung bis zum Abschluss der Kontrolle zurückgehalten werden kann. Eine erfolgreiche Einzahlung bedeutet nicht, dass eine spätere Auszahlung sofort freigegeben wird.</p>
       <h2>Prüfen Sie die Regeln für die ursprüngliche Zahlungsmethode</h2><p>Manche Betreiber verlangen, dass eine Auszahlung auf die ursprüngliche Einzahlungsmethode zurückgeht. Für Karten, Banküberweisungen und E-Wallets können unterschiedliche Vorgaben gelten. Halten Sie die konkrete Regel und mögliche Ausnahmen fest.</p>
-      <h2>Fragen Sie nach dem Status während der Wartezeit</h2><p>„Ausstehend“, „in Bearbeitung“ und „an den Zahlungsanbieter übermittelt“ können unterschiedliche Prozessphasen bezeichnen. Eine veröffentlichte Zeitangabe sagt nicht automatisch, wann das Geld auf dem Konto gutgeschrieben wird.</p>
+      <h2 data-editorial-topic="withdrawal-status">Fragen Sie nach dem Status während der Wartezeit</h2><p>„Ausstehend“, „in Bearbeitung“ und „an den Zahlungsanbieter übermittelt“ können unterschiedliche Prozessphasen bezeichnen. Eine veröffentlichte Zeitangabe sagt nicht automatisch, wann das Geld auf dem Konto gutgeschrieben wird.</p>
       <div class="article-callout"><strong>Was wir dokumentieren</strong><p>Wir verlinken die Zahlungsrichtlinie, halten das Datum der Quellenprüfung fest und unterscheiden veröffentlichte Anbieterbedingungen von Zeiten, die in einem echten Test beobachtet wurden. Ohne Test erfinden wir keine Auszahlungsgeschwindigkeit.</p></div>
+    <GuideRelatedReading locale="de" current="withdrawal-terms" />
     </div></section>
   </main><SiteFooter />
 </BaseLayout>
