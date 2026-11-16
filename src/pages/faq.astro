@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<BaseLayout title="Casino Review FAQ | Slot Reviews" description="Answers about Slot Reviews research, casino profiles, licence checks, hands-on testing, ratings, affiliate status and corrections.">
+  <div id="top"></div><SiteHeader />
+  <main class="inner-page faq-page">
+    <section class="inner-hero"><div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span> SLOT REVIEWS / FAQ</p>
+      <h1>Clear answers.<br/><em>Evidence first.</em></h1>
+      <p class="inner-lede">How we research casino websites, what our profiles do — and do not — verify, and how to question or correct a published record.</p>
+      <div class="inner-hero-meta"><span><i></i> RESEARCH & EDITORIAL POLICY</span><span>UPDATED NOVEMBER 2026</span></div>
+    </div></section>
+    <section class="faq-body section-light"><div class="wrap faq-layout">
+      <aside class="faq-intro">
+        <p class="eyebrow light-eyebrow">START HERE</p>
+        <h2>Know what<br/><em>the evidence says.</em></h2>
+        <p>Our pages separate public-source research, regulator records and real product tests. The distinction matters: a licence record is not a product rating, and a published policy is not proof of a hands-on result.</p>
+        <a href="/methodology/">Read our review methodology ↗</a>
+        <a href="/editorial-standards/">Author and editorial standards ↗</a>
+        <a href="/review-checklist/">Open the review evidence checklist ↗</a>
+      </aside>
+      <div class="faq-list" aria-label="Frequently asked questions">
+        <details class="faq-item" data-faq-item><summary>What is Slot Reviews?</summary><p>Slot Reviews is an independent editorial publication researching online casino websites, the companies behind them, published licence records, terms, payments, games and player-protection information. It is an information site, not a casino or gambling operator. We do not accept deposits or provide real-money gambling.</p></details>
+        <details class="faq-item" data-faq-item><summary>Are all casino profiles hands-on reviews?</summary><p>No. A profile may be based on public-source desk research rather than a completed product test. We label the evidence available and do not claim to have opened an account, deposited money, played for real money, requested a withdrawal or contacted support unless that activity was actually completed and documented. See <a href="/casinos/">the casino directory</a> and each profile's review status.</p></details>
+        <details class="faq-item" data-faq-item><summary>Why do some profiles have no score or star rating?</summary><p>We withhold a product score until there is enough current, comparable and documented testing across the review categories. Untested areas are not silently scored as zero. Legal eligibility and market scope are assessed separately and cannot be replaced by a product score.</p></details>
+        <details class="faq-item" data-faq-item><summary>Does a casino licence make a website legal everywhere?</summary><p>No. A permission applies to the legal entity, activities, products and jurisdiction stated in the relevant record. It does not automatically cover every company in a group, every domain, every product or every country. A translated page also does not establish local authorisation or availability.</p></details>
+        <details class="faq-item" data-faq-item><summary>How do you check who operates a casino website?</summary><p>We start with the exact website domain and read the applicable terms to identify the named contracting or operating company. We then check the relevant regulator's public register where available, matching the legal entity, licence activities and domain information the register actually publishes. We keep operator statements distinct from regulator-confirmed fields. Our <a href="/guides/check-casino-licence/">guide to checking an operator and licence</a> explains the process.</p></details>
+        <details class="faq-item" data-faq-item><summary>What does Regulatory Watch show?</summary><p>It is a dated research view of licence and register records associated with the profiles in our database. Records show the entity, activity scope, evidence type, source links and check dates. It is an editorial snapshot, not a live regulator feed, legal opinion or guarantee that a licence remains unchanged after its recorded check.</p></details>
+        <details class="faq-item" data-faq-item><summary>How often are licence records checked?</summary><p>We use a 30-day editorial recheck target for the records shown in Regulatory Watch. This is an internal reminder to revisit sources, not a licence expiry date, a statement about legal validity or a real-time monitoring service. Always open the linked regulator record for the latest information.</p></details>
+        <details class="faq-item" data-faq-item><summary>Do you test deposits, withdrawals, games and customer support?</summary><p>Only when a specific test has actually been carried out and documented. Published operator processing estimates are kept separate from observed payment times; game availability and RTP are tied to the version and source checked. Our current operator profiles are research entries, not claims that every cashier, game or support channel has been tested.</p></details>
+        <details class="faq-item" data-faq-item><summary>Does Slot Reviews receive casino affiliate commissions?</summary><p>As confirmed by the publisher on 11 November 2026, Slot Reviews has no affiliate agreements with casino operators and receives no commissions or referral payments from operator links. Any future commercial relationship will be disclosed clearly near the relevant content or link. Commercial arrangements must not determine editorial conclusions.</p></details>
+        <details class="faq-item" data-faq-item><summary>Can I create an account, deposit money or play for cash on this website?</summary><p>No. Slot Reviews does not provide casino accounts, deposits, payments or cash withdrawals. The European roulette demonstration uses virtual credits only; it does not send game actions to a gambling account or payment service and does not offer real-money prizes.</p></details>
+        <details class="faq-item" data-faq-item><summary>How does the review evidence checklist work?</summary><p>The checklist helps organise research into operator identity, licences, location restrictions, bonus terms, payments, product testing and player protection. Progress is stored in your browser separately for each domain, and you can export a text report. It is not a scoring system, legal assessment or certification.</p></details>
+        <details class="faq-item" data-faq-item><summary>How can I report an error or ask for a correction?</summary><p>Email <a href="mailto:info@slot-reviews.com">info@slot-reviews.com</a>. Please include the page URL, the exact statement you are questioning and a primary source or other supporting evidence where possible. We review specific, verifiable corrections and record material editorial changes in the <a href="/editorial-updates/">editorial updates log</a>.</p></details>
+      </div>
+    </div></section>
+  </main>
+  <SiteFooter />
+  <style>
+    .faq-body { padding: clamp(3rem, 6vw, 5.5rem) 0; }
+    .faq-layout { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; }
+    .faq-intro { position: sticky; top: 2rem; }
+    .faq-intro h2 { margin: .5rem 0 1rem; color: #1d2d22; font: 600 clamp(2rem, 4vw, 3.2rem)/1.08 'Space Grotesk', sans-serif; }
+    .faq-intro h2 em { color: #6f815a; font-family: 'Instrument Serif', serif; font-weight: 400; }
+    .faq-intro p:not(.eyebrow) { margin: 0 0 1.25rem; color: #59645a; font-size: .9rem; line-height: 1.8; }
+    .faq-intro > a { display: block; width: fit-content; margin-top: .8rem; color: #334a37; font-size: .83rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-item { border-bottom: 1px solid rgba(25, 43, 31, .16); }
+    .faq-item:first-child { border-top: 1px solid rgba(25, 43, 31, .16); }
+    .faq-item summary { position: relative; padding: 1.25rem 2.5rem 1.25rem 0; color: #1d2d22; cursor: pointer; font-size: 1rem; font-weight: 700; line-height: 1.5; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: .25rem; top: 1.15rem; color: #71845c; font-size: 1.3rem; font-weight: 400; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { max-width: 68ch; margin: 0; padding: 0 1.5rem 1.4rem 0; color: #59645a; font-size: .88rem; line-height: 1.8; }
+    .faq-item p a { color: #314e35; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-item summary:focus-visible { outline: 2px solid #71845c; outline-offset: 4px; }
+    @media (max-width: 760px) { .faq-layout { grid-template-columns: 1fr; gap: 2rem; } .faq-intro { position: static; } }
+  </style>
+</BaseLayout>
