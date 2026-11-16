@@ -1,0 +1,350 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+
+const checklistGroups = [
+  {
+    id: 'identity',
+    number: '01',
+    title: 'Website & legal entity',
+    intro: 'Establish exactly which website and company the evidence relates to.',
+    items: [
+      { id: 'exact-domain', title: 'Record the exact website domain and regional version.', detail: 'Keep the full URL and the date you reviewed it. Similar brand names can use different regional websites.', type: 'Website record' },
+      { id: 'contracting-company', title: 'Identify the contracting company in the current terms.', detail: 'Find the company named in the clause that explains who provides the service and contracts with the customer.', type: 'Operator terms' },
+      { id: 'separate-entities', title: 'Separate the brand, contracting company and licence holder.', detail: 'Do not assume that a parent company, payment company or another group company holds the licence.', type: 'Entity matching' },
+      { id: 'company-identity', title: 'Cross-check the company name and identifier in an official company record.', detail: 'Record the jurisdiction and company number where one is published. A matching name alone may not be enough.', type: 'Official company record' }
+    ]
+  },
+  {
+    id: 'licence',
+    number: '02',
+    title: 'Licence & location',
+    intro: 'Match the permission to the same entity, product, domain and territory.',
+    items: [
+      { id: 'regulator-identity', title: 'Identify the regulator and the exact legal entity on its register.', detail: 'Use the regulator’s own public record rather than relying only on a licence badge or operator claim.', type: 'Regulator register' },
+      { id: 'licence-scope', title: 'Confirm the current licence status and permitted activity categories.', detail: 'Record the status, activity, account or licence number and the date checked. An active licence is not a product-quality rating.', type: 'Regulator register' },
+      { id: 'domain-record', title: 'Match the exact website domain to the regulator’s domain record.', detail: 'Keep domain status separate from company licence status. A different or inactive domain must not inherit another domain’s status.', type: 'Regulator domain record' },
+      { id: 'enforcement-record', title: 'Check regulatory actions for the same legal entity.', detail: 'Record findings, dates and outcomes. Phrase an empty actions page narrowly and only for that register entry.', type: 'Regulatory history' },
+      { id: 'location-rules', title: 'Check the location restrictions for the specific website version.', detail: 'Separate the operator’s permitted or prohibited locations from the legal requirements that apply in a visitor’s territory.', type: 'Local terms & rules' }
+    ]
+  },
+  {
+    id: 'promotions',
+    number: '03',
+    title: 'Promotions & terms',
+    intro: 'Read the complete terms, not just a headline amount or banner.',
+    items: [
+      { id: 'terms-version', title: 'Record the current terms version and the date reviewed.', detail: 'Save the exact regional page or terms document. Promotions and conditions can change independently of a general review.', type: 'Dated terms' },
+      { id: 'wagering-basis', title: 'Identify what the wagering multiplier applies to.', detail: 'Check whether it applies to bonus funds, the deposit or the combined amount. Do not infer the calculation from the headline.', type: 'Offer-specific terms' },
+      { id: 'contributions', title: 'Record game contribution rates and excluded games.', detail: 'Check whether each game category contributes fully, partially or not at all to a stated requirement.', type: 'Offer-specific terms' },
+      { id: 'bonus-limits', title: 'Check maximum stake, expiry, cashout caps and withdrawal restrictions.', detail: 'Record the actual wording and the consequences stated in the offer. Do not describe bonus funds as withdrawable cash.', type: 'Offer-specific terms' }
+    ]
+  },
+  {
+    id: 'payments',
+    number: '04',
+    title: 'Payments & withdrawals',
+    intro: 'Separate published policy from the timings observed in a real test.',
+    items: [
+      { id: 'payment-methods', title: 'List deposit and withdrawal methods separately.', detail: 'The available methods may differ. Do not assume that a deposit option is also available for withdrawals.', type: 'Cashier / payment terms' },
+      { id: 'payment-limits', title: 'Record minimums, maximums, fees, currencies and transaction limits.', detail: 'Note whether limits apply per transaction, day, week or month and whether they differ by payment method.', type: 'Cashier / payment terms' },
+      { id: 'verification-stage', title: 'Check what identity or financial verification may be required.', detail: 'Record which documents may be requested and when checks can take place. Do not assume a deposit means a later withdrawal is cleared.', type: 'Verification policy' },
+      { id: 'processing-stages', title: 'Separate operator review, pending time and payment-provider processing.', detail: 'A published processing estimate is not necessarily the total time until funds arrive. Actual payout timing requires a dated test.', type: 'Terms / hands-on test' }
+    ]
+  },
+  {
+    id: 'product-testing',
+    number: '05',
+    title: 'Product & hands-on testing',
+    intro: 'Only mark a test complete when it was actually performed and recorded.',
+    items: [
+      { id: 'game-catalogue', title: 'Record the games and providers actually available on the reviewed version.', detail: 'Identify the site version and date. Do not copy a global catalogue into a country-specific profile.', type: 'Product observation' },
+      { id: 'game-rules', title: 'Check game rules and RTP against the exact game version.', detail: 'Use the in-game information or an appropriate primary source. A general RTP figure must not be treated as a prediction.', type: 'Game information' },
+      { id: 'device-test', title: 'Record desktop or mobile tests with device, browser and date.', detail: 'Distinguish a visual page inspection from a completed account or product test. State limitations clearly.', type: 'Hands-on test' },
+      { id: 'support-test', title: 'Record any customer-support test and its exact method.', detail: 'Do not claim response quality or speed without a dated contact attempt and a reproducible note.', type: 'Hands-on test' }
+    ]
+  },
+  {
+    id: 'protection-editorial',
+    number: '06',
+    title: 'Player protection & editorial quality',
+    intro: 'Make limitations, source quality and commercial relationships visible.',
+    items: [
+      { id: 'account-controls', title: 'Check which deposit limits, time-outs and account controls are described.', detail: 'Record what the operator says each control does and whether its live behaviour has actually been tested.', type: 'Operator terms / test' },
+      { id: 'exclusion-scope', title: 'Check self-exclusion coverage and the relevant scheme or territory.', detail: 'A brand-level statement may not describe every legal entity, product or participating operator in a national scheme.', type: 'Scheme / regulator record' },
+      { id: 'source-labels', title: 'Label operator statements, regulator records and hands-on observations separately.', detail: 'Every material claim should have a suitable source, a clear evidence type and a check date.', type: 'Editorial evidence' },
+      { id: 'limitations', title: 'Publish untested areas and material limitations instead of filling gaps with guesses.', detail: 'Do not award a rating when the available evidence is incomplete or not comparable.', type: 'Editorial disclosure' },
+      { id: 'commercial-disclosure', title: 'Disclose relevant affiliate or other commercial relationships.', detail: 'Commercial arrangements must not be presented as independent evidence or as a reason for a positive verdict.', type: 'Commercial disclosure' }
+    ]
+  }
+];
+
+const totalItems = checklistGroups.reduce((total, group) => total + group.items.length, 0);
+---
+<BaseLayout title="Online Casino Review Evidence Checklist | Slot Reviews" description="A practical checklist for checking casino website identity, licences, location restrictions, bonus terms, payments, product testing and player-protection evidence.">
+  <div id="top"></div><SiteHeader active="methodology" />
+  <main class="inner-page review-checklist-page">
+    <section class="inner-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE SLOT REVIEWS RESEARCH DESK</p>
+        <h1>Evidence before<br/><em>the verdict.</em></h1>
+        <p class="inner-lede">A practical checklist for reviewing the information behind an online casino website. Track what you have verified, what still needs a source and what would require a real hands-on test.</p>
+        <div class="inner-hero-meta"><span><i></i> {totalItems} EVIDENCE CHECKS</span><span>NO OPERATOR SCORE</span></div>
+      </div>
+    </section>
+
+    <section class="review-checklist-body section-light" data-review-checklist>
+      <div class="wrap review-checklist-wrap">
+        <div class="checklist-intro">
+          <div>
+            <span>HOW TO USE THIS TOOL</span>
+            <h2>Mark evidence, not impressions.</h2>
+            <p>Tick an item only after you have located the relevant source or completed the stated test and recorded its date. A checked box means that evidence has been documented — it does not mean that an operator is safe, legal in every market or recommended.</p>
+          </div>
+          <aside>
+            <strong>Important boundary</strong>
+            <p>You do not need to deposit, wager or create a gambling account to complete public-record research. Never bypass an operator’s location restrictions to carry out a check.</p>
+          </aside>
+        </div>
+
+        <div class="checklist-subject">
+          <label for="checklist-site">Website or domain being researched</label>
+          <input id="checklist-site" type="text" placeholder="e.g. example.com" autocomplete="off" />
+          <p>Progress is saved only in this browser on this device, separately for each domain. It is not uploaded to Slot Reviews or linked to an account.</p>
+        </div>
+
+        <section class="checklist-progress" aria-labelledby="checklist-progress-title">
+          <div class="checklist-progress-head">
+            <div><span>RESEARCH COVERAGE</span><h2 id="checklist-progress-title">Evidence mapped</h2></div>
+            <strong id="checklist-progress-value">0 / {totalItems}</strong>
+          </div>
+          <div class="checklist-progress-track" role="progressbar" aria-label="Evidence checks completed" aria-valuemin="0" aria-valuemax={totalItems} aria-valuenow="0" id="checklist-progress-bar">
+            <span id="checklist-progress-fill"></span>
+          </div>
+          <div class="checklist-progress-foot"><span id="checklist-progress-summary">No evidence checks marked yet.</span><span id="checklist-progress-percent">0%</span></div>
+          <div class="checklist-actions"><span id="checklist-save-status" role="status" aria-live="polite">Progress is stored locally in this browser.</span><div><button type="button" id="checklist-export">Export report</button><button type="button" id="checklist-reset">Reset checklist</button></div></div>
+        </section>
+
+        <div class="checklist-groups">
+          {checklistGroups.map((group) => (
+            <section class="checklist-group" data-checklist-group-panel={group.id}>
+              <div class="checklist-group-heading">
+                <div><span>{group.number} / RESEARCH AREA</span><h2>{group.title}</h2><p>{group.intro}</p></div>
+                <strong data-checklist-group-count={group.id}>0 / {group.items.length}</strong>
+              </div>
+              <div class="checklist-items">
+                {group.items.map((item) => (
+                  <label class="checklist-item" for={item.id}>
+                    <input id={item.id} type="checkbox" data-checklist-item data-checklist-group={group.id} />
+                    <span class="checklist-item-mark" aria-hidden="true"></span>
+                    <span class="checklist-item-copy">
+                      <strong>{item.title}</strong>
+                      <span>{item.detail}</span>
+                      <small>{item.type}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <p class="checklist-disclaimer">This tool organises research tasks; it is not a legal assessment, a gambling recommendation or a scoring system. The correct sources and requirements vary by product and jurisdiction. For the principles behind our editorial process, read <a href="/methodology/">How we review</a> and the <a href="/guides/check-casino-licence/">guide to checking an operator and licence</a>.</p>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const checklist = document.querySelector<HTMLElement>('[data-review-checklist]');
+  if (checklist) {
+    const items = Array.from(checklist.querySelectorAll<HTMLInputElement>('[data-checklist-item]'));
+    const groups = Array.from(checklist.querySelectorAll<HTMLElement>('[data-checklist-group-panel]'));
+    const siteInput = checklist.querySelector<HTMLInputElement>('#checklist-site');
+    const value = checklist.querySelector<HTMLElement>('#checklist-progress-value');
+    const summary = checklist.querySelector<HTMLElement>('#checklist-progress-summary');
+    const percent = checklist.querySelector<HTMLElement>('#checklist-progress-percent');
+    const bar = checklist.querySelector<HTMLElement>('#checklist-progress-bar');
+    const fill = checklist.querySelector<HTMLElement>('#checklist-progress-fill');
+    const reset = checklist.querySelector<HTMLButtonElement>('#checklist-reset');
+    const exportButton = checklist.querySelector<HTMLButtonElement>('#checklist-export');
+    const saveStatus = checklist.querySelector<HTMLElement>('#checklist-save-status');
+    const total = items.length;
+    const storagePrefix = 'slot-reviews-evidence-checklist-v1:';
+    let storageKey = storagePrefix + 'general';
+
+    const getStorageKey = () => {
+      const domain = (siteInput?.value || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0];
+      return storagePrefix + (domain || 'general');
+    };
+
+    const persist = () => {
+      try {
+        const state = { site: siteInput?.value || '', checked: items.filter((item) => item.checked).map((item) => item.id), updatedAt: new Date().toISOString() };
+        localStorage.setItem(storageKey, JSON.stringify(state));
+        localStorage.setItem(storagePrefix + 'last-domain', siteInput?.value || '');
+        if (saveStatus) saveStatus.textContent = 'Saved locally in this browser.';
+      } catch {
+        if (saveStatus) saveStatus.textContent = 'Local saving is unavailable; export a report to keep a copy.';
+      }
+    };
+
+    const restore = () => {
+      storageKey = getStorageKey();
+      try {
+        const raw = localStorage.getItem(storageKey);
+        const state = raw ? JSON.parse(raw) as { checked?: string[]; updatedAt?: string } : null;
+        const checked = new Set(state?.checked || []);
+        items.forEach((item) => { item.checked = checked.has(item.id); });
+        if (saveStatus) saveStatus.textContent = state?.updatedAt
+          ? `Restored local progress · ${new Date(state.updatedAt).toLocaleString()}`
+          : 'New checklist for this domain · saved locally.';
+      } catch {
+        items.forEach((item) => { item.checked = false; });
+        if (saveStatus) saveStatus.textContent = 'Could not read saved progress from this browser.';
+      }
+      updateProgress();
+    };
+
+    const updateProgress = () => {
+      const completed = items.filter((item) => item.checked).length;
+      const ratio = total ? completed / total : 0;
+      const rounded = Math.round(ratio * 100);
+
+      if (value) value.textContent = `${completed} / ${total}`;
+      if (summary) summary.textContent = completed === 0
+        ? 'No evidence checks marked yet.'
+        : `${completed} of ${total} evidence checks documented.`;
+      if (percent) percent.textContent = `${rounded}%`;
+      if (bar) bar.setAttribute('aria-valuenow', String(completed));
+      if (fill) fill.style.width = `${rounded}%`;
+
+      for (const group of groups) {
+        const groupId = group.dataset.checklistGroupPanel;
+        const groupItems = items.filter((item) => item.dataset.checklistGroup === groupId);
+        const groupComplete = groupItems.filter((item) => item.checked).length;
+        const groupCount = group.querySelector<HTMLElement>('[data-checklist-group-count]');
+        if (groupCount) groupCount.textContent = `${groupComplete} / ${groupItems.length}`;
+      }
+    };
+
+    items.forEach((item) => item.addEventListener('change', () => {
+      updateProgress();
+      persist();
+    }));
+
+    siteInput?.addEventListener('change', restore);
+    siteInput?.addEventListener('blur', restore);
+
+    reset?.addEventListener('click', () => {
+      items.forEach((item) => { item.checked = false; });
+      updateProgress();
+      try { localStorage.removeItem(storageKey); } catch { /* Local storage may be disabled. */ }
+      if (saveStatus) saveStatus.textContent = 'Checklist reset for this domain.';
+    });
+
+    exportButton?.addEventListener('click', () => {
+      const completed = items.filter((item) => item.checked);
+      const lines = [
+        'SLOT REVIEWS — REVIEW EVIDENCE CHECKLIST',
+        `Website / domain: ${siteInput?.value.trim() || 'Not specified'}`,
+        `Exported: ${new Date().toLocaleString()}`,
+        `Coverage: ${completed.length} / ${total} (${Math.round(completed.length / total * 100)}%)`,
+        '',
+        'A checked item means the researcher marked the evidence as documented. This is not a casino score, legal opinion or safety certification.',
+        ''
+      ];
+      for (const group of groups) {
+        lines.push(group.querySelector('h2')?.textContent?.trim() || 'Research area');
+        for (const item of items.filter((entry) => entry.dataset.checklistGroup === group.dataset.checklistGroupPanel)) {
+          const title = item.closest('label')?.querySelector('strong')?.textContent?.trim() || item.id;
+          lines.push(`[${item.checked ? 'x' : ' '}] ${title}`);
+        }
+        lines.push('');
+      }
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      const safeName = (siteInput?.value.trim() || 'research').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'research';
+      anchor.href = url;
+      anchor.download = `slot-reviews-evidence-${safeName}.txt`;
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (saveStatus) saveStatus.textContent = 'Report exported as a text file.';
+    });
+
+    try {
+      if (siteInput && !siteInput.value) siteInput.value = localStorage.getItem(storagePrefix + 'last-domain') || '';
+    } catch { /* Continue with an unsaved session when storage is unavailable. */ }
+    restore();
+  }
+</script>
+
+<style>
+  .review-checklist-body{padding:clamp(42px,6vw,78px) 0 95px;background:linear-gradient(180deg,#f0eee5,#e8e4d9)}
+  .review-checklist-wrap{max-width:1050px}
+  .checklist-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.48fr);gap:30px;align-items:end;margin-bottom:28px}
+  .checklist-intro>div>span,.checklist-progress-head>div>span{color:#94784a;font:8px var(--mono);letter-spacing:.15em}
+  .checklist-intro h2{margin:9px 0 10px;color:#1b3022;font:600 clamp(28px,4vw,42px)/1.05 var(--display);letter-spacing:-.055em}
+  .checklist-intro>div>p{max-width:680px;margin:0;color:#647164;font-size:11px;line-height:1.9}
+  .checklist-intro aside{padding:17px 18px;border:1px solid #c9b88f;border-left:3px solid #b58c4a;background:#f7f3e9}
+  .checklist-intro aside strong{color:#5a482d;font:700 11px var(--display)}
+  .checklist-intro aside p{margin:8px 0 0;color:#687267;font-size:9px;line-height:1.8}
+  .checklist-subject{display:grid;grid-template-columns:190px minmax(0,1fr);gap:7px 15px;align-items:center;margin-bottom:19px;padding:17px 19px;border:1px solid #d1c8b5;background:#f8f6ef}
+  .checklist-subject label{color:#536452;font-size:10px;font-weight:800}
+  .checklist-subject input{width:100%;min-width:0;padding:11px 12px;border:1px solid #c9c2b2;border-radius:3px;background:#fffefa;color:#1b3022;font:12px var(--sans)}
+  .checklist-subject input:focus{outline:2px solid #a88b56;outline-offset:2px}
+  .checklist-subject p{grid-column:2;margin:0;color:#899083;font-size:8px;line-height:1.6}
+  .checklist-progress{margin-bottom:36px;padding:21px 23px;border:1px solid #b99a60;background:linear-gradient(135deg,#1b3023,#0c1711);color:#f0eee5;box-shadow:0 14px 32px #14201812}
+  .checklist-progress-head{display:flex;justify-content:space-between;gap:15px;align-items:center}
+  .checklist-progress-head>div>span{color:#d4bc84}
+  .checklist-progress-head h2{margin:7px 0 0;color:#f1eddf;font:600 24px var(--display);letter-spacing:-.04em}
+  .checklist-progress-head>strong{color:#e3c887;font:600 20px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .checklist-progress-track{height:8px;margin:18px 0 10px;border:1px solid #d9b97844;background:#050b07;border-radius:20px;overflow:hidden}
+  .checklist-progress-track>span{display:block;width:0;height:100%;background:linear-gradient(90deg,#9d7a42,#e1c37f);transition:width .18s ease}
+  .checklist-progress-foot{display:flex;justify-content:space-between;gap:12px;color:#bdc7b8;font:8px var(--mono);letter-spacing:.06em}
+  .checklist-progress-foot span:last-child{color:#e3c887}
+  .checklist-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+  .checklist-actions>span{color:#bdc7b8;font-size:8px;line-height:1.5}
+  .checklist-actions>div{display:flex;gap:8px}
+  .checklist-actions button{padding:8px 11px;border:1px solid #d9b97855;background:transparent;color:#e4d1a4;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .checklist-actions button:hover{background:#d9b97816;border-color:#d9b978}
+  .checklist-group{margin:0 0 34px;scroll-margin-top:120px}
+  .checklist-group-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin-bottom:13px;padding-bottom:13px;border-bottom:1px solid #cec4ad}
+  .checklist-group-heading>div>span{color:#957849;font:8px var(--mono);letter-spacing:.14em}
+  .checklist-group-heading h2{margin:7px 0 4px;color:#1b3022;font:600 27px/1 var(--display);letter-spacing:-.05em}
+  .checklist-group-heading p{margin:0;color:#748073;font-size:9px;line-height:1.7}
+  .checklist-group-heading>strong{padding:7px 9px;border:1px solid #d0c4aa;background:#f8f5ed;color:#8e7142;font:9px var(--mono);white-space:nowrap}
+  .checklist-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .checklist-item{position:relative;display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start;min-width:0;padding:16px;border:1px solid #d7ceba;border-radius:4px;background:#fbf9f3;cursor:pointer;transition:border-color .16s,background .16s}
+  .checklist-item:hover{border-color:#b69a66;background:#fffdf7}
+  .checklist-item input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .checklist-item-mark{display:grid;place-items:center;width:17px;height:17px;margin-top:1px;border:1px solid #a99b7c;border-radius:3px;background:#fffefa}
+  .checklist-item-mark:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+  .checklist-item input:checked+.checklist-item-mark{border-color:#446348;background:#31523b}
+  .checklist-item input:checked+.checklist-item-mark:after{opacity:1}
+  .checklist-item input:focus-visible+.checklist-item-mark{outline:2px solid #a88b56;outline-offset:3px}
+  .checklist-item:has(input:checked){border-color:#aeb99c;background:#f2f3e9}
+  .checklist-item-copy{display:grid;gap:7px;min-width:0}
+  .checklist-item-copy>strong{color:#25382a;font:700 12px/1.45 var(--display)}
+  .checklist-item-copy>span{color:#687467;font-size:9px;line-height:1.75}
+  .checklist-item-copy>small{width:max-content;max-width:100%;padding:4px 6px;background:#eee9dd;color:#897248;font:7px var(--mono);letter-spacing:.05em}
+  .checklist-disclaimer{margin:40px 0 0;padding:17px 19px;border-left:3px solid #b58c4a;background:#e1ddcf;color:#687467;font-size:9px;line-height:1.85}
+  .checklist-disclaimer a{color:#506c3b;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:760px){
+    .checklist-intro{grid-template-columns:1fr;gap:15px}
+    .checklist-subject{grid-template-columns:1fr;gap:8px}
+    .checklist-subject p{grid-column:auto}
+    .checklist-items{grid-template-columns:1fr}
+    .checklist-progress{padding:17px}
+    .checklist-progress-head h2{font-size:21px}
+    .checklist-progress-head>strong{font-size:17px}
+    .checklist-actions{align-items:flex-start;flex-direction:column}
+    .checklist-actions>div{width:100%;flex-wrap:wrap}
+  }
+  @media(prefers-reduced-motion:reduce){.checklist-progress-track>span{transition:none}}
+</style>
