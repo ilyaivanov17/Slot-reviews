@@ -224,6 +224,9 @@ const records = casinos.flatMap((profile) => profile.licenceRecords.map((record)
 
 const authorities = [...new Set(records.map((item) => item.record.authority))].sort((a, b) => a.localeCompare(b));
 const followUpRecords = records.filter((item) => item.state !== 'register');
+const currentBuildDate = new Date();
+const currentBuildIso = currentBuildDate.getFullYear() + '-' + String(currentBuildDate.getMonth() + 1).padStart(2, '0') + '-' + String(currentBuildDate.getDate()).padStart(2, '0');
+for (const item of records) item.initialFreshness = item.nextReviewIso <= currentBuildIso ? 'due' : 'current';
 const latestCheck = records[0]?.record.checkedOn ?? '';
 const pagePath = '/regulatory-watch/';
 const pageUrl = 'https://slot-reviews.com' + (isGerman ? '/de' : '') + pagePath;
@@ -326,7 +329,7 @@ const pageSchema = {
           <p class="watch-result-count" id="watch-count" aria-live="polite">{copy.count(records.length, records.length)}</p>
 
           <div class="watch-record-grid" id="watch-records">
-            {records.map(({ profile, record, entity, state, searchText, checkedOnIso, nextReviewIso }) => (
+            {records.map(({ profile, record, entity, state, searchText, checkedOnIso, nextReviewIso, initialFreshness }) => (
               <article
                 class:list={['watch-record-card', 'watch-record-card--' + state]}
                 id={'watch-' + record.id}
@@ -337,13 +340,14 @@ const pageSchema = {
                 data-state={state === 'register' ? 'register' : 'follow-up'}
                 data-checked-on={checkedOnIso}
                 data-recheck-on={nextReviewIso}
+                data-freshness={initialFreshness}
               >
                 <div class="watch-record-card__top">
                   <span>{record.authority}</span>
                   <b class={'watch-record-status watch-record-status--' + state}>{localizedStatus(record.statusLabel)}</b>
                 </div>
-                <div class="watch-review-deadline" data-watch-review>
-                  <div><span>{copy.reviewSourceLabel}</span><strong data-watch-freshness-label>{copy.freshnessCurrent}</strong></div>
+                <div class={`watch-review-deadline ${initialFreshness === 'due' ? 'is-due' : ''}`} data-watch-review>
+                  <div><span>{copy.reviewSourceLabel}</span><strong data-watch-freshness-label>{initialFreshness === 'due' ? copy.freshnessDue : copy.freshnessCurrent}</strong></div>
                   <small data-watch-recheck-date>{copy.nextReview}: {formatDate(nextReviewIso)}</small>
                 </div>
                 <div class="watch-record-title">
