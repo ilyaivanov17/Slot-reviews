@@ -395,12 +395,13 @@ test.describe('Source-led bilingual company directory', () => {
 
 test.describe('Bilingual Regulatory Watch evidence database', () => {
   const watchPages = [
-    { route: '/regulatory-watch/', query: 'OGL/2024/1451/0918', canonical: 'https://slot-reviews.com/regulatory-watch/', count: '17 of 17 records shown', followUpCount: '5 of 17 records shown' },
-    { route: '/de/regulatory-watch/', query: 'OGL/2024/1451/0918', canonical: 'https://slot-reviews.com/de/regulatory-watch/', count: '17 von 17 Datensätzen angezeigt', followUpCount: '5 von 17 Datensätzen angezeigt' }
+    { route: '/regulatory-watch/', query: 'OGL/2024/1451/0918', canonical: 'https://slot-reviews.com/regulatory-watch/', count: '17 of 17 records shown', followUpCount: '5 of 17 records shown', currentLabel: 'Within the 30-day review window', dueLabel: 'Editorial recheck due', daysLeft: '24 days left' },
+    { route: '/de/regulatory-watch/', query: 'OGL/2024/1451/0918', canonical: 'https://slot-reviews.com/de/regulatory-watch/', count: '17 von 17 Datensätzen angezeigt', followUpCount: '5 von 17 Datensätzen angezeigt', currentLabel: 'Innerhalb des 30-Tage-Prüfzeitraums', dueLabel: 'Redaktionelle Nachprüfung fällig', daysLeft: 'noch 24 Tage' }
   ];
 
   for (const item of watchPages) {
     test(`${item.route} renders all source records and the search/filter controls work`, async ({ page }) => {
+      await page.clock.install({ time: new Date('2026-11-16T12:00:00Z') });
       const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1')).toBeVisible();
@@ -409,6 +410,20 @@ test.describe('Bilingual Regulatory Watch evidence database', () => {
       await expect(page.locator('[data-watch-record]')).toHaveCount(17);
       await expect(page.locator('#watch-count')).toHaveText(item.count);
       await expect(page.locator('.watch-follow-card')).toHaveCount(5);
+
+      await expect(page.locator('.watch-review-deadline')).toHaveCount(17);
+      await expect(page.locator('.watch-review-deadline').first()).toContainText(item.currentLabel);
+      await expect(page.locator('.watch-review-deadline').first()).toContainText(item.daysLeft);
+      await expect(page.locator('#watch-freshness')).toBeVisible();
+
+      await page.locator('#watch-freshness').selectOption('current');
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(17);
+
+      await page.clock.fastForward('24 days');
+      await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+      await expect(page.locator('.watch-review-deadline').first()).toContainText(item.dueLabel);
+      await page.locator('#watch-freshness').selectOption('due');
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(17);
 
       const directory = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
         scripts.map((script) => {
