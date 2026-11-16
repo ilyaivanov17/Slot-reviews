@@ -393,6 +393,48 @@ test.describe('Source-led bilingual company directory', () => {
 });
 
 
+test.describe('Bilingual Regulatory Watch evidence database', () => {
+  const watchPages = [
+    { route: '/regulatory-watch/', query: 'OGL/2024/1451/0918', canonical: 'https://slot-reviews.com/regulatory-watch/', count: '17 of 17 records shown', followUpCount: '5 of 17 records shown' },
+    { route: '/de/regulatory-watch/', query: 'OGL/2024/1451/0918', canonical: 'https://slot-reviews.com/de/regulatory-watch/', count: '17 von 17 Datensätzen angezeigt', followUpCount: '5 von 17 Datensätzen angezeigt' }
+  ];
+
+  for (const item of watchPages) {
+    test(`${item.route} renders all source records and the search/filter controls work`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', item.canonical);
+      await expect(page.locator('[data-watch-record]')).toHaveCount(17);
+      await expect(page.locator('#watch-count')).toHaveText(item.count);
+      await expect(page.locator('.watch-follow-card')).toHaveCount(5);
+
+      const directory = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+        scripts.map((script) => {
+          try { return JSON.parse(script.textContent || 'null'); } catch { return null; }
+        }).find((entry) => entry?.['@type'] === 'CollectionPage')
+      );
+      expect(directory?.mainEntity?.numberOfItems).toBe(17);
+      expect(directory?.mainEntity?.itemListElement).toHaveLength(17);
+
+      await page.locator('#watch-search').fill(item.query);
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(1);
+      await expect(page.locator('#watch-count')).toContainText('1');
+
+      await page.locator('#watch-search').fill('');
+      await page.locator('#watch-state').selectOption('follow-up');
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(5);
+      await expect(page.locator('#watch-count')).toHaveText(item.followUpCount);
+
+      await page.locator('#watch-reset').click();
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(17);
+      await expect(page.locator('#watch-count')).toHaveText(item.count);
+    });
+  }
+});
+
+
 test.describe('Source-led bilingual regulator and licence directory', () => {
   const regulatorPages = [
     { route: '/regulators/', query: 'OGL/2024/1451/0918', expectedVisible: 'licence-stake-cga-1451', expectedHidden: 'licence-888-ukgc-39028', canonical: 'https://slot-reviews.com/regulators/' },
