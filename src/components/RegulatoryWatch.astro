@@ -192,6 +192,9 @@ function formatDate(value: string): string {
   }).format(date);
 }
 
+const currentBuildDate = new Date();
+const currentBuildIso = currentBuildDate.getFullYear() + '-' + String(currentBuildDate.getMonth() + 1).padStart(2, '0') + '-' + String(currentBuildDate.getDate()).padStart(2, '0');
+
 const records = casinos.flatMap((profile) => profile.licenceRecords.map((record) => {
   const entity = profile.entities.find((item) => item.id === record.entityId);
   if (!entity) {
@@ -205,6 +208,7 @@ const records = casinos.flatMap((profile) => profile.licenceRecords.map((record)
     entity,
     checkedOnIso,
     nextReviewIso,
+    initialFreshness: nextReviewIso <= currentBuildIso ? 'due' : 'current',
     state: reviewState(record),
     searchText: [
       profile.name,
@@ -224,9 +228,6 @@ const records = casinos.flatMap((profile) => profile.licenceRecords.map((record)
 
 const authorities = [...new Set(records.map((item) => item.record.authority))].sort((a, b) => a.localeCompare(b));
 const followUpRecords = records.filter((item) => item.state !== 'register');
-const currentBuildDate = new Date();
-const currentBuildIso = currentBuildDate.getFullYear() + '-' + String(currentBuildDate.getMonth() + 1).padStart(2, '0') + '-' + String(currentBuildDate.getDate()).padStart(2, '0');
-for (const item of records) item.initialFreshness = item.nextReviewIso <= currentBuildIso ? 'due' : 'current';
 const latestCheck = records[0]?.record.checkedOn ?? '';
 const pagePath = '/regulatory-watch/';
 const pageUrl = 'https://slot-reviews.com' + (isGerman ? '/de' : '') + pagePath;
