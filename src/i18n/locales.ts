@@ -23,6 +23,7 @@ export const translatedRoutes = [
   '/methodology/',
   '/editorial-standards/',
   '/editorial-updates/',
+  '/faq/',
   '/guides/',
   '/glossary/',
   '/guides/how-to-read-a-casino-review/',
