@@ -484,3 +484,43 @@ test.describe('Source-led bilingual regulator and licence directory', () => {
     });
   }
 });
+
+
+test.describe('Bilingual FAQ and legacy author redirects', () => {
+  const faqPages = [
+    { route: '/faq/', canonical: 'https://slot-reviews.com/faq/', language: 'en', paired: 'https://slot-reviews.com/de/faq/' },
+    { route: '/de/faq/', canonical: 'https://slot-reviews.com/de/faq/', language: 'de', paired: 'https://slot-reviews.com/faq/' }
+  ];
+
+  for (const item of faqPages) {
+    test(`${item.route} renders the localized FAQ and canonical metadata`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', item.canonical);
+      await expect(page.locator('html')).toHaveAttribute('lang', item.language);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page.locator('[data-faq-item]')).toHaveCount(12);
+      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+        'href', 'https://slot-reviews.com/faq/'
+      );
+      const visibleQuestions = await page.locator('[data-faq-item] summary').allInnerTexts();
+      expect(visibleQuestions).toHaveLength(12);
+      expect(visibleQuestions.every((question) => question.trim().length > 0)).toBe(true);
+    });
+  }
+
+  test('legacy author URLs permanently redirect to the matching editorial standards page', async ({ request }) => {
+    const redirects = [
+      ['/authors/', '/editorial-standards/'],
+      ['/authors', '/editorial-standards/'],
+      ['/de/authors/', '/de/editorial-standards/'],
+      ['/de/authors', '/de/editorial-standards/']
+    ];
+    for (const [source, destination] of redirects) {
+      const response = await request.get(source, { maxRedirects: 0 });
+      expect(response.status(), source).toBe(301);
+      expect(response.headers().location, source).toBe(destination);
+    }
+  });
+});
