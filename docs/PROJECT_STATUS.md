@@ -1,6 +1,6 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-16 (UTC)  
+**Last verified checkpoint:** 2026-11-16 18:04 UTC  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
@@ -13,7 +13,7 @@
 | Area | Status | Verified state / caveat |
 | --- | --- | --- |
 | Production baseline | DONE | PR #55 merged; Production build reported successful; EN/DE Editorial Updates pages fetched and checked. |
-| German checklist language clarity | IN PROGRESS | PR #56 merged; Preview build/deployment and EN/DE content/SEO checks passed; Production build is still in progress and live verification is pending. |
+| German checklist language clarity | DONE | PR #56 merged; Cloudflare Production build succeeded; live DE FAQ/methodology content and canonical/OG verified. |
 | GitHub Actions CI | BLOCKED | Repeated jobs failed before runner allocation/first step; no npm/Astro/Playwright tests ran in those attempts. |
 | Sitemap / Search Console | MONITOR | The 5-URL gap is explained by five pages added after Google's last download; wait for a later download to confirm 45 submitted, 0 errors/warnings. |
 | Responsive visual QA | BLOCKED | Source-level review only; real screenshot/viewport/keyboard QA not completed. |
@@ -23,34 +23,37 @@
 
 ### Latest known release
 
-- PR #55: **Fix German editorial update parity** — merged.
-- Merge commit: `6cd5a70bde62109f2516c2acdd38f06008f5c9fe`.
-- Cloudflare Production build: **Success**.
-- Build ID: `5af86683-2d40-454d-968f-92f0726aa1f0`.
-- Build time: approximately 2026-11-16 16:45:04 UTC.
-- Production routes fetched:
-  - `https://slot-reviews.com/editorial-updates/`
-  - `https://slot-reviews.com/de/editorial-updates/`
-- The corrected policy/correction text appears in EN and DE; the DE methodology link was added. Canonical and OG URLs were checked against production URLs.
+- PR #56: **Clarify German access to the review evidence checklist** — merged.
+- Merge commit: `e03d846189ab686f2c208a3ed9b550e458e46275`.
+- Cloudflare Production build: **Success** at 2026-11-16 18:03:36 UTC.
+- Build ID: `8f1a8242-9a6d-4eac-9be4-f6b8f08ea1a1`.
+- Worker Version ID: `e13c89be-a561-4f44-9dee-b8c3014d7664`.
+- Production routes fetched after build success:
+  - `https://slot-reviews.com/de/faq/`
+  - `https://slot-reviews.com/de/methodology/`
+- The DE FAQ now labels the checklist “Interaktive Prüf-Checkliste öffnen (auf Englisch)” and states “Das Werkzeug ist derzeit nur auf Englisch verfügbar.” The DE methodology callout labels its checklist link as English-only. Both pages have self-canonical Production URLs and matching Open Graph URLs, with `de_DE` locale metadata.
+
+Previous baseline PR #55 also remains verified: its EN/DE Editorial Updates pages and build ID `5af86683-2d40-454d-968f-92f0726aa1f0` were checked on 2026-11-16.
 
 Do not treat this baseline as proof that later PRs have shipped.
 
 ## 3. Active work
 
-### PR #56 — German review checklist language clarity
+### PR #56 — German review checklist language clarity (completed)
 
-- **Status:** MERGED; Production verification pending.
+- **Status:** DONE — merged and verified in Production.
 - **PR:** https://github.com/ilyaivanov17/Slot-reviews/pull/56
 - **Branch:** `fix/de-checklist-language-clarity`
 - **Head SHA:** `0f2f1888385dab8a84a1421e58de57b9faed9995`
 - **Merge commit:** `e03d846189ab686f2c208a3ed9b550e458e46275`
 - **Changed files:** `src/pages/de/faq.astro`, `src/pages/de/methodology.astro`.
 - **Change:** German FAQ clearly labels the interactive evidence checklist as English-language and explains that the tool is currently English-only; German methodology now has a corresponding callout.
-- **Preview:** Cloudflare build and deployment succeeded. Preview URL: https://fix-de-checklist-language-clarity-slot-reviews.trubnikovegor207.workers.dev. Build ID `56d49d9c-4e25-426d-968f-92f0726aa1f0`? (Use the exact build ID below.) Deployment ID: `e580294e-8782-4618-af3d-9ad8e29b9253`.
+- **Preview:** Cloudflare build and deployment succeeded. Preview URL: https://fix-de-checklist-language-clarity-slot-reviews.trubnikovegor207.workers.dev. Build ID `56d49d9c-4e25-4263-8eb5-200e5e4e1ae1`. Deployment ID: `e580294e-8782-4618-af3d-9ad8e29b9253`.
 - **Preview validation:** rendered HTML fetched for DE FAQ and methodology; FAQ label includes “(auf Englisch)” and the explicit note “Das Werkzeug ist derzeit nur auf Englisch verfügbar.” Methodology callout also labels the destination as English. The English checklist destination is reachable. EN FAQ/methodology fetched as parity controls. EN/DE canonical and OG URLs point to Production canonical routes; locale metadata is `en_GB` / `de_DE`.
 - **GitHub Actions:** run `43924703591` / job `133500954913` failed before steps; `steps: null`, `logs_url: null`; no tests ran. Tracked under #52.
-- **Production:** Cloudflare Production build for merge commit is in progress (build ID `8f1a8242-9a6d-4eac-9be4-f6b8f08ea1a1`). A fetch immediately after merge still returned the old FAQ label, so do not mark Production verified until the build completes and both changed routes are fetched again.
-- **Next:** poll Cloudflare Production build; after Success, fetch `/de/faq/` and `/de/methodology/` again and confirm the new copy and canonical/OG. Do not close out the task until that verification succeeds.
+- **Production:** Cloudflare Production build succeeded (build ID `8f1a8242-9a6d-4eac-9be4-f6b8f08ea1a1`, Version ID `e13c89be-a561-4f44-9dee-b8c3014d7664`). A fetch immediately after merge returned the old FAQ label while deployment was still running; a second fetch after Success confirmed the new copy on both routes.
+- **Final verification:** Production DE FAQ and methodology both fetched after build Success; FAQ note/label and methodology callout present; canonical/OG self-canonical and `de_DE` confirmed. No screenshot-based visual QA was performed.
+- **Next:** none for PR #56; keep general responsive QA #54 tracked separately.
 
 ## 4. Open issue tracker
 
@@ -155,13 +158,12 @@ Acceptance:
 
 ## 7. Prioritised next actions
 
-1. **PR #56:** after the in-progress Cloudflare Production build completes, fetch the live DE FAQ and methodology again; only then mark the release fully verified.
-2. **PR #57:** complete documentation review and decide merge only after the runner-allocation failure is explicitly accounted for; the PR is documentation-only and all three files were fetched back from its branch.
-3. **CI #52:** monitor for a run that reaches runner steps; do not repeat identical pre-runner failures.
-4. **Project docs:** after PR #57 is merged, confirm files on main and treat them as the operating source of truth.
-5. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
-6. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
-7. After release blockers are under control, audit the next highest-impact trust/SEO/UX issue and add it to this ledger before implementation.
+1. **PR #57:** complete documentation rollout by merging the reviewed docs-only PR; CI runner failure is documented and no app code is included.
+2. **CI #52:** diagnose the pre-runner failure using the exact GitHub check annotation and repository-owner billing usage/budget when available; do not change workflow config blindly.
+3. **Project docs:** after PR #57 is merged, confirm files on main and treat them as the operating source of truth.
+4. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
+5. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
+6. After release blockers are under control, audit the next highest-impact trust/SEO/UX issue and add it to this ledger before implementation.
 
 ## 8. Session update template
 
