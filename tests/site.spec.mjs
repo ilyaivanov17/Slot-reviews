@@ -419,7 +419,7 @@ test.describe('Bilingual Regulatory Watch evidence database', () => {
       await page.locator('#watch-freshness').selectOption('current');
       await expect(page.locator('[data-watch-record]:visible')).toHaveCount(17);
 
-      await page.clock.fastForward('24 days');
+      await page.clock.fastForward(24 * 24 * 60 * 60 * 1000);
       await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
       await expect(page.locator('.watch-review-deadline').first()).toContainText(item.dueLabel);
       await page.locator('#watch-freshness').selectOption('due');
