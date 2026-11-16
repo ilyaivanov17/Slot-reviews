@@ -12,6 +12,7 @@ export interface GermanCasinoCopy {
   saferPlay: string;
   languages: string;
   enforcement?: string;
+  entityRoles?: Record<string, string>;
 }
 
 export const germanCasinoCopy: Record<string, GermanCasinoCopy> = {
@@ -117,6 +118,11 @@ export const germanCasinoCopy: Record<string, GermanCasinoCopy> = {
     support: 'Die britische Website verweist auf Hilfe und Support. Reaktionszeiten, Lösungsqualität und die tatsächliche Erreichbarkeit des Kundendienstes wurden nicht praktisch getestet.',
     saferPlay: 'Die Website verweist auf Responsible Gaming und Set Limits; die Bedingungen beschreiben außerdem Kontobeschränkungen und Selbstausschluss. Die praktische Funktion von Limits, Auszeiten und Ausschlusswerkzeugen wurde nicht getestet.',
     languages: 'Dieses Profil prüft ausschließlich die englischsprachigen britischen Bedingungen. Es enthält keine Aussage zur Sprachverfügbarkeit oder Benutzerfreundlichkeit anderer PokerStars-Websites.',
+    entityRoles: {
+      'tsg-interactive-plc': 'In den britischen PokerStars-Bedingungen als Vertragspartner für Echtgeldspiele genannt. Die Bedingungen sagen, dass TSG diese Spiele unter Bezug auf die UKGC-Lizenz 39108 bereitstellt; die Aufsicht führt die Lizenz unter Stars Interactive Limited.',
+      'stars-mobile-limited': 'In den britischen PokerStars-Bedingungen als Vertragspartner für Spielgeldspiele genannt. Diese Gesellschaft ist nicht der im UKGC-Konto 39108 eingetragene Lizenzinhaber.',
+      'stars-interactive-limited': 'Von der UK Gambling Commission als Lizenzinhaber unter Konto 39108 geführt. Die Gesellschaft ist vom Vertragspartner TSG Interactive Plc für Echtgeldspiele und von Stars Mobile Limited für Spielgeldspiele zu unterscheiden.'
+    },
     enforcement: 'Das UKGC-Register weist für Stars Interactive Limited unter Konto 39108 zum Prüfzeitpunkt keine behördlichen Maßnahmen aus. Diese Aussage gilt ausschließlich für den genannten Registereintrag und ist keine allgemeine Bestätigung für PokerStars, die Flutter Group oder andere Gesellschaften und Märkte.'
   }
 };
