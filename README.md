@@ -34,11 +34,13 @@ International editorial publication reviewing online casino websites, operating 
 ## Development
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm run check
 npm run build
 ```
+
+Use `npm ci` for clean, reproducible installs. When changing dependencies, update both `package.json` and `package-lock.json` and commit them together.
 
 ## Deployment
 
