@@ -137,7 +137,8 @@ The PokerStars profile was added to both market snapshots after a fresh check of
 
 - The GGL page displayed **15 November 2026** as its latest snapshot date; Slot Reviews checked it on **16 November 2026**.
 - **Reel Germany Limited** is listed for **Online-Poker** at `pokerstars.de` and **Virtuelle Automatenspiele** at `pokerstars.de/vegas`. Both rows show 22 March 2023 as the first permission date.
-- The researched PokerStars profile in this directory is the Great Britain host `www.pokerstars.uk`. The German records above do not cover that UK host. Reel Germany Limited is kept separate from the UK companies and the UKGC account in the Great Britain entry.
+- **Cyan Blue International Limited** is separately listed for **Sportwetten** at `pokerstars.de/sports`, with 17 June 2024 as the first permission date. This company is not merged into the Reel Germany Limited entry; the operator is recorded at the individual domain row.
+- The researched PokerStars profile in this directory is the Great Britain host `www.pokerstars.uk`. The German records above do not cover that UK host. Reel Germany Limited and Cyan Blue International Limited are kept separate from each other and from the UK companies and UKGC account in the Great Britain entry.
 - The snapshot is static and should be rechecked no later than **15 December 2026**, or sooner if the regulator publishes a relevant change.
 
 Official source: https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist
