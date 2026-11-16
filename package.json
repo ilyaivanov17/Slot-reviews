@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm ci --no-audit --no-fund && node scripts/export-lockfile.mjs && astro build && node scripts/generate-sitemap.mjs",
+    "build": "astro build && node scripts/generate-sitemap.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "deploy": "npm run build && wrangler deploy",
