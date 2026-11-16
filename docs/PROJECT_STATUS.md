@@ -15,7 +15,7 @@
 | Production baseline | DONE | PR #55 merged; Production build reported successful; EN/DE Editorial Updates pages fetched and checked. |
 | German checklist language clarity | IN PROGRESS | PR #56 open; source change prepared; no successful Preview or test run recorded. |
 | GitHub Actions CI | BLOCKED | Repeated jobs failed before runner allocation/first step; no npm/Astro/Playwright tests ran in those attempts. |
-| Sitemap / Search Console | MONITOR | Live sitemap 45 URLs; GSC exact sitemap row 40 submitted, 0 errors/warnings; next recrawl/reconciliation pending. |
+| Sitemap / Search Console | MONITOR | The 5-URL gap is explained by five pages added after Google's last download; wait for a later download to confirm 45 submitted, 0 errors/warnings. |
 | Responsive visual QA | BLOCKED | Source-level review only; real screenshot/viewport/keyboard QA not completed. |
 | Project operating documentation | IN PROGRESS | This playbook/ledger/AGENTS instructions are being introduced in a docs PR; update to DONE only after PR merged and files confirmed on main. |
 
@@ -50,7 +50,7 @@ Do not treat this baseline as proof that later PRs have shipped.
 - **Change:** German FAQ now labels the interactive evidence checklist as English-language; German methodology page gains a corresponding callout and language caveat.
 - **Why:** `/review-checklist/` exists in English; `/de/review-checklist/` returned 404. The German UI must not imply that the tool is translated.
 - **Validation to date:** source inspection and route existence check. PR metadata showed open and mergeable at last check.
-- **CI:** runs `43922874460` and `43922911016`; jobs `133494499154` and `133494622677` failed before steps/runner allocation. No tests ran. No successful Cloudflare Preview URL/result was surfaced in the inspected checks.
+- **CI:** runs `43922874460` and `43922911016`; jobs `133494499154` and `133494622677` failed before steps/runner allocation. No tests ran. No successful Cloudflare Preview URL/result was surfaced in the inspected checks. Rechecked 2026-11-16: latest known run still shows `steps: null`, `logs_url: null`.
 - **Production:** unchanged; PR not merged.
 - **Next:** recheck PR/checks/deployments; if a real successful Preview is available, fetch `/de/faq/` and `/de/methodology/`, check the language caveat and canonical/OG, then verify EN parity. If no Preview appears, leave PR open and record blocker. Do not merge/deploy on the basis of mergeability alone.
 
@@ -82,7 +82,7 @@ Last connector snapshot (2026-11-16 17:50:22 UTC):
 - Last downloaded by Google: 2026-11-16 07:04:48 UTC.
 - Errors: 0; warnings: 0.
 - Current live sitemap: 45 URLs, all HTTPS on `slot-reviews.com`.
-- Difference: 5 URLs; not yet reconciled. Wait for next download/recheck.
+- Difference: 5 URLs, now explained by pages added to Production after Google's last download: PR #39 added `/regulatory-watch/` and `/de/regulatory-watch/`; PR #44 added `/review-checklist/`; PR #46 added `/faq/` and `/de/faq/`. These five routes are present in the live sitemap and were checked in Production. Keep monitoring until a later Google download reports 45 submitted URLs.
 - Domain property contains other subdomains; do not mix them into the main host sitemap.
 - A prior aggregate GSC query returned figures inconsistent with the page-level breakdown; treat performance figures as directional only until reconciled.
 - Old `/authors/` routes redirect 301 to `/editorial-standards/`; HTTP homepage redirects to HTTPS. Those historical Search Console rows are not by themselves evidence of broken redirects.
@@ -132,6 +132,8 @@ Limitations:
 - Branch: `docs/project-playbook`
 - Head SHA at last check: `fcee444f5e27cf4fada0ff724392d75d1fbe0a9c`
 - Added files were fetched back from the branch and confirmed present.
+- PR metadata: open and mergeable at last check; 3 files, 534 additions.
+- CI run `43923974990` / job `133498390373` failed in about one second before steps; `steps: null`, `logs_url: null`, no project tests executed. This is consistent with issue #52, not evidence of a Markdown or application test failure.
 - This assistant session has no Codespaces terminal integration. Documentation was committed through GitHub repository operations as a disclosed fallback; no local build/tests were run. Codespaces remains the prescribed primary environment for future code development.
 
 Planned files:
@@ -149,11 +151,12 @@ Acceptance:
 ## 7. Prioritised next actions
 
 1. **PR #56:** recheck status, CI, Cloudflare deployment checks and Preview availability. If Preview exists, validate both changed German routes and EN parity. Keep open if no Preview.
-2. **CI #52:** monitor for a run that reaches runner steps; do not repeat identical pre-runner failures.
-3. **Project docs:** complete and merge this documentation PR; thereafter treat these files as the operating source of truth.
-4. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
-5. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
-6. After release blockers are under control, audit the next highest-impact trust/SEO/UX issue and add it to this ledger before implementation.
+2. **PR #57:** complete documentation review and decide merge only after the runner-allocation failure is explicitly accounted for; the PR is documentation-only and all three files were fetched back from its branch.
+3. **CI #52:** monitor for a run that reaches runner steps; do not repeat identical pre-runner failures.
+4. **Project docs:** after PR #57 is merged, confirm files on main and treat them as the operating source of truth.
+5. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
+6. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
+7. After release blockers are under control, audit the next highest-impact trust/SEO/UX issue and add it to this ledger before implementation.
 
 ## 8. Session update template
 
