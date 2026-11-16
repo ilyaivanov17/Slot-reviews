@@ -2,12 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import { casinos } from '../data/casinos';
 import { germanyMarketSnapshot } from '../data/germany-market';
 import { greatBritainMarketSnapshot } from '../data/great-britain-market';
 import type { MarketLocale, MarketSnapshot } from '../data/market-schema';
 
 interface Props { locale: MarketLocale; }
 const { locale } = Astro.props;
+const profileCount = casinos.length;
 const copy = {
   en: {
     title: 'Market Explorers & Gambling Register Checks | Slot Reviews',
@@ -21,7 +23,7 @@ const copy = {
     next: 'Next planned review',
     open: 'Open market check',
     scope: 'Scope',
-    note: 'These pages are intentionally limited to the six casino websites in our directory. They do not list every licensed gambling business in either jurisdiction. A licence belongs to a named legal entity and its recorded activities; it is not a quality rating or permission for every group domain.',
+    note: (count: number) => 'These market checks cover the ' + count + ' casino websites currently in our directory. They do not list every licensed gambling business in either jurisdiction. A licence belongs to a named legal entity and its recorded activities; it is not a quality rating or permission for every group domain.',
     update: 'The data is reviewed on an internal monthly schedule. The date shown on each card is a planned editorial review target, not an automated update or a guarantee that the regulator has changed its own register.'
   },
   de: {
@@ -36,7 +38,7 @@ const copy = {
     next: 'Nächste geplante Prüfung',
     open: 'Marktcheck öffnen',
     scope: 'Geltungsbereich',
-    note: 'Diese Seiten sind bewusst auf die sechs Casino-Websites unseres Verzeichnisses beschränkt. Sie führen nicht alle lizenzierten Glücksspielunternehmen der jeweiligen Länder auf. Eine Lizenz gehört zu einer benannten juristischen Person und deren eingetragenen Aktivitäten; sie ist keine Qualitätsbewertung und gilt nicht für jede Domain eines Konzerns.',
+    note: (count: number) => 'Diese Marktchecks umfassen die ' + count + ' Casino-Websites, die derzeit in unserem Verzeichnis stehen. Sie führen nicht alle lizenzierten Glücksspielunternehmen der jeweiligen Länder auf. Eine Lizenz gehört zu einer benannten juristischen Person und deren eingetragenen Aktivitäten; sie ist keine Qualitätsbewertung und gilt nicht für jede Domain eines Konzerns.',
     update: 'Die Daten werden nach einem internen monatlichen Prüfplan kontrolliert. Das angezeigte Datum ist ein geplanter redaktioneller Prüftermin, kein automatisches Update und keine Garantie für eine Änderung des behördlichen Registers.'
   }
 }[locale];
@@ -87,7 +89,7 @@ function date(value: string) {
         <div class="market-directory-intro">
           <p class="eyebrow light-eyebrow">{locale === 'de' ? 'MARKTDATENBANK' : 'MARKET DATA INDEX'}</p>
           <h2>{locale === 'de' ? 'Nachweise vergleichen.' : 'Compare the evidence.'}</h2>
-          <p>{copy.note}</p>
+          <p>{copy.note(profileCount)}</p>
         </div>
         <div class="market-directory-grid">
           {markets.map(({snapshot,href,scope}) => <article class="market-directory-card">
