@@ -126,7 +126,13 @@ Limitations:
 
 ## 6. Project documentation rollout
 
-**Status: IN PROGRESS until merged and confirmed on main.**
+**Status: IN PROGRESS — PR #57 is open; not merged.**
+
+- PR: https://github.com/ilyaivanov17/Slot-reviews/pull/57
+- Branch: `docs/project-playbook`
+- Head SHA at last check: `fcee444f5e27cf4fada0ff724392d75d1fbe0a9c`
+- Added files were fetched back from the branch and confirmed present.
+- This assistant session has no Codespaces terminal integration. Documentation was committed through GitHub repository operations as a disclosed fallback; no local build/tests were run. Codespaces remains the prescribed primary environment for future code development.
 
 Planned files:
 - `AGENTS.md` — mandatory instructions to read playbook and status before work.
