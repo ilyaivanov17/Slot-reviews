@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import GuideEditorialMeta from '../../../components/GuideEditorialMeta.astro';
+import GuideRelatedReading from '../../../components/GuideRelatedReading.astro';
 ---
 <BaseLayout title="Ein Online-Casino-Review richtig lesen | Slot Reviews" description="So unterscheiden Sie Anbieterangaben, anhand von Quellen geprüfte Fakten, Praxistests und redaktionelle Einschätzungen." lang="de">
   <div id="top"></div><SiteHeader active="guides" />
@@ -17,7 +18,8 @@ import GuideEditorialMeta from '../../../components/GuideEditorialMeta.astro';
       <h2>Untersuchen Sie die Zahlungsregeln</h2><p>Ein gutes Review unterscheidet Einzahlungsmethoden von Auszahlungsmethoden und die Bearbeitung durch den Betreiber von der Überweisung durch den Zahlungsdienstleister. Achten Sie auf Währungen, Mindest- und Höchstbeträge, Gebühren, Identitätsprüfungen und Wartezeiten.</p>
       <h2>Wurde das Produkt tatsächlich getestet?</h2><p>Seriöse Redaktion kennzeichnet Quellenrecherche, vom Anbieter bereitgestellte Informationen und Praxistests getrennt. Hat ein Autor kein Konto eröffnet, keine Kasse verwendet und den Support nicht kontaktiert, darf das Review nicht den gegenteiligen Eindruck erwecken.</p>
       <div class="article-callout"><strong>Unsere Regel</strong><p>Eine Sternebewertung oder die Bezeichnung „das Beste“ wird erst veröffentlicht, wenn genügend Belege vorliegen. Unbekannte Details bleiben offen, statt durch Vermutungen ergänzt zu werden.</p></div>
-      <h2>Prüfen Sie den Standortbezug</h2><p>Eine Website kann je nach Land eine andere Domain, Vertragspartnerin, Lizenz, Produktpalette oder Zahlungsoption verwenden. Eine Übersetzung des Reviews ändert daran nichts. Prüfen Sie immer die konkrete Version, die Sie recherchieren.</p>
+      <h2 data-editorial-topic="market-scope">Prüfen Sie den Standortbezug</h2><p>Eine Website kann je nach Land eine andere Domain, Vertragspartnerin, Lizenz, Produktpalette oder Zahlungsoption verwenden. Eine Übersetzung des Reviews ändert daran nichts. Prüfen Sie immer die konkrete Version, die Sie recherchieren.</p>
+    <GuideRelatedReading locale="de" current="how-to-read-a-casino-review" />
     </div></section>
   </main><SiteFooter />
 </BaseLayout>

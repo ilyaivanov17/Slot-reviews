@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import GuideEditorialMeta from '../../components/GuideEditorialMeta.astro';
+import GuideRelatedReading from '../../components/GuideRelatedReading.astro';
 ---
 <BaseLayout title="Casino Account Limits and Self-Exclusion Explained | Slot Reviews" description="Understand deposit limits, loss limits, session controls, time-outs and self-exclusion — and check how each tool works in your location.">
   <div id="top"></div><SiteHeader active="guides" />
@@ -28,15 +29,13 @@ import GuideEditorialMeta from '../../components/GuideEditorialMeta.astro';
       <p>Self-exclusion is intended for people who want to stop gambling with an operator or within a defined scheme. Check which brands, websites and products are covered, how long the exclusion lasts, whether it can be extended and what happens to an existing account balance. Some jurisdictions provide multi-operator schemes; their coverage is location- and product-specific.</p>
       <p>Do not assume that excluding yourself from one website automatically excludes you from every operator. Equally, do not assume that creating a new account or using another brand avoids an exclusion. The precise scope and duties must be checked against the applicable scheme and local rules.</p>
 
-      <h2>What a careful review should verify</h2>
+      <h2 data-editorial-topic="player-tool-verification">What a careful review should verify</h2>
       <p>For each tool, record the name used by the operator, the setting available to a customer, the period covered, the effective date of a change and whether the feature was tested. If the functionality has not been tested, say so. A description copied from a help page is not evidence that the control works as described in practice.</p>
       <p>Availability of account controls does not make gambling risk-free or establish that a product is suitable for a particular person. If gambling is causing concern, do not rely on a website feature alone: consider stopping and seeking support available in your location.</p>
 
       <div class="article-callout"><strong>Editorial boundary</strong><p>We distinguish published operator descriptions, regulator requirements and features tested directly. We do not present a licence or a list of player tools as a guarantee of safety.</p></div>
 
-      <h2>Related reading</h2>
-      <p>Start with <a href="/guides/check-casino-licence/">how to check the operator and licence</a>, then see <a href="/guides/how-to-read-a-casino-review/">how to read our review evidence</a>. Regulatory permissions and account tools should always be assessed for the exact company, product and location.</p>
-      <p><a class="underlined-link" href="/guides/">Back to all guides <span>↗</span></a></p>
+    <GuideRelatedReading locale="en" current="player-protection-tools" />
     </div></section>
   </main><SiteFooter />
 </BaseLayout>
