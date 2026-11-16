@@ -26,6 +26,8 @@ const copy = {
     notListedMeaning: 'No exact entry for the reviewed host was found in the snapshot searched. This bounded search is not a court finding or a complete legal conclusion.',
     reviewed: 'Website host in our profile',
     operator: 'Registered licensee',
+    operators: 'Recorded legal entities',
+    domainOperator: 'Recorded operator',
     account: 'Register account',
     licenceStatus: 'Licence status in register',
     domainHeading: 'Domain records',
@@ -66,6 +68,8 @@ const copy = {
     notListedMeaning: 'Für den geprüften Host wurde im untersuchten Datenstand kein exakter Eintrag gefunden. Diese begrenzte Suche ist weder eine gerichtliche Feststellung noch eine vollständige rechtliche Bewertung.',
     reviewed: 'Website-Host in unserem Profil',
     operator: 'Eingetragener Lizenzinhaber',
+    operators: 'Eingetragene juristische Personen',
+    domainOperator: 'Eingetragener Veranstalter',
     account: 'Registerkonto',
     licenceStatus: 'Lizenzstatus im Register',
     domainHeading: 'Domain-Einträge',
@@ -105,8 +109,9 @@ const entries = snapshot.entries.map((entry) => {
       entry.name,
       entry.reviewedDomain,
       entry.operator ?? '',
+      entry.operators?.join(' ') ?? '',
       entry.accountNumber ?? '',
-      entry.domains.map((domain) => domain.domain + ' ' + domain.statusLabel[locale]).join(' '),
+      entry.domains.map((domain) => domain.domain + ' ' + (domain.operator ?? '') + ' ' + domain.statusLabel[locale]).join(' '),
       entry.activities.map((activity) => activity.label[locale]).join(' '),
       entry.note[locale]
     ].join(' ').toLocaleLowerCase()
@@ -194,8 +199,8 @@ function formatDate(value: string) {
             </div>
 
             <div class="market-operator">
-              <span>{entry.operator ? copy.operator : copy.noOperator}</span>
-              <strong>{entry.operator ?? (locale === 'de' ? 'Nicht im geprüften Datensatz zugeordnet' : 'Not identified in the checked record')}</strong>
+              <span>{entry.operators?.length ? copy.operators : entry.operator ? copy.operator : copy.noOperator}</span>
+              <strong>{entry.operators?.length ? entry.operators.join(' · ') : entry.operator ?? (locale === 'de' ? 'Nicht im geprüften Datensatz zugeordnet' : 'Not identified in the checked record')}</strong>
               {entry.accountNumber && <a href={`https://www.gamblingcommission.gov.uk/public-register/business/detail/${entry.accountNumber}`} target="_blank" rel="noopener noreferrer">{copy.account}: {entry.accountNumber} ↗</a>}
               {entry.licenceStatusLabel && <small>{copy.licenceStatus}: {entry.licenceStatusLabel[locale]}</small>}
             </div>
@@ -205,6 +210,7 @@ function formatDate(value: string) {
               {entry.domains.length > 0 ? entry.domains.map((domain) => <div class="market-domain-row">
                 <div>
                   <code>{domain.domain}</code>
+                  {domain.operator && <small class="market-domain-note">{copy.domainOperator}: {domain.operator}</small>}
                   {domain.note && <small class="market-domain-note">{domain.note[locale]}</small>}
                 </div>
                 <div class="market-domain-meta">

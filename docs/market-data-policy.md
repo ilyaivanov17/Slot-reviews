@@ -2,16 +2,16 @@
 
 ## Purpose and scope
 
-The Market Explorer is a set of dated editorial comparisons of the six casino website profiles currently published in the Slot Reviews directory. It is not a complete directory of licensees in any jurisdiction, an operator recommendation, a legal opinion, or a live connection to a regulator. Both markets use the shared types in `src/data/market-schema.ts` and the shared rendering component `src/components/MarketExplorer.astro`; their source data is kept separately by regulator in `src/data/germany-market.ts` and `src/data/great-britain-market.ts`.
+The Market Explorer is a set of dated editorial comparisons of the seven casino website profiles currently published in the Slot Reviews directory. It is not a complete directory of licensees in any jurisdiction, an operator recommendation, a legal opinion, or a live connection to a regulator. Both markets use the shared types in `src/data/market-schema.ts` and the shared rendering component `src/components/MarketExplorer.astro`; their source data is kept separately by regulator in `src/data/germany-market.ts` and `src/data/great-britain-market.ts`.
 
 ## Germany — GGL Whitelist
 
 The source of German regulatory-domain claims is the official Whitelist of the Gemeinsame Glücksspielbehörde der Länder (GGL):
 
 - Official source: https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist
-- Snapshot shown by the source: 2 November 2026
-- Slot Reviews checked the published source: 11 November 2026
-- Planned editorial recheck: no later than 11 December 2026
+- Snapshot shown by the source: 15 November 2026
+- Slot Reviews checked the published source: 16 November 2026
+- Planned editorial recheck: no later than 15 December 2026
 
 The GGL Whitelist page displays its own last-updated date. Slot Reviews applies an internal monthly editorial recheck cycle; this is our review policy, not a claim about the regulator's update cadence. The static page is not real-time or automatically synchronised.
 
@@ -60,7 +60,7 @@ For each review cycle:
 - Do not offer or link to an unlisted international domain as an alternative way to access gambling.
 - Include the GGL primary-source link and a plain-language note that the check is informational, bounded and dated.
 - Keep player-protection information visible and avoid promotional copy or inducements in the Market Explorer.
-- The filter is limited to the six Slot Reviews profiles. Zero results in a category do not mean that the entire German market has zero licensees in that category.
+- The filter is limited to the seven Slot Reviews profiles in the current directory. Zero results in a category do not mean that the entire German market has zero licensees in that category.
 
 
 ## Great Britain — Gambling Commission Public Register
@@ -101,7 +101,7 @@ The UKGC business register page displayed a last-updated date of 10 November 202
 - The account-level licence activities belong to the named legal entity, not automatically to every related group company.
 - The UKGC defines Remote Casino as covering casino games including poker, roulette, blackjack and online slots. It remains a regulator licence activity, not a statement that every title or feature has been tested on the profile domain.
 - The register's own domain-name caveat must be visible on the page and retained in this policy.
-- The Market Explorer is limited to the six Slot Reviews profiles. It is not the complete UKGC register and a zero-result filter does not mean the regulator has no licensees in that category.
+- The Market Explorer currently covers seven Slot Reviews profiles. It is not the complete UKGC register and a zero-result filter does not mean the regulator has no licensees in that category.
 - For Stake, keep the historic Stake.uk.com notice clearly separate from the current profile domain stake.com.
 - Do not write “UKGC-approved casino”, “safe”, “best”, or “available throughout the UK” based only on these records. Use precise language such as “the UKGC register records the named licensee's account as active and lists the domain as active in the register snapshot checked on [date]”.
 
@@ -127,3 +127,34 @@ For each market review cycle:
 6. Update the market's data file only from current primary sources and update this policy/audit with the actual check date.
 7. Test both language routes, search, activity filters, zero-result reset, source links, mobile layout and sitemap in Preview.
 8. Do not merge or deploy to Production without explicit approval.
+
+
+## Current seven-profile refresh — 16 November 2026
+
+The PokerStars profile was added to both market snapshots after a fresh check of the primary registers. This updates the current seven-profile directory scope; the sections above labelled “First release” remain historical records of the initial six-profile snapshots.
+
+### Germany — GGL Whitelist
+
+- The GGL page displayed **15 November 2026** as its latest snapshot date; Slot Reviews checked it on **16 November 2026**.
+- **Reel Germany Limited** is listed for **Online-Poker** at `pokerstars.de` and **Virtuelle Automatenspiele** at `pokerstars.de/vegas`. Both rows show 22 March 2023 as the first permission date.
+- **Cyan Blue International Limited** is separately listed for **Sportwetten** at `pokerstars.de/sports`, with 17 June 2024 as the first permission date. This company is not merged into the Reel Germany Limited entry; the operator is recorded at the individual domain row.
+- The researched PokerStars profile in this directory is the Great Britain host `www.pokerstars.uk`. The German records above do not cover that UK host. Reel Germany Limited and Cyan Blue International Limited are kept separate from each other and from the UK companies and UKGC account in the Great Britain entry.
+- The snapshot is static and should be rechecked no later than **15 December 2026**, or sooner if the regulator publishes a relevant change.
+
+Official source: https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist
+
+### Great Britain — UK Gambling Commission
+
+- The Public Register displayed **15 November 2026** as its latest update; Slot Reviews checked the relevant licence, domain and sanctions records on **16 November 2026**.
+- **Stars Interactive Limited**, account **39108**, is recorded with five active remote activities: Casino Remote, Gambling Software Remote, General Betting Standard — Real Event Remote, General Betting Standard — Virtual Event Remote and Pool Betting Remote.
+- The associated domain register lists **`www.pokerstars.uk` as Active**. The account-level licence and domain records are linked separately.
+- The operator's UK terms distinguish TSG Interactive Plc (Real Money Games contracting party) and Stars Mobile Limited (Play Money Games contracting party) from Stars Interactive Limited, the entity named by the UKGC as licensee.
+- This is a Great Britain record only. It does not extend a UK authorisation to the German domains, nor does a GGL listing establish UK permission. Recheck no later than **15 December 2026**.
+
+Official sources:
+- https://www.gamblingcommission.gov.uk/public-register/business/detail/39108
+- https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39108
+- https://www.gamblingcommission.gov.uk/public-register/business/detail/sanctions/39108
+- https://www.gamblingcommission.gov.uk/public-register/businesses
+
+The seven-profile scope describes the current directory and the current Market Explorer datasets. It does not turn either explorer into a complete market register, a live feed, a legal opinion or a product recommendation.

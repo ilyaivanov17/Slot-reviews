@@ -16,6 +16,7 @@ export interface MarketDomainRecord {
   categories: string[];
   note?: Record<MarketLocale, string>;
   sourceUrl?: string;
+  operator?: string;
 }
 
 export interface MarketActivityRecord {
@@ -31,6 +32,7 @@ export interface MarketEntry {
   reviewedDomain: string;
   exactDomainStatus: 'listed' | 'related-domain-only' | 'not-listed';
   operator: string | null;
+  operators?: string[];
   accountNumber: string | null;
   licenceStatusLabel: Record<MarketLocale, string> | null;
   domains: MarketDomainRecord[];

@@ -156,3 +156,31 @@ Official sources:
 - https://www.gamblingcommission.gov.uk/news/article/consumer-information-notice-stake-leaving-gb-market
 
 The shared schema is in `src/data/market-schema.ts`; Germany and Great Britain snapshots are in `src/data/germany-market.ts` and `src/data/great-britain-market.ts`; both language versions use `src/components/MarketExplorer.astro`. The top-level market directory is available at `/markets/` and `/de/markets/`.
+
+
+## Follow-up: Market Explorer refresh — 16 November 2026
+
+This follow-up updates the dated public-source market records after PokerStars became the seventh casino profile in the Slot Reviews directory. It does not replace the 11 November audit above and does not certify legal compliance.
+
+### Germany — GGL Whitelist
+
+The GGL Whitelist showed a snapshot date of 15 November 2026 and was checked by Slot Reviews on 16 November 2026. It lists Reel Germany Limited for:
+- Online-Poker — `pokerstars.de` (first permission date 22 March 2023).
+- Virtuelle Automatenspiele — `pokerstars.de/vegas` (first permission date 22 March 2023).
+- A separate entry names Cyan Blue International Limited for Sportwetten at `pokerstars.de/sports` (first permission date 17 June 2024). This is a distinct legal entity and is not attributed to Reel Germany Limited.
+
+The Slot Reviews PokerStars profile is limited to the Great Britain host `www.pokerstars.uk`. The German online-poker and virtual-slots domain entries belong to Reel Germany Limited; the sports domain entry belongs to Cyan Blue International Limited. These entities and their domains are not applied to the UK host or to the separate UKGC licensee record.
+
+### Great Britain — UK Gambling Commission
+
+The UKGC Public Register showed a last-updated date of 15 November 2026; the relevant records were checked on 16 November 2026. Stars Interactive Limited (account 39108) is recorded with five active remote activities, and the associated domain register lists `www.pokerstars.uk` as Active. The UKGC sanctions register states that no regulatory actions have been recorded for this account at the time of the check.
+
+The UKGC licensee remains Stars Interactive Limited. The operator's UK terms identify TSG Interactive Plc as the real-money contracting party and Stars Mobile Limited as the play-money contracting party; these roles remain distinct.
+
+Official sources:
+- GGL Whitelist: https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist
+- UKGC account 39108: https://www.gamblingcommission.gov.uk/public-register/business/detail/39108
+- UKGC domain names for account 39108: https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39108
+- UKGC sanctions for account 39108: https://www.gamblingcommission.gov.uk/public-register/business/detail/sanctions/39108
+
+The market data is a dated editorial snapshot, not a real-time feed, regulator certification, legal advice, operator endorsement or hands-on product review. The next planned editorial recheck is 15 December 2026.
