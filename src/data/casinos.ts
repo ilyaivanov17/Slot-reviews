@@ -423,6 +423,136 @@ export const casinos: CasinoProfile[] = [
     ],
     editorialStatus: 'desk-research',
     caveat: 'This profile covers the online brand website and Rank Interactive (Gibraltar) Limited. The separate £5m settlement concerns other Rank Group companies named in the land-based casino investigation and is not attributed to the online operator. UKGC account 57924 is scoped to Great Britain; Gibraltar RGL 133 and RGL 134 are separately confirmed by the Gibraltar Gambling Division record and its approved-brands PDF.'
+  },
+  {
+    slug: 'pokerstars',
+    name: 'PokerStars',
+    homepage: 'https://www.pokerstars.uk/',
+    shortDescription: 'A UK-scoped PokerStars profile that separates the real-money contracting company, the play-money contracting company and the legal entity recorded as the UKGC licence holder.',
+    scopeLabel: 'UK-SCOPED POKER & CASINO PROFILE',
+    operator: 'The PokerStars UK terms in force from 24 September 2026 identify TSG Interactive Plc (Malta company C53434) as the contracting party for Real Money Games and Stars Mobile Limited (Isle of Man company 008457V) as the contracting party for Play Money Games. The same terms say TSG makes Real Money Games available under UKGC remote gambling licence 39108, which the regulator records under the separate legal entity Stars Interactive Limited.',
+    licenceSummary: 'The UK Gambling Commission public register lists Stars Interactive Limited under account 39108 with active Casino Remote, Gambling Software Remote, General Betting Standard - Real Event Remote, General Betting Standard - Virtual Event Remote and Pool Betting Remote activities. The related domain record lists www.pokerstars.uk as Active. The operator’s UK terms name TSG Interactive Plc as the real-money contracting party but identify Stars Interactive Limited as the UKGC licensee; those roles must not be collapsed into one company.',
+    availabilitySummary: 'This profile covers the PokerStars UK website and the Great Britain register record for Stars Interactive Limited. The UK terms also identify prohibited jurisdictions, including the United States and locations subject to applicable sanctions. This is not a statement that the UK site or licence applies in other countries.',
+    productSummary: 'The UK terms refer to Poker Services, Casino Game Rules and Sports Rules. This records the product categories described in the terms; the live catalogue, product availability and account journey have not been independently tested.',
+    gamesSummary: 'The terms refer to poker game rules, tournament rules and casino game rules. Game titles, providers, versions, game-specific RTP figures and the availability of individual products have not been independently checked.',
+    paymentsSummary: 'The terms describe deposits, balances, verification and withdrawal conditions. We have not created an account or tested cashier methods, fees, limits, payment-provider processing or actual withdrawal times.',
+    bonusSummary: 'The terms refer to general promotional terms and offer-specific key terms. No current promotion amount is recorded because offer eligibility and conditions have not been checked through an account or independently verified for a specific campaign.',
+    supportSummary: 'The UK website links to Help and Support. Response times, resolution quality and the operation of live support have not been independently tested.',
+    saferPlaySummary: 'The UK website links to Responsible Gaming and Set Limits information, while the terms describe account restrictions and self-exclusion eligibility. The live behaviour of limits, time-outs and exclusion tools has not been independently tested.',
+    languagesSummary: 'This profile reviews the English-language UK terms only. It does not make a claim about language availability or usability across other PokerStars websites.',
+    lastChecked: '16 November 2026',
+    sources: [
+      { label: 'PokerStars UK general customer terms — version 1.4, in force 24 September 2026', url: 'https://www.pokerstars.uk/tos/', checkedOn: '16 November 2026' },
+      { label: 'UKGC licence summary — Stars Interactive Limited, account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39108', checkedOn: '16 November 2026' },
+      { label: 'UKGC domain record — account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39108', checkedOn: '16 November 2026' },
+      { label: 'UKGC trading names — account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/trading-names/39108', checkedOn: '16 November 2026' },
+      { label: 'UKGC regulatory actions — account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/sanctions/39108', checkedOn: '16 November 2026' }
+    ],
+    regulatoryCheck: {
+      authority: 'UK Gambling Commission public register',
+      statusLabel: 'Active — Stars Interactive Limited / Great Britain',
+      summary: 'The UKGC register lists Stars Interactive Limited (account 39108) with active Casino Remote, Gambling Software Remote, General Betting Standard - Real Event Remote, General Betting Standard - Virtual Event Remote and Pool Betting Remote activities. The related domain record lists www.pokerstars.uk as Active. This confirms the recorded Great Britain licence and domain entries for the named account only.',
+      scopeNote: 'The licensee on UKGC account 39108 is Stars Interactive Limited. PokerStars UK terms in force from 24 September 2026 identify TSG Interactive Plc as the contracting party for Real Money Games and Stars Mobile Limited for Play Money Games; the terms say TSG makes Real Money Games available under the umbrella of licence 39108. These are distinct legal entities and roles. This profile does not relabel TSG or Stars Mobile as the UKGC licensee and does not infer permission outside Great Britain.',
+      checkedOn: '16 November 2026',
+      sources: [
+        { label: 'UKGC licence summary — Stars Interactive Limited, account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39108', checkedOn: '16 November 2026' },
+        { label: 'UKGC domain names — www.pokerstars.uk listed Active', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39108', checkedOn: '16 November 2026' },
+        { label: 'PokerStars UK terms — contracting parties and licence reference', url: 'https://www.pokerstars.uk/tos/', checkedOn: '16 November 2026' }
+      ],
+      enforcementSummary: 'The UKGC public register states that no regulatory actions have been recorded for Stars Interactive Limited (account 39108) at the time of this check. This statement applies only to that UKGC register entry; it is not a general certification of PokerStars, Flutter Group or their other legal entities and markets.',
+      enforcementSources: [
+        { label: 'UKGC regulatory actions — Stars Interactive Limited, account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/sanctions/39108', checkedOn: '16 November 2026' }
+      ]
+    },
+    entities: [
+      {
+        id: 'tsg-interactive-plc',
+        name: 'TSG Interactive Plc',
+        jurisdiction: 'Malta',
+        role: 'Contracting party identified in the PokerStars UK terms for Real Money Games. The terms state that TSG makes those services available under UKGC licence 39108, which is recorded by the regulator under Stars Interactive Limited.',
+        companyNumber: 'C53434',
+        sources: [
+          { label: 'PokerStars UK terms — contracting party for Real Money Games', url: 'https://www.pokerstars.uk/tos/', checkedOn: '16 November 2026' }
+        ]
+      },
+      {
+        id: 'stars-mobile-limited',
+        name: 'Stars Mobile Limited',
+        jurisdiction: 'Isle of Man',
+        role: 'Contracting party identified in the PokerStars UK terms for Play Money Games. It is not the licensee named on UKGC account 39108.',
+        companyNumber: '008457V',
+        sources: [
+          { label: 'PokerStars UK terms — contracting party for Play Money Games', url: 'https://www.pokerstars.uk/tos/', checkedOn: '16 November 2026' }
+        ]
+      },
+      {
+        id: 'stars-interactive-limited',
+        name: 'Stars Interactive Limited',
+        jurisdiction: 'Isle of Man',
+        role: 'Legal entity named by the UK Gambling Commission as the licensee on account 39108. The operator terms refer to this company as the holder of the Great Britain remote gambling licence used for Real Money Games.',
+        sources: [
+          { label: 'UKGC business record — Stars Interactive Limited, account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39108', checkedOn: '16 November 2026' },
+          { label: 'PokerStars UK terms — licence 39108 reference', url: 'https://www.pokerstars.uk/tos/', checkedOn: '16 November 2026' }
+        ]
+      }
+    ],
+    licenceRecords: [
+      {
+        id: 'ukgc-stars-interactive-39108',
+        entityId: 'stars-interactive-limited',
+        authority: 'UK Gambling Commission',
+        jurisdiction: 'Great Britain',
+        licenceNumber: '39108 / 039108-R-319334-026',
+        productScope: 'Casino Remote; Gambling Software Remote; General Betting Standard - Real Event Remote; General Betting Standard - Virtual Event Remote; Pool Betting Remote',
+        statusLabel: 'Active — regulator register',
+        evidenceLevel: 'regulator-register',
+        checkedOn: '16 November 2026',
+        summary: 'The UKGC register lists all five remote activities recorded under account 39108 as Active. The PokerStars UK terms link the Real Money Games service to this account while naming TSG Interactive Plc as the contractual party. The licence remains recorded under Stars Interactive Limited.',
+        domains: [
+          { domain: 'www.pokerstars.uk', statusLabel: 'Active' },
+          { domain: 'pokerstarssports.uk', statusLabel: 'Inactive' },
+          { domain: 'www.betstars.uk', statusLabel: 'Inactive' },
+          { domain: 'www.fulltilt.uk', statusLabel: 'Inactive' },
+          { domain: 'www.pokerstarscasino.uk', statusLabel: 'Inactive' },
+          { domain: 'www.uk.fulltilt.com', statusLabel: 'Inactive' }
+        ],
+        sources: [
+          { label: 'UKGC licence summary — account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39108', checkedOn: '16 November 2026' },
+          { label: 'UKGC domain status — account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39108', checkedOn: '16 November 2026' }
+        ]
+      }
+    ],
+    marketNotes: [
+      {
+        market: 'Great Britain',
+        statusLabel: 'Active UKGC licence and active pokerstars.uk domain record',
+        summary: 'The regulator records five active remote licence activities for Stars Interactive Limited under account 39108 and lists www.pokerstars.uk as Active. The operator terms identify the related UK contracting parties and describe the real-money licence arrangement.',
+        sources: [
+          { label: 'UKGC licence summary — account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39108', checkedOn: '16 November 2026' },
+          { label: 'UKGC domain record — account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39108', checkedOn: '16 November 2026' },
+          { label: 'PokerStars UK terms — version 1.4', url: 'https://www.pokerstars.uk/tos/', checkedOn: '16 November 2026' }
+        ]
+      },
+      {
+        market: 'United States and locations subject to applicable sanctions',
+        statusLabel: 'Listed as prohibited in operator terms',
+        summary: 'The PokerStars UK terms identify the United States and locations subject to applicable trade or economic sanctions as Prohibited Jurisdictions. This is an operator-published terms statement and does not replace local legal advice or establish the status of other countries.',
+        sources: [
+          { label: 'PokerStars UK terms — geographical restrictions, section 10', url: 'https://www.pokerstars.uk/tos/', checkedOn: '16 November 2026' }
+        ]
+      },
+      {
+        market: 'Other territories and regional websites',
+        statusLabel: 'Not assessed in this UK profile',
+        summary: 'The account 39108 check is specific to Great Britain and the pokerstars.uk domain record. No conclusion is drawn about pokerstars.com or other regional PokerStars websites, which may use different contracting entities, regulators, licences and terms.',
+        sources: [
+          { label: 'UKGC licence record — account 39108', url: 'https://www.gamblingcommission.gov.uk/public-register/business/detail/39108', checkedOn: '16 November 2026' },
+          { label: 'PokerStars UK terms — website scope', url: 'https://www.pokerstars.uk/tos/', checkedOn: '16 November 2026' }
+        ]
+      }
+    ],
+    editorialStatus: 'desk-research',
+    caveat: 'This is a UK-scoped public-source profile, not a completed hands-on review. Stars Interactive Limited is the legal entity recorded as the UKGC licensee; TSG Interactive Plc is identified in the operator terms as the real-money contracting party, and Stars Mobile Limited as the play-money contracting party. The licence and domain checks do not establish authorisation in other markets or the quality of the product.'
   }
 
 ];
