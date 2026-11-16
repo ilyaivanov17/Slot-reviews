@@ -92,8 +92,8 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     exactReviewedDomainListed: false,
     domains: [],
     note: {
-      en: 'No matching entry for stake.com was found in the GGL Whitelist snapshot dated 2 November 2026. This is a bounded register-search result, not a court finding or a general legal conclusion about every service that may use the Stake name.',
-      de: 'In der GGL-Whitelist mit Stand 2. November 2026 wurde kein passender Eintrag für stake.com gefunden. Das ist das Ergebnis einer auf diese Domain begrenzten Registersuche, keine gerichtliche Feststellung und keine pauschale rechtliche Aussage zu jedem Angebot unter dem Namen Stake.'
+      en: 'No matching entry for stake.com was found in the GGL Whitelist snapshot dated 15 November 2026. This is a bounded register-search result, not a court finding or a general legal conclusion about every service that may use the Stake name.',
+      de: 'In der GGL-Whitelist mit Stand 15. November 2026 wurde kein passender Eintrag für stake.com gefunden. Das ist das Ergebnis einer auf diese Domain begrenzten Registersuche, keine gerichtliche Feststellung und keine pauschale rechtliche Aussage zu jedem Angebot unter dem Namen Stake.'
     }
   },
   {
@@ -103,8 +103,8 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     exactReviewedDomainListed: false,
     domains: [],
     note: {
-      en: 'No matching entry for the reviewed UK domain unibet.co.uk was found in the GGL Whitelist snapshot dated 2 November 2026. The search did not establish a German Unibet domain or permission for this UK website.',
-      de: 'In der GGL-Whitelist mit Stand 2. November 2026 wurde kein passender Eintrag für die recherchierte britische Domain unibet.co.uk gefunden. Die Suche hat weder eine deutsche Unibet-Domain noch eine Erlaubnis für diese britische Website belegt.'
+      en: 'No matching entry for the reviewed UK domain unibet.co.uk was found in the GGL Whitelist snapshot dated 15 November 2026. The search did not establish a German Unibet domain or permission for this UK website.',
+      de: 'In der GGL-Whitelist mit Stand 15. November 2026 wurde kein passender Eintrag für die recherchierte britische Domain unibet.co.uk gefunden. Die Suche hat weder eine deutsche Unibet-Domain noch eine Erlaubnis für diese britische Website belegt.'
     }
   },
   {
@@ -114,10 +114,10 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
     exactReviewedDomainListed: false,
     domains: [],
     note: {
-      en: 'No matching entry for the reviewed domain grosvenorcasinos.com was found in the GGL Whitelist snapshot dated 2 November 2026. This does not turn the UK and Gibraltar records in the profile into German permissions.',
-      de: 'In der GGL-Whitelist mit Stand 2. November 2026 wurde kein passender Eintrag für die recherchierte Domain grosvenorcasinos.com gefunden. Die im Profil dokumentierten britischen und Gibraltar-bezogenen Einträge werden dadurch nicht zu deutschen Erlaubnissen.'
+      en: 'No matching entry for the reviewed domain grosvenorcasinos.com was found in the GGL Whitelist snapshot dated 15 November 2026. This does not turn the UK and Gibraltar records in the profile into German permissions.',
+      de: 'In der GGL-Whitelist mit Stand 15. November 2026 wurde kein passender Eintrag für die recherchierte Domain grosvenorcasinos.com gefunden. Die im Profil dokumentierten britischen und Gibraltar-bezogenen Einträge werden dadurch nicht zu deutschen Erlaubnissen.'
     }
-  }
+  },
   {
     slug: 'pokerstars',
     operator: 'Reel Germany Limited',
