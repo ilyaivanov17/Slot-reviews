@@ -226,7 +226,7 @@ async function audit() {
       }
 
       const counterpart = page.lang === 'de' ? englishPage : germanPage;
-      const reciprocalCode = page.lang === 'de' ? 'en' : 'de';
+      const reciprocalCode = page.lang;
       if (counterpart && counterpart.alternates.length > 0) {
         const reciprocal = counterpart.alternates.find((item) => item.hreflang === reciprocalCode);
         if (reciprocal?.href !== page.canonical) {
