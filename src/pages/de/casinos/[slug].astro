@@ -6,10 +6,22 @@ import { casinos } from '../../../data/casinos';
 import { germanCasinoCopy, germanMarketNotes } from '../../../i18n/german-casinos';
 
 export function getStaticPaths() {
-  return casinos.map((profile) => ({
-    params: { slug: profile.slug },
-    props: { profile, copy: germanCasinoCopy[profile.slug] }
-  }));
+  const requiredCopyFields = [
+    'intro', 'operator', 'regulatorStatus', 'regulatorySummary', 'scopeNote',
+    'product', 'games', 'payments', 'bonuses', 'support', 'saferPlay', 'languages'
+  ] as const;
+
+  return casinos.map((profile) => {
+    const copy = germanCasinoCopy[profile.slug];
+    if (!copy || requiredCopyFields.some((field) => !copy[field]?.trim())) {
+      throw new Error(`Missing or incomplete German casino copy for ${profile.slug}.`);
+    }
+
+    return {
+      params: { slug: profile.slug },
+      props: { profile, copy }
+    };
+  });
 }
 const { profile, copy } = Astro.props;
 const searchMetadata: Record<string, { title: string; description: string }> = {
@@ -184,7 +196,7 @@ const uniqueSources = [...new Map(allSources.map((source) => [source.url, source
             {profile.entities.map((entity) => <article class="licence-entity-card">
               <div class="licence-entity-card__top"><span>JURISTISCHE PERSON</span><small>{jurisdiction(entity.jurisdiction)}</small></div>
               <h3>{entity.name}</h3>
-              <p>In den zugeordneten Quellen dokumentierte Gesellschaft. Ihre konkrete Rolle ist anhand des jeweiligen Marktes und Produkts einzuordnen.</p>
+              <p>{copy.entityRoles?.[entity.id] ?? 'In den zugeordneten Quellen dokumentierte Gesellschaft. Ihre konkrete Rolle ist anhand des jeweiligen Marktes und Produkts einzuordnen.'}</p>
               {entity.companyNumber && <div class="licence-company-id">UNTERNEHMENSNUMMER <strong>{entity.companyNumber}</strong></div>}
               <div class="licence-reference-list">
                 {entity.sources.map((source) => <span>{source.label}<small>{new URL(source.url).hostname} · GEPRÜFT {formatDate(source.checkedOn).toUpperCase()}</small></span>)}

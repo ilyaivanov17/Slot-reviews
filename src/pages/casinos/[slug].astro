@@ -64,7 +64,7 @@ const metadata = searchMetadata[profile.slug] ?? {
           <div class="casino-art-stake-chip casino-art-reveal">S</div>
           <div class="casino-art-caption">DIGITAL TABLE / 02</div>
         </div>}
-        {(profile.slug === 'leovegas' || profile.slug === 'unibet' || profile.slug === 'grosvenor') && <div class="casino-art-scene casino-art-scene--legal"><div class="casino-art-legal-grid"></div><div class="casino-art-legal-seal"><span>{profile.name.slice(0, 1)}</span><small>ENTITY / LICENCE / DOMAIN</small></div><div class="casino-art-caption">THE LEGAL FILE / {profile.slug === 'leovegas' ? '04' : profile.slug === 'unibet' ? '05' : '06'}</div></div>}
+        {(profile.slug === 'leovegas' || profile.slug === 'unibet' || profile.slug === 'grosvenor' || profile.slug === 'pokerstars') && <div class="casino-art-scene casino-art-scene--legal"><div class="casino-art-legal-grid"></div><div class="casino-art-legal-seal"><span>{profile.name.slice(0, 1)}</span><small>ENTITY / LICENCE / DOMAIN</small></div><div class="casino-art-caption">THE LEGAL FILE / {profile.slug === 'leovegas' ? '04' : profile.slug === 'unibet' ? '05' : profile.slug === 'grosvenor' ? '06' : '07'}</div></div>}
         {profile.slug === 'betway' && <div class="casino-art-scene casino-art-scene--betway">
           <img class="casino-profile-photo" src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&amp;dl=pexels-siarhei-nester-318033361-28827841.jpg&amp;fm=jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
           <div class="casino-art-betway-glow"></div>
