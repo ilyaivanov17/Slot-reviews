@@ -130,7 +130,7 @@ Limitations:
 
 - PR: https://github.com/ilyaivanov17/Slot-reviews/pull/57
 - Branch: `docs/project-playbook`
-- Head SHA at last check: `fcee444f5e27cf4fada0ff724392d75d1fbe0a9c`
+- Head SHA at last check: `5711ecb6fe8eaa82828cb3f9ab425a10b190fa20`
 - Added files were fetched back from the branch and confirmed present.
 - PR metadata: open and mergeable at last check; 3 files, 534 additions.
 - CI run `43923974990` / job `133498390373` failed in about one second before steps; `steps: null`, `logs_url: null`, no project tests executed. This is consistent with issue #52, not evidence of a Markdown or application test failure.
@@ -142,9 +142,9 @@ Planned files:
 - `docs/PROJECT_STATUS.md` — this living task/status ledger.
 
 Acceptance:
-- [ ] PR opened against main.
-- [ ] Markdown reviewed for accuracy and internal consistency.
-- [ ] PR merged after appropriate review/checks.
+- [x] PR opened against main.
+- [x] Markdown reviewed for accuracy and internal consistency; all three files fetched back and diff inspected.
+- [ ] PR merged after appropriate review/checks (CI runner allocation remains blocked; no application tests ran).
 - [ ] Files confirmed on main.
 - [ ] Future sessions follow the mandatory read/update protocol.
 
