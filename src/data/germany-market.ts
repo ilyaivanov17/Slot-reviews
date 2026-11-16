@@ -10,11 +10,13 @@ export type GermanyProductCategory =
 export interface GermanyDomainPermission {
   domain: string;
   categories: GermanyProductCategory[];
+  operator?: string;
 }
 
 export interface GermanyMarketEntry {
   slug: string;
   operator: string | null;
+  operators?: string[];
   reviewedDomainNote: 'related-domains-only' | 'no-matching-domain';
   exactReviewedDomainListed: boolean;
   domains: GermanyDomainPermission[];
@@ -120,16 +122,18 @@ export const germanyMarketEntries: GermanyMarketEntry[] = [
   },
   {
     slug: 'pokerstars',
-    operator: 'Reel Germany Limited',
+    operator: null,
+    operators: ['Reel Germany Limited', 'Cyan Blue International Limited'],
     reviewedDomainNote: 'related-domains-only',
     exactReviewedDomainListed: false,
     domains: [
-      { domain: 'pokerstars.de', categories: ['online-poker'] },
-      { domain: 'pokerstars.de/vegas', categories: ['virtual-slots'] }
+      { domain: 'pokerstars.de', categories: ['online-poker'], operator: 'Reel Germany Limited' },
+      { domain: 'pokerstars.de/vegas', categories: ['virtual-slots'], operator: 'Reel Germany Limited' },
+      { domain: 'pokerstars.de/sports', categories: ['sports-betting'], operator: 'Cyan Blue International Limited' }
     ],
     note: {
-      en: 'The GGL Whitelist snapshot dated 15 November 2026 lists Reel Germany Limited for online poker at pokerstars.de and virtual slots at pokerstars.de/vegas; both entries show a first permission date of 22 March 2023. The Slot Reviews profile reviewed here is the Great Britain host www.pokerstars.uk, which is not one of these German domain records. Reel Germany Limited and the German domains are separate from the UK entities and UKGC record described in the Great Britain profile. No permission is transferred between these markets or domains.',
-      de: 'Die GGL-Whitelist mit Stand 15. November 2026 führt Reel Germany Limited für Online-Poker auf pokerstars.de und virtuelle Automatenspiele auf pokerstars.de/vegas; für beide Einträge ist der 22. März 2023 als erstmaliges Erlaubnisdatum angegeben. Das hier recherchierte Slot-Reviews-Profil betrifft den britischen Host www.pokerstars.uk, der nicht zu diesen deutschen Domaineinträgen gehört. Reel Germany Limited und die deutschen Domains sind von den britischen Gesellschaften und dem UKGC-Registereintrag im Großbritannien-Profil zu unterscheiden. Erlaubnisse werden nicht zwischen Märkten oder Domains übertragen.'
+      en: 'The GGL Whitelist snapshot dated 15 November 2026 records three distinct PokerStars-related domain/category rows: Reel Germany Limited for online poker at pokerstars.de and virtual slots at pokerstars.de/vegas (both first permitted 22 March 2023), and Cyan Blue International Limited for sports betting at pokerstars.de/sports (first permitted 17 June 2024). These are separate legal entities; each operator is shown against its own domain record. The Slot Reviews PokerStars profile reviewed here is the Great Britain host www.pokerstars.uk, which is not one of these German domain records. No permission is transferred between these companies, markets or domains.',
+      de: 'Die GGL-Whitelist mit Stand 15. November 2026 führt drei getrennte PokerStars-bezogene Domain- und Spielarteneinträge: Reel Germany Limited für Online-Poker auf pokerstars.de und virtuelle Automatenspiele auf pokerstars.de/vegas (beide erstmals erlaubt am 22. März 2023) sowie Cyan Blue International Limited für Sportwetten auf pokerstars.de/sports (erstmals erlaubt am 17. Juni 2024). Dies sind unterschiedliche juristische Personen; jede Gesellschaft wird dem eigenen Domaineintrag zugeordnet. Das hier recherchierte Slot-Reviews-Profil betrifft den britischen Host www.pokerstars.uk, der nicht zu diesen deutschen Domaineinträgen gehört. Erlaubnisse werden nicht zwischen diesen Gesellschaften, Märkten oder Domains übertragen.'
     }
   },
 ];
@@ -194,12 +198,14 @@ export const germanyMarketSnapshot: MarketSnapshot = {
       reviewedDomain: new URL(casino.homepage).hostname,
       exactDomainStatus: entry.exactReviewedDomainListed ? 'listed' as const : entry.domains.length > 0 ? 'related-domain-only' as const : 'not-listed' as const,
       operator: entry.operator,
+      operators: entry.operators,
       accountNumber: null,
       licenceStatusLabel: null,
       domains: entry.domains.map((domain) => ({
         domain: domain.domain,
         statusLabel: { en: 'Listed in GGL Whitelist', de: 'In der GGL-Whitelist gelistet' },
         categories: domain.categories,
+        operator: domain.operator,
         sourceUrl: germanyMarketSource.sourceUrl
       })),
       activities: [],
