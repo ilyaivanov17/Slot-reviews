@@ -130,10 +130,10 @@ Limitations:
 
 - PR: https://github.com/ilyaivanov17/Slot-reviews/pull/57
 - Branch: `docs/project-playbook`
-- Head SHA at last check: `2963a8f515c8631ba02157965ba0e26bf33aa090`
+- Head SHA at last check: `6f54c6e89dceab8d52672ad77c1bb64518782bac`
 - Added files were fetched back from the branch and confirmed present.
 - PR metadata: open and mergeable at last check; 3 files, 534 additions.
-- CI runs `43923974990` / job `133498390373` and the latest run `43924336056` (job to be rechecked) failed before steps; no project tests executed. This is consistent with issue #52, not evidence of a Markdown or application test failure.
+- CI runs `43923974990` / job `133498390373` and the latest run `43924336056` / job `133499667485` failed before steps; no project tests executed. This is consistent with issue #52, not evidence of a Markdown or application test failure.
 - This assistant session has no Codespaces terminal integration. Documentation was committed through GitHub repository operations as a disclosed fallback; no local build/tests were run. Codespaces remains the prescribed primary environment for future code development.
 
 Planned files:
