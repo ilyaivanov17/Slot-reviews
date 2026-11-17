@@ -106,7 +106,7 @@ const localizedDomainStatus = (label: string) => {
   if (normalized.includes('pending')) return 'Ausstehend';
   return label;
 };
-const localizedAuthority = (value: string) => value.startsWith('Operator statement (Gibraltar)') ? 'Betreiberangabe (Gibraltar Gambling Division)' : value;
+const localizedAuthority = (value: string) => value.startsWith('Operator statement (Gibraltar)') ? 'Betreiberangabe (Gibraltar)' : value;
 const evidenceLabel = (level: string) => ({
   'regulator-register': 'Eintrag im Register der Aufsicht',
   'operator-published': 'Angabe des Betreibers',
