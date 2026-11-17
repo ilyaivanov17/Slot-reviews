@@ -412,7 +412,7 @@ test.describe('Bilingual Regulatory Watch evidence database', () => {
       await expect(page.locator('.watch-follow-card')).toHaveCount(5);
 
       await expect(page.locator('.watch-review-deadline')).toHaveCount(18);
-      // The 10 November records are due on 10 December; the two 17 November records are due on 17 December.
+      // Four records checked on 17 November remain current until 17 December; the other 14 records checked on 10 November are due on 10 December.
       await expect(page.locator('#watch-888-ukgc-39028 .watch-review-deadline')).toContainText(item.currentLabel);
       await expect(page.locator('#watch-888-ukgc-39028 .watch-review-deadline')).toContainText(item.daysLeft);
       await expect(page.locator('#watch-freshness')).toBeVisible();
@@ -426,9 +426,9 @@ test.describe('Bilingual Regulatory Watch evidence database', () => {
       await expect(page.locator('#watch-ukgc-stars-interactive-39108 .watch-review-deadline')).toContainText(item.currentLabel);
 
       await page.locator('#watch-freshness').selectOption('due');
-      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(16);
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(14);
       await page.locator('#watch-freshness').selectOption('current');
-      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(2);
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(4);
       await page.locator('#watch-freshness').selectOption('due');
 
       const directory = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
@@ -471,7 +471,7 @@ test.describe('Source-led bilingual regulator and licence directory', () => {
       await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', item.canonical);
       await expect(page.locator('[data-regulator-record]')).toHaveCount(18);
-      await expect(page.locator('[data-regulator-group]')).toHaveCount(5);
+      await expect(page.locator('[data-regulator-group]')).toHaveCount(6);
       await expect(page.locator('.regulator-record-sources summary').first()).toBeVisible();
 
       const directory = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
@@ -479,8 +479,8 @@ test.describe('Source-led bilingual regulator and licence directory', () => {
           try { return JSON.parse(script.textContent || 'null'); } catch { return null; }
         }).find((entry) => entry?.['@type'] === 'CollectionPage')
       );
-      expect(directory?.mainEntity?.numberOfItems).toBe(17);
-      expect(directory?.mainEntity?.itemListElement).toHaveLength(17);
+      expect(directory?.mainEntity?.numberOfItems).toBe(18);
+      expect(directory?.mainEntity?.itemListElement).toHaveLength(18);
 
       await page.locator('#regulator-search').fill(item.query);
       await expect(page.locator(`#${item.expectedVisible}`)).toBeVisible();
