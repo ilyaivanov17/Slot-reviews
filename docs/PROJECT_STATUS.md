@@ -1,6 +1,6 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-16 18:05 UTC  
+**Last verified checkpoint:** 2026-11-17 — casino evidence audit completed (public-source review; local tests not run)  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
@@ -18,6 +18,7 @@
 | Sitemap / Search Console | MONITOR | The 5-URL gap is explained by five pages added after Google's last download; wait for a later download to confirm 45 submitted, 0 errors/warnings. |
 | Responsive visual QA | BLOCKED | Source-level review only; real screenshot/viewport/keyboard QA not completed. |
 | Project operating documentation | DONE | PR #57 merged as `45bd371`; AGENTS.md and both docs files fetched and confirmed on main. |
+| Casino regulatory evidence audit | DONE — report only | Seven profiles, 18 Regulatory Watch records, EN/DE render logic and market snapshots reviewed. Audit report records 51 findings (38 VERIFIED, 3 CONFLICT, 1 OUTDATED, 6 UNVERIFIED, 3 INCORRECT). No profile/data changes. Local npm checks not run because this chat has no Codespaces terminal. PR pending review. |
 
 ## 2. Production baseline — verified
 
@@ -153,14 +154,43 @@ Acceptance:
 - [x] Files confirmed on main.
 - [x] This session followed the mandatory read/update protocol.
 
-## 7. Prioritised next actions
+## 7. Casino regulatory evidence audit — 17 November 2026
+
+**Status: REPORT COMPLETE — docs-only PR prepared; implementation findings remain open.**
+
+- Report: `docs/audits/casino-regulatory-evidence-audit-2026-11-17.md`.
+- Audit branch: `audit/casino-regulatory-evidence-2026-11-17`, based on `b2f11b97f9d79ab4592c821a49db933136bf1612`.
+- Scope: all seven published casino profiles, 18 Regulatory Watch records, EN/DE profile rendering, Germany GGL snapshot and Great Britain UKGC snapshot.
+- Findings: 51 total — 38 VERIFIED, 3 CONFLICT, 1 OUTDATED, 6 UNVERIFIED, 3 INCORRECT. These are material audit findings, not a count of atomic facts or legal determinations.
+- Highest priority: PokerStars `www.pokerstars.uk` is marked Inactive in the current UKGC domain record while the profile and Great Britain Market Explorer say Active; the Stars Interactive Limited account itself remains active. Do not conflate account and domain status.
+- Other material items: unresolved CGA certificate/register conflict for Stake; 888 Eire RGL 112 attribution not reconciled to Gibraltar approved-brands record; Betway GRAI issue-date mismatch (30 June register / 1 July repository); German Stake status badge hides the conflict; GB Market Explorer UKGC source date is stale (15 Nov snapshot metadata versus 17 Nov register index).
+- Regulatory Watch: 18 records / 5 authorities / 5 editorial follow-ups; the 30-day recheck is an internal editorial reminder only.
+- Changes: report and this ledger only. No casino source data, profile copy, templates, market snapshot, Regulatory Watch logic or Production assets were modified.
+- Execution limitation: this chat has no Codespaces terminal attachment. No `node --version`, `npm ci`, `npm run check`, `npm run build`, `npm run test:seo`, `npm run test:editorial`, `npm run test:css`, `npm run test:site`, local `git diff --check`, or browser QA was run. GitHub API content operations were used only for these documentation files; do not report them as local Git commands.
+- Review gate: PR is not merged. No Production deployment was run.
+
+**Next actions:**
+1. Review/merge the documentation-only audit PR only after human review.
+2. Prepare a separate evidence-correction PR for PokerStars domain status and the EN/DE Stake conflict badge; include the remaining dated corrections/qualifications.
+3. Obtain missing GRAI/Gibraltar evidence and CGA clarification where possible.
+4. Run all prescribed checks in the owner’s Codespace terminal and record real exit codes/logs.
+5. Revalidate changed EN/DE pages and market explorers in Cloudflare Preview before any future release.
+
+## 8. Prioritised next actions
+
+1. **Casino audit corrections:** address the PokerStars domain-status error and Stake EN/DE conflict presentation; keep unresolved CGA/888/Betway/Unibet evidence explicitly scoped.
+2. **CI #52:** diagnose pre-runner failure using the exact GitHub check annotation and repository-owner billing usage/budget when available; do not change workflow config blindly.
+3. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
+4. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
+5. Run the prescribed npm suite in Codespaces before treating any code changes as validated.
+
+## 9. Session update template
 
 1. **CI #52:** diagnose the pre-runner failure using the exact GitHub check annotation and repository-owner billing usage/budget when available; do not change workflow config blindly.
 2. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
 3. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
 4. Continue the next highest-impact trust/SEO/UX audit and add the selected task to this ledger before implementation.
 
-## 8. Session update template
 
 Append or update a dated checkpoint using this structure:
 
