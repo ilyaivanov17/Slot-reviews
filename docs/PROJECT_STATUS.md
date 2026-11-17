@@ -186,12 +186,6 @@ Acceptance:
 
 ## 9. Session update template
 
-1. **CI #52:** diagnose the pre-runner failure using the exact GitHub check annotation and repository-owner billing usage/budget when available; do not change workflow config blindly.
-2. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
-3. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
-4. Continue the next highest-impact trust/SEO/UX audit and add the selected task to this ledger before implementation.
-
-
 Append or update a dated checkpoint using this structure:
 
 ```md
