@@ -11,16 +11,16 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 5_000 },
   use: {
-    baseURL: 'http://127.0.0.1:4321',
+    baseURL: 'http://127.0.0.1:4322',
     browserName: 'chromium',
     viewport: { width: 1440, height: 1000 },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'
   },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1',
-    url: 'http://127.0.0.1:4321',
-    reuseExistingServer: !process.env.CI,
+    command: 'npx wrangler dev --local --ip 127.0.0.1 --port 4322',
+    url: 'http://127.0.0.1:4322',
+    reuseExistingServer: false,
     timeout: 120_000
   }
 });
