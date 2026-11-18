@@ -531,3 +531,53 @@ test.describe('Bilingual FAQ and legacy author redirects', () => {
     }
   });
 });
+
+test.describe('Casino regulator evidence attribution — Ireland and Gibraltar', () => {
+  const evidencePages = [
+    {
+      route: '/casinos/888casino/',
+      required: ['888 Eire Limited', '126470', 'Virtual Global Digital Services Limited', 'RGL 112'],
+      forbidden: []
+    },
+    {
+      route: '/de/casinos/888casino/',
+      required: ['888 Eire Limited', 'Virtual Global Digital Services Limited', 'RGL 112'],
+      forbidden: []
+    },
+    {
+      route: '/casinos/unibet/',
+      required: ['GRAI-0890-RB-26-0001', '1013174', 'Remote Betting', 'unibet.co.uk'],
+      forbidden: ['[xxx]']
+    },
+    {
+      route: '/de/casinos/unibet/',
+      required: ['GRAI-0890-RB-26-0001', '1013174', 'Remote Betting', 'unibet.co.uk'],
+      forbidden: ['[xxx]']
+    },
+    {
+      route: '/casinos/grosvenor/',
+      required: ['Republic of Ireland', 'Operator-stated permitted jurisdiction', 'RGL 133', 'RGL 134'],
+      forbidden: []
+    },
+    {
+      route: '/de/casinos/grosvenor/',
+      required: ['Republik Irland', 'Vom Betreiber als zulässige Jurisdiktion genannt', 'RGL 133', 'RGL 134'],
+      forbidden: []
+    }
+  ];
+
+  for (const item of evidencePages) {
+    test(`${item.route} preserves entity, regulator and jurisdiction attribution`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status(), item.route).toBe(200);
+      const pageText = await page.locator('main').innerText();
+
+      for (const phrase of item.required) {
+        expect(pageText, `${item.route} should include "${phrase}"`).toContain(phrase);
+      }
+      for (const phrase of item.forbidden) {
+        expect(pageText, `${item.route} should not include "${phrase}"`).not.toContain(phrase);
+      }
+    });
+  }
+});
