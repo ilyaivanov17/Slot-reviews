@@ -1,6 +1,6 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-18 10:20 UTC  
+**Last verified checkpoint:** 2026-11-18 12:42 UTC  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
@@ -12,63 +12,58 @@
 
 | Area | Status | Verified state / caveat |
 | --- | --- | --- |
-| Production baseline | DONE | PR #66 merged as `ac8593a69da7aa8b31d4f576e37d70b33c54a7ac`; Cloudflare Workers Production check succeeded (Build `7247bf5b-5134-4820-9205-546c9dde6cc5`, Worker Version `2609b7d2-5a27-4da9-8f98-1e2def9f1981`). |
-| Stage 1 host / sitemap integrity | MONITOR | Redirects, path preservation, robots, 45-URL sitemap, and EN/DE canonical metadata confirmed by owner-run checks. Waiting for post-release GSC download and URL Inspection. |
+| Production baseline | DONE | PR #74 merged as `a11aefa4842033dffd81c7e69f2471482664f46c`; all four EN/DE guide URLs now return the new calculators. PR #75 merged the evidence matrix docs as `7888fa20769ce03f1c34881f8a1b37df3b92bde9`. |
+| Stage 1 host / sitemap integrity | MONITOR | Redirects, path preservation, robots, 45-URL sitemap and EN/DE canonical metadata confirmed by owner-run checks. Await post-release GSC download and URL Inspection. |
 | Stage 2 regulator evidence | DONE — gaps preserved | PR #66 shipped bilingual corrections; Issue #64 closed after explicitly preserving unresolved entity/domain/regulator boundaries. |
-| GitHub Actions CI | BLOCKED | Repeated `Site checks` runs fail before any step: `runner_id=0`, empty runner name, `steps=[]`; see #52. |
-| Sitemap / Search Console | MONITOR | Exact sitemap row returns 40 submitted, 0 errors/warnings; last Google download 16 Nov, before 18 Nov release. Live sitemap/build each show 45; wait for recrawl. |
-| Responsive visual QA | OPTIONAL / BLOCKED | Automated viewport tests passed on PR #62 and six EN/DE casino Preview routes were manually approved for PR #66. The eight PR #62 screenshot images have not been independently inspected here. |
-| Stage 3 guide parity | IN PROGRESS | PR #67 adds the EN/DE bonus-calculator parity fix; Cloudflare Preview build succeeded for head `2958365`; owner Codespaces tests and route-level visual review pending. |
+| GitHub Actions CI | BLOCKED — infrastructure | Repeated `Site checks` runs fail before any step: `runner_id=0`, no runner name, `steps=[]`, no logs; see #52. Owner-run Codespaces validation passed on the calculator feature tree. |
+| Sitemap / Search Console | MONITOR | Last known GSC download predates the 18 Nov release; live build generated 45 indexable URLs. Await next Google download and URL Inspection; do not resubmit without reason. |
+| Responsive visual QA | FOLLOW-UP | Automated viewport tests passed. Live EN/DE page content fetched; separate screenshot inspection at 1440/390/360 px is not recorded. |
+| Stage 3 bilingual calculators | DONE — released | PR #67 (DE wagering), PR #74 (EN/DE contribution + RTP) merged; 174/174 owner-run Playwright tests passed on the identical feature tree; SEO/editorial/CSS audits and `git diff --check` passed. |
 
 ## 2. Production baseline — verified
 
-### Latest known release — PR #66
+### Latest calculator release — PR #74
 
-- PR #66: [Clarify Irish and Gibraltar casino licence evidence](https://github.com/ilyaivanov17/Slot-reviews/pull/66) — merged 18 November 2026.
-- Source head: `6294791561f74c763a8b0754f48a7ed345fa0d31`.
-- Merge commit / current `main`: `ac8593a69da7aa8b31d4f576e37d70b33c54a7ac`.
-- Cloudflare Workers Production check: **Success** at 2026-11-18 09:58:26 UTC.
-- Build ID: `7247bf5b-5134-4820-9205-546c9dde6cc5`.
-- Worker Version ID: `2609b7d2-5a27-4da9-8f98-1e2def9f1981`.
-- Build record: https://dash.cloudflare.com/1fccc5f742c1e4bb43b2f592c6a2c55e/workers/services/view/slot-reviews/production/builds/7247bf5b-5134-4820-9205-546c9dde6cc5
-- Owner-run Codespaces validation on source head `6294791`: full `npm test` **168/168 Playwright passed**; focused Regulatory Watch tests 2/2; Astro check 0 errors / 0 warnings / 5 hints; build 64 pages; sitemap 45 indexable URLs; SEO, editorial/internal-link and CSS audits passed; `git diff --check` clean.
-- The owner visually approved all six EN/DE casino-profile Preview routes. This was human visual review of PR #66 Preview; it does not complete the separate optional screenshot review for PR #62.
-- GitHub Actions `Site checks` still fails before executing steps, even on the merge commit. This is tracked in #52 and is not a project-test result.
+- PR #67 (German bonus-wagering calculator) merged to `main` as `58b9ff61dc272152f1314b28cd8bf539a80eaeb2`.
+- PR #74 (EN/DE game-contribution and RTP / theoretical-margin calculators) merged to `main` as `a11aefa4842033dffd81c7e69f2471482664f46c`.
+- PR #75 (first-seven casino evidence matrix documentation) merged as `7888fa20769ce03f1c34881f8a1b37df3b92bde9`; documentation-only, no application behaviour changed.
+- Live Production HTML fetched after release and confirmed these four routes contain the expected calculators, localized labels/defaults and caution copy:
+  - https://slot-reviews.com/guides/bonus-terms/
+  - https://slot-reviews.com/de/guides/bonus-terms/
+  - https://slot-reviews.com/guides/rtp-house-edge-volatility/
+  - https://slot-reviews.com/de/guides/rtp-house-edge-volatility/
+- Owner-run validation on the identical combined calculator feature tree (original PR #73 head `608d0f1`): `npm run build` passed (64 pages / 45 sitemap URLs); focused calculator tests 6/6; full `npm test` 174/174 Playwright; Astro Check 0 errors / 0 warnings / 5 hints; SEO, editorial/internal-link and CSS audits passed; `git diff --check` clean.
+- Cloudflare Preview Build and Deployment reported Success for the same feature tree. Live Production HTML now contains those changes. This session did not independently record a Worker Version ID for the calculator release or screenshot-based viewport inspection.
+- GitHub Actions `Site checks` remains blocked before its first step (`runner_id=0`, `steps=[]`, no logs); see #52. This is separate from the successful owner-run Codespaces suite.
 
-Previous production baseline PR #62 remains relevant for the responsive header/tablet change; PR #56's German checklist wording remains shipped. Do not treat older build IDs as the latest release.
+Previous Production baseline PR #66 remains the verified regulator-evidence release (Build `7247bf5b-5134-4820-9205-546c9dde6cc5`, Worker Version `2609b7d2-5a27-4da9-8f98-1e2def9f1981`). Do not present that older Worker Version as the calculator release.
 
-## 3. Active work
+## 3. Latest completed release — bilingual educational calculators
 
-### PR #67 — German bonus wagering calculator parity (in progress)
+### PR #67 — German bonus-wagering parity
+- **Status:** MERGED to `main` as `58b9ff61dc272152f1314b28cd8bf539a80eaeb2`.
+- Adds the German equivalent of the English bonus-wagering calculator with localized labels, number formatting, validation and disclaimers.
 
-- **Status:** OPEN — source and bilingual Playwright coverage added; Cloudflare Preview build succeeded for current head; owner-run test and route-level visual acceptance pending.
-- **PR:** https://github.com/ilyaivanov17/Slot-reviews/pull/67
-- **Branch:** `docs/status-checkpoint-2026-11-18` (also carries the current roadmap/status refresh).
-- **Current head at this checkpoint:** `fa3c6c17e26a3e33f9099c25ccf118738e705830` (latest test selector fix).
-- **Change:** the English bonus-terms guide already provides an interactive calculator for bonus amount, deposit amount, wagering multiplier and calculation basis. The German guide previously supplied static examples only. A German-localized equivalent now uses the same calculation logic and safeguards, with localized field labels, number formatting, error messages and disclaimers.
-- **Tests added:** two Playwright cases exercise both locale routes, initial calculation, multiplier change, combined deposit+bonus basis, disabled/enabled deposit field and negative-value validation.
-- **Files:** `src/pages/de/guides/bonus-terms.astro`, `tests/site.spec.mjs`, `docs/PROJECT_STATUS.md`, `docs/PROJECT_ROADMAP.md`.
-- **Owner-run first validation (user-supplied output, earlier head before selector fix):** `astro check` 0 errors / 0 warnings / 5 hints; build 64 pages and generated 45 sitemap URLs; SEO, editorial-link and CSS audits passed; full `npm test` then started 170 Playwright tests, but the supplied terminal excerpt ended before the final test summary. The initial focused run was executed before a fresh build, so Wrangler served the previous `dist` and the DE calculator markup was absent in that stale output. The English test also had an ambiguous accessible-name locator (the select's selected option contains the field label text). Both findings are addressed in the latest test commit: the focused tests now use stable field IDs. This chat did not run these commands.
-- **Cloudflare Preview build:** **Success** for application source commit `aacfde23f959b37ee0c1f5fefa7aa1a7b2138508`; Build ID `1abc3b08-53bf-4bb2-9d11-7d3a116d2765` (Preview environment). The subsequent commit `fa3c6c1` changes only Playwright locator assertions, not application source. [Build details](https://dash.cloudflare.com/1fccc5f742c1e4bb43b2f592c6a2c55e/workers/services/view/slot-reviews/production/previews/docs-status-checkpoint-2026-11-18/builds/1abc3b08-53bf-4bb2-9d11-7d3a116d2765). Current route-level visual review is still pending; this chat's web fetch could not open the Worker Preview hostname.
-- **GitHub Actions:** run `44287276570` failed before steps; `runner_id=0`, empty runner name, `steps=[]`. Tracked in #52.
-- **Production:** no Production deploy or merge.
+### PR #74 — game contribution and RTP calculators
+- **Status:** MERGED to `main` as `a11aefa4842033dffd81c7e69f2471482664f46c`.
+- Adds game-contribution and RTP / theoretical game-margin tools to EN/DE guides.
+- Clean seven-file PR based directly on main; replaces the old stacked PR #73.
+- The feature tree was validated by the owner: focused calculator tests 6/6, full suite 174/174, build 64 pages / sitemap 45, Astro Check 0 errors / 0 warnings / 5 hints, SEO/editorial/CSS audits and `git diff --check` all passed.
 
-### PR #56 — German review checklist language clarity (completed)
+### PR #75 — first-seven casino evidence matrix
+- **Status:** MERGED to `main` as `7888fa20769ce03f1c34881f8a1b37df3b92bde9`.
+- Documentation only. Preserves all seven profiles as desk research / not rated and records per-profile source coverage, unresolved regulator/entity issues and the protocol for future hands-on reviews.
+- Clarifies the 888 Eire / Gibraltar RGL 112 attribution as operator-published pending independent entity-level reconciliation.
 
-- **Status:** DONE — merged and verified in Production.
-- **PR:** https://github.com/ilyaivanov17/Slot-reviews/pull/56
-- **Branch:** `fix/de-checklist-language-clarity`
-- **Head SHA:** `0f2f1888385dab8a84a1421e58de57b9faed9995`
-- **Merge commit:** `e03d846189ab686f2c208a3ed9b550e458e46275`
-- **Changed files:** `src/pages/de/faq.astro`, `src/pages/de/methodology.astro`.
-- **Change:** German FAQ clearly labels the interactive evidence checklist as English-language and explains that the tool is currently English-only; German methodology now has a corresponding callout.
-- **Preview:** Cloudflare build and deployment succeeded. Preview URL: https://fix-de-checklist-language-clarity-slot-reviews.trubnikovegor207.workers.dev. Build ID `56d49d9c-4e25-4263-8eb5-200e5e4e1ae1`. Deployment ID: `e580294e-8782-4618-af3d-9ad8e29b9253`.
-- **Preview validation:** rendered HTML fetched for DE FAQ and methodology; FAQ label includes “(auf Englisch)” and the explicit note “Das Werkzeug ist derzeit nur auf Englisch verfügbar.” Methodology callout also labels the destination as English. The English checklist destination is reachable. EN FAQ/methodology fetched as parity controls. EN/DE canonical and OG URLs point to Production canonical routes; locale metadata is `en_GB` / `de_DE`.
-- **GitHub Actions:** run `43924703591` / job `133500954913` failed before steps; `steps: null`, `logs_url: null`; no tests ran. Tracked under #52.
-- **Production:** Cloudflare Production build succeeded (build ID `8f1a8242-9a6d-4eac-9be4-f6b8f08ea1a1`, Version ID `e13c89be-a561-4f44-9dee-b8c3014d7664`). A fetch immediately after merge returned the old FAQ label while deployment was still running; a second fetch after Success confirmed the new copy on both routes.
-- **Final verification:** Production DE FAQ and methodology both fetched after build Success; FAQ note/label and methodology callout present; canonical/OG self-canonical and `de_DE` confirmed. No screenshot-based visual QA was performed.
-- **Next:** none for PR #56; keep general responsive QA #54 tracked separately.
+### Superseded PRs
+- PR #73 (stacked calculator branch) closed after feature changes were cleanly re-based and merged through #74.
+- PR #69 (evidence matrix on old base) closed after documentation was cleanly re-based and merged through #75.
+- PR #56 remains completed and shipped.
 
+### Remaining visual and operational follow-up
+- Live production HTML for all four EN/DE calculator-guide URLs was fetched and verified.
+- Manual screenshot review at 1440 / 390 / 360 px is not recorded; automated responsive Playwright checks passed.
+- GitHub Actions runner-allocation issue remains tracked in #52; workflow configuration was deliberately left unchanged.
 ## 4. Open issue tracker
 
 ### #52 — Investigate GitHub Actions runner allocation failures
@@ -200,8 +195,8 @@ Acceptance:
 
 1. **#63 / #53 — URL Inspection and recrawl:** inspect representative indexable URLs in Google Search Console (EN homepage, DE homepage, FAQ EN/DE, guide hub and one important guide); record user-declared canonical, Google-selected canonical and indexing status. Re-read the exact sitemap row after `last_downloaded` advances beyond 18 November 2026.
 2. **#52 — runner allocation:** leave CI config unchanged; investigate account runner/budget/support only when the owner has a usable GitHub billing/support path or a naturally triggered job obtains a non-zero runner ID.
-3. **PR #67 — localized calculator validation:** run the two focused EN/DE calculator tests and full `npm test` in Codespaces; inspect the current-head Preview for desktop/mobile layout and German labels. This is a narrow parity correction, not new content or SEO scaling.
-4. **Stage 3 discovery — guide-cluster review:** after URL Inspection is recorded, audit the six existing guide topics for distinct intent, first-party evidence, EN/DE parity, source dates and genuinely useful next-step links. Do not publish thin pages or scale based on the current low-volume GSC sample.
+3. **Stage 3 evidence dossier work:** proceed through the seven existing casino profiles one at a time, beginning with unresolved legal-entity/licence scope, then dated public product evidence and owner-observed usability where lawful.
+4. **Stage 3 guide-cluster review:** now that the three educational calculators are released, audit the six guide topics for distinct intent, first-party evidence, EN/DE parity, source dates and genuinely useful next-step links. Do not publish thin pages or scale based on the current low-volume GSC sample.
 5. **#54 — optional visual QA:** inspect the PR #62 EN/DE screenshot set when a free/local browser workflow is available; keep screenshot-level verification separate from automated Playwright results.
 6. **Measurement readiness:** do not add analytics or affiliate event tracking until a privacy-conscious measurement plan and disclosure review are approved.
 
