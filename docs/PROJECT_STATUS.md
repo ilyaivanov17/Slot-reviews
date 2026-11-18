@@ -44,13 +44,13 @@ Previous production baseline PR #62 remains relevant for the responsive header/t
 - **Status:** OPEN — source and bilingual Playwright coverage added; Cloudflare Preview build succeeded for current head; owner-run test and route-level visual acceptance pending.
 - **PR:** https://github.com/ilyaivanov17/Slot-reviews/pull/67
 - **Branch:** `docs/status-checkpoint-2026-11-18` (also carries the current roadmap/status refresh).
-- **Current head:** `29583659a3383d883790593e0dbcca08e4232c78`.
+- **Current head at this checkpoint:** `fa3c6c17e26a3e33f9099c25ccf118738e705830` (latest test selector fix).
 - **Change:** the English bonus-terms guide already provides an interactive calculator for bonus amount, deposit amount, wagering multiplier and calculation basis. The German guide previously supplied static examples only. A German-localized equivalent now uses the same calculation logic and safeguards, with localized field labels, number formatting, error messages and disclaimers.
 - **Tests added:** two Playwright cases exercise both locale routes, initial calculation, multiplier change, combined deposit+bonus basis, disabled/enabled deposit field and negative-value validation.
 - **Files:** `src/pages/de/guides/bonus-terms.astro`, `tests/site.spec.mjs`, `docs/PROJECT_STATUS.md`, `docs/PROJECT_ROADMAP.md`.
-- **Validation:** not run in this chat (no Codespaces terminal). Owner must run focused tests and full `npm test` on the latest PR head; no test result is claimed yet.
-- **Cloudflare Preview build:** **Success** for application/docs branch head `aacfde23f959b37ee0c1f5fefa7aa1a7b2138508`; Build ID `1abc3b08-53bf-4bb2-9d11-7d3a116d2765` (Preview environment). [Build details](https://dash.cloudflare.com/1fccc5f742c1e4bb43b2f592c6a2c55e/workers/services/view/slot-reviews/production/previews/docs-status-checkpoint-2026-11-18/builds/1abc3b08-53bf-4bb2-9d11-7d3a116d2765). Current route-level visual review is still pending; this chat's web fetch could not open the Worker Preview hostname.
-- **GitHub Actions:** run `44285843613` failed before steps; `runner_id=0`, empty runner name, `steps=[]`. Tracked in #52.
+- **Owner-run first validation (user-supplied output, earlier head before selector fix):** `astro check` 0 errors / 0 warnings / 5 hints; build 64 pages and generated 45 sitemap URLs; SEO, editorial-link and CSS audits passed; full `npm test` then started 170 Playwright tests, but the supplied terminal excerpt ended before the final test summary. The initial focused run was executed before a fresh build, so Wrangler served the previous `dist` and the DE calculator markup was absent in that stale output. The English test also had an ambiguous accessible-name locator (the select's selected option contains the field label text). Both findings are addressed in the latest test commit: the focused tests now use stable field IDs. This chat did not run these commands.
+- **Cloudflare Preview build:** **Success** for application source commit `aacfde23f959b37ee0c1f5fefa7aa1a7b2138508`; Build ID `1abc3b08-53bf-4bb2-9d11-7d3a116d2765` (Preview environment). The subsequent commit `fa3c6c1` changes only Playwright locator assertions, not application source. [Build details](https://dash.cloudflare.com/1fccc5f742c1e4bb43b2f592c6a2c55e/workers/services/view/slot-reviews/production/previews/docs-status-checkpoint-2026-11-18/builds/1abc3b08-53bf-4bb2-9d11-7d3a116d2765). Current route-level visual review is still pending; this chat's web fetch could not open the Worker Preview hostname.
+- **GitHub Actions:** run `44287276570` failed before steps; `runner_id=0`, empty runner name, `steps=[]`. Tracked in #52.
 - **Production:** no Production deploy or merge.
 
 ### PR #56 — German review checklist language clarity (completed)
@@ -279,3 +279,15 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - This proves the branch built in the Preview environment, not that the UI has been manually inspected or Production deployed. The Worker hostname could not be fetched by this session.
 - GitHub Actions run `44286335103` failed before the first step with `runner_id=0`, empty runner name and `steps=[]`; see #52.
 - Owner Codespaces focused/full Playwright run and visual review of the DE bonus calculator remain pending.
+
+
+### 2026-11-18 — Owner Codespaces first validation and Playwright correction (10:45 UTC)
+
+- User ran the two focused bonus calculator tests before running `npm test`.
+- Focused run findings:
+  - EN test had an ambiguous `getByLabel('Bonus amount')` match because the selected option text “Bonus amount only” also contributes to the select's accessible name. Test assertions now use unique, stable input/select IDs.
+  - DE calculator was absent from the pre-build `dist`. `playwright.config.mjs` starts `wrangler dev --local` against the static build output; because the focused test ran before `npm run build`, it served stale output from the earlier main build. This does not establish a missing component in the branch source; the German Astro source contains the widget.
+- Fix committed in branch head `fa3c6c17e26a3e33f9099c25ccf118738e705830`.
+- The subsequent `npm test` run successfully completed Astro check (0 errors, 0 warnings, 5 hints), production build (64 pages, 45 indexable sitemap URLs), SEO audit, editorial/internal-link audit and CSS audit. Vite emitted the existing >500 kB chunk-size warning.
+- Playwright then started 170 tests; the user-provided excerpt did not include the final pass/fail summary. Do not mark the full suite as passed until that summary is supplied.
+- Next validation order: `npm run build`, then focused calculator Playwright tests, then `npm test`, then `git diff --check`. The latest branch commit must be pulled before rerunning.
