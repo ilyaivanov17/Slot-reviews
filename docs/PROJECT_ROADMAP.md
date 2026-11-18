@@ -2,7 +2,7 @@
 
 **Checkpoint:** 18 November 2026  
 **Repository:** `ilyaivanov17/Slot-reviews`  
-**Base branch / baseline commit:** `main` / `ac8593a69da7aa8b31d4f576e37d70b33c54a7ac`  
+**Base branch / baseline commit:** `main` / `aee4f164bfc25d22a08af8d12b6c3dea8ddc7c74`  
 **Production:** https://slot-reviews.com  
 **Primary objective:** build a reliable, useful, evidence-led publication about online casino websites, legal operators, terms, jurisdictional context and player-facing features — not a generic affiliate ranking directory.
 
@@ -34,24 +34,26 @@ This order reduces the risk of growing traffic to the wrong host, scaling pages 
 - Regulatory Watch represented 18 licence records across five authorities in the November 17 audit snapshot. Treat this as a count of records represented in this publication, not a count of all licences held by the brands.
 - Core editorial rule: separate brand, exact domain, contracting operator, licence holder, regulator, jurisdiction, operator statements, official evidence, hands-on tests and editorial interpretation. Do not award scores before the documented testing threshold is met.
 
-### Latest production release
+### Latest production release — bilingual calculators (18 November 2026)
 
-- PR #66 regulatory evidence update merged on 18 November 2026.
-- Merge commit and current `main`: `ac8593a69da7aa8b31d4f576e37d70b33c54a7ac`.
-- Cloudflare Workers Production check: **Success** at 2026-11-18 09:58:26 UTC.
-- Build ID `7247bf5b-5134-4820-9205-546c9dde6cc5`; Worker Version ID `2609b7d2-5a27-4da9-8f98-1e2def9f1981`.
-- PR #66 source head `6294791`: owner-run Codespaces `npm test` passed **168/168 Playwright**, focused Regulatory Watch tests 2/2; Astro 0 errors/0 warnings/5 hints; build 64 pages / 45 indexable URLs; SEO, editorial and CSS audits passed; `git diff --check` clean.
-- The owner visually approved all six EN/DE casino-profile Preview routes.
-- GitHub Actions `Site checks` remains blocked before the first step by runner allocation (`runner_id=0`, empty runner, `steps=[]`). This is not a project test failure; see #52.
-- PR #60 and #62 are also merged; PR #66 is the newest Production release.
+- PR #67: German bonus-wagering calculator parity merged as `58b9ff61dc272152f1314b28cd8bf539a80eaeb2`.
+- PR #74: EN/DE contribution-rate and RTP / theoretical game-margin calculators merged as `a11aefa4842033dffd81c7e69f2471482664f46c`.
+- PR #75: documentation-only first-seven casino evidence matrix merged as `7888fa20769ce03f1c34881f8a1b37df3b92bde9`.
+- Latest main documentation update: `aee4f164bfc25d22a08af8d12b6c3dea8ddc7c74` (status ledger refresh; no application source change).
+- Owner-run validation on the identical combined calculator feature tree (original PR #73 head `608d0f1`): build 64 pages / 45 sitemap URLs; focused calculator tests 6/6; full `npm test` 174/174 Playwright; Astro Check 0 errors / 0 warnings / 5 hints; SEO, editorial/internal-link and CSS audits passed; `git diff --check` clean.
+- Live Production HTML fetched after release for all four guide routes. EN/DE bonus pages show wagering + contribution calculators; EN/DE RTP pages show theoretical return + margin calculators and the non-prediction disclaimer.
+- Cloudflare Preview build and deployment both reported Success for the same calculator feature tree. The live Production HTML confirms the new content is published. No Worker Version ID was independently retrieved for this release.
+- GitHub Actions `Site checks` remains blocked before the first step (`runner_id=0`, empty `steps[]`, no job logs); see #52. This is separate from owner-run Codespaces test results.
+- Manual screenshot-based desktop/mobile review was not recorded; automated responsive Playwright coverage passed.
 
 ### Open operational work
 
-- #52 GitHub Actions runner allocation failures: parked for budget reasons. Keep workflow configuration unchanged; use owner-run Codespaces validation.
-- #53 sitemap/Search Console refresh: exact apex sitemap row returns 40 submitted / 0 errors / 0 warnings; last download 16 Nov, before the 18 Nov Production release. Live XML/build each contain 45 URLs; see the post-release checkpoint in Section 3.
-- #54 responsive visual QA: automated checks passed; only optional human review of the eight generated screenshots remains.
-- PR #59 is a dated, docs-only audit created before PR #60 implementation. Its findings are a historical baseline, not the current source-of-truth state.
-- PR #61 is a stale status-documentation update from before PR #62. Do not merge either PR unchanged.
+- #52 GitHub Actions runner allocation failure: retries remain pre-step failures with `runner_id=0`, empty `steps[]` and no logs. Keep workflow configuration unchanged; escalate to GitHub Support with run/job IDs already recorded in the issue.
+- #53 / #63 sitemap and Search Console: await Google sitemap download newer than 18 November and inspect representative EN/DE URLs for user-declared and Google-selected canonical.
+- #54 responsive screenshot QA: Playwright viewport checks passed; manual review of desktop/mobile screenshots remains a follow-up and must not be claimed as completed.
+- #68 Stage 3–5: three calculators released and evidence matrix merged. Seven casino profiles remain desk research / not rated / noindex until evidence supports an editorial change.
+- ES/FR remain planned; no hreflang for unpublished languages.
+- PR #73 and PR #69 are closed as superseded by clean, merged PRs #74 and #75.
 
 ## 3. Search and indexing evidence — what the data does and does not say
 
@@ -225,9 +227,9 @@ Budget constraints are respected: no paid runner, browser or analytics purchases
 
 1. **Finish Stage 1 evidence:** use Google Search Console URL Inspection for representative indexable EN/DE routes (homepages, FAQ, guide hub and one core guide); record indexed status, user-declared canonical and Google-selected canonical.
 2. **Monitor exact sitemap row:** after Google downloads the sitemap later than 18 November, compare submitted count with the 45 live canonical URLs and check errors/warnings. Do not resubmit without a concrete reason.
-3. **Keep CI runner issue separate:** GitHub Actions continues to fail before steps start (`runner_id=0`); leave workflow/dependencies unchanged and use the owner's Codespaces run as the test evidence for PR #66.
-4. **Prepare Stage 3 guide audit:** map the existing six guide topics to distinct reader tasks, check factual freshness, source quality, EN/DE parity and next-step links. Do not add pages until the URL Inspection checkpoint is recorded.
-5. **Defer measurement/expansion:** no GA4/Clarity or affiliate event tracking without privacy review; keep ES/FR unpublished and don't expand markets without editorial capacity and primary-source coverage.
+3. **Start the seven review dossiers:** resolve source/entity/licence scope first, then collect dated public product evidence and owner-observed usability/support evidence where lawful. Do not infer product scores from regulatory records.
+4. **Complete post-release visual QA:** review the four live EN/DE guide routes at 1440 / 390 / 360 px and record screenshots, clipping, keyboard focus and input/result behaviour.
+5. **Defer expansion and measurement:** keep ES/FR unpublished and do not add analytics/affiliate event tracking without a privacy review and evidence of editorial capacity.
 
 ## 8. Known limitations and non-goals
 
@@ -321,3 +323,12 @@ Owner-provided Codespaces output for PR #67 established:
 - The latest test-only correction uses stable IDs for the fields. Full Playwright ran 170 tests during `npm test`, but the supplied output was truncated before the final summary; final outcome remains unverified.
 
 Run `npm run build` before the focused Playwright command, then rerun the full suite on the latest branch head.
+
+
+### 2026-11-18 — Bilingual calculator Production release
+
+- PR #67 merged as `58b9ff61dc272152f1314b28cd8bf539a80eaeb2`; PR #74 merged as `a11aefa4842033dffd81c7e69f2471482664f46c`.
+- PR #75 evidence matrix merged as `7888fa20769ce03f1c34881f8a1b37df3b92bde9`; main status ledger subsequently refreshed as `aee4f164bfc25d22a08af8d12b6c3dea8ddc7c74`.
+- Live Production fetches confirm the contribution calculator on EN/DE bonus guides and the RTP / theoretical-margin calculator on EN/DE RTP guides.
+- The combined feature tree had owner-run full test coverage (174/174 Playwright) and passing Astro / SEO / editorial / CSS / diff checks before merge.
+- Manual screenshot QA at desktop/mobile widths remains unrecorded. GitHub Actions runner-allocation issue remains open in #52.
