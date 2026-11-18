@@ -1,7 +1,7 @@
 # First Seven Casino Profiles — Evidence Readiness Matrix
 
-**Checkpoint:** 18 November 2026  
-**Repository baseline:** `main` (PR #67 remains separate and unmerged at this checkpoint)  
+**Checkpoint:** 18 November 2026 — release sequence after PR #67 and #74 merges  
+**Repository baseline:** `main` at `a11aefa4842033dffd81c7e69f2471482664f46c`  
 **Tracking issue:** [#68 — evidence-led reviews, calculators and local SEO](https://github.com/ilyaivanov17/Slot-reviews/issues/68)
 
 > This is an editorial readiness audit, not a casino ranking. It records what the repository currently contains and what would be required before publishing a hands-on score. A public-source record is not a product test.
@@ -65,7 +65,7 @@ A score should be assigned only to the category supported by the recorded eviden
 
 ### Gate 1 — Close the existing bonus-calculator parity PR
 
-PR #67 adds the DE counterpart to the existing EN bonus-wagering calculator. The owner confirmed PR #67 head `b2997a0`, successful build and focused EN/DE tests (2/2). A subsequent full owner-run validation on stacked PR #73 head `608d0f1` includes the #67 changes: build passed, full `npm test` passed (174/174), SEO/editorial/CSS audits passed, Astro Check 0 errors / 0 warnings / 5 hints, and `git diff --check` was clean. Manual Preview visual acceptance remains outstanding.
+PR #67 was merged to `main` as `58b9ff61dc272152f1314b28cd8bf539a80eaeb2`, adding the DE counterpart to the existing EN bonus-wagering calculator. The owner confirmed build success and focused EN/DE tests (2/2) on #67 head `b2997a0`. A full owner-run validation of the combined feature tree on #73 head `608d0f1` then passed: build, all 174 Playwright tests, SEO/editorial/CSS audits, Astro Check (0 errors / 0 warnings / 5 hints) and `git diff --check`. The two follow-on calculators have since been merged through clean PR #74 as `a11aefa4842033dffd81c7e69f2471482664f46c`. Manual desktop/mobile screenshot inspection was not independently recorded.
 
 ### Gate 2 — Complete evidence dossiers one profile at a time
 
@@ -73,11 +73,7 @@ Prioritise unresolved entity/licence conflicts first, then public product docume
 
 ### Gate 3 — Add the remaining educational calculators
 
-The EN bonus-wagering calculator exists and the DE parity change is implemented in PR #67. PR #73 adds the other two distinct tools in EN/DE:
-- game-contribution calculator in the bonus guide;
-- RTP / theoretical house-edge explainer in the RTP guide.
-
-On PR #73 head `608d0f1`, the owner-run build and all 174 Playwright tests passed, including six focused calculator cases. Manual Preview visual acceptance remains outstanding. Keep calculations educational: no suggested stake sizes, no winning strategy, no prediction of an individual session and no implication that theoretical RTP guarantees a return.
+All three distinct educational calculators are now implemented in EN/DE and merged to `main`: bonus-wagering parity (PR #67) plus game-contribution and RTP / theoretical house-margin calculators (PR #74). On the equivalent feature tree at PR #73 head `608d0f1`, the owner-run build, six focused bilingual calculator tests and full suite (174/174) passed, alongside the SEO/editorial/CSS audits and clean diff check. Cloudflare Preview build/deployment for that feature tree succeeded. Manual visual inspection was not independently recorded. Keep calculations educational: no suggested stake sizes, no winning strategy, no prediction of an individual session and no implication that theoretical RTP guarantees a return.
 
 ### Gate 4 — Expand local SEO only with complete local editions
 
