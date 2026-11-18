@@ -97,6 +97,7 @@ test.describe('Slot source profiles', () => {
         expect(response?.status()).toBe(200);
         await expect(page.locator('main h1')).toBeVisible();
         await expect(page.locator('.slot-profile__status')).toContainText(/NO GAMEPLAY TEST|KEIN SPIELTEST/);
+        await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page.locator('.slot-profile__intro .slot-eyebrow a')).toHaveAttribute('href', /providers\//);
         await expect(page.locator('.slot-profile__evidence a[href^="https://"]')).toBeVisible();
         await expect(page.locator('.slot-profile__disclaimer')).toContainText(/No independent gameplay score|keine unabhängige Spielbewertung/i);
@@ -183,6 +184,7 @@ test.describe('German long-tail market research', () => {
       await expect(page.locator('main')).toContainText(/virtual slot games|virtuelle Automatenspiele/i);
       await expect(page.locator('main')).toContainText(/not.*permission.*online-casino|keine.*Erlaubnis.*Online-Casinospiele/i);
       await expect(page.locator('a[href*="gluecksspiel-behoerde.de"]')).toBeVisible();
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(item.route, 'https://slot-reviews.com').toString());
       const alternateRoute = item.language === 'de' ? item.route.replace('/de/', '/') : '/de' + item.route;
       await expect(page.locator('link[rel="alternate"][hreflang="' + (item.language === 'de' ? 'en' : 'de') + '"]')).toHaveAttribute('href', new URL(alternateRoute, 'https://slot-reviews.com').toString());
@@ -232,6 +234,7 @@ test.describe('Provider profile pages', () => {
         await expect(page.locator('main .slot-card')).toHaveCount(provider.count);
         await expect(page.locator('main')).toContainText(/not a complete|keine vollständige/i);
         await expect(page.locator('main a[target="_blank"][rel="noopener noreferrer"]')).toBeVisible();
+        await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(route, 'https://slot-reviews.com').toString());
         const alternate = locale === 'de' ? 'en' : 'de';
         const alternateRoute = locale === 'de' ? route.replace('/de/', '/') : '/de' + route;
@@ -257,6 +260,7 @@ test.describe('Mechanic guide pages', () => {
         expect(response?.status()).toBe(200);
         await expect(page.locator('main h1')).toBeVisible();
         await expect(page.locator('main .mechanic-detail__explanation')).toBeVisible();
+        await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
         await expect(page.locator('main .mechanic-detail__notes li')).toHaveCount(3);
         await expect(page.locator('main .slot-card').first()).toBeVisible();
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(route, 'https://slot-reviews.com').toString());

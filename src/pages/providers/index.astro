@@ -4,7 +4,10 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import TaxonomyDirectory from '../../components/TaxonomyDirectory.astro';
 import '../../styles/slot-database.css';
+import { providers } from '../../data/slots';
 ---
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+const providerList = providers;
 <BaseLayout title="Slot Game Providers: Game Studios & Slot Profiles | Slot Reviews" description="Browse slot developers and studios, then explore provider-sourced profiles of their games.">
   <SiteHeader active="providers" />
   <main class="slot-page"><div class="slot-page__wrap">
@@ -12,4 +15,12 @@ import '../../styles/slot-database.css';
     <TaxonomyDirectory kind="providers" locale="en" />
   </div></main>
   <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Slot game providers',
+    url: canonicalUrl,
+    inLanguage: 'en',
+    mainEntity: { '@type': 'ItemList', numberOfItems: providerList.length, itemListElement: providerList.map((provider, index) => ({ '@type': 'ListItem', position: index + 1, name: provider.name, url: new URL('/providers/' + provider.slug + '/', 'https://slot-reviews.com').href })) }
+  })} />
 </BaseLayout>
