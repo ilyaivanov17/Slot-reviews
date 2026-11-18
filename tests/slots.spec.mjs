@@ -75,6 +75,10 @@ test.describe('Bilingual slot database', () => {
       await expect(page.locator('#slot-count')).toContainText('13');
       await expect(page).not.toHaveURL(/provider=|mechanic=|q=/);
 
+      await page.goto(item.directory + '?q=Starburst', { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('#slot-search')).toHaveValue('Starburst');
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(1);
+
       await page.goto(item.directory + '?provider=netent', { waitUntil: 'domcontentloaded' });
       await expect(page.locator('#slot-provider')).toHaveValue('netent');
       await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);

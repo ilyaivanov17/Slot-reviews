@@ -16,7 +16,7 @@ The initial implementation introduces 13 source-led game profiles across seven p
 
 ### Implementation status — bilingual catalogue and topic clusters
 
-The current draft PR #76 extends the catalogue beyond cards and filter controls. It adds 13 source-led game profiles, seven bilingual studio detail pages and 20 bilingual mechanic guides. Studio pages define the current catalogue scope and link official studio sites; mechanic guides explain the rules, identify what to verify in the paytable or game information and cross-link documented example games. The site now has a coherent route and content cluster for each game, provider and mechanic in EN and DE.
+The current draft PR #76 extends the catalogue beyond cards and filter controls. It adds 13 source-led game profiles, seven bilingual studio detail pages and 20 bilingual mechanic guides and a separate bilingual slot-review methodology. Studio pages define the current catalogue scope and link official studio sites; mechanic guides explain the rules, identify what to verify in the paytable or game information and cross-link documented example games. The site now has a coherent route and content cluster for each game, provider and mechanic in EN and DE.
 
 The catalogue intentionally distinguishes three kinds of number: provider-published RTP references, provider-published game-maths facts (such as hit frequency or paylines), and maximum-win / highest-observed-win / max-exposure metrics. They are separate fields with separate labels. None proves the RTP variant or game build selected by a named casino.
 
