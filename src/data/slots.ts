@@ -316,6 +316,82 @@ export const slots: SlotRecord[] = [
       de: 'Mechaniken und angegebener Maximalgewinn folgen der öffentlichen Produktseite des Anbieters. RTP und casino-spezifische Einstellungen sind nicht bestätigt.'
     }
   }
+  {
+    slug: 'jammin-jars',
+    name: 'Jammin’ Jars',
+    provider: 'Push Gaming',
+    providerSlug: 'push-gaming',
+    format: 'Video slot',
+    grid: '8 × 8 grid',
+    paylines: 'Cluster wins (5+ matching symbols)',
+    providerRtp: '96.83% / 94.25%',
+    rtpNote: {
+      en: 'Push Gaming states that RTP may vary per casino and publishes 96.83% and 94.25% on its game page. The setting used by an individual casino must be checked in that game’s information panel or loading screen.',
+      de: 'Push Gaming weist darauf hin, dass der RTP je nach Casino variieren kann, und veröffentlicht 96,83 % und 94,25 % auf der Spieleseite. Die Einstellung eines einzelnen Casinos muss im Spiel-Informationsfenster oder Ladebildschirm geprüft werden.'
+    },
+    maxWin: null,
+    volatility: { en: 'High (provider-stated)', de: 'Hoch (Angabe des Anbieters)' },
+    summary: {
+      en: 'An 8×8 cascading cluster slot in which Jam Jars act as Wild and Scatter symbols and carry multipliers.',
+      de: 'Ein 8×8-Cluster-Slot mit Kaskaden, in dem Jam-Jar-Symbole als Wild und Scatter fungieren und Multiplikatoren tragen.'
+    },
+    features: {
+      en: ['Cascading 8×8 grid; clusters of five or more can win', 'Jam Jars act as both Wild and Scatter symbols', 'Each Jam Jar carries a multiplier that contributes to wins', 'Three or more Jam Jars trigger free games', 'The provider also describes a randomly triggered Rainbow feature', 'The provider lists a highest observed win of 19,998.5×; this is not a guaranteed outcome'],
+      de: ['Kaskadierendes 8×8-Raster; Cluster ab fünf Symbolen können gewinnen', 'Jam-Jar-Symbole fungieren sowohl als Wild als auch als Scatter', 'Jedes Jam Jar trägt einen Multiplikator, der zu Gewinnen beitragen kann', 'Drei oder mehr Jam Jars lösen Freispiele aus', 'Der Anbieter beschreibt zusätzlich eine zufällig ausgelöste Rainbow-Funktion', 'Der Anbieter nennt einen höchsten beobachteten Gewinn von 19.998,5×; dies ist kein garantiertes Ergebnis']
+    },
+    mechanics: [
+      { slug: 'cascades', en: 'Cascading symbols', de: 'Kaskadierende Symbole' },
+      { slug: 'cluster-pays', en: 'Cluster pays', de: 'Cluster-Gewinne' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
+      { slug: 'rainbow-feature', en: 'Rainbow feature', de: 'Rainbow-Funktion' }
+    ],
+    sourceUrl: 'https://www.pushgaming.com/games/jammin-jars.html',
+    sourceLabel: 'Push Gaming — Jammin’ Jars official game page',
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'The provider explicitly says RTP may vary by casino and lists two reference values. These are not a statement of the version available at any named operator.',
+      de: 'Der Anbieter weist ausdrücklich darauf hin, dass der RTP je nach Casino variieren kann, und nennt zwei Referenzwerte. Daraus folgt keine Aussage zur Version bei einem bestimmten Betreiber.'
+    }
+  },
+  {
+    slug: 'pink-elephants',
+    name: 'Pink Elephants',
+    provider: 'Thunderkick',
+    providerSlug: 'thunderkick',
+    format: 'Video slot',
+    grid: '6 reels',
+    paylines: '4,096 pay lines (provider-stated)',
+    providerRtp: '96.10%',
+    rtpNote: {
+      en: '96.1% is the RTP currently listed on Thunderkick’s official game page. Casino-specific versions or alternate settings have not been checked.',
+      de: '96,1 % ist der aktuell auf der offiziellen Spieleseite von Thunderkick angegebene RTP. Casino-spezifische Versionen oder alternative Einstellungen wurden nicht geprüft.'
+    },
+    maxWin: null,
+    volatility: { en: 'High (provider-stated)', de: 'Hoch (Angabe des Anbieters)' },
+    summary: {
+      en: 'A six-reel slot featuring Mystery Scatter, free spins, symbol transformations and retriggers.',
+      de: 'Ein Slot mit sechs Walzen, Mystery Scatter, Freispielen, Symboltransformationen und Retriggern.'
+    },
+    features: {
+      en: ['Six reels and 4,096 pay lines according to the provider', 'Mystery Scatter feature', 'Bonus game with free spins', 'Symbol transformations and free-spin retriggers', 'Provider page lists 96.1% RTP and high volatility'],
+      de: ['Sechs Walzen und laut Anbieter 4.096 Gewinnlinien', 'Mystery-Scatter-Funktion', 'Bonusrunde mit Freispielen', 'Symboltransformationen und Retrigger der Freispiele', 'Die Anbieterseite nennt 96,1 % RTP und hohe Volatilität']
+    },
+    mechanics: [
+      { slug: 'mystery-scatter', en: 'Mystery Scatter', de: 'Mystery Scatter' },
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
+      { slug: 'symbol-transform', en: 'Symbol transformation', de: 'Symboltransformation' },
+      { slug: 're-triggers', en: 'Retriggers', de: 'Retrigger' }
+    ],
+    sourceUrl: 'https://www.thunderkick.com/games/pink-elephants/',
+    sourceLabel: 'Thunderkick — Pink Elephants official game page',
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'RTP and volatility are taken from the provider’s current public game page. Operator configuration and the actual game version available to a player remain unverified.',
+      de: 'RTP und Volatilität stammen von der aktuellen öffentlichen Spieleseite des Anbieters. Betreiberkonfiguration und die tatsächlich verfügbare Spielversion bleiben ungeprüft.'
+    }
+  },
 ];
 
 export const providers = [
@@ -323,7 +399,9 @@ export const providers = [
   { slug: 'netent', name: 'NetEnt', summary: { en: 'Classic video-slot profiles, with provider-published reference RTP values where stated.', de: 'Profile klassischer Video-Slots mit veröffentlichten RTP-Referenzwerten, sofern angegeben.' } },
   { slug: 'play-n-go', name: "Play'n GO", summary: { en: 'Mechanics-led games including free spins and cluster-based grids.', de: 'Mechanik-orientierte Spiele mit Freispielen und Cluster-Rastern.' } },
   { slug: 'relax-gaming', name: 'Relax Gaming', summary: { en: 'Feature-heavy slot profiles and provider-described bonus systems.', de: 'Profile feature-reicher Slots und vom Anbieter beschriebener Bonussysteme.' } },
-  { slug: 'elk-studios', name: 'ELK Studios', summary: { en: 'Grid-based games, CollectR and symbol-upgrade mechanics.', de: 'Rasterbasierte Spiele, CollectR und Symbol-Upgrade-Mechaniken.' } }
+  { slug: 'elk-studios', name: 'ELK Studios', summary: { en: 'Grid-based games, CollectR and symbol-upgrade mechanics.', de: 'Rasterbasierte Spiele, CollectR und Symbol-Upgrade-Mechaniken.' } },
+  { slug: 'push-gaming', name: 'Push Gaming', summary: { en: 'Cascading cluster slots and provider-disclosed RTP variations.', de: 'Kaskadierende Cluster-Slots und vom Anbieter offengelegte RTP-Varianten.' } },
+  { slug: 'thunderkick', name: 'Thunderkick', summary: { en: 'Distinctive reel formats and provider-published game information.', de: 'Eigenständige Walzenformate und veröffentlichte Spielinformationen.' } }
 ];
 
 export const mechanics = [
@@ -342,7 +420,11 @@ export const mechanics = [
   { slug: 'feature-collectors', en: 'Feature interactions', de: 'Feature-Kombinationen' },
   { slug: 'grid-expansion', en: 'Grid expansion', de: 'Raster-Erweiterung' },
   { slug: 'symbol-upgrades', en: 'Symbol upgrades', de: 'Symbol-Upgrades' },
-  { slug: 'collectors', en: 'Collectors', de: 'Sammelmechaniken' }
+  { slug: 'collectors', en: 'Collectors', de: 'Sammelmechaniken' },
+  { slug: 'rainbow-feature', en: 'Rainbow feature', de: 'Rainbow-Funktion' },
+  { slug: 'mystery-scatter', en: 'Mystery Scatter', de: 'Mystery Scatter' },
+  { slug: 'symbol-transform', en: 'Symbol transformation', de: 'Symboltransformation' },
+  { slug: 're-triggers', en: 'Retriggers', de: 'Retrigger' }
 ];
 
 export function getSlot(slug: string): SlotRecord | undefined {
