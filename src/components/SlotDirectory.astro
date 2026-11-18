@@ -1,7 +1,7 @@
 ---
 import { slots, providers, mechanics } from '../data/slots';
 import SlotCard from './SlotCard.astro';
-import type { PublishedLocaleCode } from '../i18n/locales';
+import { localePath, type PublishedLocaleCode } from '../i18n/locales';
 interface Props { locale?: PublishedLocaleCode; }
 const { locale = 'en' } = Astro.props;
 const de = locale === 'de';
