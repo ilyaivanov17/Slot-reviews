@@ -37,7 +37,7 @@ const slugs = [
 
 test.describe('Bilingual slot database', () => {
   for (const item of locales) {
-    test(item.code + ': catalogue exposes all ten source profiles and working filters', async ({ page }) => {
+    test(item.code + ': catalogue exposes all thirteen source profiles and working filters', async ({ page }) => {
       const response = await page.goto(item.directory, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1')).toBeVisible();
@@ -66,7 +66,6 @@ test.describe('Bilingual slot database', () => {
       await expect(page.locator('[data-slot-card]:visible')).toHaveCount(5);
       await expect(page).toHaveURL(/provider=pragmatic-play/);
 
-      await provider.selectOption('');
       await mechanic.selectOption('tumble');
       await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
       await expect(page).toHaveURL(/provider=pragmatic-play.*mechanic=tumble|mechanic=tumble.*provider=pragmatic-play/);
