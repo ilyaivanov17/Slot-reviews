@@ -12,7 +12,7 @@
 
 The domain and product promise have been realigned toward **slots first, casino operators second**. The existing operator/legal research remains useful and should not be removed, but it is no longer the primary homepage proposition or top-level navigation.
 
-The initial implementation introduces eight source-led game profiles across Pragmatic Play, NetEnt, Play'n GO, Relax Gaming and ELK Studios, with EN/DE catalogue, game detail, provider and mechanic routes. These are provider-source profiles, not hands-on gameplay reviews. RTP values appear only where the provider page reviewed publishes a number; any such value remains a provider reference until a specific casino build and its selected configuration are checked. Do not invent missing RTP, volatility, features, ratings, availability or outcomes.
+The initial implementation introduces ten source-led game profiles across seven providers: Pragmatic Play, NetEnt, Play'n GO, Relax Gaming, ELK Studios, Push Gaming and Thunderkick, with EN/DE catalogue, game detail, provider and mechanic routes. These are provider-source profiles, not hands-on gameplay reviews. RTP values appear only where the provider page reviewed publishes a number; any such value remains a provider reference until a specific casino build and its selected configuration are checked. Do not invent missing RTP, volatility, features, ratings, availability or outcomes.
 
 **Growth sequence:**
 1. Validate the bilingual catalogue and its filtering, routes, canonical/hreflang and sitemap behaviour.

@@ -23,6 +23,8 @@ export const translatedRoutes = [
   '/slots/reactoonz/',
   '/slots/money-train-4/',
   '/slots/pirots-3/',
+  '/slots/jammin-jars/',
+  '/slots/pink-elephants/',
   '/casinos/',
   '/companies/',
   '/regulators/',

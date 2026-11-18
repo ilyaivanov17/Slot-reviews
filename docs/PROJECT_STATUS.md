@@ -13,7 +13,7 @@
 **Branch:** `feat/slot-database-core-2026-11-18`  
 **Scope:** align the product with the `slot-reviews.com` name while preserving the existing casino/operator evidence desk as a secondary section.
 
-- Added an evidence-led EN/DE slot catalogue foundation: eight named game profiles from five providers, provider and mechanics directories, and bilingual detail routes.
+- Added an evidence-led EN/DE slot catalogue foundation: ten named game profiles from seven providers, provider and mechanics directories, and bilingual detail routes.
 - The catalogue uses official provider pages/releases as primary sources. Numeric RTP is shown only for Starburst (96.08%) and Gonzo's Quest (95.97%) as provider-published reference values from NetEnt; these do **not** confirm a casino's configured RTP or available variants. Other profiles explicitly say when the provider source reviewed does not state RTP.
 - Provider-stated mechanics and maximum-win figures are labelled as provider information, not independent gameplay tests. No star score, casino-specific configuration, payout result, or player-session outcome is invented.
 - EN and DE homepages, metadata, primary navigation and featured content are being shifted toward slots; casino research remains accessible. Casino profile statuses are being reframed as an evidence/review stage, not as a hollow rating field. EN/DE only; ES/FR remain planned.

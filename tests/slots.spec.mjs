@@ -27,7 +27,9 @@ const slugs = [
   'book-of-dead',
   'reactoonz',
   'money-train-4',
-  'pirots-3'
+  'pirots-3',
+  'jammin-jars',
+  'pink-elephants'
 ];
 
 test.describe('Bilingual slot database', () => {
@@ -36,7 +38,7 @@ test.describe('Bilingual slot database', () => {
       const response = await page.goto(item.directory, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1')).toBeVisible();
-      await expect(page.locator('[data-slot-card]')).toHaveCount(8);
+      await expect(page.locator('[data-slot-card]')).toHaveCount(10);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(item.directory, 'https://slot-reviews.com').toString());
 
@@ -63,7 +65,7 @@ test.describe('Bilingual slot database', () => {
     test(item.code + ': providers and mechanics directories link to catalogue filters', async ({ page }) => {
       await page.goto(item.providers, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main h1')).toBeVisible();
-      await expect(page.locator('.slot-taxonomy-card')).toHaveCount(5);
+      await expect(page.locator('.slot-taxonomy-card')).toHaveCount(7);
       await expect(page.locator('.slot-taxonomy-card').filter({ hasText: item.providerName })).toHaveAttribute('href', /provider=netent/);
 
       await page.goto(item.mechanics, { waitUntil: 'domcontentloaded' });
@@ -91,11 +93,18 @@ test.describe('Slot source profiles', () => {
   test('published NetEnt RTP values are labelled as provider references', async ({ page }) => {
     await page.goto('/slots/starburst/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('96.08%');
-    await expect(page.locator('.slot-profile__facts')).toContainText('Provider');
+    await expect(page.locator('.slot-profile__facts')).toContainText(/provider/i);
     await expect(page.locator('.slot-profile__evidence')).toContainText('Casino-level RTP variants have not been verified');
 
     await page.goto('/slots/gonzos-quest/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('95.97%');
+
+    await page.goto('/slots/jammin-jars/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('96.83% / 94.25%');
+    await expect(page.locator('.slot-profile__evidence')).toContainText('RTP may vary per casino');
+
+    await page.goto('/slots/pink-elephants/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('96.10%');
   });
 
   test('games without a provider-published RTP show an explicit missing-data state', async ({ page }) => {
