@@ -72,7 +72,7 @@ test.describe('Bilingual slot database', () => {
       await expect(page).toHaveURL(/provider=pragmatic-play.*mechanic=tumble|mechanic=tumble.*provider=pragmatic-play/);
 
       await page.locator('#slot-reset').click();
-      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(10);
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(13);
       await expect(page.locator('#slot-count')).toContainText('13');
       await expect(page).not.toHaveURL(/provider=|mechanic=|q=/);
 
