@@ -1,6 +1,6 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-17 18:25 UTC  
+**Last verified checkpoint:** 2026-11-18 — superseded by the current analysis checkpoint below  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
@@ -12,13 +12,13 @@
 
 | Area | Status | Verified state / caveat |
 | --- | --- | --- |
-| Production baseline | DONE | PR #55 merged; Production build reported successful; EN/DE Editorial Updates pages fetched and checked. |
-| German checklist language clarity | DONE | PR #56 merged; Cloudflare Production build succeeded; live DE FAQ/methodology content and canonical/OG verified. |
-| GitHub Actions CI | BLOCKED | Repeated jobs failed before runner allocation/first step; no npm/Astro/Playwright tests ran in those attempts. |
-| Sitemap / Search Console | MONITOR | The 5-URL gap is explained by five pages added after Google's last download; wait for a later download to confirm 45 submitted, 0 errors/warnings. |
-| Responsive visual QA | BLOCKED | Source-level review only; real screenshot/viewport/keyboard QA not completed. |
-| Project operating documentation | DONE | PR #57 merged as `45bd371`; AGENTS.md and both docs files fetched and confirmed on main. |
-
+| Production baseline | DONE | Cloudflare Production Build 565d7991; main commit 43552c2; deploy successful; Worker Version ac2b7d97-dcc1-4d88-96c2-5c3d0a1f4a7a. |
+| Casino regulatory implementation | DONE | PR #60 merged as 3631fd82; highest-priority corrections shipped. Remaining evidence follow-ups are tracked separately. |
+| Responsive tablet correction | DONE | PR #62 merged as 43552c2; owner-run Codespaces npm test 162/162; Cloudflare Production deployment confirmed. |
+| Responsive screenshot visual review | IN PROGRESS / OPTIONAL | Eight EN/DE screenshots generated at 1440/768/390/360; automated viewport, overflow, keyboard and reduced-motion tests passed; screenshot images not visually reviewed here. Issue #54 remains open. |
+| Google Search Console / sitemap | MONITOR | Exact apex hostname, 28-day snapshot (21 Oct–15 Nov): 10 clicks / 152 impressions. Sitemap connector returned 80 submitted vs earlier tracker 40 vs 45 generated; errors/warnings 0; last download 16 Nov. Issue #53 remains open for reconciliation. |
+| GitHub Actions CI | PARKED / MANUAL FALLBACK | Runner allocation fails before steps; no budget for paid runner diagnostics. Keep workflow unchanged; owner-run Codespaces validation is the accepted path. Issue #52 remains open. |
+| Project analysis and roadmap | IN PROGRESS | New phased plan in docs/PROJECT_ROADMAP.md; Stage 1 hostname, indexing and sitemap integrity is next. |
 ## 2. Production baseline — verified
 
 ### Latest known release
@@ -155,10 +155,12 @@ Acceptance:
 
 ## 7. Prioritised next actions
 
-1. **CI #52:** diagnose the pre-runner failure using the exact GitHub check annotation and repository-owner billing usage/budget when available; do not change workflow config blindly.
-2. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
-3. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
-4. Continue the next highest-impact trust/SEO/UX audit and add the selected task to this ledger before implementation.
+1. **Stage 1 — hostname and indexation integrity:** verify apex/www and HTTP/HTTPS redirects, current live routes, canonical/hreflang, robots and sitemap.
+2. **GSC #53:** reconcile the connector's 80 submitted count with the earlier 40 observation and the current 45-URL production sitemap; do not resubmit without evidence.
+3. **Stage 2 — residual regulator evidence:** resolve or retain scoped caveats for 888 Eire/Gibraltar, Unibet Ireland/GRAI, Unibet/Gibraltar and Grosvenor/Ireland.
+4. **#54:** optional human inspection of the eight responsive screenshots; automated tests already passed.
+5. **#52:** remain parked; continue owner-run Codespaces tests and do not alter the workflow blindly.
+6. **Stage 3 onwards:** improve the existing guide cluster after Stage 1; plan measurement only after privacy review; keep Spanish/French and new markets gated. See docs/PROJECT_ROADMAP.md.
 
 ## 8. Session update template
 
@@ -200,3 +202,40 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - Execution boundary: this chat does not have a Codespaces terminal attachment. The repository branch/commit state was checked through GitHub; `pwd`, local `git status`, `git branch -vv`, `git fetch origin main`, and local npm commands were not run in Codespaces. The source commits were pushed through the GitHub repository API as a disclosed fallback.
 - Production: no Production deploy was run; `npm run deploy` was not run. Do not merge PR #60 or PR #59 from this session.
 - Next step: open the implementation branch in the owner’s Codespace, run the requested npm commands individually, record each exit code and output, run `git diff --check`, fix any actual errors, and update PR #60. Keep both PRs open until those checks and human review are complete.
+
+
+## 10. Current analysis checkpoint — 18 November 2026
+
+**This section supersedes any older status statements above that describe a pre-PR #60, pre-PR #62 or pre-Production state.** Sections retained from previous checkpoints are historical evidence unless explicitly updated here.
+
+### Latest release and validation
+- PR #60 regulatory implementation is merged in commit `3631fd82c91e2b44265b9cbc6d6201ed7277bccb`.
+- PR #62 responsive tablet/header correction is merged in commit `43552c264a63c601681351aff04b8d26f34971f7`.
+- Owner-run Codespaces `npm test` for PR #62: **162 passed / 0 failed**; Astro check 0 errors / 0 warnings (5 hints); build 64 pages / 45 indexable URLs; SEO, editorial, CSS audits passed; `git diff --check` clean.
+- Cloudflare Production build `565d7991` from main `43552c2` completed successfully; `npx wrangler deploy` completed; Worker Version `ac2b7d97-dcc1-4d88-96c2-5c3d0a1f4a7a`. This deployment was confirmed by the owner-provided Cloudflare dashboard.
+- Eight responsive screenshots exist for EN/DE at 1440, 768, 390 and 360px. Automated test assertions passed; manual visual inspection remains outstanding. Issue #54 stays open only for that optional inspection.
+
+### Search Console checkpoint
+- Connected property: `sc-domain:slot-reviews.com` (domain property; includes subdomains).
+- Search Analytics was filtered to exact hostname `slot-reviews.com`, 28-day preset, dates 21 Oct–15 Nov 2026: 10 clicks, 152 impressions, derived CTR 6.58%. Query sample is too small for strategy conclusions. Other hostnames returned by the unfiltered domain property must not be attributed to the canonical publication.
+- Exact sitemap row `https://slot-reviews.com/sitemap.xml` returned 80 submitted, 0 errors, 0 warnings; last downloaded 16 Nov 2026 07:04:48 UTC; last submitted 10 Nov 2026 14:33:48 UTC. Previous project/GSC observation was 40 submitted. Latest Production build generates 45 indexable URLs. **40 / 80 / 45 remains an unresolved discrepancy; do not choose one number or resubmit the sitemap until reconciled.**
+- Windsor Search Console connection is read-only. It cannot submit sitemap or perform URL Inspection. No GA4 or Clarity connector was present in the connected-source inventory; no conversion/behaviour claims are made.
+- A web search cache returned a six-month-old legacy-looking page on `www.slot-reviews.com`. That is stale search evidence only; no current live response was confirmed. Stage 1 must test all hostname/protocol variants before treating it as an active defect.
+
+### Current operational decisions
+- #52: PARKED because there is no budget for runner troubleshooting/paid CI. Keep workflow unchanged; manual Codespaces `npm test` is the agreed validation path.
+- #53: MONITOR; update with the 80-vs-40-vs-45 discrepancy and keep open.
+- #54: IN PROGRESS / OPTIONAL visual review only; do not claim screenshot inspection complete.
+- PR #59: historical report-only audit created before PR #60. Do not merge unchanged; its primary findings were partly implemented by #60 and the remainder require a fresh follow-up record.
+- PR #61: stale status-only update from before PR #62 and current Cloudflare deployment. Do not merge unchanged.
+- New roadmap: `docs/PROJECT_ROADMAP.md`. Stage 1 (hostname, canonical, indexing and sitemap integrity) is next; Stage 2 closes remaining regulator evidence gaps; Stage 3 improves the existing guide cluster; Stage 4 evaluates privacy-conscious measurement; Stage 5 is controlled language/market expansion.
+- This chat has no Codespaces terminal. No npm command, browser screenshot review, local git command or live HTTP redirect verification was executed by this session. The Codespaces test and Cloudflare release results above are owner-provided evidence.
+
+### Next actions
+1. Verify current Production behaviour for apex/www and HTTP/HTTPS variants, preserving paths and consolidating to apex HTTPS.
+2. Reconcile the Search Console sitemap observations and inspect representative EN/DE URLs via Search Console URL Inspection.
+3. Open and execute the focused Stage 1 issue; keep all code changes in a dedicated branch/PR with Preview and Codespaces checks.
+4. Start the residual regulator-evidence follow-up only after the Stage 1 investigation has a clear scope.
+5. Retain the manual Codespaces release gate; no Production merge/deploy without the owner's explicit approval.
+
+See [docs/PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) for the staged plan and acceptance criteria.
