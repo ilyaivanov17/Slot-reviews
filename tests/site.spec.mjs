@@ -536,12 +536,12 @@ test.describe('Casino regulator evidence attribution — Ireland and Gibraltar',
   const evidencePages = [
     {
       route: '/casinos/888casino/',
-      required: ['888 Eire Limited', '126470', 'Virtual Global Digital Services Limited', 'RGL 112'],
+      required: ['888 Eire Limited', '126470', 'GRAI-1090-RB-26-0001', 'Virtual Global Digital Services Limited', 'RGL 112'],
       forbidden: []
     },
     {
       route: '/de/casinos/888casino/',
-      required: ['888 Eire Limited', 'Virtual Global Digital Services Limited', 'RGL 112'],
+      required: ['888 Eire Limited', 'GRAI-1090-RB-26-0001', 'Virtual Global Digital Services Limited', 'RGL 112'],
       forbidden: []
     },
     {
