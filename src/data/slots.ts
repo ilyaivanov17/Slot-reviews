@@ -196,7 +196,7 @@ export const slots: SlotRecord[] = [
       de: ['Fünf Walzen, drei Reihen und 10 Gewinnlinien', 'Mindestens drei Scatter lösen 10 Freispiele aus', 'Für die Freispiele wird ein spezielles expandierendes Symbol ausgewählt']
     },
     mechanics: [
-      { slug: 'free-spins', en: 'Free spins', de: ' Freispiele' },
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
       { slug: 'expanding-symbols', en: 'Expanding symbols', de: 'Expandierende Symbole' },
       { slug: 'fixed-paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
     ],
@@ -407,7 +407,7 @@ export const providers = [
 export const mechanics = [
   { slug: 'tumble', en: 'Tumbling reels', de: 'Kaskaden' },
   { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
-  { slug: 'free-spins', en: 'Free spins', de: ' Freispiele' },
+  { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
   { slug: 'pay-anywhere', en: 'Pay anywhere', de: 'Gewinne überall' },
   { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
   { slug: 'respins', en: 'Respins', de: 'Respins' },

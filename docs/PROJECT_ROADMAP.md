@@ -354,3 +354,7 @@ Run `npm run build` before the focused Playwright command, then rerun the full s
 - Live Production fetches confirm the contribution calculator on EN/DE bonus guides and the RTP / theoretical-margin calculator on EN/DE RTP guides.
 - The combined feature tree had owner-run full test coverage (174/174 Playwright) and passing Astro / SEO / editorial / CSS / diff checks before merge.
 - Manual screenshot QA at desktop/mobile widths remains unrecorded. GitHub Actions runner-allocation issue remains open in #52.
+
+### Draft implementation
+
+Implementation is tracked in [PR #76](https://github.com/ilyaivanov17/Slot-reviews/pull/76), branch `feat/slot-database-core-2026-11-18`. It remains a draft pending Codespaces `npm ci && npm test`, successful Cloudflare Preview/build diagnostics and bilingual responsive review. No merge or Production deployment has occurred.
