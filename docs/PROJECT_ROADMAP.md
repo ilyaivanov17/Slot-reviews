@@ -133,7 +133,7 @@ These are evidence-quality follow-ups, not grounds to make broader legal conclus
 
 ### Stage 1 — Production hostname, canonical and indexing integrity
 
-**Status: NEXT / highest priority**
+**Status: IN PROGRESS — hostname/protocol redirects PASS; sitemap, canonical/hreflang and URL Inspection checks remain open**
 
 Scope:
 
