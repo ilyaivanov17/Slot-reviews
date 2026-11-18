@@ -378,7 +378,7 @@ test.describe('Slot review methodology', () => {
       await expect(page.locator('main')).toContainText(/provider-published RTP|vom Anbieter veröffentlichter RTP/i);
       await expect(page.locator('main')).toContainText(/casino-specific configuration|Casino-spezifische Konfiguration/i);
       await expect(page.locator('main')).toContainText(/max exposure|Max Exposure/i);
-      await expect(page.locator('main')).toContainText(/no rating|keine Bewertung/i);
+      await expect(page.locator('main')).toContainText(/score is withheld|keine numerische Bewertung/i);
       await expect(page.locator('main')).toContainText(/hands-on|Praxistest/i);
       await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(item.route, 'https://slot-reviews.com').toString());
@@ -386,4 +386,21 @@ test.describe('Slot review methodology', () => {
       await expect(page.locator('link[rel="alternate"][hreflang="' + (item.language === 'de' ? 'en' : 'de') + '"]')).toHaveAttribute('href', new URL(alternateRoute, 'https://slot-reviews.com').toString());
     });
   }
+});
+
+
+test.describe('Slot methodology entry points', () => {
+  test('EN and DE navigation points to the dedicated slot review methodology', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.primary-nav a').filter({ hasText: 'Slot method' })).toHaveAttribute('href', '/slot-methodology/');
+    await page.goto('/de/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.primary-nav a').filter({ hasText: 'Spieltest-Methodik' })).toHaveAttribute('href', '/de/slot-methodology/');
+  });
+
+  test('catalogue and individual game pages link to slot methodology', async ({ page }) => {
+    await page.goto('/slots/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('a[href="/slot-methodology/"]')).toBeVisible();
+    await page.goto('/slots/starburst/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('a[href="/slot-methodology/"]')).toBeVisible();
+  });
 });

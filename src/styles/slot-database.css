@@ -162,3 +162,25 @@
 .slot-profile__art:before,.slot-profile__art:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(230,238,205,.16);border-radius:50%;transform:rotate(-24deg) scaleX(.72)}
 .slot-profile__art:after{width:135px;height:135px;transform:rotate(33deg) scaleX(.72)}
 .slot-profile__art span,.slot-profile__art small{position:relative;z-index:1}
+
+
+.slot-method__principle{margin:1.4rem 0 1.2rem;padding:clamp(1.4rem,3vw,2rem);border:1px solid #6d805a;border-radius:17px;background:radial-gradient(circle at 90% 0%,#293829,#121b15 63%);color:#eef2e8}
+.slot-method__principle h2{font:700 clamp(1.6rem,4vw,2.55rem)/1.1 'Manrope',sans-serif;letter-spacing:-.045em;margin:.5rem 0 .8rem}
+.slot-method__principle p:last-child{max-width:850px;color:#c5d0c0;line-height:1.75;margin:0}
+.slot-method__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem 0 2rem}
+.slot-method__grid article,.slot-method__section{padding:1.35rem;border:1px solid #344236;border-radius:15px;background:#121b15}
+.slot-method__grid article>span{font:500 .64rem 'DM Mono',monospace;letter-spacing:.1em;color:#b6cd8a}
+.slot-method__grid h2,.slot-method__section h2{font:700 clamp(1.3rem,2.8vw,1.8rem)/1.15 'Manrope',sans-serif;letter-spacing:-.035em;margin:.6rem 0 .8rem;color:#eef2e8}
+.slot-method__grid p,.slot-method__section>p:not(.slot-eyebrow){color:#bfccb9;font-size:.87rem;line-height:1.75}
+.slot-method__grid ul{padding-left:1.2rem;margin:.8rem 0 0}
+.slot-method__grid li{margin:.5rem 0;color:#d0dbcb;font-size:.83rem;line-height:1.65}
+.slot-method__section{margin:1.2rem 0}
+.slot-method__table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.1rem}
+.slot-method__table article{padding:1rem;border:1px solid #354437;border-radius:11px;background:#172219;min-width:0}
+.slot-method__table h3{font:700 1rem 'Manrope',sans-serif;color:#d9edaa;margin:0 0 .45rem}
+.slot-method__table p{color:#becab8;font-size:.79rem;line-height:1.65;margin:0}
+.slot-method__rule{margin:1rem 0;padding:1rem 1.1rem;border-left:3px solid #b6cd8a;background:#1a271d;color:#dbe6d3;line-height:1.7;font-size:.88rem}
+.slot-method__rule strong{color:#eff4e6}
+.slot-method__section a{color:#d9edaa;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.slot-method__table{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.slot-method__grid,.slot-method__table{grid-template-columns:1fr}.slot-method__grid article,.slot-method__section{padding:1.05rem}}
