@@ -63,7 +63,7 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
   authorityShort: 'UKGC',
   registerName: 'Public Register of gambling businesses',
   sourceUrl: businessRegister,
-  sourceLastUpdated: '2026-11-15',
+  sourceLastUpdated: '2026-11-17',
   checkedOn: '2026-11-16',
   nextReview: '2026-12-15',
   categories: Object.entries(licenceCategories).map(([id, label]) => ({ id, label })),
@@ -76,8 +76,8 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
     de: 'Die UKGC weist darauf hin, dass Domain- und Handelsnamenangaben vom Glücksspielunternehmen bereitgestellt werden und von der Kommission nicht garantiert werden. Die Aktivität Remote Casino umfasst Casinospiele wie Poker, Roulette, Blackjack und Online-Slots; dies definiert die Lizenzaktivität, ist aber kein Praxistest und keine Zusage, dass jedes genannte Spiel auf jeder Domain verfügbar ist. „Active“ ist der zum Prüfdatum im Register geführte Status; daraus folgt nicht unabhängig, dass jedes Produkt aktuell angezeigt wird, jeder Person zur Verfügung steht oder für eine bestimmte Person geeignet ist. Lizenzaktivitäten werden der genannten juristischen Person zugeordnet und nicht automatisch jeder Domain oder jedem Konzernunternehmen. Eine Suche ohne exakten Domain-Treffer ist keine gerichtliche Feststellung.'
   },
   refreshNote: {
-    en: 'The business register page shows its own last-updated date. Slot Reviews plans a monthly editorial recheck; the static data below is not a live connection or automatic synchronisation with the UKGC.',
-    de: 'Die Registerseite weist ein eigenes Aktualisierungsdatum aus. Slot Reviews plant eine monatliche redaktionelle Nachprüfung. Die nachstehenden statischen Daten sind keine Live-Verbindung und keine automatische Synchronisierung mit der UKGC.'
+    en: 'The UKGC business-register index showed a last-updated date of 17 November 2026. The overall seven-profile snapshot remains checked on 16 November because the no-match search for stake.com could not be refreshed in this pass; the PokerStars domain was separately rechecked on 17 November. The static data below is not a live connection or automatic synchronisation with the UKGC.',
+    de: 'Der Index des UKGC-Unternehmensregisters wies als Aktualisierungsdatum den 17. November 2026 aus. Der vollständige Snapshot für sieben Profile bleibt auf den 16. November datiert, da die Suche ohne Treffer für stake.com in diesem Durchgang nicht erneut bestätigt werden konnte; die PokerStars-Domain wurde am 17. November separat geprüft. Die statischen Daten sind keine Live-Verbindung und keine automatische Synchronisierung mit der UKGC.'
   },
   entries: [
     {
@@ -256,12 +256,15 @@ export const greatBritainMarketSnapshot: MarketSnapshot = {
       accountNumber: accounts.pokerstars,
       licenceStatusLabel: { en: 'Active', de: 'Aktiv' },
       domains: [
-        { domain: 'www.pokerstars.uk', statusLabel: { en: 'Active', de: 'Aktiv' }, categories: [], sourceUrl: domainUrl(accounts.pokerstars) }
+        { domain: 'www.pokerstars.uk', statusLabel: { en: 'Inactive', de: 'Inaktiv' }, categories: [], note: {
+          en: 'The UKGC domain register checked on 17 November 2026 lists www.pokerstars.uk as Inactive. The five licence activities recorded under account 39108 remain Active; these are separate register fields.',
+          de: 'Das am 17. November 2026 geprüfte UKGC-Domainregister führt www.pokerstars.uk als Inactive. Die fünf Lizenzaktivitäten unter Konto 39108 bleiben Active; dies sind getrennte Registerangaben.'
+        }, sourceUrl: domainUrl(accounts.pokerstars) }
       ],
       activities: [activities.casino, activities.software, activities.real, activities.virtual, activities.pool],
       note: {
-        en: 'The UKGC register records Stars Interactive Limited (account 39108) with five active remote activities and lists www.pokerstars.uk as an active domain. The operator’s UK terms identify TSG Interactive Plc as the contracting party for Real Money Games and Stars Mobile Limited for Play Money Games; neither should be substituted for the UKGC licensee named in account 39108. This record is specific to Great Britain and is not a product-quality assessment or an endorsement.',
-        de: 'Das UKGC-Register führt Stars Interactive Limited (Konto 39108) mit fünf aktiven Remote-Aktivitäten und listet www.pokerstars.uk als aktive Domain. Die britischen Anbieterbedingungen nennen TSG Interactive Plc als Vertragspartner für Echtgeldspiele und Stars Mobile Limited für Spielgeldspiele; keine dieser Gesellschaften darf anstelle des im UKGC-Konto 39108 genannten Lizenzinhabers eingesetzt werden. Dieser Eintrag bezieht sich ausschließlich auf Großbritannien und ist weder eine Produktqualitätsbewertung noch eine Empfehlung.'
+        en: 'The UKGC register records Stars Interactive Limited (account 39108) with five Active remote licence activities, while its separate domain register lists www.pokerstars.uk as Inactive (checked 17 November 2026). The operator’s UK terms identify TSG Interactive Plc as the contracting party for Real Money Games and Stars Mobile Limited for Play Money Games; neither should be substituted for the UKGC licensee named in account 39108. The account licence and exact host status are separate fields. This record is specific to Great Britain and is not a product-quality assessment or an endorsement.',
+        de: 'Das UKGC-Register führt Stars Interactive Limited (Konto 39108) mit fünf aktiven Remote-Lizenzaktivitäten; das separate Domainregister führt www.pokerstars.uk seit der Prüfung am 17. November 2026 als Inactive. Die britischen Anbieterbedingungen nennen TSG Interactive Plc als Vertragspartner für Echtgeldspiele und Stars Mobile Limited für Spielgeldspiele; keine dieser Gesellschaften darf anstelle des im UKGC-Konto 39108 genannten Lizenzinhabers eingesetzt werden. Lizenzkonto und Domainstatus sind getrennte Registerangaben. Dieser Eintrag bezieht sich ausschließlich auf Großbritannien und ist weder eine Produktqualitätsbewertung noch eine Empfehlung.'
       },
       sources: [
         { label: 'UKGC licence summary — account 39108', url: businessUrl(accounts.pokerstars) },

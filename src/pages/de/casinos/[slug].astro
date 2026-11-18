@@ -72,6 +72,10 @@ const jurisdiction = (value: string) => ({
 const licenseHolder = (record: { entityId: string }) => profile.entities.find((entity) => entity.id === record.entityId)?.name ?? 'Im Datensatz nicht zugeordnet';
 const localizedRecordStatus = (label: string) => {
   const normalized = label.toLowerCase();
+  if (normalized.includes('assessment in progress') && normalized.includes('active')) return 'Widersprüchliche Statusangaben: CGA-Zertifikat „Active“; CGA-Register „Assessment in progress“ (Ablaufdatum: 9. Juni 2026).';
+  if (normalized.includes('conflicting issue dates')) return 'Abweichende Ausstellungsdaten: GRAI-Register 30. Juni 2026; Betway Ireland 1. Juli 2026.';
+  if (normalized.includes('conflicting')) return 'Widersprüchliche Angaben — siehe die jeweiligen Quellen und Datumsangaben.';
+  if (normalized.startsWith('unverified')) return 'Unverifiziert — Lizenznummer und Produktumfang sind durch den zugänglichen Registereintrag nicht bestätigt.';
   if (normalized.includes('assessment in progress')) return 'Prüfung läuft — so im Aufsichtsregister angegeben';
   if (normalized.startsWith('active')) return 'Aktiv — Register der Aufsichtsbehörde';
   if (normalized.startsWith('licensed')) return 'Lizenziert — Registereintrag';
@@ -79,6 +83,18 @@ const localizedRecordStatus = (label: string) => {
   if (normalized.startsWith('operator-published')) return 'Vom Betreiber veröffentlicht; Umfang nicht unabhängig bestätigt';
   if (normalized.startsWith('licensee listed')) return 'Lizenznehmer im Register; Nummer und Tätigkeit vom Betreiber angegeben';
   return label;
+};
+const localizedEvidenceValue = (value: string) => {
+  const normalized = value.toLowerCase();
+  if (normalized.startsWith('unverified') && normalized.includes('current irish terms show')) return 'Unverifiziert — die aktuellen irischen Bedingungen zeigen [xxx].';
+  if (normalized.startsWith('unverified') && normalized.includes('current accessible grai detail')) return 'Unverifiziert — die zugängliche GRAI-Detailansicht enthält keine Angabe zur Lizenzaktivität.';
+  if (normalized.startsWith('unverified')) return 'Unverifiziert — durch die zugänglichen Primärquellen nicht bestätigt.';
+  return value;
+};
+const localizedDomainNote = (note?: string) => {
+  if (!note) return '';
+  if (note.includes('UKGC domain register checked on 17 November 2026')) return 'Das am 17. November 2026 geprüfte UKGC-Domainregister führt diesen Host als Inactive. Die fünf Remote-Lizenzaktivitäten unter Konto 39108 bleiben Active; Lizenz- und Domainstatus sind getrennte Registerfelder.';
+  return note;
 };
 const localizedDomainStatus = (label: string) => {
   const normalized = label.toLowerCase();
@@ -90,6 +106,7 @@ const localizedDomainStatus = (label: string) => {
   if (normalized.includes('pending')) return 'Ausstehend';
   return label;
 };
+const localizedAuthority = (value: string) => value.startsWith('Operator statement (Gibraltar)') ? 'Betreiberangabe (Gibraltar)' : value;
 const evidenceLabel = (level: string) => ({
   'regulator-register': 'Eintrag im Register der Aufsicht',
   'operator-published': 'Angabe des Betreibers',
@@ -208,13 +225,13 @@ const uniqueSources = [...new Map(allSources.map((source) => [source.url, source
             {profile.licenceRecords.map((record) => {
               const entity = profile.entities.find((item) => item.id === record.entityId);
               return <article class="licence-record-card">
-                <div class="licence-record-card__top"><span>{record.authority} · {jurisdiction(record.jurisdiction)}</span><b>{localizedRecordStatus(record.statusLabel)}</b></div>
-                <h3>{record.licenceNumber}</h3>
+                <div class="licence-record-card__top"><span>{localizedAuthority(record.authority)} · {jurisdiction(record.jurisdiction)}</span><b>{localizedRecordStatus(record.statusLabel)}</b></div>
+                <h3>{localizedEvidenceValue(record.licenceNumber)}</h3>
                 <p class="licence-record-entity">LIZENZINHABER / {entity?.name ?? 'Nicht zugeordnet'}</p>
-                <p class="licence-record-scope"><strong>LIZENZKATEGORIE / PRODUKTUMFANG (ORIGINALBEZEICHNUNG)</strong>{record.productScope}</p>
+                <p class="licence-record-scope"><strong>LIZENZKATEGORIE / PRODUKTUMFANG (ORIGINALBEZEICHNUNG)</strong> {localizedEvidenceValue(record.productScope)}</p>
                 {record.domains.length > 0 && <div class="licence-domain-list">
                   <span>DOMAIN-EINTRÄGE</span>
-                  {record.domains.map((domain) => <div><b>{domain.domain}</b><small>{localizedDomainStatus(domain.statusLabel)}{domain.note ? ` · ${domain.note}` : ''}</small></div>)}
+                  {record.domains.map((domain) => <div><b>{domain.domain}</b><small>{localizedDomainStatus(domain.statusLabel)}{domain.note ? ` · ${localizedDomainNote(domain.note)}` : ''}</small></div>)}
                 </div>}
                 <div class="licence-record-footer"><span>{evidenceLabel(record.evidenceLevel)}</span><small>GEPRÜFT {formatDate(record.checkedOn).toUpperCase()}</small></div>
                 <div class="licence-reference-list licence-reference-list--compact">

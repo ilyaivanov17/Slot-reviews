@@ -49,8 +49,8 @@ export const germanCasinoCopy: Record<string, GermanCasinoCopy> = {
     intro: 'Eine internationale Wett- und Glücksspielmarke mit länderspezifischen Versionen, unterschiedlichen Gesellschafts- und Lizenzangaben.',
     operator: 'Die veröffentlichten globalen Bedingungen nennen Betway Limited als in Malta registrierte Gesellschaft mit der Registernummer C39710. Regionale Produkte können unter gesonderten Gesellschafts- und Lizenzregelungen laufen.',
     regulatorStatus: 'Aktive britische Remote-Casino-Lizenz für Betway Limited',
-    regulatorySummary: 'Die UK Gambling Commission führt Betway Limited (Konto 39372) mit einer aktiven Remote-Casino-Lizenz. Das Register nennt außerdem betway.com unter den mit diesem Konto verbundenen Domains. Für Irland führt das GRAI-Register Betway Limited unter Eintrag a-0524; die genaue Remote-Betting-Nummer GRAI-0524-RB-26-0001 stammt aus den Bedingungen des Anbieters. Die Malta Gaming Authority führt MGA/CRP/130/2006 mit Casino- und Wettkategorien.',
-    scopeNote: 'Der UKGC-Eintrag bezieht sich auf Betway Limited und den Geltungsbereich Großbritannien. Die irischen Wettangaben sind keine Casino-Lizenz. Der MGA-Eintrag ist eine eigenständige regulatorische Grundlage. Keiner dieser Nachweise beweist, dass jede Betway-Version in jedem Land zugelassen ist.',
+    regulatorySummary: 'Die UK Gambling Commission führt Betway Limited (Konto 39372) mit einer aktiven Remote-Casino-Lizenz und nennt betway.com unter den mit diesem Konto verbundenen Domains. Für Irland gibt das GRAI-Register beim Eintrag a-0524 den 30. Juni 2026 als Ausstellungsdatum für die Remote-Betting-Lizenz GRAI-0524-RB-26-0001 an; Betways irische Website nennt für dieselbe Sportwettenlizenz den 1. Juli 2026. Diese eintägige Abweichung bleibt mit Quellenzuordnung bestehen. Die GRAI-Lizenz betrifft Sportwetten, nicht Casino-Spiele. Die Malta Gaming Authority führt MGA/CRP/130/2006 mit Casino- und Wettkategorien.',
+    scopeNote: 'Der UKGC-Eintrag bezieht sich auf Betway Limited und den Geltungsbereich Großbritannien. Die irischen GRAI-Angaben betreffen Sportwetten, nicht Casino-Spiele; insbesondere bleibt die Abweichung zwischen dem Registerdatum 30. Juni 2026 und dem Betreiberdatum 1. Juli 2026 ausdrücklich bestehen. Der MGA-Eintrag ist eine eigenständige regulatorische Grundlage. Keiner dieser Nachweise beweist, dass jede Betway-Version in jedem Land zugelassen ist.',
     product: 'Die Marke bietet je nach Markt Sportwetten- und Glücksspielprodukte. Vertragspartner, Lizenz und konkrete Produktpalette sind für die jeweilige Länder-Version zu prüfen.',
     games: 'Die öffentliche Darstellung umfasst Casino- und Wettangebote. Eine vollständige unabhängige Prüfung einzelner Spiele, Anbieter und Live-Angebote liegt nicht für alle regionalen Websites vor.',
     payments: 'Zahlungsarten, Limits und Bearbeitung können sich je nach Standort und Zahlungsmethode unterscheiden. Es wurde keine reale Einzahlung oder Auszahlung durchgeführt.',
@@ -79,8 +79,8 @@ export const germanCasinoCopy: Record<string, GermanCasinoCopy> = {
     intro: 'Ein auf die britische Website unibet.co.uk bezogenes Profil. Der UK-Lizenzinhaber und die erfasste Domain werden nicht auf andere Unibet-Versionen übertragen.',
     operator: 'Die UK Gambling Commission nennt Platinum Gaming Limited als Betreiber von unibet.co.uk. Die Gesellschaft wird unter UKGC-Konto 45322 geführt. Dieses Profil bezieht sich auf die britische Domain und den entsprechenden Registereintrag.',
     regulatorStatus: 'Aktive britische Remote-Lizenzen für Platinum Gaming Limited',
-    regulatorySummary: 'Das UKGC-Register führt Platinum Gaming Limited (Konto 45322) mit aktiven Remote-Casino-, Remote-Bingo- und Remote-Betting-Kategorien. Die Domainliste der Aufsicht führt www.unibet.co.uk als aktiv. Das irische GRAI-Register nennt Platinum Gaming Limited unter Eintrag a-0890; die Remote-Betting-Nummer GRAI-0890-RB-26-0001 wird den Bedingungen des Anbieters entnommen. Gibraltar führt Platinum Gaming mit RGL 91 (Remote Gaming) und RGL 92 (Remote Bookmaker).',
-    scopeNote: 'Diese Einträge betreffen die jeweils genannte Gesellschaft und Jurisdiktion. Die UK-Lizenz belegt nicht, dass andere Unibet-Domains dieselbe Gesellschaft oder Genehmigung nutzen. Das Gibraltar-Register nennt Marken- und Lizenzumfänge gesondert; eine Domain, die in einem bestimmten Dokument nicht aufgeführt ist, wird nicht als dort bestätigt ausgegeben.',
+    regulatorySummary: 'Das UKGC-Register führt Platinum Gaming Limited (Konto 45322) mit aktiven Remote-Casino-, Remote-Bingo- und Remote-Betting-Kategorien; die Domainliste führt www.unibet.co.uk als aktiv. Für Irland nennt das GRAI-Register Platinum Gaming Limited unter a-0890, doch die zugängliche Detailansicht zeigte nur den Firmennamen. Die aktuellen Unibet-Irland-Bedingungen nennen die GRAI-Lizenznummer als [xxx]. Die konkrete irische Lizenznummer, Aktivität und Datumsangaben sind daher nicht verifiziert. Separat bestätigt das Gibraltar-Verzeichnis für Platinum Gaming Limited RGL 91 (Remote Gaming), RGL 92 (Remote Bookmaker), die Marke Unibet und www.unibet.co.uk. Die Anbieterbedingungen bezeichnen RGL 091/092 als Grundlage für Kunden außerhalb der Republik Irland; dies ist kein Nachweis einer irischen GRAI-Lizenz.',
+    scopeNote: 'Diese Einträge betreffen ausschließlich die jeweils genannte Gesellschaft und Jurisdiktion. Für Irland bleiben die konkrete GRAI-Lizenznummer und der Produktumfang unbestätigt; die aktuelle Unibet-Irland-Seite zeigt [xxx]. Das Gibraltar-PDF der Aufsicht führt dagegen Platinum Gaming Limited unter RGL 91/92 und nennt Unibet sowie www.unibet.co.uk. Die irischen Bedingungen nennen die Nummern RGL 091/092 ausdrücklich für Kunden außerhalb der Republik Irland. Daraus wird keine irische Genehmigung abgeleitet.',
     product: 'Unibet tritt in mehreren Ländern mit Sportwetten- und Glücksspielprodukten auf. Dieses Profil konzentriert sich auf die britische Website und trennt davon die weiteren Registereinträge.',
     games: 'Eine vollständige Prüfung der Spielebibliothek, Anbieter und Verfügbarkeit in jedem Markt wurde nicht durchgeführt.',
     payments: 'Die Bedingungen und Zahlungsoptionen können nach Website-Version und Land variieren. Es wurde keine Echtgeldtransaktion als Praxistest durchgeführt.',
@@ -108,8 +108,8 @@ export const germanCasinoCopy: Record<string, GermanCasinoCopy> = {
   'pokerstars': {
     intro: 'Ein auf die britische Website pokerstars.uk begrenztes Rechercheprofil. Die Vertragspartner für Echtgeld- und Spielgeldangebote werden vom im UKGC-Register genannten Lizenzinhaber unterschieden.',
     operator: 'Die PokerStars-UK-Bedingungen, Version 1.4 mit Wirkung ab dem 24. September 2026, nennen TSG Interactive Plc (Malta, C53434) als Vertragspartner für Echtgeldspiele und Stars Mobile Limited (Isle of Man, 008457V) für Spielgeldspiele. Die UK Gambling Commission führt dagegen Stars Interactive Limited als Lizenzinhaber unter Konto 39108. Die Bedingungen erklären, dass TSG die Echtgeldspiele unter dieser Lizenz bereitstellt; die drei Gesellschaften und ihre Rollen sind nicht gleichzusetzen.',
-    regulatorStatus: 'Aktive UKGC-Lizenzaktivitäten und aktive pokerstars.uk-Domain für Stars Interactive Limited',
-    regulatorySummary: 'Das öffentliche Register der UK Gambling Commission führt Stars Interactive Limited unter Konto 39108 mit fünf aktiven Remote-Aktivitäten: Casino Remote, Gambling Software Remote, General Betting Standard – Real Event Remote, General Betting Standard – Virtual Event Remote und Pool Betting Remote. Das zugehörige Domainregister führt www.pokerstars.uk als aktiv. Die Prüfung bezieht sich auf diesen Registereintrag und Großbritannien.',
+    regulatorStatus: 'Aktive UKGC-Lizenzaktivitäten; www.pokerstars.uk im separaten Domainregister als inaktiv geführt',
+    regulatorySummary: 'Das öffentliche Register der UK Gambling Commission führt Stars Interactive Limited unter Konto 39108 mit fünf aktiven Remote-Lizenzaktivitäten: Casino Remote, Gambling Software Remote, General Betting Standard – Real Event Remote, General Betting Standard – Virtual Event Remote und Pool Betting Remote. Das separate Domainregister führt www.pokerstars.uk dagegen als Inactive (geprüft am 17. November 2026). Der Lizenzstatus des Kontos und der Status des konkreten Hosts sind getrennte Registerangaben. Die Prüfung bezieht sich auf diesen Eintrag und Großbritannien.',
     scopeNote: 'Der Lizenzinhaber im UKGC-Konto 39108 ist Stars Interactive Limited. Die britischen PokerStars-Bedingungen nennen TSG Interactive Plc als Vertragspartner für Echtgeldspiele und Stars Mobile Limited für Spielgeldspiele. TSG stellt Echtgeldspiele laut Bedingungen unter Bezug auf Konto 39108 bereit. Daraus wird weder eine Gleichsetzung der Gesellschaften noch eine Genehmigung für andere Länder oder regionale Websites abgeleitet.',
     product: 'Die britischen Bedingungen beziehen sich auf Poker-Dienste, Casinospielregeln und Sportregeln. Dies beschreibt die in den Bedingungen genannten Produktbereiche; das aktuelle Angebot, die Verfügbarkeit und der Kontoablauf wurden nicht unabhängig praktisch getestet.',
     games: 'Die Bedingungen nennen Poker-, Turnier- und Casinospielregeln. Einzelne Spieletitel, Anbieter, Versionen, RTP-Werte und die Verfügbarkeit bestimmter Spiele wurden nicht unabhängig geprüft.',
@@ -168,7 +168,7 @@ export const germanMarketNotes: Record<string, GermanMarketNote[]> = {
     {
       market: 'Irland',
       status: 'GRAI-Wettlizenz und MGA-Spielzertifikat getrennt dokumentiert',
-      summary: 'Die irische Website von Betway nennt Betway Limited und veröffentlicht GRAI-0524-RB-26-0001 für Sportwetten. Das GRAI-Register führt Betway Limited unter dem Eintrag a-0524. Die MGA führt separat die Casino-Zulassung des Unternehmens (Typ 1) und die Website betway.ie auf. Die GRAI-Wettlizenz ist keine Casino-Lizenz; das MGA-Zertifikat allein ist keine allgemeine Aussage zur Zulässigkeit in Irland.'
+      summary: 'Das GRAI-Register gibt beim Eintrag a-0524 den 30. Juni 2026 als Ausstellungsdatum der Remote-Betting-Lizenz GRAI-0524-RB-26-0001 an; Betways irische Website veröffentlicht für dieselbe Sportwettenlizenz den 1. Juli 2026. Die eintägige Abweichung ist nicht aufgelöst. Die MGA führt separat die Casino-Zulassung des Unternehmens (Typ 1) und die Website betway.ie auf. Die GRAI-Wettlizenz ist keine Casino-Lizenz; das MGA-Zertifikat allein ist keine allgemeine Aussage zur Zulässigkeit in Irland.'
     },
     {
       market: 'Weitere Gebiete',
@@ -196,13 +196,13 @@ export const germanMarketNotes: Record<string, GermanMarketNote[]> = {
     },
     {
       market: 'Irland',
-      status: 'Separate irische GRAI-Fernwettenlizenz dokumentiert',
-      summary: 'Das GRAI-Register führt Platinum Gaming Limited unter dem Eintrag a-0890. Die irischen Bedingungen von Unibet nennen GRAI-0890-RB-26-0001 für Kunden in der Republik Irland. Dies ist eine Lizenz für Fernwetten; aus ihr wird in diesem Profil keine irische Casino-Erlaubnis abgeleitet.'
+      status: 'Unverifiziert — GRAI-Firmeneintrag; Lizenznummer und Aktivität nicht bestätigt',
+      summary: 'Das GRAI-Register führt Platinum Gaming Limited unter dem Eintrag a-0890, doch die zugängliche Detailansicht zeigte nur den Firmennamen. Die aktuellen irischen Bedingungen nennen die GRAI-Lizenznummer als [xxx]. Die konkrete Nummer, Aktivität und Datumsangaben bleiben UNVERIFIED; aus der unvollständigen Detailansicht wird keine irische Fernwetten- oder Casino-Erlaubnis abgeleitet.'
     },
     {
       market: 'Gibraltar / weitere Gebiete',
-      status: 'Gibraltar RGL 91/92 dokumentiert; keine Ableitung des lokalen Marktzugangs',
-      summary: 'Das aktuelle Verzeichnis zugelassener Marken der Gibraltar Gambling Division führt Unibet unter den Lizenzen RGL 91 (Remote Gaming) und RGL 92 (Remote Bookmaker) von Platinum Gaming Limited. Das PDF nennt www.unibet.co.uk, nicht aber unibet.ie. Daraus folgt nicht, dass dieselben Genehmigungen für alle anderen Märkte gelten.'
+      status: 'Gibraltar RGL 91/92, Marke Unibet und www.unibet.co.uk im Behörden-PDF aufgeführt',
+      summary: 'Das PDF der Gibraltar Gambling Division für Platinum Gaming Limited führt die Lizenzen RGL 91 (Remote Gaming) und RGL 92 (Remote Bookmaker), die Marke Unibet sowie www.unibet.co.uk auf; unibet.ie ist dort nicht genannt. Die irischen Anbieterbedingungen nennen RGL 091/092 für Kunden außerhalb der Republik Irland. Daraus folgt keine irische GRAI-Lizenz und keine automatische Genehmigung für andere Märkte.'
     },
     {
       market: 'Weitere Gebiete',
@@ -230,8 +230,8 @@ export const germanMarketNotes: Record<string, GermanMarketNote[]> = {
   'pokerstars': [
     {
       market: 'Großbritannien',
-      status: 'Fünf aktive UKGC-Remote-Aktivitäten und aktive pokerstars.uk-Domain',
-      summary: 'Das UKGC-Register führt Stars Interactive Limited unter Konto 39108 mit fünf aktiven Remote-Aktivitäten; das zugehörige Domainregister führt www.pokerstars.uk als aktiv. Die britischen Bedingungen nennen TSG Interactive Plc als Vertragspartner für Echtgeldspiele und Stars Mobile Limited für Spielgeldspiele. Der Registereintrag bleibt auf Großbritannien und die genannte Gesellschaft begrenzt.'
+      status: 'Fünf aktive UKGC-Remote-Aktivitäten; www.pokerstars.uk im Domainregister inaktiv',
+      summary: 'Das UKGC-Register führt Stars Interactive Limited unter Konto 39108 mit fünf aktiven Remote-Lizenzaktivitäten; das separate Domainregister führt www.pokerstars.uk seit der Prüfung am 17. November 2026 als Inactive. Die britischen Bedingungen nennen TSG Interactive Plc als Vertragspartner für Echtgeldspiele und Stars Mobile Limited für Spielgeldspiele. Lizenzkonto und konkreter Domainstatus sind getrennte Angaben. Der Registereintrag bleibt auf Großbritannien und die genannte Gesellschaft begrenzt.'
     },
     {
       market: 'USA und Gebiete unter anwendbaren Sanktionen',
