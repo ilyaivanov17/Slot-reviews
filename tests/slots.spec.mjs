@@ -108,6 +108,9 @@ test.describe('Slot source profiles', () => {
         expect(response?.status()).toBe(200);
         await expect(page.locator('main h1')).toBeVisible();
         await expect(page.locator('.slot-profile__status')).toContainText(/NO GAMEPLAY TEST|KEIN SPIELTEST/);
+        if (locale === 'de') {
+          await expect(page.locator('.slot-profile__facts')).not.toContainText(/Video slot|reels|rows|paylines|fixed/i);
+        }
         await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page.locator('.slot-profile__intro .slot-eyebrow a')).toHaveAttribute('href', /providers\//);
         await expect(page.locator('.slot-profile__evidence a[href^="https://"]')).toBeVisible();
