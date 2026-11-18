@@ -12,6 +12,17 @@ export type PublishedLocaleCode = Extract<LocaleCode, 'en' | 'de'>;
 
 export const translatedRoutes = [
   '/',
+  '/slots/',
+  '/providers/',
+  '/mechanics/',
+  '/slots/gates-of-olympus/',
+  '/slots/sweet-bonanza/',
+  '/slots/starburst/',
+  '/slots/gonzos-quest/',
+  '/slots/book-of-dead/',
+  '/slots/reactoonz/',
+  '/slots/money-train-4/',
+  '/slots/pirots-3/',
   '/casinos/',
   '/companies/',
   '/regulators/',

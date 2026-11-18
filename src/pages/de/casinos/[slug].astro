@@ -164,7 +164,7 @@ const uniqueSources = [...new Map(allSources.map((source) => [source.url, source
         <p class="eyebrow"><span class="eyebrow-line"></span> CASINO-ANBIETERPROFIL / {profile.slug.toUpperCase()}</p>
         <h1>{profile.name}<br/><em>Was die Quellen zeigen.</em></h1>
         <p class="inner-lede">{copy.intro}</p>
-        <div class="inner-hero-meta"><span><i></i> ÖFFENTLICHE QUELLENRECHERCHE</span><span>GEPRÜFT {formatDate(profile.lastChecked).toUpperCase()}</span><span>NOCH NICHT BEWERTET</span></div>
+        <div class="inner-hero-meta"><span><i></i> ÖFFENTLICHE QUELLENRECHERCHE</span><span>GEPRÜFT {formatDate(profile.lastChecked).toUpperCase()}</span><span>PRAXISBEWERTUNG AUSSTEHEND</span></div>
         <div class="casino-profile-hero-foot"><span>BETREIBER / LIZENZ / PRODUKT / SPIELERSCHUTZ</span><span>18+ · {profile.name.toUpperCase()}</span></div>
       </div>
     </section>
@@ -177,7 +177,7 @@ const uniqueSources = [...new Map(allSources.map((source) => [source.url, source
           <article><span>REDAKTIONELLER STATUS</span><strong>QUELLENRECHERCHE</strong><small>Nur öffentliche Quellen</small></article>
           <article><span>PRIMÄRQUELLEN</span><strong>{String(uniqueSources.length).padStart(2, '0')} NACHWEISE</strong><small>Betreiber- und Behördenmaterial</small></article>
           <article><span>ZULETZT GEPRÜFT</span><strong>{formatDate(profile.lastChecked)}</strong><small>Angaben können sich jederzeit ändern</small></article>
-          <article><span>PRODUKTBEWERTUNG</span><strong>NOCH OFFEN</strong><small>Praxistest nicht abgeschlossen</small></article>
+          <article><span>REDAKTIONELLE BEWERTUNG</span><strong>ZURÜCKGEHALTEN</strong><small>Praxistest noch nicht abgeschlossen</small></article>
         </div>
 
         <section class="regulator-evidence" aria-labelledby="regulator-evidence-title">

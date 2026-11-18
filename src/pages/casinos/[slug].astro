@@ -79,7 +79,7 @@ const metadata = searchMetadata[profile.slug] ?? {
         <p class="eyebrow"><span class="eyebrow-line"></span> {profile.scopeLabel ?? 'INTERNATIONAL CASINO PROFILE'} / {profile.slug.toUpperCase()}</p>
         <h1>{profile.name}<br/><em>website review.</em></h1>
         <p class="inner-lede">{profile.shortDescription}</p>
-        <div class="inner-hero-meta"><span><i></i> DESK RESEARCH</span><span>LAST CHECKED {profile.lastChecked.toUpperCase()}</span><span>NOT YET RATED</span></div>
+        <div class="inner-hero-meta"><span><i></i> DESK RESEARCH</span><span>LAST CHECKED {profile.lastChecked.toUpperCase()}</span><span>HANDS-ON SCORE PENDING</span></div>
         <div class="casino-profile-hero-foot"><span>OPERATOR / TERMS / PRODUCT / PLAYER PROTECTION</span><span>18+ · {profile.name.toUpperCase()}</span></div>
       </div>
     </section>
@@ -90,7 +90,7 @@ const metadata = searchMetadata[profile.slug] ?? {
           <article><span>EDITORIAL STATUS</span><strong>DESK RESEARCH</strong><small>Public-source review only</small></article>
           <article><span>PRIMARY SOURCES</span><strong>{String(profile.sources.length).padStart(2, '0')} REFERENCES</strong><small>Operator and regulator material</small></article>
           <article><span>PROFILE LAST CHECKED</span><strong>{profile.lastChecked}</strong><small>Terms may change at any time</small></article>
-          <article><span>PRODUCT SCORE</span><strong>NOT RATED</strong><small>Hands-on testing pending</small></article>
+          <article><span>EDITORIAL SCORE</span><strong>WITHHELD</strong><small>Independent hands-on review not completed</small></article>
         </div>
 
         <section class="regulator-evidence" aria-labelledby="regulator-evidence-title">

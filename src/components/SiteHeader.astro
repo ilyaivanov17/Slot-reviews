@@ -5,19 +5,19 @@ const { active = 'home' } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const currentPath = stripLocalePrefix(Astro.url.pathname);
 const copy = {
-  en: { links: ['Casino reviews','Companies','Regulators','Compare','Guides','How we rate','Market Explorer'], topline: 'INDEPENDENT CASINO WEBSITE REVIEWS', global: 'GLOBAL EDITORIAL COVERAGE', method: 'Our review method', browse: 'Browse reviews', nav: 'Main navigation', choose: 'Choose language', home: 'Slot Reviews home', menu: 'Open navigation', closeMenu: 'Close navigation', more: 'More languages coming soon', langs: ['English','Deutsch','Español','Français'] },
-  de: { links: ['Casino-Profile','Unternehmen','Aufsichten','Vergleichen','Ratgeber','Methodik','Markt-Explorer'], topline: 'UNABHÄNGIGE CASINO-WEBSITE-RECHERCHE', global: 'INTERNATIONALE REDAKTION', method: 'Unsere Prüfmethode', browse: 'Profile ansehen', nav: 'Hauptnavigation', choose: 'Sprache auswählen', home: 'Slot Reviews Startseite', menu: 'Navigation öffnen', closeMenu: 'Navigation schließen', more: 'Weitere Sprachen folgen', langs: ['English','Deutsch','Español','Français'] },
-  es: { links: ['Perfiles de casinos','Empresas','Reguladores','Comparar','Guías','Metodología','Explorar mercados'], topline: 'INVESTIGACIÓN INDEPENDIENTE DE CASINOS', global: 'EDICIÓN INTERNACIONAL', method: 'Nuestra metodología', browse: 'Ver perfiles', nav: 'Navegación principal', choose: 'Elegir idioma', home: 'Inicio de Slot Reviews', menu: 'Abrir navegación', closeMenu: 'Cerrar navegación', more: 'Más idiomas próximamente', langs: ['English','Deutsch','Español','Français'] },
-  fr: { links: ['Fiches de casinos','Entreprises','Régulateurs','Comparer','Guides','Méthodologie','Explorer les marchés'], topline: 'RECHERCHE INDÉPENDANTE SUR LES CASINOS', global: 'ÉDITION INTERNATIONALE', method: 'Notre méthode', browse: 'Voir les fiches', nav: 'Navigation principale', choose: 'Choisir la langue', home: 'Accueil Slot Reviews', menu: 'Ouvrir la navigation', closeMenu: 'Fermer la navigation', more: 'Autres langues bientôt disponibles', langs: ['English','Deutsch','Español','Français'] }
+  en: { links: ['Slots','Providers','Mechanics','Casino profiles','Compare','Guides','Methodology'], topline: 'INDEPENDENT SLOT DATABASE & GAME REVIEWS', global: 'PROVIDER-SOURCED GAME PROFILES', method: 'Our review method', browse: 'Browse slots', nav: 'Main navigation', choose: 'Choose language', home: 'Slot Reviews home', menu: 'Open navigation', closeMenu: 'Close navigation', more: 'More languages coming soon', langs: ['English','Deutsch','Español','Français'] },
+  de: { links: ['Slots','Spieleentwickler','Mechaniken','Casino-Profile','Vergleichen','Ratgeber','Methodik'], topline: 'UNABHÄNGIGE SLOT-DATENBANK & SPIELPROFILE', global: 'SPIELDATEN AUS HERSTELLERQUELLEN', method: 'Unsere Prüfmethode', browse: 'Slots ansehen', nav: 'Hauptnavigation', choose: 'Sprache auswählen', home: 'Slot Reviews Startseite', menu: 'Navigation öffnen', closeMenu: 'Navigation schließen', more: 'Weitere Sprachen folgen', langs: ['English','Deutsch','Español','Français'] },
+  es: { links: ['Slots','Proveedores','Mecánicas','Perfiles de casinos','Comparar','Guías','Metodología'], topline: 'BASE DE DATOS DE SLOTS Y MECÁNICAS', global: 'EDICIÓN INTERNACIONAL', method: 'Nuestra metodología', browse: 'Ver perfiles', nav: 'Navegación principal', choose: 'Elegir idioma', home: 'Inicio de Slot Reviews', menu: 'Abrir navegación', closeMenu: 'Cerrar navegación', more: 'Más idiomas próximamente', langs: ['English','Deutsch','Español','Français'] },
+  fr: { links: ['Slots','Studios','Mécaniques','Fiches de casinos','Comparer','Guides','Méthodologie'], topline: 'BASE DE DONNÉES DE SLOTS ET MÉCANIQUES', global: 'ÉDITION INTERNATIONALE', method: 'Notre méthode', browse: 'Voir les fiches', nav: 'Navigation principale', choose: 'Choisir la langue', home: 'Accueil Slot Reviews', menu: 'Ouvrir la navigation', closeMenu: 'Fermer la navigation', more: 'Autres langues bientôt disponibles', langs: ['English','Deutsch','Español','Français'] }
 }[locale];
 const links = [
-  { path: '/casinos/', label: copy.links[0], key: 'casinos' },
-  { path: '/companies/', label: copy.links[1], key: 'companies' },
-  { path: '/regulators/', label: copy.links[2], key: 'regulators' },
-  { path: '/compare/', label: copy.links[3], key: 'compare' },
-  { path: '/guides/', label: copy.links[4], key: 'guides' },
-  { path: '/methodology/', label: copy.links[5], key: 'methodology' },
-  { path: '/markets/', label: copy.links[6], key: 'markets' }
+  { path: '/slots/', label: copy.links[0], key: 'slots' },
+  { path: '/providers/', label: copy.links[1], key: 'providers' },
+  { path: '/mechanics/', label: copy.links[2], key: 'mechanics' },
+  { path: '/casinos/', label: copy.links[3], key: 'casinos' },
+  { path: '/compare/', label: copy.links[4], key: 'compare' },
+  { path: '/guides/', label: copy.links[5], key: 'guides' },
+  { path: '/methodology/', label: copy.links[6], key: 'methodology' }
 ];
 const languagePath = hasLocaleRoute(currentPath, locale) ? currentPath : '/';
 const languages: { code: PublishedLocaleCode; label: string; short: string }[] = [
@@ -37,7 +37,7 @@ const languages: { code: PublishedLocaleCode; label: string; short: string }[] =
   <div class="header-inner wrap">
     <a class="brand" href={localePath('/', locale)} aria-label={copy.home}>
       <span class="brand-emblem"><span>SR</span><i></i></span>
-      <span class="brand-word">SLOT<span>REVIEWS</span><small>CASINO WEBSITE REVIEWS</small></span>
+      <span class="brand-word">SLOT<span>REVIEWS</span><small>SLOT DATABASE & REVIEWS</small></span>
     </a>
     <nav class="primary-nav" aria-label={copy.nav}>
       {links.map((link) => <a class:list={{ active: active === link.key }} aria-current={active === link.key ? 'page' : undefined} href={localePath(link.path, locale)}>{link.label}</a>)}
