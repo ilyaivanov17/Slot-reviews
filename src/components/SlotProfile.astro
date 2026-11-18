@@ -45,7 +45,7 @@ const copy = de ? {
 <article class="slot-profile">
   <a class="slot-profile__back" href={localePath('/slots/', locale)}>← {copy.back}</a>
   <header class="slot-profile__hero">
-    <div class="slot-profile__art" aria-hidden="true"><span>{slot.name.split(' ').map((word) => word[0]).join('').slice(0, 3)}</span><small>{slot.provider}</small></div>
+    <div class={"slot-profile__art slot-profile__art--" + slot.slug} aria-hidden="true"><span>{slot.name.split(' ').map((word) => word[0]).join('').slice(0, 3)}</span><small>{slot.provider}</small></div>
     <div class="slot-profile__intro">
       <p class="slot-eyebrow"><a href={localePath('/providers/' + slot.providerSlug + '/', locale)}>{slot.provider}</a> / {de ? 'QUELLENPROFIL' : 'SOURCE PROFILE'}</p>
       <h1>{slot.name}</h1>

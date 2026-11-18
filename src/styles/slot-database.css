@@ -140,3 +140,25 @@
 .slot-taxonomy-card__footer .slot-taxonomy-card__filter{color:#b8c6b1;font-size:.71rem;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.slot-taxonomy-detail__stats{grid-template-columns:1fr 1fr}.slot-taxonomy-detail__notes{grid-template-columns:1fr}.slot-taxonomy-detail__section-heading{align-items:flex-start;flex-direction:column;gap:.3rem}}
 @media(max-width:480px){.slot-taxonomy-detail__hero{padding:1.3rem}.slot-taxonomy-detail__stats{grid-template-columns:1fr}}
+
+
+/* Abstract editorial cover treatments; these are not screenshots or official game artwork. */
+.slot-card__art--gates-of-olympus,.slot-profile__art--gates-of-olympus{background:radial-gradient(circle at 50% 18%,#9b7541 0,#58432b 27%,#211d22 61%,#101512 100%)}
+.slot-card__art--sweet-bonanza,.slot-profile__art--sweet-bonanza{background:radial-gradient(circle at 22% 28%,#cf7b7b 0,#744d72 22%,#2f2850 56%,#131725 100%)}
+.slot-card__art--starburst,.slot-profile__art--starburst{background:radial-gradient(circle at 52% 44%,#76b9c4 0,#316a83 25%,#202e4d 57%,#0d1522 100%)}
+.slot-card__art--gonzos-quest,.slot-profile__art--gonzos-quest{background:radial-gradient(circle at 72% 20%,#bb8d47 0,#655033 25%,#283b30 58%,#101913 100%)}
+.slot-card__art--book-of-dead,.slot-profile__art--book-of-dead{background:radial-gradient(circle at 50% 22%,#d1a65e 0,#75532d 22%,#302b25 58%,#111713 100%)}
+.slot-card__art--reactoonz,.slot-profile__art--reactoonz{background:radial-gradient(circle at 50% 22%,#8eb4aa 0,#436d6a 23%,#2c334d 57%,#11151f 100%)}
+.slot-card__art--money-train-4,.slot-profile__art--money-train-4{background:radial-gradient(circle at 68% 20%,#c48646 0,#78402b 23%,#38272c 57%,#141419 100%)}
+.slot-card__art--pirots-3,.slot-profile__art--pirots-3{background:radial-gradient(circle at 50% 20%,#c18d57 0,#70523b 26%,#31443a 58%,#111914 100%)}
+.slot-card__art--jammin-jars,.slot-profile__art--jammin-jars{background:radial-gradient(circle at 28% 25%,#a8bb65 0,#55724e 22%,#263d35 57%,#101813 100%)}
+.slot-card__art--pink-elephants,.slot-profile__art--pink-elephants{background:radial-gradient(circle at 50% 24%,#d38ab5 0,#714d83 23%,#30304e 57%,#121620 100%)}
+.slot-card__art--the-dog-house,.slot-profile__art--the-dog-house{background:radial-gradient(circle at 30% 24%,#c59b67 0,#7c5941 23%,#334239 58%,#111815 100%)}
+.slot-card__art--big-bass-bonanza,.slot-profile__art--big-bass-bonanza{background:radial-gradient(circle at 70% 18%,#86b8a6 0,#3f827f 25%,#204754 58%,#0d191f 100%)}
+.slot-card__art--big-bass-bonanza-1000,.slot-profile__art--big-bass-bonanza-1000{background:radial-gradient(circle at 50% 20%,#d0b56e 0,#8a753f 23%,#365858 58%,#111a1a 100%)}
+.slot-card__art:after,.slot-profile__art:after{box-shadow:0 0 0 18px rgba(226,237,210,.025),0 0 0 38px rgba(226,237,210,.018)}
+.slot-card__art-index{max-width:calc(100% - 2rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot-profile__art{position:relative;overflow:hidden}
+.slot-profile__art:before,.slot-profile__art:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(230,238,205,.16);border-radius:50%;transform:rotate(-24deg) scaleX(.72)}
+.slot-profile__art:after{width:135px;height:135px;transform:rotate(33deg) scaleX(.72)}
+.slot-profile__art span,.slot-profile__art small{position:relative;z-index:1}
