@@ -28,7 +28,7 @@
     "typescript": "^5.9.3",
     "wrangler": "4.158.0",
     "@types/three": "0.187.0",
-    "@playwright/test": "1.65.0",
+    "@playwright/test": "1.65.1",
     "postcss": "8.5.33"
   }
 }
