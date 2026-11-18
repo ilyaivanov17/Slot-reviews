@@ -32,6 +32,16 @@
 - Cloudflare `Workers Builds: slot-reviews` also returned `failure` immediately (build ID `1fe09807-c3f9-4c75-a003-bf2682a46cc8`). The check supplied no compiler/build output or Preview URL. Do not assume this is the same failure as #52; treat Preview as unavailable and investigate after owner-run validation.
 - No Codespaces terminal was exposed to this session; full project validation has not been executed by the assistant.
 
+
+### Latest validation checkpoint — 18 November 2026, 13:35 UTC
+
+- Branch checkpoint: `8319d0c6dcc471b2a131a309a5eb6d989566f9c4`; comparison against `main`: 14 commits ahead, 0 behind, 29 changed files.
+- Draft PR #76 remains open and unmerged: https://github.com/ilyaivanov17/Slot-reviews/pull/76.
+- Latest GitHub Actions build jobs `134839119067` and `134839164114` both expose `steps=[]`; log downloads return `BlobNotFound`. No app commands were executed by these jobs. This repeats the runner/startup failure pattern under #52.
+- Latest confirmed Cloudflare Workers Build status belongs to the immediately preceding source checkpoint `454788e754d60f76dff4c97f3beeed008ff30779`: it failed immediately with build ID `44f3bd1c-a318-46bf-9b16-c5939816f4a4`, with no build output or Preview URL. The newest head `8319d0c...` had no Cloudflare check result at this checkpoint; no Preview URL is available.
+- Owner-run `npm ci`, `npm test`, Astro Check, SEO/editorial/CSS audits, sitemap inspection and desktop/mobile visual QA remain NOT RUN on this branch.
+- No merge and no Production deployment.
+
 ### German local-brand discovery — IN PROGRESS
 
 - Added a bilingual, source-linked market note for selected domains listed by the GGL under **Virtuelle Automatenspiele**: jollie.de (Aurora Alea A/S; first permission 28 Sep 2026), spinz.de and wildz.de (Rootz Limited; 15 Sep 2022), and examples from Skill On Net Limited (including 44-aces.de, ahtigames.de, knight-slots.de, lordping.de and luckylouis.de; first permission 29 Dec 2022).
