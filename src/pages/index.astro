@@ -4,12 +4,15 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import HomeRouletteHero from '../components/HomeRouletteHero.astro';
 import '../styles/casino-home.css';
+import '../styles/slot-database.css';
 import { casinos } from '../data/casinos';
+import { slots } from '../data/slots';
+import SlotCard from '../components/SlotCard.astro';
 
 ---
 <BaseLayout
-  title="Online Casino Reviews & Comparisons | Slot Reviews"
-  description="Independent online casino reviews. Research operators, licensing, bonus terms, payments, games, support and player protection before making a decision."
+  title="Slot Database & Reviews: RTP, Mechanics and Features | Slot Reviews"
+  description="Explore slot games, provider-published RTP, mechanics and features in an independent slot database. Casino-specific game configurations are clearly distinguished from provider information."
 >
   <div id="top"></div>
   <SiteHeader active="home" />
@@ -18,12 +21,12 @@ import { casinos } from '../data/casinos';
       <div class="review-hero-grid"></div>
       <div class="wrap review-hero-layout">
         <div class="review-hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT ONLINE CASINO REVIEWS</p>
-          <h1>Behind the<br/>bright lights. <em>Facts first.</em></h1>
-          <p class="review-hero-lede">We review online casino websites as products: who operates them, what the terms say, how payments work, what the platform offers and what players should know before signing up.</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT SLOT DATABASE & GAME REVIEWS</p>
+          <h1>Know the game.<br/><em>Not just the hype.</em></h1>
+          <p class="review-hero-lede">Explore real slot titles, documented mechanics, provider-published RTP and game features. We separate official game information from casino-specific configurations that have not been verified.</p>
           <div class="review-hero-actions">
-            <a class="button button-lime" href="/casinos/">Explore casino reviews <span>↗</span></a>
-            <a class="button button-outline" href="/compare/">Compare websites <span>↗</span></a>
+            <a class="button button-lime" href="/slots/">Explore the slot database <span>↗</span></a>
+            <a class="button button-outline" href="/providers/">Browse game providers <span>↗</span></a>
             <a class="button button-outline" href="/roulette/">Try the free roulette demo <span>↗</span></a>
           </div>
           <div class="review-hero-meta"><span>GLOBAL EDITORIAL COVERAGE</span><i></i><span>MARKET-SPECIFIC FACT CHECKS</span><i></i><span>NO INVENTED RATINGS</span></div>
@@ -31,17 +34,17 @@ import { casinos } from '../data/casinos';
         <div class="review-hero-visual home-hero-art">
           <HomeRouletteHero locale="en" />
           <div class="home-review-card">
-            <div class="home-review-card-head"><span>THE REVIEW CHECKLIST</span><b>01 — 05</b></div>
-            <div class="home-review-row"><b>01</b><span>Who operates this website?</span></div>
-            <div class="home-review-row"><b>02</b><span>Which licence applies to this version?</span></div>
-            <div class="home-review-row"><b>03</b><span>What do bonus and withdrawal terms say?</span></div>
-            <div class="home-review-row"><b>04</b><span>Which games and payment methods are offered?</span></div>
-            <div class="home-review-row"><b>05</b><span>What is tested — and what remains unverified?</span></div>
-            <p class="home-review-foot">A BRAND NAME IS NOT A REVIEW.</p>
+            <div class="home-review-card-head"><span>THE GAME CHECKLIST</span><b>01 — 05</b></div>
+            <div class="home-review-row"><b>01</b><span>Who created this slot?</span></div>
+            <div class="home-review-row"><b>02</b><span>What grid and win structure does it use?</span></div>
+            <div class="home-review-row"><b>03</b><span>Which mechanics drive its features?</span></div>
+            <div class="home-review-row"><b>04</b><span>What RTP does the provider actually publish?</span></div>
+            <div class="home-review-row"><b>05</b><span>What is documented — and what is unverified?</span></div>
+            <p class="home-review-foot">PROVIDER DATA IS NOT A CASINO TEST.</p>
           </div>
         </div>
       </div>
-      <div class="wrap review-hero-bottom"><span>CASINO REVIEWS / COMPARISONS / PLAYER GUIDES</span><span>18+ · GAMBLE RESPONSIBLY</span></div>
+      <div class="wrap review-hero-bottom"><span>SLOT DATABASE / PROVIDERS / GAME MECHANICS</span><span>18+ · GAMBLE RESPONSIBLY</span></div>
     </section>
     <div class="review-marquee" aria-label="Review categories">
       <div class="review-marquee-track">
@@ -64,7 +67,7 @@ import { casinos } from '../data/casinos';
         </div>
 
         <div class="experience-grid">
-          <a class="experience-card experience-slots" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring slots and instant games">
+          <a class="experience-card experience-slots" data-experience-card href="/slots/" aria-label="Explore the slot game database">
             
             <div class="experience-card-top"><span>01 / SLOT ARCADE</span><span>REELS IN MOTION</span></div>
             <div class="experience-art slot-art" aria-hidden="true">
@@ -102,7 +105,7 @@ import { casinos } from '../data/casinos';
             <div class="experience-card-copy">
               <h3>Slots & instant games</h3>
               <p>Reels, bonus rounds, game mechanics and volatility — explained without dressing a feature up as a guarantee.</p>
-            <span class="experience-card-open">EXPLORE CASINO PROFILES <b>↗</b></span></div>
+            <span class="experience-card-open">EXPLORE THE SLOT DATABASE <b>↗</b></span></div>
           </a>
 
           <a class="experience-card experience-live" data-experience-card href="/casinos/" aria-label="Explore casino profiles featuring live casino and table games">
@@ -145,10 +148,16 @@ import { casinos } from '../data/casinos';
       </div>
     </section>
 
+    <section class="slot-home-featured"><div class="wrap">
+      <div class="slot-home-featured__heading"><div><p class="eyebrow">01 / SLOT DATABASE</p><h2>Game profiles.<br/><em>Source first.</em></h2></div><div><p>Start with named games, then explore their mechanics, game maths and the information their publishers actually disclose. Missing data stays visible instead of being guessed.</p><a href="/slots/">Browse all slot profiles ↗</a></div></div>
+      <div class="slot-card-grid">{slots.slice(0, 6).map((slot) => <SlotCard slot={slot} locale="en" />)}</div>
+      <div class="slot-home-featured__links"><a href="/providers/">Explore game providers ↗</a><a href="/mechanics/">Browse game mechanics ↗</a></div>
+    </div></section>
+
     <section class="review-featured section-light">
       <div class="wrap">
         <div class="review-section-heading">
-          <div><p class="eyebrow light-eyebrow">02 / WEBSITES IN THE DATABASE</p><h2>Casino profiles.<br/><em>Facts first.</em></h2></div>
+          <div><p class="eyebrow light-eyebrow">02 / CASINO RESEARCH</p><h2>Operators and licences.<br/><em>The supporting layer.</em></h2></div>
           <div><p>These are initial operator profiles based on public company, licensing and terms information. They are research entries — not paid rankings or completed hands-on reviews.</p><a class="underlined-link" href="/casinos/">All casino profiles <span>↗</span></a></div>
         </div>
         <div class="review-card-grid">
@@ -197,7 +206,7 @@ import { casinos } from '../data/casinos';
     <section class="review-global">
       <div class="wrap review-global-layout">
         <div><p class="eyebrow"><span class="eyebrow-line"></span> 05 / BUILT FOR READERS WORLDWIDE</p><h2>One review desk.<br/><em>Many languages.</em></h2></div>
-        <div><p>Slot Reviews is an international editorial publication, not a directory for one country. Articles and casino profiles are designed to be published in separate language editions. Language and location are different: a translated page does not mean a casino is available or legal in every country.</p><div class="language-roadmap"><span>ENGLISH</span><span>DEUTSCH</span><span>ESPAÑOL</span><span>FRANÇAIS</span></div><small>Language editions are released only when their content has been translated and checked — not as automatic machine-translated copies.</small></div>
+        <div><p>Slot Reviews is an international slot database with a supporting research desk for casino operators, licensing and market context. Articles and casino profiles are designed to be published in separate language editions. Language and location are different: a translated page does not mean a casino is available or legal in every country.</p><div class="language-roadmap"><span>ENGLISH</span><span>DEUTSCH</span><span>ESPAÑOL</span><span>FRANÇAIS</span></div><small>Language editions are released only when their content has been translated and checked — not as automatic machine-translated copies.</small></div>
       </div>
     </section>
   </main>
