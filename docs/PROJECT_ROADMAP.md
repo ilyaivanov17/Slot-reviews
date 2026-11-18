@@ -173,16 +173,16 @@ Scope:
 
 ### Stage 3 — Content usefulness and organic search foundations
 
-**Status: RESEARCH ONLY — technical host and sitemap checks passed; finish URL Inspection before content changes or scaling**
+**Status: IN PROGRESS — narrow EN/DE feature-parity correction; broad content/SEO expansion remains gated by Stage 1 URL Inspection**
 
-- Improve the existing guide cluster before adding large numbers of new pages.
+- Improve the existing guide cluster before adding pages. The first source-level audit found the EN bonus-terms guide had an interactive wagering calculator while the DE counterpart had static examples only; PR #67 adds the localized DE equivalent with the same arithmetic and guardrails.
 - Map each guide to a distinct reader task and remove overlap/cannibalisation.
 - Add useful links between guides, casino profiles, regulator explainers and market snapshots where they answer the reader's next question.
 - Improve page titles/descriptions and visible page introductions only where the underlying page offers distinct, evidence-backed value.
-- Use exact-host Search Console query/page data once it reaches a meaningful sample; inspect country/device slices without treating tiny samples as stable demand.
+- Use exact-host Search Console query/page data once it reaches a meaningful sample; current volume is low and not a basis for publishing at scale.
 - Add no thin templated pages, synthetic ratings, untested payout claims or generic “best casino” rankings.
 
-**Exit criteria:** each existing guide has a defined intent, original substance, authoritative sources, a clear next-step internal link and a reviewed EN/DE counterpart where published; Search Console measurement uses the exact apex host and records the reporting window.
+**Exit criteria:** each existing guide has a defined intent, original substance, authoritative sources, a clear next-step internal link and a reviewed EN/DE counterpart where published; any interactive feature or next-step CTA is semantically and functionally aligned across editions; Search Console measurement uses the exact apex host and records the reporting window.
 
 ### Stage 4 — Measurement and commercial integrity
 
@@ -297,3 +297,10 @@ The current evidence therefore supports:
 - Owner confirmed the live Production site works and visually approved all six EN/DE Preview profile routes.
 - Stage 1 core checks are complete based on owner-run response and sitemap output; only Google URL Inspection and a post-release sitemap download remain.
 - Stage 2 is closed as an evidence-provenance stage, with unresolved legal/entity relationships explicitly retained.
+
+
+### Stage 3 source audit — 18 November 2026
+
+A source-level comparison of the six current EN/DE guide pairs found broadly aligned editorial themes, but one clear user-facing feature gap: `/guides/bonus-terms/` has an interactive wagering calculator for bonus amount, deposit amount, multiplier and calculation basis, while `/de/guides/bonus-terms/` previously provided static examples only. PR #67 adds the same calculation and state behaviour in German. This is a narrow parity correction to an existing guide, not a new landing page or demand-led expansion.
+
+PR #67 adds bilingual Playwright coverage for initial values, multiplier changes, bonus-only vs combined calculation, deposit-field enabled/disabled state, and invalid negative input. Owner-run tests and Preview inspection remain pending; this chat has no Codespaces terminal and does not claim these tests passed.
