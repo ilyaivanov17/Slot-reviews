@@ -412,7 +412,7 @@ test.describe('Bilingual Regulatory Watch evidence database', () => {
       await expect(page.locator('.watch-follow-card')).toHaveCount(5);
 
       await expect(page.locator('.watch-review-deadline')).toHaveCount(18);
-      // Four records checked on 17 November remain current until 17 December; the other 14 records checked on 10 November are due on 10 December.
+      // Twelve records checked on 10 November are due on 10 December; six records checked on 17–18 November remain current.
       await expect(page.locator('#watch-888-ukgc-39028 .watch-review-deadline')).toContainText(item.currentLabel);
       await expect(page.locator('#watch-888-ukgc-39028 .watch-review-deadline')).toContainText(item.daysLeft);
       await expect(page.locator('#watch-freshness')).toBeVisible();
@@ -426,9 +426,9 @@ test.describe('Bilingual Regulatory Watch evidence database', () => {
       await expect(page.locator('#watch-ukgc-stars-interactive-39108 .watch-review-deadline')).toContainText(item.currentLabel);
 
       await page.locator('#watch-freshness').selectOption('due');
-      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(14);
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(12);
       await page.locator('#watch-freshness').selectOption('current');
-      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(4);
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(6);
       await page.locator('#watch-freshness').selectOption('due');
 
       const directory = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
@@ -530,4 +530,54 @@ test.describe('Bilingual FAQ and legacy author redirects', () => {
       expect(response.headers().location, source).toBe(destination);
     }
   });
+});
+
+test.describe('Casino regulator evidence attribution — Ireland and Gibraltar', () => {
+  const evidencePages = [
+    {
+      route: '/casinos/888casino/',
+      required: ['888 Eire Limited', '126470', 'GRAI-1090-RB-26-0001', 'Virtual Global Digital Services Limited', 'RGL 112'],
+      forbidden: []
+    },
+    {
+      route: '/de/casinos/888casino/',
+      required: ['888 Eire Limited', 'GRAI-1090-RB-26-0001', 'Virtual Global Digital Services Limited', 'RGL 112'],
+      forbidden: []
+    },
+    {
+      route: '/casinos/unibet/',
+      required: ['GRAI-0890-RB-26-0001', '1013174', 'Remote Betting', 'unibet.co.uk'],
+      forbidden: ['[xxx]']
+    },
+    {
+      route: '/de/casinos/unibet/',
+      required: ['GRAI-0890-RB-26-0001', '1013174', 'Remote Betting', 'unibet.co.uk'],
+      forbidden: ['[xxx]']
+    },
+    {
+      route: '/casinos/grosvenor/',
+      required: ['Republic of Ireland', 'Operator-stated permitted jurisdiction', 'RGL 133', 'RGL 134'],
+      forbidden: []
+    },
+    {
+      route: '/de/casinos/grosvenor/',
+      required: ['Republik Irland', 'Vom Betreiber als zulässige Jurisdiktion genannt', 'RGL 133', 'RGL 134'],
+      forbidden: []
+    }
+  ];
+
+  for (const item of evidencePages) {
+    test(`${item.route} preserves entity, regulator and jurisdiction attribution`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status(), item.route).toBe(200);
+      const pageText = await page.locator('main').innerText();
+
+      for (const phrase of item.required) {
+        expect(pageText, `${item.route} should include "${phrase}"`).toContain(phrase);
+      }
+      for (const phrase of item.forbidden) {
+        expect(pageText, `${item.route} should not include "${phrase}"`).not.toContain(phrase);
+      }
+    });
+  }
 });
