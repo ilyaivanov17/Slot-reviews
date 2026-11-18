@@ -83,6 +83,24 @@ The canonical-generation code uses `https://slot-reviews.com`; the sitemap gener
 
 A web search/open snapshot for `www.slot-reviews.com` returned an older slot-catalogue publication and was explicitly marked as crawled six months ago. This is **stale search evidence, not proof of the current live response**. It is nevertheless important enough to verify that `www.slot-reviews.com`, HTTP variants and the apex hostname all converge to the intended site, and that no duplicate or legacy site is currently served.
 
+### Stage 1 initial evidence checkpoint — 18 November 2026
+
+**Source configuration checked on main (commit 43552c2):**
+- `public/robots.txt` permits crawling and points to `https://slot-reviews.com/sitemap.xml`.
+- `src/layouts/BaseLayout.astro` constructs self-canonical and `og:url` values on the apex HTTPS origin; it emits hreflang only for editions whose status is `published` (EN/DE).
+- `src/i18n/locales.ts` lists EN/DE as published and ES/FR as planned.
+- `scripts/generate-sitemap.mjs` filters noindex pages and rejects canonical URLs outside the apex HTTPS origin.
+- The last owner-provided Production build reports 45 indexable canonical URLs.
+
+**Search-index observations:**
+- A fresh web search result for `https://slot-reviews.com/` is crawled 6 days ago and shows the current “Behind the bright lights. Facts first.” publication, not the older slot catalogue.
+- A fresh web search result for `https://slot-reviews.com/guides/` is also crawled 6 days ago and shows the current editorial guide hub.
+- Searches for `www.slot-reviews.com` still surface the older slot-catalogue publication at `/en`, with crawl dates four to six months ago. Direct page opens in the web research cache also resolve to this stale snapshot. This is a residual search-index observation, not proof that the www host serves the old content today.
+- Search Console exact-host page data (28-day snapshot) includes `http://slot-reviews.com/` with 2 clicks / 53 impressions and `https://slot-reviews.com/` with 1 click / 71 impressions. It also includes the legacy `/authors/` route (2 clicks / 45 impressions). These are search-result URL rows, not proof of the current HTTP response or that users are landing on those routes now. URL Inspection and direct redirect checks are still required.
+- Direct HTTP status/Location headers for www, HTTP variants, `robots.txt`, and the live sitemap XML have **not** been verified in this session. The browser automation wallet remains negative (USD -0.344), and no paid tool was purchased. No DNS/Cloudflare/source changes were made.
+
+**Disposition:** source-level SEO configuration looks consistent. Do not alter DNS, redirects or canonical logic until the owner-run read-only curl checks in issue #63 confirm an actual live defect. The next required evidence is the response chain for all four host/protocol variants, path preservation, live sitemap unique-URL count, and Search Console URL Inspection for the HTTP homepage and legacy authors URL.
+
 ### Measurement limitation
 
 The connected Windsor account exposes Search Console but no connected GA4 or Microsoft Clarity account was returned in the connector inventory. We therefore do not have a reliable funnel, session, engagement or affiliate-click conversion baseline in this audit. Do not infer these metrics from Search Console.
