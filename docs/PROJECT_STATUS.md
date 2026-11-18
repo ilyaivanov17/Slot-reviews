@@ -264,3 +264,14 @@ Owner-run Codespaces curl output confirms all requested host/protocol variants c
 The sitemap file download itself succeeded. Its local XML count did not run because `python` is unavailable in the Codespaces shell; the count and uniqueness are still NOT VERIFIED. Retry with `python3`. Live `robots.txt`, representative canonical/hreflang and legacy `/authors/` responses, and Search Console URL Inspection also remain open. The 40 / 80 / 45 sitemap observations are still unreconciled.
 
 Evidence was supplied by the repository owner from Codespaces in the 18 November 2026 conversation. This chat did not execute the curl commands. No Production code or infrastructure was changed.
+
+
+## 12. Stage 1 follow-up — robots and locale metadata — 18 November 2026
+
+Owner-provided Production output confirms:
+- `robots.txt` permits crawling and points to the apex HTTPS sitemap.
+- Legacy `/authors/` redirects once (301) to `/editorial-standards/`, which returns 200.
+- EN and DE homepages have self-canonical plus reciprocal `hreflang=en`, `de` and `x-default`.
+- EN and DE casino profile routes have apex HTTPS canonical and no hreflang. Source review confirms both profile templates deliberately pass `noindex={true}`; `BaseLayout` omits alternates for noindex pages. This is consistent with the current indexation policy and is not recorded as a defect.
+
+Live sitemap XML parsing is still outstanding. The Python attempt failed with `ModuleNotFoundError: No module named 'xml'`; no sitemap count has been inferred. Search Console URL Inspection also remains unavailable through the connected read-only connector. No Production changes made.
