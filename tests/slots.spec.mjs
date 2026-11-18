@@ -62,6 +62,14 @@ test.describe('Bilingual slot database', () => {
       await page.locator('#slot-reset').click();
       await expect(page.locator('[data-slot-card]:visible')).toHaveCount(10);
       await expect(page.locator('#slot-count')).toContainText('10');
+
+      await page.goto(item.directory + '?provider=netent', { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('#slot-provider')).toHaveValue('netent');
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
+
+      await page.goto(item.directory + '?mechanic=multipliers', { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('#slot-mechanic')).toHaveValue('multipliers');
+      await expect(page.locator('[data-slot-card]:visible').first()).toBeVisible();
     });
 
     test(item.code + ': providers and mechanics directories link to catalogue filters', async ({ page }) => {
@@ -92,6 +100,9 @@ test.describe('Slot source profiles', () => {
       await expect(page.locator('.slot-profile__intro .slot-eyebrow a')).toHaveAttribute('href', /providers\//);
         await expect(page.locator('.slot-profile__evidence a[href^="https://"]')).toBeVisible();
         await expect(page.locator('.slot-profile__disclaimer')).toContainText(/No independent gameplay score|keine unabhängige Spielbewertung/i);
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(route, 'https://slot-reviews.com').toString());
+        const alternateRoute = locale === 'de' ? route.replace('/de/', '/') : '/de' + route;
+        await expect(page.locator('link[rel="alternate"][hreflang="' + (locale === 'de' ? 'en' : 'de') + '"]')).toHaveAttribute('href', new URL(alternateRoute, 'https://slot-reviews.com').toString());
       });
     }
   }
@@ -172,6 +183,9 @@ test.describe('German long-tail market research', () => {
       await expect(page.locator('main')).toContainText(/virtual slot games|virtuelle Automatenspiele/i);
       await expect(page.locator('main')).toContainText(/not.*permission.*online-casino|keine.*Erlaubnis.*Online-Casinospiele/i);
       await expect(page.locator('a[href*="gluecksspiel-behoerde.de"]')).toBeVisible();
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(item.route, 'https://slot-reviews.com').toString());
+      const alternateRoute = item.language === 'de' ? item.route.replace('/de/', '/') : '/de' + item.route;
+      await expect(page.locator('link[rel="alternate"][hreflang="' + (item.language === 'de' ? 'en' : 'de') + '"]')).toHaveAttribute('href', new URL(alternateRoute, 'https://slot-reviews.com').toString());
     });
   }
 });
