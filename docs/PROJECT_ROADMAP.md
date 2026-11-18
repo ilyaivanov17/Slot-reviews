@@ -235,3 +235,21 @@ Budget constraints are respected: no paid runner, browser or analytics purchases
 - No GA4/Clarity behaviour dataset is currently available through the connected Windsor connector inventory.
 - No paid CI/browser tooling, bulk country launch, mass AI-generated content or synthetic ratings are part of the next stage.
 - Do not store credentials, personal data or secrets in project docs/issues.
+
+
+### Stage 1 live redirect checkpoint — 18 November 2026
+
+Owner-run Codespaces `curl -sS -D - -o /dev/null -L` results now verify the Production hostname/protocol behaviour:
+
+| Requested URL | Observed response chain |
+| --- | --- |
+| `https://slot-reviews.com/` | `200` |
+| `https://www.slot-reviews.com/` | `301 → https://slot-reviews.com/` → `200` |
+| `http://slot-reviews.com/` | `301 → https://slot-reviews.com/` → `200` |
+| `http://www.slot-reviews.com/` | `301 → https://slot-reviews.com/` → `200` |
+
+Path preservation was also confirmed for `/faq/`, `/de/` and `/casinos/pokerstars/` on the www host: each redirected to the identical path on apex HTTPS and returned `200`. No loop or multi-hop redirect was observed. Responses came from Cloudflare.
+
+**Disposition:** the public hostname/protocol redirect acceptance criterion is met. The stale www search result is not evidence of a live duplicate publication. No DNS, Cloudflare rule, redirect or application-source change is indicated by these results.
+
+**Still open:** the sitemap XML download succeeded (`curl -fsSL`), but the local count/list step did not run because the Codespaces shell has no `python` executable. The URL count and uniqueness are therefore still unverified; retry with `python3` or a Node-based parser. Also still required: live `robots.txt` content, canonical/hreflang checks on representative EN/DE routes, legacy `/authors/` response, and Search Console URL Inspection. The 40 / 80 / 45 sitemap discrepancy remains unresolved until the live XML count is known.
