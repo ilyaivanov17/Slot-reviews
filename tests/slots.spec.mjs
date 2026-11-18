@@ -224,7 +224,7 @@ test.describe('Provider profile pages', () => {
 test.describe('Mechanic guide pages', () => {
   for (const locale of ['en', 'de']) {
     for (const mechanic of [
-      'tumble','multipliers','free-spins','pay-anywhere','wilds','respins','fixed-paylines',
+      'tumble','multipliers','free-spins','pay-anywhere','wilds','respins','paylines',
       'avalanche','cascades','expanding-symbols','cluster-pays','scatter-pays',
       'feature-collectors','grid-expansion','symbol-upgrades','collectors',
       'rainbow-feature','mystery-scatter','symbol-transform','re-triggers'

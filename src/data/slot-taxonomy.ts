@@ -70,7 +70,7 @@ export const mechanicGuides: MechanicGuide[] = [
     checks: { en: ['What event grants the respin?', 'Can more than one respin be awarded?', 'Does the feature preserve symbols or change the reel layout?'], de: ['Welches Ereignis gewährt den Respin?', 'Können mehrere Respins vergeben werden?', 'Bleiben Symbole erhalten oder ändert sich das Walzenlayout?'] }
   },
   {
-    slug: 'fixed-paylines',
+    slug: 'paylines',
     name: { en: 'Paylines', de: 'Gewinnlinien' },
     summary: { en: 'Defined symbol paths across reels that determine which combinations qualify for a line win.', de: 'Festgelegte Symbolpfade über Walzen, die bestimmen, welche Kombinationen als Liniengewinn zählen.' },
     explanation: {

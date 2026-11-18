@@ -111,7 +111,7 @@ export const slots: SlotRecord[] = [
     providerSlug: 'netent',
     format: 'Video slot',
     grid: '5 reels × 3 rows',
-    paylines: '10 paylines (provider-listed)',
+    paylines: 'Up to 10 paylines (provider-listed)',
     providerRtp: '96.08%',
     rtpNote: {
       en: '96.08% is the RTP published on NetEnt’s game page. It is a provider reference, not confirmation that every casino offers this configuration.',
@@ -131,7 +131,7 @@ export const slots: SlotRecord[] = [
     mechanics: [
       { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
       { slug: 'respins', en: 'Respins', de: 'Respins' },
-      { slug: 'fixed-paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
+      { slug: 'paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
     ],
     sourceUrl: 'https://beta.netent.com/games/starburst',
     sourceLabel: 'NetEnt — Starburst official game page',
@@ -148,14 +148,14 @@ export const slots: SlotRecord[] = [
     providerSlug: 'netent',
     format: 'Video slot',
     grid: '5 reels × 3 rows',
-    paylines: '20 paylines (provider-listed)',
+    paylines: 'Up to 20 paylines (provider-listed)',
     providerRtp: '95.97%',
     rtpNote: {
       en: '95.97% is the RTP published on NetEnt’s game page. It is a provider reference, not confirmation of an operator-specific build.',
       de: '95,97 % ist der auf der Spieleseite von NetEnt veröffentlichte RTP-Wert. Er ist eine Anbieterreferenz und bestätigt keine betreiberspezifische Spielversion.'
     },
     maxWin: '2,200×',
-    gameMath: { en: 'Provider lists 41% hit frequency, 20 paylines and 95.97% RTP reference. Main-game multiplier caps at 5×; Free Falls provides 10 spins and can raise the multiplier to 15×.', de: 'Der Anbieter nennt 41 % Trefferhäufigkeit, 20 Gewinnlinien und 95,97 % RTP-Referenz. Der Multiplikator im Hauptspiel ist auf 5× begrenzt; Free Falls bietet 10 Freispiele und kann den Multiplikator auf 15× erhöhen.' },
+    gameMath: { en: 'Provider lists 41% hit frequency, 20 paylines and 95.97% RTP reference. Main-game multiplier caps at 5×; Free Falls provides 10 spins and can raise the multiplier to 15×.', de: 'Der Anbieter nennt 41 % Trefferhäufigkeit, bis zu 20 Gewinnlinien und 95,97 % RTP-Referenz. Der Multiplikator im Hauptspiel ist auf 5× begrenzt; Free Falls bietet 10 Freispiele und kann den Multiplikator auf 15× erhöhen.' },
     volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
     summary: {
       en: 'An adventure-themed slot using the Avalanche mechanic: winning symbols disappear and new symbols fall into the grid.',
@@ -191,7 +191,8 @@ export const slots: SlotRecord[] = [
       en: 'The official guide reviewed explains the game and bonus but does not state an RTP percentage. Casino-specific versions have not been checked.',
       de: 'Der geprüfte offizielle Leitfaden erklärt Spiel und Bonus, nennt jedoch keinen RTP-Prozentsatz. Casino-spezifische Versionen wurden nicht geprüft.'
     },
-    maxWin: '5,000× (provider-stated jackpot)',
+    maxWin: null,
+    providerMaximum: { label: { en: 'Provider-stated jackpot', de: 'Vom Anbieter genannter Jackpot' }, value: '5,000×' },
     gameMath: { en: '5×3 grid; 10 paylines, adjustable from 1 to 10; 3 or more Tomb Scatters award 10 free spins; one random symbol becomes an Expanding Symbol; provider guide describes a 5,000× jackpot on a reel full of Rich Wilde symbols.', de: '5×3-Raster; 10 Gewinnlinien, von 1 bis 10 einstellbar; ab 3 Tomb-Scattern gibt es 10 Freispiele; ein zufällig ausgewähltes Symbol wird zum expandierenden Symbol; der Anbieterleitfaden beschreibt einen 5.000×-Jackpot bei einer vollständig mit Rich-Wilde-Symbolen gefüllten Walze.' },
     volatility: { en: 'Described by the provider as high variance', de: 'Vom Anbieter als hohe Varianz beschrieben' },
     summary: {
@@ -205,7 +206,7 @@ export const slots: SlotRecord[] = [
     mechanics: [
       { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
       { slug: 'expanding-symbols', en: 'Expanding symbols', de: 'Expandierende Symbole' },
-      { slug: 'fixed-paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
+      { slug: 'paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
     ],
     sourceUrl: 'https://www.playngo.com/post/a-complete-guide-on-how-to-play-book-of-dead',
     sourceLabel: "Play'n GO — Book of Dead official game guide",
@@ -432,7 +433,7 @@ export const mechanics = [
   { slug: 'pay-anywhere', en: 'Pay anywhere', de: 'Gewinne überall' },
   { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
   { slug: 'respins', en: 'Respins', de: 'Respins' },
-  { slug: 'fixed-paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' },
+  { slug: 'paylines', en: 'Paylines', de: 'Gewinnlinien' },
   { slug: 'avalanche', en: 'Avalanche', de: 'Avalanche' },
   { slug: 'cascades', en: 'Cascading symbols', de: 'Kaskadierende Symbole' },
   { slug: 'expanding-symbols', en: 'Expanding symbols', de: 'Expandierende Symbole' },
