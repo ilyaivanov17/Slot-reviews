@@ -375,8 +375,8 @@ test.describe('Slot review methodology', () => {
       const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1')).toContainText(item.title);
-      await expect(page.locator('main')).toContainText(/provider-published RTP|vom Anbieter veröffentlichter RTP/i);
-      await expect(page.locator('main')).toContainText(/casino-specific configuration|Casino-spezifische Konfiguration/i);
+      await expect(page.locator('main')).toContainText(/provider-published reference|vom Spielehersteller veröffentlichter RTP/i);
+      await expect(page.locator('main')).toContainText(/casino-specific claim|casino-spezifische Aussage/i);
       await expect(page.locator('main')).toContainText(/max exposure|Max Exposure/i);
       await expect(page.locator('main')).toContainText(/score is withheld|keine numerische Bewertung/i);
       await expect(page.locator('main')).toContainText(/hands-on|Praxistest/i);
