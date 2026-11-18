@@ -1,12 +1,35 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-18 12:42 UTC  
+**Last verified checkpoint:** 2026-11-18 — implementation PR #76 source review  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
 **Purpose:** operational handoff ledger. Recheck live GitHub/Cloudflare/public state before relying on any dated status below.
 
 > Update this file in the same PR as any material project change. “DONE” means verified, not merely implemented.
+
+## Current implementation checkpoint — 18 November 2026
+
+**Implementation:** [Draft PR #76](https://github.com/ilyaivanov17/Slot-reviews/pull/76)  
+**Branch:** `feat/slot-database-core-2026-11-18`  
+**Scope:** slot-first repositioning, source-backed content and EN/DE information architecture.
+
+- The homepage, metadata, main navigation and prominent CTA now lead with slot games. The existing casino/operator research, legal evidence pages and roulette demo are retained as secondary content.
+- The catalogue contains 10 named game profiles across seven studios. Each game page exposes the provider source, checked date, game format, pay structure, features, declared RTP/volatility where the reviewed source states it, and a separate provider-maths block where appropriate. Provider-published values are not presented as verified casino configurations.
+- Dedicated EN/DE studio profiles now exist for all seven providers. Each explains the scope of the profile, links the official studio website and lists only titles currently in this catalogue; it explicitly avoids implying that the selection is the complete studio portfolio.
+- Dedicated EN/DE mechanic guides now exist for 20 mechanics. Each guide explains the mechanic, identifies questions to check in the rules and links to documented example games. Shared labels are not treated as proof of identical game mathematics.
+- Catalogue search, provider and mechanic filters, provider/mechanic detail pages, game cards, mechanic tags and studio links are cross-connected. EN/DE route alternates are declared for all newly added studio and mechanic pages.
+- Casino profile cards and detail pages now describe public-source research separately from hands-on review. Editorial scores remain withheld until the review threshold is met.
+- The bilingual German local-market note covers selected GGL whitelist entries for virtual slot games (including Jollie, Spinmodo, Spinz, Wildz and Skill On Net domains) and separately explains the state-specific Schleswig-Holstein online-casino-games entry for drueckglueck.de/casino. It is a dated register snapshot, not a recommendation or user-availability check.
+- Playwright coverage has been authored for catalogues, filters, slot pages, provider pages, mechanic guides, canonical/hreflang, homepage preservation, casino review-stage language and the German register note.
+
+### Validation and release gate
+
+- **Automated project tests have not been run by this session.** This environment has GitHub source access but no Codespaces terminal. The Playwright and audit commands remain prepared for the owner-run check after implementation.
+- GitHub Actions attempts on this PR repeatedly failed before the first application step (`steps=[]`, log downloads return `BlobNotFound`), matching the runner startup issue in #52. This is not evidence that the application tests passed or failed.
+- Cloudflare Worker builds on recent PR heads have also reported immediate failure without compiler output or a Preview URL. A current-head Preview still needs to be confirmed.
+- PR #76 remains a draft, open and unmerged. No Production code has been changed or deployed by this implementation.
+- **Do not mark this work DONE until** the owner-run `npm test`, a successful latest-head Cloudflare Preview/build, sitemap and canonical/hreflang review, and desktop/mobile visual inspection have been completed.
 
 ## Current work — slot-first product shift (IN PROGRESS, 18 November 2026)
 

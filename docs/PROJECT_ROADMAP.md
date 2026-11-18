@@ -2,7 +2,7 @@
 
 **Checkpoint:** 18 November 2026  
 **Repository:** `ilyaivanov17/Slot-reviews`  
-**Base branch / baseline commit:** `main` / `aee4f164bfc25d22a08af8d12b6c3dea8ddc7c74`  
+**Base branch / baseline commit:** `main` / `d28c20a08604a50b5d672ba731b0b3732ce87da0`  
 **Production:** https://slot-reviews.com  
 **Primary objective:** build an evidence-led slot database and game-review publication covering real game titles, provider-published RTP, mechanics, features and clearly sourced mathematics; retain casino operators, licensing and market research as a supporting layer — not a generic affiliate ranking directory.
 
@@ -14,12 +14,28 @@ The domain and product promise have been realigned toward **slots first, casino 
 
 The initial implementation introduces ten source-led game profiles across seven providers: Pragmatic Play, NetEnt, Play'n GO, Relax Gaming, ELK Studios, Push Gaming and Thunderkick, with EN/DE catalogue, game detail, provider and mechanic routes. These are provider-source profiles, not hands-on gameplay reviews. RTP values appear only where the provider page reviewed publishes a number. Where a provider also publishes hit frequency, paylines, bet range, feature-spin count or maximum exposure, the profile records it separately as provider data. Jammin’ Jars explicitly lists 96.83% and 94.25% and says RTP may vary by casino; Starburst, Gonzo's Quest and Pink Elephants have provider-published reference values. None of these values confirms the selected configuration of a named casino until that game build is checked. Do not invent missing RTP, volatility, features, ratings, availability or outcomes.
 
+### Implementation status — bilingual catalogue and topic clusters
+
+The current draft PR #76 extends the initial catalogue beyond cards and filter controls. It adds 10 source-led game profiles, seven bilingual studio detail pages and 20 bilingual mechanic guides. Studio pages define the current catalogue scope and link official studio sites; mechanic guides explain the rules, identify what to verify in the paytable or game information and cross-link documented example games. The site now has a coherent route and content cluster for each game, provider and mechanic in EN and DE.
+
+The catalogue intentionally distinguishes three kinds of number: provider-published RTP references, provider-published game-maths facts (such as hit frequency or paylines), and maximum-win / highest-observed-win / max-exposure metrics. They are separate fields with separate labels. None proves the RTP variant or game build selected by a named casino.
+
+The German local-market cluster is a register snapshot of selected GGL whitelist domains in the virtual-slot category, with the state-specific Schleswig-Holstein online-casino-games entry for drueckglueck.de/casino kept distinct. It is designed for discovery and legal-scope explanation, not for ranking or endorsing operators.
+
+### Release acceptance criteria
+
+1. Owner-run `npm ci && npm test` passes on the latest PR head, including the new Playwright route, filter, canonical/hreflang and source-status coverage.
+2. Astro build, sitemap generation and project SEO/editorial/CSS audits complete without new errors.
+3. A real Cloudflare Preview/build for the latest PR head succeeds and all EN/DE new routes return the expected pages.
+4. Desktop and narrow mobile layouts are visually inspected for the homepage, catalogue, game detail, provider detail, mechanic guide and GGL market note.
+5. Only after those gates are met should the PR be converted from draft and considered for merge. Production release remains a separate explicit approval.
+
 **Growth sequence:**
-1. Validate the bilingual catalogue and its filtering, routes, canonical/hreflang and sitemap behaviour.
-2. Add further individual game profiles from primary provider documentation, including release details, game math and documented feature rules.
-3. Build provider and mechanic clusters with original explanations that do not merely repeat source copy.
-4. Keep casino profiles secondary; replace generic “not rated” labels with explicit evidence and hands-on review stages, without awarding scores before the testing threshold.
-5. Use exact-host Search Console query/page data to prioritise long-tail topics once fresh data is available. Do not claim “pogo-sticking” is a confirmed ranking signal.
+1. Complete owner-run validation and Preview/visual QA for the current 10-game / 7-provider / 20-mechanic bilingual cluster.
+2. Expand the catalogue with further games only when official game pages or rule sheets substantiate the mechanics, math, RTP, volatility and payout facts.
+3. Add genuine hands-on review data for selected operators and specific casino-hosted game builds before any rating or casino-specific RTP claim.
+4. Keep legal/operator research as a distinct supporting layer, preserving separate entity, licence, domain and product scopes.
+5. Use fresh exact-host Search Console query/page data to prioritise new topics; do not claim “pogo-sticking” is a confirmed ranking signal.
 
 This is a controlled product repositioning, not a blanket indexation or Production-release approval. All new routes require successful owner-run tests and a real Cloudflare Preview before merge.
 
