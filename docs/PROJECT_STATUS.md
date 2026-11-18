@@ -49,7 +49,7 @@ Previous production baseline PR #62 remains relevant for the responsive header/t
 - **Tests added:** two Playwright cases exercise both locale routes, initial calculation, multiplier change, combined deposit+bonus basis, disabled/enabled deposit field and negative-value validation.
 - **Files:** `src/pages/de/guides/bonus-terms.astro`, `tests/site.spec.mjs`, `docs/PROJECT_STATUS.md`, `docs/PROJECT_ROADMAP.md`.
 - **Validation:** not run in this chat (no Codespaces terminal). Owner must run focused tests and full `npm test` on the latest PR head; no test result is claimed yet.
-- **Cloudflare Preview build:** **Success** for current head `2958365`; Build ID `eed72cd4-7dbb-400f-b8a7-8e46c3a17848` (Preview environment). Current route-level visual review is still pending; this chat's web fetch could not open the Worker Preview hostname.
+- **Cloudflare Preview build:** **Success** for application/docs branch head `aacfde23f959b37ee0c1f5fefa7aa1a7b2138508`; Build ID `1abc3b08-53bf-4bb2-9d11-7d3a116d2765` (Preview environment). [Build details](https://dash.cloudflare.com/1fccc5f742c1e4bb43b2f592c6a2c55e/workers/services/view/slot-reviews/production/previews/docs-status-checkpoint-2026-11-18/builds/1abc3b08-53bf-4bb2-9d11-7d3a116d2765). Current route-level visual review is still pending; this chat's web fetch could not open the Worker Preview hostname.
 - **GitHub Actions:** run `44285843613` failed before steps; `runner_id=0`, empty runner name, `steps=[]`. Tracked in #52.
 - **Production:** no Production deploy or merge.
 
@@ -271,10 +271,11 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - Stage 1 still awaits Google URL Inspection and a post-18-November sitemap download. The calculator parity fix does not depend on GSC demand and does not broaden publication scope.
 
 
-### 2026-11-18 — PR #67 Preview build checkpoint (10:35 UTC)
+### 2026-11-18 — PR #67 latest-head Preview build checkpoint (10:36 UTC)
 
-- Current PR head: `29583659a3383d883790593e0dbcca08e4232c78`.
-- Cloudflare Workers Preview build: **Success**; Build ID `eed72cd4-7dbb-400f-b8a7-8e46c3a17848`.
-- This proves the current branch built in the Preview environment, not that the UI has been manually inspected or Production deployed.
-- GitHub Actions run `44285843613` failed before the first step with `runner_id=0`, empty runner name and `steps=[]`; see #52.
-- Owner Codespaces focused/full Playwright run and visual review of the current-head DE bonus calculator remain pending.
+- PR source/docs head: `aacfde23f959b37ee0c1f5fefa7aa1a7b2138508`.
+- Cloudflare Workers Preview build: **Success**; Build ID `1abc3b08-53bf-4bb2-9d11-7d3a116d2765`.
+- [Preview build details](https://dash.cloudflare.com/1fccc5f742c1e4bb43b2f592c6a2c55e/workers/services/view/slot-reviews/production/previews/docs-status-checkpoint-2026-11-18/builds/1abc3b08-53bf-4bb2-9d11-7d3a116d2765).
+- This proves the branch built in the Preview environment, not that the UI has been manually inspected or Production deployed. The Worker hostname could not be fetched by this session.
+- GitHub Actions run `44286335103` failed before the first step with `runner_id=0`, empty runner name and `steps=[]`; see #52.
+- Owner Codespaces focused/full Playwright run and visual review of the DE bonus calculator remain pending.
