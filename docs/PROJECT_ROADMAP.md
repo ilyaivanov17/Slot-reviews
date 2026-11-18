@@ -267,3 +267,20 @@ Owner-run Production output verifies:
 **Source-level explanation for the last point:** both casino profile route templates pass `noindex={true}` to `BaseLayout`; the layout intentionally emits locale alternates only when `!noindex`. Therefore the missing casino-profile `hreflang` is consistent with current implementation, not a discovered defect. The profiles are deliberately excluded from indexability until separately reviewed; do not add hreflang or include them in the sitemap while that noindex policy remains.
 
 **Still open:** parse the downloaded live sitemap XML and record total/unique URL counts and host distribution. The initial Python attempt failed at import (`ModuleNotFoundError: No module named 'xml'`), so no count is inferred. Also verify representative live `og:url`/robots meta output where useful, and obtain Search Console URL Inspection for priority indexable routes.
+
+
+### Stage 1 live sitemap and final metadata checkpoint — 18 November 2026
+
+Owner-provided output from the downloaded Production sitemap enumerates **45 distinct URL entries** (index 0–44). All listed URLs use the canonical origin `https://slot-reviews.com`; no duplicate URL or alternate hostname is visible in the supplied list. This matches the latest owner-confirmed Cloudflare Production build count of **45 indexable canonical URLs**.
+
+The current evidence therefore supports:
+- Live sitemap URL set: 45 listed entries.
+- Production build indexable URL count: 45.
+- Sitemap entries use apex HTTPS only.
+- Casino profile pages are intentionally omitted because their templates emit `noindex,nofollow`; their canonical and `og:url` still point to their own apex HTTPS URL.
+- Homepage and `/de/` each have correct self-canonical, `og:url`, and reciprocal `hreflang=en`, `de`, `x-default`.
+- The English-only `/review-checklist/` appears in the sitemap; no German counterpart was in the supplied set. This is not considered a defect unless the editorial plan expects a German edition.
+
+**Remaining discrepancy:** Search Console's latest connected sitemap row still reports **80 submitted**, whereas the live sitemap listing and Production build both show 45. The older tracker value of 40 is superseded by the current 45-entry evidence. The 80-vs-45 difference is not explained by the available read-only connector snapshot; its last download timestamp is 16 November 2026. Do not resubmit the sitemap or change the file solely to force the Search Console number to match.
+
+**Stage 1 disposition:** production host/protocol redirects, robots.txt, legacy authors redirect, EN/DE homepage metadata, and the current 45-entry sitemap are verified and internally consistent. Keep Stage 1 open only for the Search Console 80-vs-45 discrepancy and URL Inspection outcomes for representative priority routes; the connected connector cannot perform URL Inspection.
