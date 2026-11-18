@@ -52,7 +52,7 @@ export const slots: SlotRecord[] = [
     mechanics: [
       { slug: 'tumble', en: 'Tumbling reels', de: 'Kaskaden' },
       { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
-      { slug: 'free-spins', en: 'Free spins', de: ' Freispiele' },
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
       { slug: 'pay-anywhere', en: 'Pay anywhere', de: 'Gewinne überall' }
     ],
     sourceUrl: 'https://www.pragmaticplay.com/en/news/pragmatic-play-aims-for-the-heavens-in-gates-of-olympus/',

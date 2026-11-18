@@ -8,6 +8,20 @@
 
 > Update this file in the same PR as any material project change. “DONE” means verified, not merely implemented.
 
+## Current work — slot-first product shift (IN PROGRESS, 18 November 2026)
+
+**Branch:** `feat/slot-database-core-2026-11-18`  
+**Scope:** align the product with the `slot-reviews.com` name while preserving the existing casino/operator evidence desk as a secondary section.
+
+- Added an evidence-led EN/DE slot catalogue foundation: eight named game profiles from five providers, provider and mechanics directories, and bilingual detail routes.
+- The catalogue uses official provider pages/releases as primary sources. Numeric RTP is shown only for Starburst (96.08%) and Gonzo's Quest (95.97%) as provider-published reference values from NetEnt; these do **not** confirm a casino's configured RTP or available variants. Other profiles explicitly say when the provider source reviewed does not state RTP.
+- Provider-stated mechanics and maximum-win figures are labelled as provider information, not independent gameplay tests. No star score, casino-specific configuration, payout result, or player-session outcome is invented.
+- EN and DE homepages, metadata, primary navigation and featured content are being shifted toward slots; casino research remains accessible. Casino profile statuses are being reframed as an evidence/review stage, not as a hollow rating field. EN/DE only; ES/FR remain planned.
+- **Validation not yet run in this session:** no Codespaces terminal is exposed. GitHub source/tree operations are not a substitute for `npm ci`, `npm test`, Astro Check, sitemap generation, or visual QA. GitHub Actions runner allocation remains separately blocked under #52.
+- **Preview / Production:** no Preview URL has been obtained and no Production change or deployment has been made. Keep the PR open until owner-run validation and a real Cloudflare Preview are available; do not merge or deploy on source inspection alone.
+
+Next actions: run `npm ci && npm test` in Codespaces; fix any compile, SEO, internal-link or responsive regressions; inspect the actual Cloudflare Preview in EN and DE; expand the database only with additional primary-source-backed game records; then seek explicit release approval.
+
 ## 1. Current snapshot
 
 | Area | Status | Verified state / caveat |
@@ -18,7 +32,7 @@
 | GitHub Actions CI | BLOCKED — infrastructure | Repeated `Site checks` runs fail before any step: `runner_id=0`, no runner name, `steps=[]`, no logs; see #52. Owner-run Codespaces validation passed on the calculator feature tree. |
 | Sitemap / Search Console | MONITOR | Last known GSC download predates the 18 Nov release; live build generated 45 indexable URLs. Await next Google download and URL Inspection; do not resubmit without reason. |
 | Responsive visual QA | FOLLOW-UP | Automated viewport tests passed. Live EN/DE page content fetched; separate screenshot inspection at 1440/390/360 px is not recorded. |
-| Stage 3 bilingual calculators | DONE — released | PR #67 (DE wagering), PR #74 (EN/DE contribution + RTP) merged; 174/174 owner-run Playwright tests passed on the identical feature tree; SEO/editorial/CSS audits and `git diff --check` passed. |
+| Slot-first catalogue foundation | IN PROGRESS | PR #67 (DE wagering), PR #74 (EN/DE contribution + RTP) merged; 174/174 owner-run Playwright tests passed on the identical feature tree; SEO/editorial/CSS audits and `git diff --check` passed. |
 
 ## 2. Production baseline — verified
 

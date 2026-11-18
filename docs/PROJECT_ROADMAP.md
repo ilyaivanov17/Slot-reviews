@@ -4,9 +4,24 @@
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Base branch / baseline commit:** `main` / `aee4f164bfc25d22a08af8d12b6c3dea8ddc7c74`  
 **Production:** https://slot-reviews.com  
-**Primary objective:** build a reliable, useful, evidence-led publication about online casino websites, legal operators, terms, jurisdictional context and player-facing features — not a generic affiliate ranking directory.
+**Primary objective:** build an evidence-led slot database and game-review publication covering real game titles, provider-published RTP, mechanics, features and clearly sourced mathematics; retain casino operators, licensing and market research as a supporting layer — not a generic affiliate ranking directory.
 
 > This roadmap is a planning and prioritisation document. A status of DONE requires verifiable evidence. Historical audit findings, search snippets and connector snapshots are not treated as live proof where their scope or freshness is limited.
+
+## Current product direction — 18 November 2026
+
+The domain and product promise have been realigned toward **slots first, casino operators second**. The existing operator/legal research remains useful and should not be removed, but it is no longer the primary homepage proposition or top-level navigation.
+
+The initial implementation introduces eight source-led game profiles across Pragmatic Play, NetEnt, Play'n GO, Relax Gaming and ELK Studios, with EN/DE catalogue, game detail, provider and mechanic routes. These are provider-source profiles, not hands-on gameplay reviews. RTP values appear only where the provider page reviewed publishes a number; any such value remains a provider reference until a specific casino build and its selected configuration are checked. Do not invent missing RTP, volatility, features, ratings, availability or outcomes.
+
+**Growth sequence:**
+1. Validate the bilingual catalogue and its filtering, routes, canonical/hreflang and sitemap behaviour.
+2. Add further individual game profiles from primary provider documentation, including release details, game math and documented feature rules.
+3. Build provider and mechanic clusters with original explanations that do not merely repeat source copy.
+4. Keep casino profiles secondary; replace generic “not rated” labels with explicit evidence and hands-on review stages, without awarding scores before the testing threshold.
+5. Use exact-host Search Console query/page data to prioritise long-tail topics once fresh data is available. Do not claim “pogo-sticking” is a confirmed ranking signal.
+
+This is a controlled product repositioning, not a blanket indexation or Production-release approval. All new routes require successful owner-run tests and a real Cloudflare Preview before merge.
 
 ## 1. Executive decision
 

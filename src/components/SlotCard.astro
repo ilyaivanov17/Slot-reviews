@@ -17,7 +17,7 @@ const text = isGerman ? {
 };
 const mechanics = slot.mechanics.slice(0, 3);
 ---
-<a class="slot-card" data-slot-card data-title={slot.name.toLowerCase()} data-provider={slot.providerSlug} data-mechanics={slot.mechanics.map((item) => item.slug).join(' ')} href={localePath('/slots/' + slot.slug + '/', locale)}>
+<a class="slot-card" data-slot-card data-title={(slot.name + " " + slot.provider).toLowerCase()} data-provider={slot.providerSlug} data-mechanics={slot.mechanics.map((item) => item.slug).join(' ')} href={localePath('/slots/' + slot.slug + '/', locale)}>
   <div class="slot-card__art" aria-hidden="true">
     <span class="slot-card__art-mark">{slot.name.split(' ').map((word) => word[0]).join('').slice(0, 3)}</span>
     <span class="slot-card__art-index">SLOT PROFILE / {slot.providerSlug.toUpperCase()}</span>
