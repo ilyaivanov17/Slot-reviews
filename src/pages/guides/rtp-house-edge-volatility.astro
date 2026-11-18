@@ -4,6 +4,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import GuideEditorialMeta from '../../components/GuideEditorialMeta.astro';
 import GuideRelatedReading from '../../components/GuideRelatedReading.astro';
+import RtpHouseEdgeCalculator from '../../components/RtpHouseEdgeCalculator.astro';
 ---
 <BaseLayout title="RTP, House Edge and Volatility Explained | Slot Reviews" description="Learn what return to player, house edge and game volatility mean — and why long-run percentages do not predict an individual session.">
   <div id="top"></div><SiteHeader active="guides" />
@@ -16,6 +17,8 @@ import GuideRelatedReading from '../../components/GuideRelatedReading.astro';
       <h2>What return to player (RTP) means</h2>
       <p>Return to player is the theoretical percentage of total stakes that a game is designed to return as prizes over a very large number of plays. A game with a theoretical RTP of 96% has a corresponding theoretical game margin of 4% over that same long-run basis.</p>
       <p>That does not mean a person receives 96% of their money back in one visit, one session or one sequence of spins. Individual results can be far above or below the theoretical figure. RTP is not a forecast, a minimum payout or a promise about a particular player's balance.</p>
+
+      <RtpHouseEdgeCalculator locale="en" />
 
       <h2>Theoretical RTP and actual RTP are different</h2>
       <p>Theoretical RTP is the designed figure stated in the game information. Actual RTP is calculated from the wins and total stakes recorded over a chosen operating period. Actual results can move around the theoretical figure, especially when the sample contains relatively few plays or the game has high volatility.</p>
