@@ -107,3 +107,36 @@
 .slot-profile__math{margin:1.25rem 0;padding:1.35rem 1.5rem;border:1px solid #4a5d41;border-radius:15px;background:#172219}.slot-profile__math h2{margin:0 0 .65rem;font:700 1.25rem 'Manrope',sans-serif}.slot-profile__math p{margin:.3rem 0;color:#e1e9db;font-size:.9rem;line-height:1.75}.slot-profile__math small{display:block;margin-top:.6rem;color:#aebda8;font-size:.72rem;line-height:1.6}
 
 .slot-profile__intro .slot-eyebrow a{color:inherit;text-decoration:underline;text-decoration-color:#819b69;text-underline-offset:4px}
+
+
+.slot-taxonomy-detail{display:block}
+.slot-taxonomy-detail__hero{padding:clamp(2rem,5vw,4rem);border:1px solid #344236;border-radius:20px;background:radial-gradient(circle at 90% 0%,#243327 0%,#131d16 42%,#101811 100%)}
+.slot-taxonomy-detail__hero h1{font:700 clamp(2.6rem,7vw,5.1rem)/.98 'Manrope',sans-serif;letter-spacing:-.065em;margin:.7rem 0 1rem}
+.slot-taxonomy-detail__hero>p:not(.slot-eyebrow){max-width:780px;color:#c4d0c0;font-size:1.05rem;line-height:1.75}
+.slot-taxonomy-detail__actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.4rem}
+.slot-taxonomy-detail__actions a{display:inline-flex;align-items:center;min-height:44px;padding:.65rem .9rem;border:1px solid #465846;border-radius:9px;color:#d5e5c1;text-decoration:none;font-size:.82rem;font-weight:700}
+.slot-taxonomy-detail__actions a:hover,.slot-taxonomy-detail__actions a:focus-visible{border-color:#c3d998;outline-offset:3px}
+.slot-taxonomy-detail__actions .slot-taxonomy-detail__primary{background:#d6e6aa;color:#172014;border-color:#d6e6aa}
+.slot-taxonomy-detail__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.1rem 0 2rem}
+.slot-taxonomy-detail__stats article{padding:1.1rem 1.2rem;border:1px solid #334236;border-radius:12px;background:#121b15;min-width:0}
+.slot-taxonomy-detail__stats span{display:block;color:#aebda8;font:500 .63rem 'DM Mono',monospace;letter-spacing:.1em}
+.slot-taxonomy-detail__stats strong{display:block;margin-top:.6rem;color:#eef2e8;font:700 1.1rem 'Manrope',sans-serif;overflow-wrap:anywhere}
+.slot-taxonomy-detail__section{margin:2rem 0}
+.slot-taxonomy-detail__section-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.15rem}
+.slot-taxonomy-detail__section-heading h2,.slot-taxonomy-detail__notes h2,.mechanic-detail__explanation h2{font:700 clamp(1.6rem,3.5vw,2.25rem)/1.1 'Manrope',sans-serif;margin:.55rem 0 0;letter-spacing:-.04em}
+.slot-taxonomy-detail__section-heading>p{color:#afbdab;font-size:.8rem}
+.slot-taxonomy-detail__notes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0}
+.slot-taxonomy-detail__notes>div,.mechanic-detail__explanation{padding:1.35rem;border:1px solid #344236;border-radius:15px;background:#121b15}
+.slot-taxonomy-detail__notes p,.mechanic-detail__explanation>p:not(.slot-eyebrow){color:#bfccb9;line-height:1.75;font-size:.87rem}
+.mechanic-detail__explanation{margin:1.25rem 0}
+.mechanic-detail__explanation h2{margin-bottom:.85rem}
+.mechanic-detail__notes ul{padding-left:1.2rem}
+.mechanic-detail__notes li{margin:.55rem 0;color:#d2dccd;line-height:1.65;font-size:.86rem}
+.slot-taxonomy-card h2 a{color:inherit;text-decoration:none;text-underline-offset:4px}
+.slot-taxonomy-card h2 a:hover,.slot-taxonomy-card h2 a:focus-visible{color:#d9edaa;text-decoration:underline}
+.slot-taxonomy-card__footer{display:flex;flex-direction:column;align-items:flex-start;gap:.38rem;margin-top:auto}
+.slot-taxonomy-card__footer strong{margin:0;color:#bccaac;font-size:.74rem}
+.slot-taxonomy-card__footer a{color:#d9edaa;text-decoration:none;font-size:.78rem;font-weight:700}
+.slot-taxonomy-card__footer .slot-taxonomy-card__filter{color:#b8c6b1;font-size:.71rem;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.slot-taxonomy-detail__stats{grid-template-columns:1fr 1fr}.slot-taxonomy-detail__notes{grid-template-columns:1fr}.slot-taxonomy-detail__section-heading{align-items:flex-start;flex-direction:column;gap:.3rem}}
+@media(max-width:480px){.slot-taxonomy-detail__hero{padding:1.3rem}.slot-taxonomy-detail__stats{grid-template-columns:1fr}}

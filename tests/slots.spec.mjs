@@ -66,11 +66,14 @@ test.describe('Bilingual slot database', () => {
       await page.goto(item.providers, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.locator('.slot-taxonomy-card')).toHaveCount(7);
-      await expect(page.locator('.slot-taxonomy-card').filter({ hasText: item.providerName })).toHaveAttribute('href', /provider=netent/);
+      await expect(page.locator('.slot-taxonomy-card').filter({ hasText: item.providerName }).locator('h2 a')).toHaveAttribute('href', /providers\/netent/);
+      await expect(page.locator('.slot-taxonomy-card').filter({ hasText: item.providerName }).locator('.slot-taxonomy-card__filter')).toHaveAttribute('href', /provider=netent/);
 
       await page.goto(item.mechanics, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main h1')).toBeVisible();
-      await expect(page.locator('.slot-taxonomy-card').filter({ hasText: /Multipliers|Multiplikatoren/ })).toHaveAttribute('href', /mechanic=multipliers/);
+      await expect(page.locator('.slot-taxonomy-card')).toHaveCount(20);
+      await expect(page.locator('.slot-taxonomy-card').filter({ hasText: /Multipliers|Multiplikatoren/ }).locator('h2 a')).toHaveAttribute('href', /mechanics\/multipliers/);
+      await expect(page.locator('.slot-taxonomy-card').filter({ hasText: /Multipliers|Multiplikatoren/ }).locator('.slot-taxonomy-card__filter')).toHaveAttribute('href', /mechanic=multipliers/);
     });
   }
 });
@@ -84,7 +87,7 @@ test.describe('Slot source profiles', () => {
         expect(response?.status()).toBe(200);
         await expect(page.locator('main h1')).toBeVisible();
         await expect(page.locator('.slot-profile__status')).toContainText(/NO GAMEPLAY TEST|KEIN SPIELTEST/);
-      await expect(page.locator('.slot-profile__intro .slot-eyebrow a')).toHaveAttribute('href', /provider=/);
+      await expect(page.locator('.slot-profile__intro .slot-eyebrow a')).toHaveAttribute('href', /providers\//);
         await expect(page.locator('.slot-profile__evidence a[href^="https://"]')).toBeVisible();
         await expect(page.locator('.slot-profile__disclaimer')).toContainText(/No independent gameplay score|keine unabhängige Spielbewertung/i);
       });
@@ -182,4 +185,55 @@ test.describe('Casino review-stage language', () => {
     await expect(page.locator('.inner-hero-meta')).toContainText('PRAXISBEWERTUNG AUSSTEHEND');
     await expect(page.locator('.review-status-card')).toContainText('ZURÜCKGEHALTEN');
   });
+});
+
+
+test.describe('Provider profile pages', () => {
+  const providers = [
+    { slug: 'pragmatic-play', count: 2 },
+    { slug: 'netent', count: 2 },
+    { slug: 'play-n-go', count: 2 },
+    { slug: 'relax-gaming', count: 1 },
+    { slug: 'elk-studios', count: 1 },
+    { slug: 'push-gaming', count: 1 },
+    { slug: 'thunderkick', count: 1 }
+  ];
+
+  for (const locale of ['en', 'de']) {
+    for (const provider of providers) {
+      const route = locale === 'de' ? '/de/providers/' + provider.slug + '/' : '/providers/' + provider.slug + '/';
+      test(route + ' shows studio scope and only catalogue titles', async ({ page }) => {
+        const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
+        expect(response?.status()).toBe(200);
+        await expect(page.locator('main h1')).toBeVisible();
+        await expect(page.locator('main .slot-card')).toHaveCount(provider.count);
+        await expect(page.locator('main')).toContainText(/not a complete|keine vollständige/i);
+        await expect(page.locator('main a[target="_blank"][rel="noopener noreferrer"]')).toBeVisible();
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(route, 'https://slot-reviews.com').toString());
+      });
+    }
+  }
+});
+
+test.describe('Mechanic guide pages', () => {
+  for (const locale of ['en', 'de']) {
+    for (const mechanic of [
+      'tumble','multipliers','free-spins','pay-anywhere','wilds','respins','fixed-paylines',
+      'avalanche','cascades','expanding-symbols','cluster-pays','scatter-pays',
+      'feature-collectors','grid-expansion','symbol-upgrades','collectors',
+      'rainbow-feature','mystery-scatter','symbol-transform','re-triggers'
+    ]) {
+      const route = locale === 'de' ? '/de/mechanics/' + mechanic + '/' : '/mechanics/' + mechanic + '/';
+      test(route + ' explains the mechanic and links documented game examples', async ({ page }) => {
+        const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
+        expect(response?.status()).toBe(200);
+        await expect(page.locator('main h1')).toBeVisible();
+        await expect(page.locator('main .mechanic-detail__explanation')).toBeVisible();
+        await expect(page.locator('main .mechanic-detail__notes li')).toHaveCount(3);
+        await expect(page.locator('main .slot-card')).toHaveCountGreaterThan(0);
+        await expect(page.locator('main')).toContainText(/not.*probab|not.*RTP|keine.*Wahrscheinlichkeit|keinen RTP/i);
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(route, 'https://slot-reviews.com').toString());
+      });
+    }
+  }
 });
