@@ -16,6 +16,7 @@ export type SlotRecord = {
   rtpNote: { en: string; de: string };
   maxWin: string | null;
   gameMath?: { en: string; de: string };
+  providerMaximum?: { label: { en: string; de: string }; value: string };
   volatility: { en: string; de: string };
   summary: { en: string; de: string };
   features: { en: string[]; de: string[] };
@@ -337,7 +338,8 @@ export const slots: SlotRecord[] = [
       en: 'Push Gaming states that RTP may vary per casino and publishes 96.83% and 94.25% on its game page. The setting used by an individual casino must be checked in that game’s information panel or loading screen.',
       de: 'Push Gaming weist darauf hin, dass der RTP je nach Casino variieren kann, und veröffentlicht 96,83 % und 94,25 % auf der Spieleseite. Die Einstellung eines einzelnen Casinos muss im Spiel-Informationsfenster oder Ladebildschirm geprüft werden.'
     },
-    maxWin: '19,998.5× observed',
+    maxWin: null,
+    providerMaximum: { label: { en: 'Highest observed win', de: 'Höchster beobachteter Gewinn' }, value: '19,998.5×' },
     gameMath: { en: 'Provider lists two RTP references (96.83% and 94.25%), high volatility and a highest observed win of 19,998.5×. This is an observed maximum, not a guaranteed cap.', de: 'Der Anbieter nennt zwei RTP-Referenzen (96,83 % und 94,25 %), hohe Volatilität und einen höchsten beobachteten Gewinn von 19.998,5×. Dies ist kein garantierter Maximalwert.' },
     volatility: { en: 'High (provider-stated)', de: 'Hoch (Angabe des Anbieters)' },
     summary: {
@@ -378,6 +380,7 @@ export const slots: SlotRecord[] = [
       de: '96,1 % ist der aktuell auf der offiziellen Spieleseite von Thunderkick angegebene RTP. Casino-spezifische Versionen oder alternative Einstellungen wurden nicht geprüft.'
     },
     maxWin: null,
+    providerMaximum: { label: { en: 'Max exposure', de: 'Max Exposure' }, value: '8,200×' },
     gameMath: { en: 'Provider lists 96.1% RTP, high volatility, six reels, 4,096 pay lines and max exposure of 8,200×.', de: 'Der Anbieter nennt 96,1 % RTP, hohe Volatilität, sechs Walzen, 4.096 Gewinnlinien und ein Max Exposure von 8.200×.' },
     volatility: { en: 'High (provider-stated)', de: 'Hoch (Angabe des Anbieters)' },
     summary: {

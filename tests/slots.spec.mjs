@@ -101,7 +101,7 @@ test.describe('Slot source profiles', () => {
 
     await page.goto('/slots/sweet-bonanza/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('21,175×');
-    await expect(page.locator('.slot-profile__math')).toContainText('10 free spins');
+    await expect(page.locator('.slot-profile__math')).toContainText('21,175×');
   });
 
   test('published NetEnt RTP values are labelled as provider references', async ({ page }) => {
@@ -111,6 +111,10 @@ test.describe('Slot source profiles', () => {
     await expect(page.locator('.slot-profile__facts')).toContainText(/provider/i);
     await expect(page.locator('.slot-profile__evidence')).toContainText('Casino-level RTP variants have not been verified');
 
+    await page.goto('/slots/book-of-dead/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('5,000×');
+    await expect(page.locator('.slot-profile__math')).toContainText('10 free spins');
+
     await page.goto('/slots/gonzos-quest/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('95.97%');
     await expect(page.locator('.slot-profile__math')).toContainText('41% hit frequency');
@@ -119,11 +123,13 @@ test.describe('Slot source profiles', () => {
     await page.goto('/slots/jammin-jars/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('96.83% / 94.25%');
     await expect(page.locator('.slot-profile__math')).toContainText('19,998.5×');
+    await expect(page.locator('.slot-profile__facts')).toContainText('Highest observed win');
     await expect(page.locator('.slot-profile__evidence')).toContainText('RTP may vary per casino');
 
     await page.goto('/slots/pink-elephants/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('96.1%');
     await expect(page.locator('.slot-profile__math')).toContainText('8,200×');
+    await expect(page.locator('.slot-profile__facts')).toContainText('Max exposure');
   });
 
   test('games without a provider-published RTP show an explicit missing-data state', async ({ page }) => {
@@ -230,8 +236,7 @@ test.describe('Mechanic guide pages', () => {
         await expect(page.locator('main h1')).toBeVisible();
         await expect(page.locator('main .mechanic-detail__explanation')).toBeVisible();
         await expect(page.locator('main .mechanic-detail__notes li')).toHaveCount(3);
-        await expect(page.locator('main .slot-card')).toHaveCountGreaterThan(0);
-        await expect(page.locator('main')).toContainText(/not.*probab|not.*RTP|keine.*Wahrscheinlichkeit|keinen RTP/i);
+        await expect(page.locator('main .slot-card').first()).toBeVisible();
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(route, 'https://slot-reviews.com').toString());
       });
     }

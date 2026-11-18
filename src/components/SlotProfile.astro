@@ -12,7 +12,7 @@ const copy = de ? {
   lines: 'GEWINNSTRUKTUR',
   rtp: 'ANBIETER-REFERENZ RTP',
   rtpMissing: 'RTP in der geprüften Anbieterquelle nicht angegeben',
-  max: 'MAXIMAL / BEOBACHTET (ANBIETERANGABE)',
+  max: 'MAXIMALGEWINN (ANBIETERANGABE)',
   volatility: 'VOLATILITÄT',
   features: 'Spielmechanik und Funktionen',
   math: 'Spielmathematik und Anbieterangaben',
@@ -30,7 +30,7 @@ const copy = de ? {
   lines: 'WIN STRUCTURE',
   rtp: 'PROVIDER RTP REFERENCE',
   rtpMissing: 'RTP not stated in the provider source reviewed',
-  max: 'MAX WIN / OBSERVED (PROVIDER-STATED)',
+  max: 'MAX WIN (PROVIDER-STATED)',
   volatility: 'VOLATILITY',
   features: 'Mechanics and features',
   math: 'Game maths published by the provider',
@@ -60,6 +60,7 @@ const copy = de ? {
     <article><span>{copy.lines}</span><strong>{slot.paylines}</strong></article>
     <article><span>{copy.rtp}</span><strong>{slot.providerRtp ?? copy.rtpMissing}</strong><small>{de ? slot.rtpNote.de : slot.rtpNote.en}</small></article>
     {slot.maxWin && <article><span>{copy.max}</span><strong>{slot.maxWin}</strong></article>}
+    {slot.providerMaximum && <article><span>{de ? slot.providerMaximum.label.de : slot.providerMaximum.label.en}</span><strong>{slot.providerMaximum.value}</strong></article>}
     <article><span>{copy.volatility}</span><strong>{de ? slot.volatility.de : slot.volatility.en}</strong></article>
   </section>
   {slot.gameMath && <section class="slot-profile__math"><h2>{copy.math}</h2><p>{de ? slot.gameMath.de : slot.gameMath.en}</p><small>{de ? "Angaben des Spieleherstellers; die Konfiguration eines bestimmten Casinos ist damit nicht bestätigt." : "Provider-published data; this does not confirm the configuration used by any particular casino."}</small></section>}

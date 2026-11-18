@@ -13,7 +13,7 @@ const text = isGerman ? {
   source: 'Provider source · no game build tested',
   rtp: 'Provider RTP',
   rtpMissing: 'RTP not stated in source reviewed',
-  max: 'Provider max / observed'
+  max: 'Provider-stated max win'
 };
 const mechanics = slot.mechanics.slice(0, 3);
 ---
@@ -30,6 +30,7 @@ const mechanics = slot.mechanics.slice(0, 3);
       <span>{slot.grid}</span>
       <span>{slot.providerRtp ? text.rtp + ': ' + slot.providerRtp : text.rtpMissing}</span>
       {slot.maxWin && <span>{text.max}: {slot.maxWin}</span>}
+      {slot.providerMaximum && <span>{isGerman ? slot.providerMaximum.label.de : slot.providerMaximum.label.en}: {slot.providerMaximum.value}</span>}
     </div>
     <div class="slot-card__tags">{mechanics.map((item) => <span>{isGerman ? item.de : item.en}</span>)}</div>
     <div class="slot-card__source">{text.source}</div>
