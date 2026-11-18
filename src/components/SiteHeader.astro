@@ -5,8 +5,8 @@ const { active = 'home' } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const currentPath = stripLocalePrefix(Astro.url.pathname);
 const copy = {
-  en: { links: ['Slots','Providers','Mechanics','Casino profiles','Compare','Guides','Methodology'], topline: 'INDEPENDENT SLOT DATABASE & GAME REVIEWS', global: 'PROVIDER-SOURCED GAME PROFILES', method: 'Our review method', browse: 'Browse slots', nav: 'Main navigation', choose: 'Choose language', home: 'Slot Reviews home', menu: 'Open navigation', closeMenu: 'Close navigation', more: 'More languages coming soon', langs: ['English','Deutsch','Español','Français'] },
-  de: { links: ['Slots','Spieleentwickler','Mechaniken','Casino-Profile','Vergleichen','Ratgeber','Methodik'], topline: 'UNABHÄNGIGE SLOT-DATENBANK & SPIELPROFILE', global: 'SPIELDATEN AUS HERSTELLERQUELLEN', method: 'Unsere Prüfmethode', browse: 'Slots ansehen', nav: 'Hauptnavigation', choose: 'Sprache auswählen', home: 'Slot Reviews Startseite', menu: 'Navigation öffnen', closeMenu: 'Navigation schließen', more: 'Weitere Sprachen folgen', langs: ['English','Deutsch','Español','Français'] },
+  en: { links: ['Slots','Providers','Mechanics','Casino profiles','Compare','Guides','Methodology'], topline: 'INDEPENDENT SLOT DATABASE & GAME REVIEWS', global: 'PROVIDER-SOURCED GAME PROFILES', method: 'Slot review method', browse: 'Browse slots', nav: 'Main navigation', choose: 'Choose language', home: 'Slot Reviews home', menu: 'Open navigation', closeMenu: 'Close navigation', more: 'More languages coming soon', langs: ['English','Deutsch','Español','Français'] },
+  de: { links: ['Slots','Spieleentwickler','Mechaniken','Casino-Profile','Vergleichen','Ratgeber','Methodik'], topline: 'UNABHÄNGIGE SLOT-DATENBANK & SPIELPROFILE', global: 'SPIELDATEN AUS HERSTELLERQUELLEN', method: 'Spieltest-Methodik', browse: 'Slots ansehen', nav: 'Hauptnavigation', choose: 'Sprache auswählen', home: 'Slot Reviews Startseite', menu: 'Navigation öffnen', closeMenu: 'Navigation schließen', more: 'Weitere Sprachen folgen', langs: ['English','Deutsch','Español','Français'] },
   es: { links: ['Slots','Proveedores','Mecánicas','Perfiles de casinos','Comparar','Guías','Metodología'], topline: 'BASE DE DATOS DE SLOTS Y MECÁNICAS', global: 'EDICIÓN INTERNACIONAL', method: 'Nuestra metodología', browse: 'Ver perfiles', nav: 'Navegación principal', choose: 'Elegir idioma', home: 'Inicio de Slot Reviews', menu: 'Abrir navegación', closeMenu: 'Cerrar navegación', more: 'Más idiomas próximamente', langs: ['English','Deutsch','Español','Français'] },
   fr: { links: ['Slots','Studios','Mécaniques','Fiches de casinos','Comparer','Guides','Méthodologie'], topline: 'BASE DE DONNÉES DE SLOTS ET MÉCANIQUES', global: 'ÉDITION INTERNATIONALE', method: 'Notre méthode', browse: 'Voir les fiches', nav: 'Navigation principale', choose: 'Choisir la langue', home: 'Accueil Slot Reviews', menu: 'Ouvrir la navigation', closeMenu: 'Fermer la navigation', more: 'Autres langues bientôt disponibles', langs: ['English','Deutsch','Español','Français'] }
 }[locale];
@@ -31,7 +31,7 @@ const languages: { code: PublishedLocaleCode; label: string; short: string }[] =
   <span class="topline-divider">/</span>
   <span>{copy.global}</span>
   <span class="topline-suits" aria-hidden="true">♠ ♦ ♣ ♥</span>
-  <a href={localePath('/methodology/', locale)} class="topline-link">{copy.method} <span>↗</span></a>
+  <a href={localePath('/slot-methodology/', locale)} class="topline-link">{copy.method} <span>↗</span></a>
 </div>
 <header class={active === 'home' ? 'site-header site-header--home' : 'site-header'} data-header>
   <div class="header-inner wrap">

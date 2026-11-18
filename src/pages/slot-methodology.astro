@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/slot-database.css';
+const title = 'How we research and review slot games';
+const description = 'Our slot review method explains provider-source research, RTP verification, game maths, hands-on checks and why no score is published before testing.';
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+---
+<BaseLayout title="How We Review Slot Games: RTP, Game Maths & Testing | Slot Reviews" description={description}>
+  <SiteHeader active="methodology" />
+  <main class="slot-page">
+    <div class="slot-page__wrap">
+      <header class="slot-page__intro">
+        <p class="slot-eyebrow">EDITORIAL STANDARD / SLOT GAMES</p>
+        <h1>{title}.</h1>
+        <p>We separate what a game publisher says, what a specific casino version displays and what our editors have actually checked. These are different evidence levels and are never merged into one unsupported rating.</p>
+        <nav class="slot-page__subnav" aria-label="Related sections">
+          <a href="/slots/">Slot database</a><a href="/providers/">Providers</a><a href="/mechanics/">Mechanics</a><a href="/methodology/">Casino review method</a>
+        </nav>
+      </header>
+      <section class="slot-method__principle">
+        <p class="slot-eyebrow">OUR CORE RULE</p>
+        <h2>A provider figure is not a casino test.</h2>
+        <p>An RTP on a studio’s public game page is a provider-published reference. It does not prove which RTP version a particular operator has enabled. A game card or source profile is not a hands-on review, and neither is a prediction of a player’s result.</p>
+      </section>
+      <section class="slot-method__grid">
+        <article>
+          <span>01 / SOURCE RESEARCH</span><h2>Start with primary documents</h2>
+          <p>We prioritise the game provider’s official game page, rule sheet, paytable, launch note and technical game information. A provider page is cited at the game level and the date it was checked is shown.</p>
+          <ul><li>Record the game name, studio, grid and win structure exactly as stated.</li><li>Separate confirmed rules from a launch article’s shortened feature description.</li><li>Leave a field blank or explicitly “not stated” when the source does not disclose it.</li></ul>
+        </article>
+        <article>
+          <span>02 / OPERATOR VERSION</span><h2>Verify the exact game build</h2>
+          <p>To make a casino-specific claim, we must inspect the game provided by that operator, on the exact domain and in the relevant market. The game information panel, loading screen or paytable may show a different RTP variant from the provider’s general page.</p>
+          <ul><li>Record the operator, domain, access market, game title and review date.</li><li>Capture the RTP and rule text displayed by that version, if disclosed.</li><li>Do not transfer the result to another brand, domain, country or operator group.</li></ul>
+        </article>
+        <article>
+          <span>03 / HANDS-ON CHECK</span><h2>Test usability, not luck</h2>
+          <p>Where legal access and a suitable demo or free-play mode exist, we can check navigation, help screens, paytable clarity, control behaviour, localisation and responsive rendering. A short session cannot establish the true probability of a rare feature or validate theoretical RTP.</p>
+          <ul><li>Record device, browser, viewport, language and game version.</li><li>Check that rules, symbols, controls and feature descriptions are understandable.</li><li>Do not use a small sample of spins to estimate long-run return or predict outcomes.</li></ul>
+        </article>
+        <article>
+          <span>04 / EVIDENCE RECORD</span><h2>Make every claim traceable</h2>
+          <p>Each material number or rule should be linked to the source that supports it. When an operator-specific game panel differs from a provider page, we preserve both values and explain the scope instead of silently overwriting one with the other.</p>
+          <ul><li>Store the precise source URL and the date checked.</li><li>Identify whether the evidence is provider-published, operator-displayed or directly observed.</li><li>Mark missing, ambiguous or conflicting data as unresolved.</li></ul>
+        </article>
+      </section>
+      <section class="slot-method__section">
+        <p class="slot-eyebrow">GAME MATHS / TERMS</p><h2>Numbers that must not be confused</h2>
+        <div class="slot-method__table">
+          <article><h3>RTP</h3><p>Theoretical return to player over a very large number of game rounds under a specified configuration. It is not a promise or an individual-session forecast.</p></article>
+          <article><h3>Hit frequency</h3><p>A provider’s or game’s stated frequency of winning results under its definition. It does not mean the same thing as bonus-feature frequency and does not show the size of wins.</p></article>
+          <article><h3>Volatility / variance</h3><p>A description of how results are distributed or fluctuate. We state a volatility label only when the reviewed source supports it; we do not invent a rating from a game’s theme or maximum payout.</p></article>
+          <article><h3>Maximum win</h3><p>A game-defined or provider-stated upper payout figure, with its exact conditions and scope. A headline multiple should not be interpreted as an expected result.</p></article>
+          <article><h3>Highest observed win</h3><p>A reported observation, not necessarily a hard cap or a mathematical maximum. We label it “observed” rather than converting it to “max win”.</p></article>
+          <article><h3>Max exposure</h3><p>A provider term describing the maximum displayed exposure or risk parameter. It is not interchangeable with an overall maximum payout.</p></article>
+        </div>
+      </section>
+      <section class="slot-method__section">
+        <p class="slot-eyebrow">PUBLISHING THRESHOLD</p><h2>When do we publish an actual review?</h2>
+        <p>A source profile can be published when the official game identity and cited features are documented. A hands-on review requires a verifiable game build and a recorded test protocol. A score is withheld until the evidence is sufficient to assess the stated review dimensions; we do not assign a numerical score to a game that we have only read about.</p>
+        <div class="slot-method__rule"><strong>Current catalogue status:</strong> provider-source research. No casino-hosted game build, operator-specific RTP setting or real-money session is claimed to have been independently tested unless a game profile explicitly records that evidence.</div>
+        <p>Our casino/operator review framework is separate. See the <a href="/methodology/">casino review methodology</a> for legal-entity, licence, domain, terms and operator-level evidence.</p>
+      </section>
+      <p class="slot-directory__evidence">This method is updated when the editorial process changes. See the <a href="/editorial-standards/">editorial standards</a> and <a href="/editorial-updates/">dated editorial updates</a>.</p>
+    </div>
+  </main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    mainEntityOfPage: canonicalUrl,
+    publisher: { '@type': 'Organization', name: 'Slot Reviews', url: 'https://slot-reviews.com' }
+  })} />
+</BaseLayout>

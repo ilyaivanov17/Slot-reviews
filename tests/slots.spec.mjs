@@ -364,3 +364,26 @@ test.describe('Responsive slot-first experience', () => {
     await expect(page.locator('#slot-mechanic')).toBeVisible();
   });
 });
+
+
+test.describe('Slot review methodology', () => {
+  for (const item of [
+    { route: '/slot-methodology/', language: 'en', title: /How we research and review slot games/i },
+    { route: '/de/slot-methodology/', language: 'de', title: /So recherchieren und prüfen wir Spielautomaten/i }
+  ]) {
+    test(item.language + ': slot methodology distinguishes evidence from hands-on review', async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('main h1')).toContainText(item.title);
+      await expect(page.locator('main')).toContainText(/provider-published RTP|vom Anbieter veröffentlichter RTP/i);
+      await expect(page.locator('main')).toContainText(/casino-specific configuration|Casino-spezifische Konfiguration/i);
+      await expect(page.locator('main')).toContainText(/max exposure|Max Exposure/i);
+      await expect(page.locator('main')).toContainText(/no rating|keine Bewertung/i);
+      await expect(page.locator('main')).toContainText(/hands-on|Praxistest/i);
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(item.route, 'https://slot-reviews.com').toString());
+      const alternateRoute = item.language === 'de' ? '/slot-methodology/' : '/de/slot-methodology/';
+      await expect(page.locator('link[rel="alternate"][hreflang="' + (item.language === 'de' ? 'en' : 'de') + '"]')).toHaveAttribute('href', new URL(alternateRoute, 'https://slot-reviews.com').toString());
+    });
+  }
+});

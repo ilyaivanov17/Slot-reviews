@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import '../../styles/slot-database.css';
+const title = 'So recherchieren und prüfen wir Spielautomaten';
+const description = 'Unsere Methodik für Slot-Recherchen erklärt Herstellerquellen, RTP-Prüfung, Spielmathematik, Praxistests und warum wir vor einer Prüfung keine Bewertung veröffentlichen.';
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+---
+<BaseLayout title="Methodik für Slot-Reviews: RTP, Spielmathematik & Praxistests | Slot Reviews" description={description} lang="de">
+  <SiteHeader active="methodology" />
+  <main class="slot-page">
+    <div class="slot-page__wrap">
+      <header class="slot-page__intro">
+        <p class="slot-eyebrow">REDAKTIONSSTANDARD / SLOT-SPIELE</p>
+        <h1>{title}.</h1>
+        <p>Wir unterscheiden zwischen Angaben des Spieleherstellers, einer bestimmten Casino-Spielversion und dem, was unsere Redaktion tatsächlich geprüft hat. Das sind unterschiedliche Nachweisstufen, die nicht zu einer unbelegten Bewertung vermischt werden.</p>
+        <nav class="slot-page__subnav" aria-label="Verwandte Bereiche">
+          <a href="/de/slots/">Slot-Datenbank</a><a href="/de/providers/">Anbieter</a><a href="/de/mechanics/">Mechaniken</a><a href="/de/methodology/">Casino-Methodik</a>
+        </nav>
+      </header>
+      <section class="slot-method__principle">
+        <p class="slot-eyebrow">UNSERE GRUNDREGEL</p>
+        <h2>Eine Anbieterangabe ist kein Casino-Test.</h2>
+        <p>Ein RTP-Wert auf der öffentlichen Spieleseite eines Studios ist eine veröffentlichte Referenz. Er belegt nicht, welche RTP-Variante ein bestimmter Betreiber aktiviert hat. Eine Spieleseite auf Basis von Quellen ist kein Praxistest und keine Prognose für das Ergebnis einzelner Spielrunden.</p>
+      </section>
+      <section class="slot-method__grid">
+        <article>
+          <span>01 / QUELLENRECHERCHE</span><h2>Mit Primärquellen beginnen</h2>
+          <p>Wir bevorzugen die offizielle Spieleseite des Herstellers, Regelwerk, Auszahlungstabelle, Veröffentlichungsmitteilung und technische Spielinformationen. Die Herstellerquelle wird direkt am Spielprofil verlinkt und mit dem Prüfdatum versehen.</p>
+          <ul><li>Spielname, Studio, Raster und Gewinnstruktur exakt wie veröffentlicht erfassen.</li><li>Bestätigte Regeln von verkürzten Feature-Beschreibungen in Veröffentlichungsartikeln trennen.</li><li>Felder leer lassen oder ausdrücklich als „nicht angegeben“ kennzeichnen, wenn die Quelle keine Angaben enthält.</li></ul>
+        </article>
+        <article>
+          <span>02 / CASINO-VERSION</span><h2>Die konkrete Spielversion prüfen</h2>
+          <p>Eine casino-spezifische Aussage setzt voraus, dass wir das Spiel dieses Betreibers auf der exakten Domain und im betreffenden Markt prüfen. Das Informationsfenster, der Ladebildschirm oder die Auszahlungstabelle können eine andere RTP-Variante als die allgemeine Herstellerseite zeigen.</p>
+          <ul><li>Betreiber, Domain, Zugangsmarkt, Spieltitel und Prüfdatum festhalten.</li><li>Den vom konkreten Spiel angezeigten RTP-Wert und Regeltext dokumentieren, sofern offengelegt.</li><li>Das Ergebnis nicht auf andere Marken, Domains, Länder oder Unternehmensgruppen übertragen.</li></ul>
+        </article>
+        <article>
+          <span>03 / PRAXISTEST</span><h2>Bedienbarkeit prüfen, nicht das Glück</h2>
+          <p>Wenn ein rechtmäßiger Zugang und ein geeigneter Demo- oder Freispiele-Modus verfügbar sind, können wir Navigation, Hilfebereiche, Verständlichkeit der Auszahlungstabelle, Steuerung, Lokalisierung und Darstellung auf verschiedenen Geräten prüfen. Eine kurze Sitzung kann weder die tatsächliche Wahrscheinlichkeit seltener Features noch den theoretischen RTP bestätigen.</p>
+          <ul><li>Gerät, Browser, Viewport, Sprache und Spielversion protokollieren.</li><li>Prüfen, ob Regeln, Symbole, Steuerung und Feature-Erklärungen verständlich sind.</li><li>Eine kleine Stichprobe von Spins nicht zur Schätzung des Langzeit-RTP oder zur Vorhersage von Ergebnissen verwenden.</li></ul>
+        </article>
+        <article>
+          <span>04 / NACHWEIS</span><h2>Jede Aussage nachvollziehbar machen</h2>
+          <p>Jede wesentliche Zahl und Regel muss auf eine Quelle zurückgeführt werden können. Wenn die angezeigte Casino-Version von der Herstellerseite abweicht, bewahren wir beide Werte und erläutern ihren Geltungsbereich, statt einen davon stillschweigend zu ersetzen.</p>
+          <ul><li>Genaue Quell-URL und Prüfdatum speichern.</li><li>Herstellerangabe, Betreiberanzeige und direkte Beobachtung als Nachweisarten kennzeichnen.</li><li>Fehlende, unklare oder widersprüchliche Angaben als ungeklärt markieren.</li></ul>
+        </article>
+      </section>
+      <section class="slot-method__section">
+        <p class="slot-eyebrow">SPIELMATHEMATIK / BEGRIFFE</p><h2>Zahlen, die nicht verwechselt werden dürfen</h2>
+        <div class="slot-method__table">
+          <article><h3>RTP</h3><p>Theoretischer Rückzahlungswert über eine sehr große Anzahl von Spielrunden und unter einer bestimmten Konfiguration. Er ist weder Versprechen noch Prognose für eine einzelne Sitzung.</p></article>
+          <article><h3>Trefferhäufigkeit</h3><p>Vom Anbieter oder Spiel definierte Häufigkeit von Gewinnereignissen. Sie ist nicht dasselbe wie die Häufigkeit eines Bonus-Features und sagt nichts über die Höhe der Gewinne aus.</p></article>
+          <article><h3>Volatilität / Varianz</h3><p>Beschreibt, wie stark Ergebnisse schwanken oder verteilt sind. Wir nennen eine Volatilitätsstufe nur, wenn die geprüfte Quelle sie belegt; aus Thema oder Maximalgewinn wird keine Einstufung abgeleitet.</p></article>
+          <article><h3>Maximalgewinn</h3><p>Eine vom Spiel oder Hersteller angegebene Obergrenze mit konkreten Bedingungen und Geltungsbereich. Ein beworbener Multiplikator ist kein erwartetes Ergebnis.</p></article>
+          <article><h3>Höchster beobachteter Gewinn</h3><p>Ein veröffentlichter Beobachtungswert, nicht zwingend eine mathematische Obergrenze. Wir kennzeichnen ihn als „beobachtet“ und nicht als allgemeinen Maximalgewinn.</p></article>
+          <article><h3>Max Exposure</h3><p>Ein Herstellerbegriff für eine maximale Exposition oder einen Risikoparameter. Er ist nicht mit dem maximalen Gesamtauszahlungswert gleichzusetzen.</p></article>
+        </div>
+      </section>
+      <section class="slot-method__section">
+        <p class="slot-eyebrow">VERÖFFENTLICHUNGSSCHWELLE</p><h2>Wann veröffentlichen wir eine echte Spielbewertung?</h2>
+        <p>Ein Quellenprofil kann erscheinen, wenn die offizielle Spielidentität und die belegten Funktionen dokumentiert sind. Für einen Praxistest benötigen wir eine nachvollziehbare Spielversion und ein protokolliertes Testverfahren. Eine Punktzahl bleibt zurückgehalten, bis die Nachweise eine Bewertung der genannten Kriterien zulassen. Wir vergeben keine numerische Bewertung für ein Spiel, über das wir lediglich gelesen haben.</p>
+        <div class="slot-method__rule"><strong>Aktueller Katalogstatus:</strong> Recherche anhand von Herstellerquellen. Es wird nicht behauptet, dass eine von einem Casino bereitgestellte Spielversion, deren RTP-Einstellung oder eine Echtgeld-Sitzung unabhängig getestet wurde, sofern ein Spielprofil diesen Nachweis nicht ausdrücklich ausweist.</div>
+        <p>Unsere Methodik für Casino- und Betreiberprofile ist davon getrennt. Siehe die <a href="/de/methodology/">Casino-Methodik</a> für Rechtsträger, Lizenzen, Domains, Vertragsbedingungen und Nachweise auf Betreiberebene.</p>
+      </section>
+      <p class="slot-directory__evidence">Diese Methodik wird aktualisiert, wenn sich der redaktionelle Prozess ändert. Siehe auch unsere <a href="/de/editorial-standards/">Redaktionsstandards</a> und <a href="/de/editorial-updates/">datierten redaktionellen Änderungen</a>.</p>
+    </div>
+  </main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    mainEntityOfPage: canonicalUrl,
+    publisher: { '@type': 'Organization', name: 'Slot Reviews', url: 'https://slot-reviews.com' }
+  })} />
+</BaseLayout>

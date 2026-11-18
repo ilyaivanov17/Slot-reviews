@@ -15,6 +15,7 @@ export const translatedRoutes = [
   '/slots/',
   '/providers/',
   '/mechanics/',
+  '/slot-methodology/',
   '/providers/pragmatic-play/',
   '/providers/netent/',
   '/providers/play-n-go/',
