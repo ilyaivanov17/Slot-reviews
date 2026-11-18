@@ -93,18 +93,23 @@ test.describe('Slot source profiles', () => {
   test('published NetEnt RTP values are labelled as provider references', async ({ page }) => {
     await page.goto('/slots/starburst/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('96.08%');
+    await expect(page.locator('.slot-profile__math')).toContainText('23% hit frequency');
     await expect(page.locator('.slot-profile__facts')).toContainText(/provider/i);
     await expect(page.locator('.slot-profile__evidence')).toContainText('Casino-level RTP variants have not been verified');
 
     await page.goto('/slots/gonzos-quest/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('95.97%');
+    await expect(page.locator('.slot-profile__math')).toContainText('41% hit frequency');
+    await expect(page.locator('.slot-profile__math')).toContainText('15×');
 
     await page.goto('/slots/jammin-jars/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('96.83% / 94.25%');
+    await expect(page.locator('.slot-profile__math')).toContainText('19,998.5×');
     await expect(page.locator('.slot-profile__evidence')).toContainText('RTP may vary per casino');
 
     await page.goto('/slots/pink-elephants/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('96.1%');
+    await expect(page.locator('.slot-profile__math')).toContainText('8,200×');
   });
 
   test('games without a provider-published RTP show an explicit missing-data state', async ({ page }) => {

@@ -15,6 +15,7 @@ export type SlotRecord = {
   providerRtp: string | null;
   rtpNote: { en: string; de: string };
   maxWin: string | null;
+  gameMath?: { en: string; de: string };
   volatility: { en: string; de: string };
   summary: { en: string; de: string };
   features: { en: string[]; de: string[] };
@@ -33,13 +34,14 @@ export const slots: SlotRecord[] = [
     providerSlug: 'pragmatic-play',
     format: 'Video slot',
     grid: '5 reels × 6 rows',
-    paylines: 'Pay anywhere (8+ matching symbols)',
+    paylines: '20 paylines; pay anywhere (8+ matching symbols)',
     providerRtp: null,
     rtpNote: {
       en: 'The provider release article reviewed does not state an RTP percentage. Operator-specific configurations have not been checked.',
       de: 'Der geprüfte Veröffentlichungsartikel des Anbieters nennt keinen RTP-Prozentsatz. Betreiberbezogene Konfigurationen wurden nicht geprüft.'
     },
     maxWin: null,
+    gameMath: { en: '20 paylines; wins start from 8 matching symbols anywhere; 4+ Zeus Scatters trigger the bonus; multiplier symbols range from 2× to 500×.', de: '20 Gewinnlinien; Gewinne ab 8 passenden Symbolen an beliebiger Position; ab 4 Zeus-Scattern startet der Bonus; Multiplikator-Symbole reichen von 2× bis 500×.' },
     volatility: { en: 'Described by the provider as high volatility', de: 'Vom Anbieter als hohe Volatilität beschrieben' },
     summary: {
       en: 'A 5×6 cascading slot in which symbol matches can trigger multipliers that are collected during a win sequence.',
@@ -76,7 +78,8 @@ export const slots: SlotRecord[] = [
       en: 'The provider launch article reviewed does not state an RTP percentage. Operator-specific configurations have not been checked.',
       de: 'Der geprüfte Launch-Artikel des Anbieters nennt keinen RTP-Prozentsatz. Betreiberbezogene Konfigurationen wurden nicht geprüft.'
     },
-    maxWin: null,
+    maxWin: '21,175×',
+    gameMath: { en: '6×5 grid; 4+ scatters trigger 10 free spins; provider-stated potential win up to 21,175× the original bet.', de: '6×5-Raster; ab 4 Scattern gibt es 10 Freispiele; vom Anbieter genanntes Gewinnpotenzial bis zum 21.175-Fachen des ursprünglichen Einsatzes.' },
     volatility: { en: 'Described by the provider as high volatility', de: 'Vom Anbieter als hohe Volatilität beschrieben' },
     summary: {
       en: 'A candy-themed 6×5 slot built around tumbling symbol groups and a free-spins feature with multipliers.',
@@ -114,6 +117,7 @@ export const slots: SlotRecord[] = [
       de: '96,08 % ist der auf der Spieleseite von NetEnt veröffentlichte RTP-Wert. Er dient als Anbieterreferenz und bestätigt nicht, dass jedes Casino diese Konfiguration anbietet.'
     },
     maxWin: '800×',
+    gameMath: { en: 'Provider lists 23% hit frequency, 10 paylines, 96.08% RTP reference, and max payout of 800×. Minimum and maximum bets on the page: €0.10 / €100.', de: 'Der Anbieter nennt 23 % Trefferhäufigkeit, 10 Gewinnlinien, 96,08 % RTP-Referenz und eine maximale Auszahlung von 800×. Min-/Maximal-Einsatz auf der Seite: 0,10 € / 100 €.' },
     volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
     summary: {
       en: 'A 5×3 classic slot featuring expanding Wild symbols and respins when the Wild feature activates.',
@@ -150,6 +154,7 @@ export const slots: SlotRecord[] = [
       de: '95,97 % ist der auf der Spieleseite von NetEnt veröffentlichte RTP-Wert. Er ist eine Anbieterreferenz und bestätigt keine betreiberspezifische Spielversion.'
     },
     maxWin: '2,200×',
+    gameMath: { en: 'Provider lists 41% hit frequency, 20 paylines and 95.97% RTP reference. Main-game multiplier caps at 5×; Free Falls provides 10 spins and can raise the multiplier to 15×.', de: 'Der Anbieter nennt 41 % Trefferhäufigkeit, 20 Gewinnlinien und 95,97 % RTP-Referenz. Der Multiplikator im Hauptspiel ist auf 5× begrenzt; Free Falls bietet 10 Freispiele und kann den Multiplikator auf 15× erhöhen.' },
     volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
     summary: {
       en: 'An adventure-themed slot using the Avalanche mechanic: winning symbols disappear and new symbols fall into the grid.',
@@ -258,6 +263,7 @@ export const slots: SlotRecord[] = [
       de: 'Die geprüfte offizielle Produktseite nennt keinen RTP-Prozentsatz. Casino-spezifische Konfigurationen wurden nicht geprüft.'
     },
     maxWin: '150,000×',
+    gameMath: { en: 'Provider lists 20+ features, Scatter Pays, a maximum win of 150,000×, and a stated bet range of €0.10–€6 on the product page.', de: 'Der Anbieter nennt mehr als 20 Funktionen, Scatter Pays, einen Maximalgewinn von 150.000× und auf der Produktseite einen Einsatzbereich von 0,10 € bis 6 €.' },
     volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
     summary: {
       en: 'A feature-heavy sequel built around Scatter Pays and interacting bonus functions.',
@@ -294,6 +300,7 @@ export const slots: SlotRecord[] = [
       de: 'Die geprüfte offizielle Produktseite nennt keinen RTP-Prozentsatz. Casino-spezifische Versionen wurden nicht geprüft.'
     },
     maxWin: '10,000×',
+    gameMath: { en: 'Provider describes a 6×7 grid and potential maximum of 10,000× stake; the product includes CollectR, grid expansion, symbol upgrades and bonus / super-bonus features.', de: 'Der Anbieter beschreibt ein 6×7-Raster und ein Gewinnpotenzial bis zum 10.000-Fachen des Einsatzes; enthalten sind CollectR, Raster-Erweiterung, Symbol-Upgrades sowie Bonus- und Superbonus-Funktionen.' },
     volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
     summary: {
       en: 'A grid-based slot combining the CollectR mechanic, an expanding play area and symbol upgrades.',
@@ -329,7 +336,8 @@ export const slots: SlotRecord[] = [
       en: 'Push Gaming states that RTP may vary per casino and publishes 96.83% and 94.25% on its game page. The setting used by an individual casino must be checked in that game’s information panel or loading screen.',
       de: 'Push Gaming weist darauf hin, dass der RTP je nach Casino variieren kann, und veröffentlicht 96,83 % und 94,25 % auf der Spieleseite. Die Einstellung eines einzelnen Casinos muss im Spiel-Informationsfenster oder Ladebildschirm geprüft werden.'
     },
-    maxWin: null,
+    maxWin: '19,998.5× observed',
+    gameMath: { en: 'Provider lists two RTP references (96.83% and 94.25%), high volatility and a highest observed win of 19,998.5×. This is an observed maximum, not a guaranteed cap.', de: 'Der Anbieter nennt zwei RTP-Referenzen (96,83 % und 94,25 %), hohe Volatilität und einen höchsten beobachteten Gewinn von 19.998,5×. Dies ist kein garantierter Maximalwert.' },
     volatility: { en: 'High (provider-stated)', de: 'Hoch (Angabe des Anbieters)' },
     summary: {
       en: 'An 8×8 cascading cluster slot in which Jam Jars act as Wild and Scatter symbols and carry multipliers.',
@@ -369,6 +377,7 @@ export const slots: SlotRecord[] = [
       de: '96,1 % ist der aktuell auf der offiziellen Spieleseite von Thunderkick angegebene RTP. Casino-spezifische Versionen oder alternative Einstellungen wurden nicht geprüft.'
     },
     maxWin: null,
+    gameMath: { en: 'Provider lists 96.1% RTP, high volatility, six reels, 4,096 pay lines and max exposure of 8,200×.', de: 'Der Anbieter nennt 96,1 % RTP, hohe Volatilität, sechs Walzen, 4.096 Gewinnlinien und ein Max Exposure von 8.200×.' },
     volatility: { en: 'High (provider-stated)', de: 'Hoch (Angabe des Anbieters)' },
     summary: {
       en: 'A six-reel slot featuring Mystery Scatter, free spins, symbol transformations and retriggers.',

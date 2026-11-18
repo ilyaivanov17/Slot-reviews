@@ -15,6 +15,7 @@ const copy = de ? {
   max: 'MAXIMALGEWINN (ANBIETERANGABE)',
   volatility: 'VOLATILITÄT',
   features: 'Spielmechanik und Funktionen',
+  math: 'Spielmathematik und Anbieterangaben',
   source: 'Primärquelle des Anbieters',
   checked: 'Quelle zuletzt geprüft',
   evidence: 'Was diese Seite bestätigt — und was nicht',
@@ -32,6 +33,7 @@ const copy = de ? {
   max: 'MAX WIN (PROVIDER-STATED)',
   volatility: 'VOLATILITY',
   features: 'Mechanics and features',
+  math: 'Game maths published by the provider',
   source: 'Primary provider source',
   checked: 'Source last checked',
   evidence: 'What this page does — and does not — verify',
@@ -60,6 +62,7 @@ const copy = de ? {
     {slot.maxWin && <article><span>{copy.max}</span><strong>{slot.maxWin}</strong></article>}
     <article><span>{copy.volatility}</span><strong>{de ? slot.volatility.de : slot.volatility.en}</strong></article>
   </section>
+  {slot.gameMath && <section class="slot-profile__math"><h2>{copy.math}</h2><p>{de ? slot.gameMath.de : slot.gameMath.en}</p><small>{de ? "Angaben des Spieleherstellers; die Konfiguration eines bestimmten Casinos ist damit nicht bestätigt." : "Provider-published data; this does not confirm the configuration used by any particular casino."}</small></section>}
   <section class="slot-profile__content">
     <div>
       <h2>{copy.features}</h2>
