@@ -131,7 +131,7 @@ export const slots: SlotRecord[] = [
     mechanics: [
       { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
       { slug: 'respins', en: 'Respins', de: 'Respins' },
-      { slug: 'paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
+      { slug: 'paylines', en: 'Paylines', de: 'Gewinnlinien' }
     ],
     sourceUrl: 'https://beta.netent.com/games/starburst',
     sourceLabel: 'NetEnt — Starburst official game page',
@@ -206,7 +206,7 @@ export const slots: SlotRecord[] = [
     mechanics: [
       { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
       { slug: 'expanding-symbols', en: 'Expanding symbols', de: 'Expandierende Symbole' },
-      { slug: 'paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
+      { slug: 'paylines', en: 'Paylines', de: 'Gewinnlinien' }
     ],
     sourceUrl: 'https://www.playngo.com/post/a-complete-guide-on-how-to-play-book-of-dead',
     sourceLabel: "Play'n GO — Book of Dead official game guide",

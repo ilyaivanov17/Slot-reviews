@@ -28,6 +28,7 @@ export const translatedRoutes = [
   '/mechanics/pay-anywhere/',
   '/mechanics/wilds/',
   '/mechanics/respins/',
+  '/mechanics/paylines/',
   '/mechanics/avalanche/',
   '/mechanics/cascades/',
   '/mechanics/expanding-symbols/',
