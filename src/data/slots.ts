@@ -166,6 +166,7 @@ export const slots: SlotRecord[] = [
       de: ['Bei Avalanche werden Gewinnsymbole ersetzt, statt neue Walzen zu drehen', 'Multiplikatoren können bei aufeinanderfolgenden Treffern steigen', 'Der Anbieter nennt einen maximalen Gewinn von 2.200×']
     },
     mechanics: [
+      { slug: 'paylines', en: 'Paylines', de: 'Gewinnlinien' },
       { slug: 'avalanche', en: 'Avalanche', de: 'Avalanche' },
       { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
       { slug: 'cascades', en: 'Cascading symbols', de: 'Kaskadierende Symbole' }
@@ -200,8 +201,8 @@ export const slots: SlotRecord[] = [
       de: 'Ein ägyptisch gestalteter Slot mit 5×3-Raster, bei dem mindestens drei Scatter Freispiele mit einem expandierenden Symbol auslösen.'
     },
     features: {
-      en: ['Five reels, three rows and 10 paylines', 'Three or more scatters trigger 10 free spins', 'A special expanding symbol is selected for the free-spins round'],
-      de: ['Fünf Walzen, drei Reihen und 10 Gewinnlinien', 'Mindestens drei Scatter lösen 10 Freispiele aus', 'Für die Freispiele wird ein spezielles expandierendes Symbol ausgewählt']
+      en: ['Five reels, three rows and 1–10 selectable paylines', 'Three or more scatters trigger 10 free spins', 'A special expanding symbol is selected for the free-spins round'],
+      de: ['Fünf Walzen, drei Reihen und 1–10 auswählbare Gewinnlinien', 'Mindestens drei Scatter lösen 10 Freispiele aus', 'Für die Freispiele wird ein spezielles expandierendes Symbol ausgewählt']
     },
     mechanics: [
       { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },

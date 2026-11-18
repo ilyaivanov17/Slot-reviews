@@ -98,6 +98,7 @@ test.describe('Slot source profiles', () => {
     await page.goto('/slots/gates-of-olympus/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__math')).toContainText('20 paylines');
     await expect(page.locator('.slot-profile__math')).toContainText('2× to 500×');
+    await expect(page.locator('.slot-profile__math')).toContainText('15 free spins');
 
     await page.goto('/slots/sweet-bonanza/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('21,175×');
