@@ -132,7 +132,7 @@ export const slots: SlotRecord[] = [
       { slug: 'respins', en: 'Respins', de: 'Respins' },
       { slug: 'fixed-paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
     ],
-    sourceUrl: 'https://netent.com/games/starburst/',
+    sourceUrl: 'https://beta.netent.com/games/starburst',
     sourceLabel: 'NetEnt — Starburst official game page',
     checkedOn: '2026-11-18',
     evidenceNote: {
