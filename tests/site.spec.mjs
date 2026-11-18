@@ -412,7 +412,7 @@ test.describe('Bilingual Regulatory Watch evidence database', () => {
       await expect(page.locator('.watch-follow-card')).toHaveCount(5);
 
       await expect(page.locator('.watch-review-deadline')).toHaveCount(18);
-      // Four records checked on 17 November remain current until 17 December; the other 14 records checked on 10 November are due on 10 December.
+      // Twelve records checked on 10 November are due on 10 December; six records checked on 17–18 November remain current.
       await expect(page.locator('#watch-888-ukgc-39028 .watch-review-deadline')).toContainText(item.currentLabel);
       await expect(page.locator('#watch-888-ukgc-39028 .watch-review-deadline')).toContainText(item.daysLeft);
       await expect(page.locator('#watch-freshness')).toBeVisible();
@@ -426,9 +426,9 @@ test.describe('Bilingual Regulatory Watch evidence database', () => {
       await expect(page.locator('#watch-ukgc-stars-interactive-39108 .watch-review-deadline')).toContainText(item.currentLabel);
 
       await page.locator('#watch-freshness').selectOption('due');
-      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(14);
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(12);
       await page.locator('#watch-freshness').selectOption('current');
-      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(4);
+      await expect(page.locator('[data-watch-record]:visible')).toHaveCount(6);
       await page.locator('#watch-freshness').selectOption('due');
 
       const directory = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
