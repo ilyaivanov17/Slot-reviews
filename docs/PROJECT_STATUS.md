@@ -18,7 +18,7 @@
 | GitHub Actions CI | BLOCKED | Repeated `Site checks` runs fail before any step: `runner_id=0`, empty runner name, `steps=[]`; see #52. |
 | Sitemap / Search Console | MONITOR | Exact sitemap row returns 40 submitted, 0 errors/warnings; last Google download 16 Nov, before 18 Nov release. Live sitemap/build each show 45; wait for recrawl. |
 | Responsive visual QA | OPTIONAL / BLOCKED | Automated viewport tests passed on PR #62 and six EN/DE casino Preview routes were manually approved for PR #66. The eight PR #62 screenshot images have not been independently inspected here. |
-| Stage 3 guide parity | IN PROGRESS | Focused EN/DE bonus-guide improvement in PR #67: the German version now includes the same interactive wagering calculator as English; owner tests/Preview pending. |
+| Stage 3 guide parity | IN PROGRESS | PR #67 adds the EN/DE bonus-calculator parity fix; Cloudflare Preview build succeeded for head `2958365`; owner Codespaces tests and route-level visual review pending. |
 
 ## 2. Production baseline — verified
 
@@ -41,14 +41,17 @@ Previous production baseline PR #62 remains relevant for the responsive header/t
 
 ### PR #67 — German bonus wagering calculator parity (in progress)
 
-- **Status:** OPEN — source and bilingual Playwright coverage added; owner-run test and current-head Preview acceptance pending.
+- **Status:** OPEN — source and bilingual Playwright coverage added; Cloudflare Preview build succeeded for current head; owner-run test and route-level visual acceptance pending.
 - **PR:** https://github.com/ilyaivanov17/Slot-reviews/pull/67
 - **Branch:** `docs/status-checkpoint-2026-11-18` (also carries the current roadmap/status refresh).
+- **Current head:** `29583659a3383d883790593e0dbcca08e4232c78`.
 - **Change:** the English bonus-terms guide already provides an interactive calculator for bonus amount, deposit amount, wagering multiplier and calculation basis. The German guide previously supplied static examples only. A German-localized equivalent now uses the same calculation logic and safeguards, with localized field labels, number formatting, error messages and disclaimers.
 - **Tests added:** two Playwright cases exercise both locale routes, initial calculation, multiplier change, combined deposit+bonus basis, disabled/enabled deposit field and negative-value validation.
 - **Files:** `src/pages/de/guides/bonus-terms.astro`, `tests/site.spec.mjs`, `docs/PROJECT_STATUS.md`, `docs/PROJECT_ROADMAP.md`.
 - **Validation:** not run in this chat (no Codespaces terminal). Owner must run focused tests and full `npm test` on the latest PR head; no test result is claimed yet.
-- **Preview / Production:** waiting for a current-head Cloudflare Preview and visual review. No Production deploy or merge.
+- **Cloudflare Preview build:** **Success** for current head `2958365`; Build ID `eed72cd4-7dbb-400f-b8a7-8e46c3a17848` (Preview environment). Current route-level visual review is still pending; this chat's web fetch could not open the Worker Preview hostname.
+- **GitHub Actions:** run `44285843613` failed before steps; `runner_id=0`, empty runner name, `steps=[]`. Tracked in #52.
+- **Production:** no Production deploy or merge.
 
 ### PR #56 — German review checklist language clarity (completed)
 
@@ -266,3 +269,12 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - Tests not run by this chat. Owner-run focused and full Codespaces validation is pending on the current PR head; current-head Cloudflare Preview is also pending.
 - No new pages, locales, markets, tracking, DNS, redirects, sitemap changes or Production actions.
 - Stage 1 still awaits Google URL Inspection and a post-18-November sitemap download. The calculator parity fix does not depend on GSC demand and does not broaden publication scope.
+
+
+### 2026-11-18 — PR #67 Preview build checkpoint (10:35 UTC)
+
+- Current PR head: `29583659a3383d883790593e0dbcca08e4232c78`.
+- Cloudflare Workers Preview build: **Success**; Build ID `eed72cd4-7dbb-400f-b8a7-8e46c3a17848`.
+- This proves the current branch built in the Preview environment, not that the UI has been manually inspected or Production deployed.
+- GitHub Actions run `44285843613` failed before the first step with `runner_id=0`, empty runner name and `steps=[]`; see #52.
+- Owner Codespaces focused/full Playwright run and visual review of the current-head DE bonus calculator remain pending.
