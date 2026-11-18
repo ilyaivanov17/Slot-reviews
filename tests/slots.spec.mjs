@@ -29,7 +29,10 @@ const slugs = [
   'money-train-4',
   'pirots-3',
   'jammin-jars',
-  'pink-elephants'
+  'pink-elephants',
+  'the-dog-house',
+  'big-bass-bonanza',
+  'big-bass-bonanza-1000'
 ];
 
 test.describe('Bilingual slot database', () => {
@@ -41,7 +44,7 @@ test.describe('Bilingual slot database', () => {
       await expect(page.locator('.primary-nav')).toContainText(/Slots|Mechaniken/i);
       await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page.locator('.header-cta')).toHaveAttribute('href', item.code === 'de' ? '/de/slots/' : '/slots/');
-      await expect(page.locator('[data-slot-card]')).toHaveCount(10);
+      await expect(page.locator('[data-slot-card]')).toHaveCount(13);
       if (item.code === 'de') {
         await expect(page.locator('[data-slot-card]').first()).toContainText(/Walzen|Raster/);
       }
@@ -60,7 +63,7 @@ test.describe('Bilingual slot database', () => {
 
       await search.fill('');
       await provider.selectOption('pragmatic-play');
-      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(5);
       await expect(page).toHaveURL(/provider=pragmatic-play/);
 
       await provider.selectOption('');
@@ -70,7 +73,7 @@ test.describe('Bilingual slot database', () => {
 
       await page.locator('#slot-reset').click();
       await expect(page.locator('[data-slot-card]:visible')).toHaveCount(10);
-      await expect(page.locator('#slot-count')).toContainText('10');
+      await expect(page.locator('#slot-count')).toContainText('13');
       await expect(page).not.toHaveURL(/provider=|mechanic=|q=/);
 
       await page.goto(item.directory + '?provider=netent', { waitUntil: 'domcontentloaded' });
@@ -126,6 +129,18 @@ test.describe('Slot source profiles', () => {
   }
 
   test('published provider game maths is separated from verified casino configurations', async ({ page }) => {
+    await page.goto('/slots/the-dog-house/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('6,750×');
+    await expect(page.locator('.slot-profile__evidence a').filter({ hasText: 'launch article' })).toBeVisible();
+
+    await page.goto('/slots/big-bass-bonanza/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__math')).toContainText('10, 15 or 20 free spins');
+    await expect(page.locator('.slot-profile__facts')).toContainText('2,000×');
+
+    await page.goto('/slots/big-bass-bonanza-1000/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('20,000×');
+    await expect(page.locator('.slot-profile__facts')).toContainText('1,000×');
+
     await page.goto('/slots/gates-of-olympus/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__math')).toContainText('20 paylines');
     await expect(page.locator('.slot-profile__math')).toContainText('2× to 500×');
@@ -232,7 +247,7 @@ test.describe('Casino review-stage language', () => {
 
 test.describe('Provider profile pages', () => {
   const providers = [
-    { slug: 'pragmatic-play', count: 2 },
+    { slug: 'pragmatic-play', count: 5 },
     { slug: 'netent', count: 2 },
     { slug: 'play-n-go', count: 2 },
     { slug: 'relax-gaming', count: 1 },

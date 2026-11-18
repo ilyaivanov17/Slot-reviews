@@ -81,6 +81,7 @@ const copy = de ? {
       <p><strong>{copy.checked}:</strong> {slot.checkedOn}</p>
       <p><a href={localePath('/guides/rtp-house-edge-volatility/', locale)}>{de ? 'RTP, Hausvorteil und Volatilität verstehen' : 'Understand RTP, house edge and volatility'} ↗</a></p>
       <a href={slot.sourceUrl} target="_blank" rel="noopener noreferrer">{copy.source}: {slot.sourceLabel} ↗</a>
+      {slot.additionalSources?.map((source) => <p><a href={source.url} target="_blank" rel="noopener noreferrer">{de ? source.label.de : source.label.en} ↗</a></p>)}
     </aside>
   </section>
   <p class="slot-profile__disclaimer">{copy.evidenceBody}</p>

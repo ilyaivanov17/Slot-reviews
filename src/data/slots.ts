@@ -25,6 +25,7 @@ export type SlotRecord = {
   sourceLabel: string;
   checkedOn: string;
   evidenceNote: { en: string; de: string };
+  additionalSources?: { label: { en: string; de: string }; url: string }[];
 };
 
 export const slots: SlotRecord[] = [
@@ -407,6 +408,137 @@ export const slots: SlotRecord[] = [
       de: 'RTP und Volatilität stammen von der aktuellen öffentlichen Spieleseite des Anbieters. Betreiberkonfiguration und die tatsächlich verfügbare Spielversion bleiben ungeprüft.'
     }
   },
+
+  {
+    slug: 'the-dog-house',
+    name: 'The Dog House',
+    provider: 'Pragmatic Play',
+    providerSlug: 'pragmatic-play',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '5 reels × 3 rows', de: '5 Walzen × 3 Reihen' },
+    paylines: { en: '20 paylines (provider game page)', de: '20 Gewinnlinien (Spieleseite des Anbieters)' },
+    providerRtp: null,
+    rtpNote: {
+      en: 'The official game page and launch article reviewed do not publish an RTP percentage. Casino-specific configurations have not been checked.',
+      de: 'Die geprüfte offizielle Spieleseite und der Veröffentlichungsartikel nennen keinen RTP-Prozentsatz. Casino-spezifische Konfigurationen wurden nicht geprüft.'
+    },
+    maxWin: '6,750×',
+    gameMath: {
+      en: '5×3 grid with 20 paylines. Three Bonus Paws trigger the Free Spins mode and the provider says the spin count is randomly allocated. The launch article states potential wins up to 6,750× the original stake.',
+      de: '5×3-Raster mit 20 Gewinnlinien. Drei Bonuspfoten lösen Freispiele aus; die Anzahl wird laut Anbieter zufällig vergeben. Der Veröffentlichungsartikel nennt ein Gewinnpotenzial bis zum 6.750-Fachen des ursprünglichen Einsatzes.'
+    },
+    volatility: { en: 'Not stated in the provider sources reviewed', de: 'In den geprüften Anbieterquellen nicht angegeben' },
+    summary: {
+      en: 'A 5×3 suburban-themed slot with dog symbols, bonus paws and sticky Wilds in the free-spins feature.',
+      de: 'Ein Slot mit 5×3-Raster, Hundesymbolen, Bonuspfoten und Sticky Wilds in der Freispiele-Funktion.'
+    },
+    features: {
+      en: ['5×3 grid and 20 paylines according to the provider game page', 'Three Bonus Paws activate a free-spins feature', 'The number of free spins is randomly allocated', 'Sticky Wilds feature during free spins', 'Provider launch article lists potential wins up to 6,750×'],
+      de: ['5×3-Raster und 20 Gewinnlinien laut Spieleseite des Anbieters', 'Drei Bonuspfoten lösen eine Freispiele-Funktion aus', 'Die Anzahl der Freispiele wird zufällig vergeben', 'Sticky-Wild-Funktion während der Freispiele', 'Der Veröffentlichungsartikel des Anbieters nennt ein Gewinnpotenzial bis 6.750×']
+    },
+    mechanics: [
+      { slug: 'paylines', en: 'Paylines', de: 'Gewinnlinien' },
+      { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' }
+    ],
+    sourceUrl: 'https://www.pragmaticplay.com/en/games/the-dog-house-slot/',
+    sourceLabel: 'Pragmatic Play — The Dog House official game page',
+    additionalSources: [
+      { label: { en: 'Pragmatic Play — The Dog House launch article (9 May 2019)', de: 'Pragmatic Play — Veröffentlichungsartikel zu The Dog House (9. Mai 2019)' }, url: 'https://www.pragmaticplay.com/en/news/pragmatic-play-launches-the-dog-house/' }
+    ],
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'The game page describes the format, lines and Wild feature; the launch article states the 6,750× potential win. The provider sources reviewed do not state RTP or the exact random free-spin count.',
+      de: 'Die Spieleseite beschreibt Format, Gewinnlinien und Wild-Funktion; der Veröffentlichungsartikel nennt das Gewinnpotenzial von 6.750×. Die geprüften Anbieterquellen nennen weder RTP noch die genaue zufällige Anzahl der Freispiele.'
+    }
+  },
+  {
+    slug: 'big-bass-bonanza',
+    name: 'Big Bass Bonanza',
+    provider: 'Pragmatic Play',
+    providerSlug: 'pragmatic-play',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: 'Reel layout not stated in the game page reviewed', de: 'Walzenraster in der geprüften Spieleseite nicht angegeben' },
+    paylines: { en: 'Scatter-triggered free spins with Wild collection', de: 'Scatter-ausgelöste Freispiele mit Wild-Sammelfunktion' },
+    providerRtp: null,
+    rtpNote: {
+      en: 'The official game page reviewed describes the feature rules but does not state RTP. Casino-specific configurations have not been checked.',
+      de: 'Die geprüfte offizielle Spieleseite beschreibt die Funktionen, nennt jedoch keinen RTP. Casino-spezifische Konfigurationen wurden nicht geprüft.'
+    },
+    maxWin: null,
+    providerMaximum: { label: { en: 'Money-symbol value up to', de: 'Geldsymbolwert bis' }, value: '2,000×' },
+    gameMath: {
+      en: 'Three, four or five Scatters award 10, 15 or 20 free spins respectively. During the feature, Wilds collect all visible money symbols. Every fourth Wild retriggers the feature with 10 extra spins; the retrigger multiplier progresses through 2×, 3× and 10×.',
+      de: 'Drei, vier oder fünf Scatter gewähren 10, 15 oder 20 Freispiele. Während der Funktion sammeln Wilds alle sichtbaren Geldsymbole ein. Jeder vierte Wild löst 10 zusätzliche Freispiele aus; der Retrigger-Multiplikator steigt über 2×, 3× bis 10×.'
+    },
+    volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
+    summary: {
+      en: 'A fishing-themed slot with money symbols, Scatters and Wilds that collect visible cash values during free spins.',
+      de: 'Ein Angel-Slot mit Geldsymbolen, Scattern und Wilds, die während der Freispiele sichtbare Geldwerte einsammeln.'
+    },
+    features: {
+      en: ['Scatters award 10, 15 or 20 free spins depending on the number landed', 'Wilds collect all visible money symbols during the feature', 'Every fourth collected Wild awards 10 extra spins', 'The provider lists money-symbol values up to 2,000×', 'The retrigger multiplier progresses through 2×, 3× and 10×'],
+      de: ['Scatter gewähren je nach Anzahl 10, 15 oder 20 Freispiele', 'Wilds sammeln während der Funktion alle sichtbaren Geldsymbole ein', 'Jeder vierte eingesammelte Wild gewährt 10 zusätzliche Freispiele', 'Der Anbieter nennt Geldsymbolwerte bis 2.000×', 'Der Retrigger-Multiplikator steigt über 2×, 3× und 10×']
+    },
+    mechanics: [
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
+      { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
+      { slug: 'collectors', en: 'Collection mechanics', de: 'Sammelmechaniken' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' }
+    ],
+    sourceUrl: 'https://www.pragmaticplay.com/en/games/big-bass-bonanza/',
+    sourceLabel: 'Pragmatic Play — Big Bass Bonanza official game page',
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'The provider page publishes the scatter thresholds, free-spin counts, Wild collection mechanic and maximum money-symbol value. It does not state RTP, volatility or an overall maximum game payout.',
+      de: 'Die Anbieterseite veröffentlicht Scatter-Schwellen, Anzahl der Freispiele, Wild-Sammelmechanik und maximalen Geldsymbolwert. RTP, Volatilität und ein gesamter maximaler Spielgewinn werden dort nicht genannt.'
+    }
+  },
+  {
+    slug: 'big-bass-bonanza-1000',
+    name: 'Big Bass Bonanza 1000',
+    provider: 'Pragmatic Play',
+    providerSlug: 'pragmatic-play',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: 'Grid details not stated in the launch article reviewed', de: 'Rasterangaben im geprüften Veröffentlichungsartikel nicht enthalten' },
+    paylines: { en: 'Scatter-triggered bonus with Wild collection', de: 'Scatter-ausgelöster Bonus mit Wild-Sammelfunktion' },
+    providerRtp: null,
+    rtpNote: {
+      en: 'The official launch article reviewed does not state RTP. Market-specific bonus-buy options are not a statement of universal availability.',
+      de: 'Der geprüfte offizielle Veröffentlichungsartikel nennt keinen RTP. Marktbezogene Bonuskauf-Optionen bedeuten keine allgemeine Verfügbarkeit.'
+    },
+    maxWin: '20,000×',
+    providerMaximum: { label: { en: 'Money-symbol value up to', de: 'Geldsymbolwert bis' }, value: '1,000×' },
+    gameMath: {
+      en: 'Three to five Scatters award 10–20 free spins; two Scatters can randomly activate the Hook feature. Money symbols range from 2× to 1,000×. Every fourth collected Wild retriggers the feature with 10 extra spins and a multiplier that rises from 2× to 10× by the third retrigger. The provider states wins up to 20,000×.',
+      de: 'Drei bis fünf Scatter gewähren 10–20 Freispiele; zwei Scatter können die Hook-Funktion zufällig aktivieren. Geldsymbole reichen von 2× bis 1.000×. Jeder vierte eingesammelte Wild löst 10 zusätzliche Freispiele und einen Multiplikator aus, der bis zum dritten Retrigger von 2× auf 10× steigt. Der Anbieter nennt Gewinne bis 20.000×.'
+    },
+    volatility: { en: 'Not stated in the provider launch article reviewed', de: 'Im geprüften Veröffentlichungsartikel nicht angegeben' },
+    summary: {
+      en: 'A higher-value Big Bass sequel featuring money symbols up to 1,000×, a Hook feature and a retriggering free-spins round.',
+      de: 'Eine Big-Bass-Fortsetzung mit Geldsymbolen bis 1.000×, Hook-Funktion und wieder auslösbarer Freispiele-Runde.'
+    },
+    features: {
+      en: ['Three to five Scatters award 10–20 free spins', 'Two Scatters can randomly activate the Hook feature', 'Wilds collect visible money symbols during free spins', 'Money-symbol values range from 2× to 1,000×', 'Provider states wins up to 20,000×', 'Two bonus-buy options are listed for select markets only'],
+      de: ['Drei bis fünf Scatter gewähren 10–20 Freispiele', 'Zwei Scatter können die Hook-Funktion zufällig aktivieren', 'Wilds sammeln während der Freispiele sichtbare Geldsymbole ein', 'Geldsymbolwerte reichen von 2× bis 1.000×', 'Der Anbieter nennt Gewinne bis 20.000×', 'Zwei Bonuskauf-Optionen werden nur für ausgewählte Märkte genannt']
+    },
+    mechanics: [
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
+      { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
+      { slug: 'collectors', en: 'Collection mechanics', de: 'Sammelmechaniken' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'scatter-pays', en: 'Scatter Pays', de: 'Scatter Pays' }
+    ],
+    sourceUrl: 'https://www.pragmaticplay.com/en/news/pragmatic-play-supercharges-fan-favourite-series-in-big-bass-bonanza-1000/',
+    sourceLabel: 'Pragmatic Play — Big Bass Bonanza 1000 official launch article',
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'Game mathematics and win potential are transcribed from the provider’s launch article. RTP, reel layout and volatility are not stated in that source; bonus-buy options are described as market-dependent.',
+      de: 'Spielmathematik und Gewinnpotenzial wurden aus dem Veröffentlichungsartikel des Anbieters übernommen. RTP, Walzenraster und Volatilität werden dort nicht genannt; Bonuskauf-Optionen sind marktbezogen.'
+    }
+  },
+
 ];
 
 export type ProviderRecord = {
@@ -418,7 +550,7 @@ export type ProviderRecord = {
 };
 
 export const providers: ProviderRecord[] = [
-  { slug: 'pragmatic-play', name: 'Pragmatic Play', websiteUrl: 'https://www.pragmaticplay.com/', summary: { en: 'Provider-source profiles for cascading slots, pay-anywhere wins and multiplier features.', de: 'Anbieterbasierte Spielprofile zu Kaskaden, Pay-Anywhere-Gewinnen und Multiplikator-Funktionen.' }, scopeNote: { en: 'The current catalogue includes Gates of Olympus and Sweet Bonanza. It is a selection of titles, not a complete studio catalogue.', de: 'Der aktuelle Katalog enthält Gates of Olympus und Sweet Bonanza. Es handelt sich um eine Auswahl, nicht um das vollständige Spieleangebot des Studios.' } },
+  { slug: 'pragmatic-play', name: 'Pragmatic Play', websiteUrl: 'https://www.pragmaticplay.com/', summary: { en: 'Provider-source profiles for cascading slots, pay-anywhere wins and multiplier features.', de: 'Anbieterbasierte Spielprofile zu Kaskaden, Pay-Anywhere-Gewinnen und Multiplikator-Funktionen.' }, scopeNote: { en: 'The current catalogue includes Gates of Olympus, Sweet Bonanza, The Dog House, Big Bass Bonanza and Big Bass Bonanza 1000. It is a selection of titles, not a complete studio catalogue.', de: 'Der aktuelle Katalog enthält Gates of Olympus, Sweet Bonanza, The Dog House, Big Bass Bonanza und Big Bass Bonanza 1000. Es handelt sich um eine Auswahl, nicht um das vollständige Spieleangebot des Studios.' } },
   { slug: 'netent', name: 'NetEnt', websiteUrl: 'https://netent.com/', summary: { en: 'Classic video-slot profiles with published reference RTP, hit-frequency and payline data where available.', de: 'Profile klassischer Video-Slots mit veröffentlichten RTP-, Trefferhäufigkeits- und Gewinnlinien-Referenzwerten, sofern verfügbar.' }, scopeNote: { en: 'The current catalogue includes Starburst and Gonzo’s Quest. Values are provider references and may not match a casino’s selected game configuration.', de: 'Der aktuelle Katalog enthält Starburst und Gonzo’s Quest. Die Werte sind Anbieterreferenzen und müssen nicht der im Casino gewählten Spielkonfiguration entsprechen.' } },
   { slug: 'play-n-go', name: "Play'n GO", websiteUrl: 'https://www.playngo.com/', summary: { en: 'Mechanics-led game profiles, including expanding symbols, free spins and cluster-based grids.', de: 'Mechanik-orientierte Spielprofile mit expandierenden Symbolen, Freispielen und Cluster-Rastern.' }, scopeNote: { en: 'The current catalogue includes Book of Dead and Reactoonz. Game rules are taken from the publisher’s public game pages and guides.', de: 'Der aktuelle Katalog enthält Book of Dead und Reactoonz. Die Spielregeln stammen aus den öffentlichen Spieleseiten und Leitfäden des Anbieters.' } },
   { slug: 'relax-gaming', name: 'Relax Gaming', websiteUrl: 'https://www.relax-gaming.com/', summary: { en: 'A source profile of feature-heavy slot systems, Scatter Pays and bonus feature combinations.', de: 'Ein Quellenprofil zu feature-reichen Slot-Systemen, Scatter Pays und kombinierten Bonusfunktionen.' }, scopeNote: { en: 'The current catalogue includes Money Train 4. Bet limits and maximum-win figures are shown only as published on the official product page.', de: 'Der aktuelle Katalog enthält Money Train 4. Einsatzlimits und Maximalgewinn-Angaben werden nur so wiedergegeben, wie sie auf der offiziellen Produktseite veröffentlicht sind.' } },
