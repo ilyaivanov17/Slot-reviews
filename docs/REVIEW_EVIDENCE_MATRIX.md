@@ -65,7 +65,7 @@ A score should be assigned only to the category supported by the recorded eviden
 
 ### Gate 1 — Close the existing bonus-calculator parity PR
 
-PR #67 adds the DE counterpart to the existing EN bonus-wagering calculator. The owner has confirmed the actual PR head `b2997a0`, a successful build (64 pages / 45 sitemap URLs) and the two focused EN/DE Playwright tests passing. The full owner-run `npm test`, `git diff --check` and current Preview acceptance still need final confirmation.
+PR #67 adds the DE counterpart to the existing EN bonus-wagering calculator. The owner confirmed PR #67 head `b2997a0`, successful build and focused EN/DE tests (2/2). A subsequent full owner-run validation on stacked PR #73 head `608d0f1` includes the #67 changes: build passed, full `npm test` passed (174/174), SEO/editorial/CSS audits passed, Astro Check 0 errors / 0 warnings / 5 hints, and `git diff --check` was clean. Manual Preview visual acceptance remains outstanding.
 
 ### Gate 2 — Complete evidence dossiers one profile at a time
 
@@ -73,11 +73,11 @@ Prioritise unresolved entity/licence conflicts first, then public product docume
 
 ### Gate 3 — Add the remaining educational calculators
 
-The EN bonus-wagering calculator already exists; the DE parity change is pending PR #67. Two additional distinct tools are proposed:
+The EN bonus-wagering calculator exists and the DE parity change is implemented in PR #67. PR #73 adds the other two distinct tools in EN/DE:
 - game-contribution calculator in the bonus guide;
 - RTP / theoretical house-edge explainer in the RTP guide.
 
-Keep calculations educational: no suggested stake sizes, no winning strategy, no prediction of an individual session and no implication that theoretical RTP guarantees a return.
+On PR #73 head `608d0f1`, the owner-run build and all 174 Playwright tests passed, including six focused calculator cases. Manual Preview visual acceptance remains outstanding. Keep calculations educational: no suggested stake sizes, no winning strategy, no prediction of an individual session and no implication that theoretical RTP guarantees a return.
 
 ### Gate 4 — Expand local SEO only with complete local editions
 
