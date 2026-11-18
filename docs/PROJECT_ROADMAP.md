@@ -23,6 +23,13 @@ The initial implementation introduces ten source-led game profiles across seven 
 
 This is a controlled product repositioning, not a blanket indexation or Production-release approval. All new routes require successful owner-run tests and a real Cloudflare Preview before merge.
 
+### Local market discovery — German virtual slot domains
+
+To address the high competition around the largest international casino brands, the project now has a first evidence-led German long-tail target: a bilingual register note that identifies selected domains and legal entities in the GGL whitelist's **Virtuelle Automatenspiele** category. It distinguishes the newer jollie.de entry from established domain groups under Rootz Limited and Skill On Net Limited.
+
+The page is not a “best casinos” ranking, an operator review, or proof of availability for every user. Keep legal product categories separate: a virtual-slot entry is not an online-casino/table-games permission. Expand this approach to other local markets only after confirming the relevant regulator's current primary register and the precise licensed product/domain scope.
+
+
 ## 1. Executive decision
 
 The technical foundation is now stable enough to move from release fixes into controlled quality and discovery work. The next project stage is **domain, indexing and Search Console integrity**, not expansion into more casinos, countries or languages.

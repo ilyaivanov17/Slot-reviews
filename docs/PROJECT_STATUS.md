@@ -20,6 +20,14 @@
 - **Validation not yet run in this session:** no Codespaces terminal is exposed. GitHub source/tree operations are not a substitute for `npm ci`, `npm test`, Astro Check, sitemap generation, or visual QA. GitHub Actions runner allocation remains separately blocked under #52.
 - **Preview / Production:** no Preview URL has been obtained and no Production change or deployment has been made. Keep the PR open until owner-run validation and a real Cloudflare Preview are available; do not merge or deploy on source inspection alone.
 
+
+
+### German local-brand discovery — IN PROGRESS
+
+- Added a bilingual, source-linked market note for selected domains listed by the GGL under **Virtuelle Automatenspiele**: jollie.de (Aurora Alea A/S; first permission 28 Sep 2026), spinz.de and wildz.de (Rootz Limited; 15 Sep 2022), and examples from Skill On Net Limited (including 44-aces.de, ahtigames.de, knight-slots.de, lordping.de and luckylouis.de; first permission 29 Dec 2022).
+- This is a register-based discovery list only. It is not a quality review, user-availability confirmation, table-games authorisation, or proof of operator terms. GGL's FAQ states that online-casino games (as distinct from virtual slot games) fall under the relevant Länder authorities.
+- The live official list is dynamic and must be rechecked before relying on it. Source review date: 18 Nov 2026. Primary source links are embedded on the page.
+
 Next actions: run `npm ci && npm test` in Codespaces; fix any compile, SEO, internal-link or responsive regressions; inspect the actual Cloudflare Preview in EN and DE; expand the database only with additional primary-source-backed game records; then seek explicit release approval.
 
 ## 1. Current snapshot

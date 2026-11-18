@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../../components/SiteHeader.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import '../../../../styles/slot-database.css';
+const checkedOn = '18. November 2026';
+---
+<BaseLayout title="Virtuelle Automatenspiele in Deutschland: GGL-Whitelist | Slot Reviews" description="Quellenbasierter Überblick ausgewählter deutscher Domains, die von der GGL für virtuelle Automatenspiele gelistet werden, mit Rechtsträgern und Erlaubnisdaten." lang="de">
+  <SiteHeader active="markets" />
+  <main class="slot-page">
+    <div class="slot-page__wrap">
+      <header class="slot-page__intro">
+        <p class="slot-eyebrow">DEUTSCHLAND / LOKALE MARKTRECHERCHE</p>
+        <h1>Mehr als die größten Casino-Marken.</h1>
+        <p>Ausgewählte deutsche Domains, die von der Aufsicht für virtuelle Automatenspiele geführt werden. Darunter ein jüngerer Registereintrag und mehrere kleinere Markendomains. Jede Gruppe wird dem Rechtsträger und der Produktkategorie aus dem amtlichen Register zugeordnet.</p>
+        <nav class="slot-page__subnav" aria-label="Verwandte Recherchen">
+          <a href="/de/markets/germany/">Deutschland-Marktcheck</a><a href="/de/casinos/">Casino-Profile</a><a href="/de/slots/">Slot-Datenbank</a>
+        </nav>
+      </header>
+      <section class="ggl-brand-note">
+        <p><strong>Registerstand geprüft:</strong> {checkedOn} · <strong>Umfang:</strong> GGL-Whitelist-Kategorie „Virtuelle Automatenspiele“.</p>
+        <p>Die amtliche Whitelist führt Veranstalter und Domains mit einer Erlaubnis oder Konzession nach dem Glücksspielstaatsvertrag auf. Das angegebene erstmalige Erlaubnisdatum ist das Datum aus dem Register; es ist keine Aussage über den Markenstart, aktuelle Vertragsbedingungen oder den Zugang einer bestimmten Person.</p>
+      </section>
+      <div class="ggl-brand-groups">
+        <article class="ggl-brand-group">
+          <div><span>JÜNGERER REGISTER-EINTRAG</span><h2>jollie.de</h2><p>Rechtsträger: Aurora Alea A/S</p></div>
+          <dl><div><dt>Produktkategorie</dt><dd>Virtuelle Automatenspiele</dd></div><div><dt>Erstmaliges Erlaubnisdatum</dt><dd>28. September 2026</dd></div></dl>
+          <a href="https://www.jollie.de/" target="_blank" rel="noopener noreferrer">Gelistete Domain öffnen ↗</a>
+        </article>
+        <article class="ggl-brand-group">
+          <div><span>ROOTZ LIMITED</span><h2>Domains Spinz und Wildz</h2><p>Rechtsträger: Rootz Limited</p></div>
+          <dl><div><dt>Gelistete Domains</dt><dd>spinz.de · wildz.de</dd></div><div><dt>Produktkategorie</dt><dd>Virtuelle Automatenspiele</dd></div><div><dt>Erstmaliges Erlaubnisdatum</dt><dd>15. September 2022</dd></div></dl>
+          <p><a href="https://www.spinz.de/" target="_blank" rel="noopener noreferrer">spinz.de ↗</a> · <a href="https://www.wildz.de/" target="_blank" rel="noopener noreferrer">wildz.de ↗</a></p>
+        </article>
+        <article class="ggl-brand-group">
+          <div><span>SKILL ON NET LIMITED</span><h2>Kleinere Markendomains</h2><p>Rechtsträger: Skill On Net Limited</p></div>
+          <dl><div><dt>Beispiele im Register</dt><dd>44-aces.de · ahtigames.de · bacanaplay.de · knight-slots.de · lordping.de · luckylouis.de</dd></div><div><dt>Produktkategorie</dt><dd>Virtuelle Automatenspiele</dd></div><div><dt>Erstmaliges Erlaubnisdatum</dt><dd>29. Dezember 2022</dd></div></dl>
+          <p><a href="https://www.44-aces.de/" target="_blank" rel="noopener noreferrer">44-aces.de ↗</a> · <a href="https://www.knight-slots.de/" target="_blank" rel="noopener noreferrer">knight-slots.de ↗</a> · <a href="https://www.lordping.de/" target="_blank" rel="noopener noreferrer">lordping.de ↗</a> · <a href="https://www.luckylouis.de/" target="_blank" rel="noopener noreferrer">luckylouis.de ↗</a></p>
+        </article>
+      </div>
+      <section class="ggl-brand-caveats">
+        <h2>Was ein Registereintrag aussagt — und was nicht</h2>
+        <ul>
+          <li>Er belegt, dass der genannte Rechtsträger bzw. die Domain in der geprüften Momentaufnahme der Whitelist unter „Virtuelle Automatenspiele“ erscheint.</li>
+          <li>Er ist weder eine Bewertung noch eine Empfehlung, ein Praxistest oder eine Bestätigung der aktuellen Verfügbarkeit für eine bestimmte Person. Bonus-, Auszahlungs-, RTP- und Supportbedingungen werden damit nicht geprüft.</li>
+          <li>Er belegt keine Erlaubnis für Online-Casinospiele wie Tischspiele. Laut GGL fallen Online-Casinospiele in die Zuständigkeit der jeweiligen Länder; das ist eine separate Produkt- und Zuständigkeitsfrage.</li>
+          <li>Domains und Erlaubnisse können sich ändern. Prüfen Sie den aktuellen Registereintrag und die exakte Domain, bevor Sie sich auf diese Momentaufnahme stützen.</li>
+        </ul>
+        <p><a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist" target="_blank" rel="noopener noreferrer">Amtliche GGL-Whitelist — Quelle für Rechtsträger, Domains, Kategorien und Daten ↗</a></p>
+        <p><a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/informationen-fuer-spielende-faqs/faq-was-sind-legale-online-casinos-in-deutschland" target="_blank" rel="noopener noreferrer">GGL-FAQ — getrennte Zuständigkeit für Online-Casinospiele ↗</a></p>
+      </section>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

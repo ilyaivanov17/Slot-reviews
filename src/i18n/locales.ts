@@ -32,6 +32,7 @@ export const translatedRoutes = [
   '/compare/',
   '/markets/',
   '/markets/germany/',
+  '/markets/germany/virtual-slots/',
   '/markets/great-britain/',
   '/methodology/',
   '/editorial-standards/',

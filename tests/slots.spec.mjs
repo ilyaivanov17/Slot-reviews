@@ -123,3 +123,23 @@ test('homepage is slot-first while preserving the existing roulette demo compone
   await expect(page.locator('.slot-home-featured [data-slot-card]')).toHaveCount(6);
   await expect(page.locator('.slot-home-featured')).toHaveCount(1);
 });
+
+
+test.describe('German long-tail market research', () => {
+  for (const item of [
+    { route: '/markets/germany/virtual-slots/', language: 'en', domain: 'jollie.de' },
+    { route: '/de/markets/germany/virtual-slots/', language: 'de', domain: 'jollie.de' }
+  ]) {
+    test(item.language + ': local virtual-slot domains are sourced and scope-limited', async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main')).toContainText(item.domain);
+      await expect(page.locator('main')).toContainText('Rootz Limited');
+      await expect(page.locator('main')).toContainText('Skill On Net Limited');
+      await expect(page.locator('main')).toContainText(/virtual slot games|virtuelle Automatenspiele/i);
+      await expect(page.locator('main')).toContainText(/not.*authori[sz].*online-casino|keine.*Erlaubnis.*Online-Casinospiele/i);
+      await expect(page.locator('a[href*="gluecksspiel-behoerde.de"]')).toBeVisible();
+    });
+  }
+});
