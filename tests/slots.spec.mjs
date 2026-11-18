@@ -143,3 +143,23 @@ test.describe('German long-tail market research', () => {
     });
   }
 });
+
+test.describe('Casino review-stage language', () => {
+  test('EN casino cards and profiles describe pending evidence instead of a blank rating', async ({ page }) => {
+    await page.goto('/casinos/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.review-card-status').first()).toContainText('SOURCE RESEARCH');
+    await expect(page.locator('.review-card-status').first()).toContainText('HANDS-ON REVIEW PENDING');
+    await page.goto('/casinos/888casino/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.inner-hero-meta')).toContainText('HANDS-ON SCORE PENDING');
+    await expect(page.locator('.review-status-card')).toContainText('WITHHELD');
+  });
+
+  test('DE casino cards and profiles describe pending evidence instead of a blank rating', async ({ page }) => {
+    await page.goto('/de/casinos/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.review-card-status').first()).toContainText('QUELLENRECHERCHE');
+    await expect(page.locator('.review-card-status').first()).toContainText('PRAXISTEST AUSSTEHEND');
+    await page.goto('/de/casinos/888casino/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.inner-hero-meta')).toContainText('PRAXISBEWERTUNG AUSSTEHEND');
+    await expect(page.locator('.review-status-card')).toContainText('ZURÜCKGEHALTEN');
+  });
+});

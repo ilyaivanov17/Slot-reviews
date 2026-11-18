@@ -40,7 +40,7 @@ Next actions: run `npm ci && npm test` in Codespaces; fix any compile, SEO, inte
 | GitHub Actions CI | BLOCKED — infrastructure | Repeated `Site checks` runs fail before any step: `runner_id=0`, no runner name, `steps=[]`, no logs; see #52. Owner-run Codespaces validation passed on the calculator feature tree. |
 | Sitemap / Search Console | MONITOR | Last known GSC download predates the 18 Nov release; live build generated 45 indexable URLs. Await next Google download and URL Inspection; do not resubmit without reason. |
 | Responsive visual QA | FOLLOW-UP | Automated viewport tests passed. Live EN/DE page content fetched; separate screenshot inspection at 1440/390/360 px is not recorded. |
-| Slot-first catalogue foundation | IN PROGRESS | Bilingual routes and 10 provider-sourced games across 7 studios added on `feat/slot-database-core-2026-11-18`; source-level changes only so far. Owner-run `npm test`, Preview and responsive visual QA remain pending. |
+| Slot-first catalogue foundation | IN PROGRESS | Ten provider-sourced games across seven studios, bilingual catalogue and German niche-domain discovery page added on `feat/slot-database-core-2026-11-18`; source-level changes only. Owner-run `npm test`, Preview and responsive visual QA remain pending. |
 
 ## 2. Production baseline — verified
 

@@ -43,7 +43,7 @@ const languages: { code: PublishedLocaleCode; label: string; short: string }[] =
       {links.map((link) => <a class:list={{ active: active === link.key }} aria-current={active === link.key ? 'page' : undefined} href={localePath(link.path, locale)}>{link.label}</a>)}
     </nav>
     <div class="header-actions">
-      <a class="header-cta" href={localePath('/casinos/', locale)}>{copy.browse} <span>↗</span></a>
+      <a class="header-cta" href={localePath('/slots/', locale)}>{copy.browse} <span>↗</span></a>
       <nav class="language-switcher" aria-label={copy.choose}>
         {languages.map((language) => <a href={localePath(languagePath, language.code)} lang={language.code} aria-current={locale === language.code ? 'page' : undefined} title={language.label}>{language.short}</a>)}
       </nav>
