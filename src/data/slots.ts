@@ -34,21 +34,21 @@ export const slots: SlotRecord[] = [
     providerSlug: 'pragmatic-play',
     format: 'Video slot',
     grid: '5 reels × 6 rows',
-    paylines: '20 paylines; pay anywhere (8+ matching symbols)',
+    paylines: '20 paylines + pay-anywhere wins (8+ matching symbols)',
     providerRtp: null,
     rtpNote: {
       en: 'The provider release article reviewed does not state an RTP percentage. Operator-specific configurations have not been checked.',
       de: 'Der geprüfte Veröffentlichungsartikel des Anbieters nennt keinen RTP-Prozentsatz. Betreiberbezogene Konfigurationen wurden nicht geprüft.'
     },
     maxWin: null,
-    gameMath: { en: '20 paylines; wins start from 8 matching symbols anywhere; 4+ Zeus Scatters trigger the bonus; multiplier symbols range from 2× to 500×.', de: '20 Gewinnlinien; Gewinne ab 8 passenden Symbolen an beliebiger Position; ab 4 Zeus-Scattern startet der Bonus; Multiplikator-Symbole reichen von 2× bis 500×.' },
+    gameMath: { en: '20 paylines; wins start from 8 matching symbols anywhere; 4+ Zeus Scatters trigger the bonus; multiplier symbols range from 2× to 500×; 4+ Zeus Scatters award 15 free spins.', de: '20 Gewinnlinien; Gewinne ab 8 passenden Symbolen an beliebiger Position; ab 4 Zeus-Scattern startet der Bonus; Multiplikator-Symbole reichen von 2× bis 500×.' },
     volatility: { en: 'Described by the provider as high volatility', de: 'Vom Anbieter als hohe Volatilität beschrieben' },
     summary: {
       en: 'A 5×6 cascading slot in which symbol matches can trigger multipliers that are collected during a win sequence.',
       de: 'Ein Slot mit 5×6-Raster und Kaskaden, bei dem Symbolkombinationen Multiplikatoren auslösen können, die während einer Gewinnfolge gesammelt werden.'
     },
     features: {
-      en: ['Pay-anywhere wins require at least 8 matching symbols', 'Winning symbols tumble away and are replaced', 'Displayed multipliers range from 2× to 500×', 'Four or more scatter symbols trigger the free-spins feature'],
+      en: ['Pay-anywhere wins require at least 8 matching symbols', 'Winning symbols tumble away and are replaced', 'Displayed multipliers range from 2× to 500×', 'Four or more Zeus Scatter symbols trigger 15 free spins'],
       de: ['Gewinne entstehen ab mindestens 8 passenden Symbolen an beliebiger Position', 'Gewinnende Symbole verschwinden und werden ersetzt', 'Angezeigte Multiplikatoren reichen von 2× bis 500×', 'Vier oder mehr Scatter-Symbole lösen Freispiele aus']
     },
     mechanics: [
@@ -79,7 +79,7 @@ export const slots: SlotRecord[] = [
       de: 'Der geprüfte Launch-Artikel des Anbieters nennt keinen RTP-Prozentsatz. Betreiberbezogene Konfigurationen wurden nicht geprüft.'
     },
     maxWin: '21,175×',
-    gameMath: { en: '6×5 grid; 4+ scatters trigger 10 free spins; provider-stated potential win up to 21,175× the original bet.', de: '6×5-Raster; ab 4 Scattern gibt es 10 Freispiele; vom Anbieter genanntes Gewinnpotenzial bis zum 21.175-Fachen des ursprünglichen Einsatzes.' },
+    gameMath: { en: '6×5 tumbling grid; 4+ scatters trigger the free-spins feature; the provider release states potential wins up to 21,175× the original bet, but does not specify the spin count in that article.', de: '6×5-Kaskadenraster; ab 4 Scattern startet die Freispiele-Funktion; der Anbieter nennt ein Gewinnpotenzial bis zum 21.175-Fachen des ursprünglichen Einsatzes, gibt im geprüften Artikel aber keine Anzahl der Freispiele an.' },
     volatility: { en: 'Described by the provider as high volatility', de: 'Vom Anbieter als hohe Volatilität beschrieben' },
     summary: {
       en: 'A candy-themed 6×5 slot built around tumbling symbol groups and a free-spins feature with multipliers.',
@@ -110,7 +110,7 @@ export const slots: SlotRecord[] = [
     providerSlug: 'netent',
     format: 'Video slot',
     grid: '5 reels × 3 rows',
-    paylines: '10 fixed paylines',
+    paylines: '10 paylines (provider-listed)',
     providerRtp: '96.08%',
     rtpNote: {
       en: '96.08% is the RTP published on NetEnt’s game page. It is a provider reference, not confirmation that every casino offers this configuration.',
@@ -147,7 +147,7 @@ export const slots: SlotRecord[] = [
     providerSlug: 'netent',
     format: 'Video slot',
     grid: '5 reels × 3 rows',
-    paylines: 'Ways-to-win / Avalanche format',
+    paylines: '20 paylines (provider-listed)',
     providerRtp: '95.97%',
     rtpNote: {
       en: '95.97% is the RTP published on NetEnt’s game page. It is a provider reference, not confirmation of an operator-specific build.',
@@ -184,14 +184,15 @@ export const slots: SlotRecord[] = [
     providerSlug: 'play-n-go',
     format: 'Video slot',
     grid: '5 reels × 3 rows',
-    paylines: '10 paylines',
+    paylines: '10 paylines (adjustable from 1 to 10)',
     providerRtp: null,
     rtpNote: {
       en: 'The official guide reviewed explains the game and bonus but does not state an RTP percentage. Casino-specific versions have not been checked.',
       de: 'Der geprüfte offizielle Leitfaden erklärt Spiel und Bonus, nennt jedoch keinen RTP-Prozentsatz. Casino-spezifische Versionen wurden nicht geprüft.'
     },
-    maxWin: null,
-    volatility: { en: 'Not stated in the provider guide reviewed', de: 'Im geprüften Anbieterleitfaden nicht angegeben' },
+    maxWin: '5,000× (provider-stated jackpot)',
+    gameMath: { en: '5×3 grid; 10 paylines, adjustable from 1 to 10; 3 or more Tomb Scatters award 10 free spins; one random symbol becomes an Expanding Symbol; provider guide describes a 5,000× jackpot on a reel full of Rich Wilde symbols.', de: '5×3-Raster; 10 Gewinnlinien, von 1 bis 10 einstellbar; ab 3 Tomb-Scattern gibt es 10 Freispiele; ein zufällig ausgewähltes Symbol wird zum expandierenden Symbol; der Anbieterleitfaden beschreibt einen 5.000×-Jackpot bei einer vollständig mit Rich-Wilde-Symbolen gefüllten Walze.' },
+    volatility: { en: 'Described by the provider as high variance', de: 'Vom Anbieter als hohe Varianz beschrieben' },
     summary: {
       en: 'A 5×3 Egyptian-themed slot where three or more scatter symbols trigger free spins with an expanding symbol.',
       de: 'Ein ägyptisch gestalteter Slot mit 5×3-Raster, bei dem mindestens drei Scatter Freispiele mit einem expandierenden Symbol auslösen.'
