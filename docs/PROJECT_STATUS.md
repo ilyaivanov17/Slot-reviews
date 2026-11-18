@@ -20,7 +20,7 @@
 | Responsive visual QA | OPTIONAL / BLOCKED | Automated viewport tests passed on PR #62 and six EN/DE casino Preview routes were manually approved for PR #66. The eight PR #62 screenshot images have not been independently inspected here. |
 | Project documentation | IN PROGRESS | Refreshing the roadmap and status ledger after PR #66 in a docs-only PR. |
 
-## 2. Production baseline — verified## 2. Production baseline — verified
+## 2. Production baseline — verified
 
 ### Latest known release — PR #66
 
@@ -190,7 +190,7 @@ Acceptance:
 4. **#54 — optional visual QA:** inspect the PR #62 EN/DE screenshot set when a free/local browser workflow is available; keep screenshot-level verification separate from automated Playwright results.
 5. **Measurement readiness:** do not add analytics or affiliate event tracking until a privacy-conscious measurement plan and disclosure review are approved.
 
-## 8. Session update template## 8. Session update template
+## 8. Session update template
 
 Append or update a dated checkpoint using this structure:
 
