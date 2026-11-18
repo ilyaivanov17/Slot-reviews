@@ -253,3 +253,17 @@ Path preservation was also confirmed for `/faq/`, `/de/` and `/casinos/pokerstar
 **Disposition:** the public hostname/protocol redirect acceptance criterion is met. The stale www search result is not evidence of a live duplicate publication. No DNS, Cloudflare rule, redirect or application-source change is indicated by these results.
 
 **Still open:** the sitemap XML download succeeded (`curl -fsSL`), but the local count/list step did not run because the Codespaces shell has no `python` executable. The URL count and uniqueness are therefore still unverified; retry with `python3` or a Node-based parser. Also still required: live `robots.txt` content, canonical/hreflang checks on representative EN/DE routes, legacy `/authors/` response, and Search Console URL Inspection. The 40 / 80 / 45 sitemap discrepancy remains unresolved until the live XML count is known.
+
+
+### Stage 1 follow-up — robots, legacy authors route and locale metadata — 18 November 2026
+
+Owner-run Production output verifies:
+
+- `https://slot-reviews.com/robots.txt` returns the expected policy: `User-agent: *`, `Allow: /`, and the apex HTTPS sitemap location.
+- `https://slot-reviews.com/authors/` returns `301` to `/editorial-standards/`; the destination returns `200`.
+- Homepage and German homepage each expose their own apex HTTPS self-canonical and reciprocal `hreflang` links for `en`, `de` and `x-default`.
+- Casino profile pages `/casinos/pokerstars/` and `/de/casinos/pokerstars/` expose apex HTTPS self-canonicals but no `hreflang` in the live HTML.
+
+**Source-level explanation for the last point:** both casino profile route templates pass `noindex={true}` to `BaseLayout`; the layout intentionally emits locale alternates only when `!noindex`. Therefore the missing casino-profile `hreflang` is consistent with current implementation, not a discovered defect. The profiles are deliberately excluded from indexability until separately reviewed; do not add hreflang or include them in the sitemap while that noindex policy remains.
+
+**Still open:** parse the downloaded live sitemap XML and record total/unique URL counts and host distribution. The initial Python attempt failed at import (`ModuleNotFoundError: No module named 'xml'`), so no count is inferred. Also verify representative live `og:url`/robots meta output where useful, and obtain Search Console URL Inspection for priority indexable routes.
