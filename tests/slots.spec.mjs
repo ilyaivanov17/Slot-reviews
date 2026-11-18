@@ -1,0 +1,116 @@
+import { test, expect } from '@playwright/test';
+
+const locales = [
+  {
+    code: 'en',
+    directory: '/slots/',
+    providers: '/providers/',
+    mechanics: '/mechanics/',
+    gameName: 'Starburst',
+    providerName: 'NetEnt'
+  },
+  {
+    code: 'de',
+    directory: '/de/slots/',
+    providers: '/de/providers/',
+    mechanics: '/de/mechanics/',
+    gameName: 'Starburst',
+    providerName: 'NetEnt'
+  }
+];
+
+const slugs = [
+  'gates-of-olympus',
+  'sweet-bonanza',
+  'starburst',
+  'gonzos-quest',
+  'book-of-dead',
+  'reactoonz',
+  'money-train-4',
+  'pirots-3'
+];
+
+test.describe('Bilingual slot database', () => {
+  for (const item of locales) {
+    test(item.code + ': catalogue exposes all eight source profiles and working filters', async ({ page }) => {
+      const response = await page.goto(item.directory, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('[data-slot-card]')).toHaveCount(8);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(item.directory, 'https://slot-reviews.com').toString());
+
+      const search = page.locator('#slot-search');
+      const provider = page.locator('#slot-provider');
+      const mechanic = page.locator('#slot-mechanic');
+      await search.fill(item.gameName);
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(1);
+      await expect(page.locator('[data-slot-card]:visible')).toContainText(item.gameName);
+
+      await search.fill('');
+      await provider.selectOption('pragmatic-play');
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
+
+      await provider.selectOption('');
+      await mechanic.selectOption('tumble');
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
+
+      await page.locator('#slot-reset').click();
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(8);
+      await expect(page.locator('#slot-count')).toContainText('8');
+    });
+
+    test(item.code + ': providers and mechanics directories link to catalogue filters', async ({ page }) => {
+      await page.goto(item.providers, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('.slot-taxonomy-card')).toHaveCount(5);
+      await expect(page.locator('.slot-taxonomy-card').filter({ hasText: item.providerName })).toHaveAttribute('href', /provider=netent/);
+
+      await page.goto(item.mechanics, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('.slot-taxonomy-card').filter({ hasText: /Multipliers|Multiplikatoren/ })).toHaveAttribute('href', /mechanic=multipliers/);
+    });
+  }
+});
+
+test.describe('Slot source profiles', () => {
+  for (const locale of ['en', 'de']) {
+    for (const slug of slugs) {
+      const route = locale === 'de' ? '/de/slots/' + slug + '/' : '/slots/' + slug + '/';
+      test(route + ' identifies source status and does not imply a casino test', async ({ page }) => {
+        const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
+        expect(response?.status()).toBe(200);
+        await expect(page.locator('main h1')).toBeVisible();
+        await expect(page.locator('.slot-profile__status')).toContainText(/NO GAMEPLAY TEST|KEIN SPIELTEST/);
+        await expect(page.locator('.slot-profile__evidence a[href^="https://"]')).toBeVisible();
+        await expect(page.locator('.slot-profile__disclaimer')).toContainText(/No independent gameplay score|keine unabhängige Spielbewertung/i);
+      });
+    }
+  }
+
+  test('published NetEnt RTP values are labelled as provider references', async ({ page }) => {
+    await page.goto('/slots/starburst/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('96.08%');
+    await expect(page.locator('.slot-profile__facts')).toContainText('Provider');
+    await expect(page.locator('.slot-profile__evidence')).toContainText('Casino-level RTP variants have not been verified');
+
+    await page.goto('/slots/gonzos-quest/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('95.97%');
+  });
+
+  test('games without a provider-published RTP show an explicit missing-data state', async ({ page }) => {
+    await page.goto('/slots/gates-of-olympus/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('RTP not stated in the provider source reviewed');
+    await expect(page.locator('.slot-profile__facts')).not.toContainText(/96\.|95\./);
+  });
+});
+
+test('homepage is slot-first while preserving the existing roulette demo component', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveTitle(/Slot Database & Reviews/i);
+  await expect(page.locator('main h1')).toContainText('Know the game');
+  await expect(page.locator('.home-roulette-3d')).toBeVisible();
+  await expect(page.locator('.home-roulette-demo-link')).toHaveAttribute('href', '/roulette/');
+  await expect(page.locator('.slot-home-featured [data-slot-card]')).toHaveCount(6);
+  await expect(page.locator('.slot-home-featured')).toHaveCount(1);
+});
