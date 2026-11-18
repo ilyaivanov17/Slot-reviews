@@ -12,11 +12,11 @@
 
 The domain and product promise have been realigned toward **slots first, casino operators second**. The existing operator/legal research remains useful and should not be removed, but it is no longer the primary homepage proposition or top-level navigation.
 
-The initial implementation introduces ten source-led game profiles across seven providers: Pragmatic Play, NetEnt, Play'n GO, Relax Gaming, ELK Studios, Push Gaming and Thunderkick, with EN/DE catalogue, game detail, provider and mechanic routes. These are provider-source profiles, not hands-on gameplay reviews. RTP values appear only where the provider page reviewed publishes a number. Where a provider also publishes hit frequency, paylines, bet range, feature-spin count or maximum exposure, the profile records it separately as provider data. Jammin’ Jars explicitly lists 96.83% and 94.25% and says RTP may vary by casino; Starburst, Gonzo's Quest and Pink Elephants have provider-published reference values. None of these values confirms the selected configuration of a named casino until that game build is checked. Do not invent missing RTP, volatility, features, ratings, availability or outcomes.
+The initial implementation introduces 13 source-led game profiles across seven providers: Pragmatic Play, NetEnt, Play'n GO, Relax Gaming, ELK Studios, Push Gaming and Thunderkick, with EN/DE catalogue, game detail, provider and mechanic routes. These are provider-source profiles, not hands-on gameplay reviews. RTP values appear only where the provider page reviewed publishes a number. Where a provider also publishes hit frequency, paylines, bet range, feature-spin count or maximum exposure, the profile records it separately as provider data. Jammin’ Jars explicitly lists 96.83% and 94.25% and says RTP may vary by casino; Starburst, Gonzo's Quest and Pink Elephants have provider-published reference values. None of these values confirms the selected configuration of a named casino until that game build is checked. Do not invent missing RTP, volatility, features, ratings, availability or outcomes.
 
 ### Implementation status — bilingual catalogue and topic clusters
 
-The current draft PR #76 extends the initial catalogue beyond cards and filter controls. It adds 10 source-led game profiles, seven bilingual studio detail pages and 20 bilingual mechanic guides. Studio pages define the current catalogue scope and link official studio sites; mechanic guides explain the rules, identify what to verify in the paytable or game information and cross-link documented example games. The site now has a coherent route and content cluster for each game, provider and mechanic in EN and DE.
+The current draft PR #76 extends the catalogue beyond cards and filter controls. It adds 13 source-led game profiles, seven bilingual studio detail pages and 20 bilingual mechanic guides. Studio pages define the current catalogue scope and link official studio sites; mechanic guides explain the rules, identify what to verify in the paytable or game information and cross-link documented example games. The site now has a coherent route and content cluster for each game, provider and mechanic in EN and DE.
 
 The catalogue intentionally distinguishes three kinds of number: provider-published RTP references, provider-published game-maths facts (such as hit frequency or paylines), and maximum-win / highest-observed-win / max-exposure metrics. They are separate fields with separate labels. None proves the RTP variant or game build selected by a named casino.
 
@@ -31,7 +31,7 @@ The German local-market cluster is a register snapshot of selected GGL whitelist
 5. Only after those gates are met should the PR be converted from draft and considered for merge. Production release remains a separate explicit approval.
 
 **Growth sequence:**
-1. Complete owner-run validation and Preview/visual QA for the current 10-game / 7-provider / 20-mechanic bilingual cluster.
+1. Complete owner-run validation and Preview/visual QA for the current 13-game / 7-provider / 20-mechanic bilingual cluster.
 2. Expand the catalogue with further games only when official game pages or rule sheets substantiate the mechanics, math, RTP, volatility and payout facts.
 3. Add genuine hands-on review data for selected operators and specific casino-hosted game builds before any rating or casino-specific RTP claim.
 4. Keep legal/operator research as a distinct supporting layer, preserving separate entity, licence, domain and product scopes.
