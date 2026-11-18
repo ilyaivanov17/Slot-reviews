@@ -48,7 +48,7 @@ This order reduces the risk of growing traffic to the wrong host, scaling pages 
 ### Open operational work
 
 - #52 GitHub Actions runner allocation failures: parked for budget reasons. Keep workflow configuration unchanged; use owner-run Codespaces validation.
-- #53 sitemap/Search Console refresh: monitoring, now with a newly observed count discrepancy (see Section 3).
+- #53 sitemap/Search Console refresh: exact apex sitemap row returns 40 submitted / 0 errors / 0 warnings; last download 16 Nov, before the 18 Nov Production release. Live XML/build each contain 45 URLs; see the post-release checkpoint in Section 3.
 - #54 responsive visual QA: automated checks passed; only optional human review of the eight generated screenshots remains.
 - PR #59 is a dated, docs-only audit created before PR #60 implementation. Its findings are a historical baseline, not the current source-of-truth state.
 - PR #61 is a stale status-documentation update from before PR #62. Do not merge either PR unchanged.
@@ -59,13 +59,9 @@ The connected Search Console account is the domain property `sc-domain:slot-revi
 
 ### Search Analytics snapshot
 
-Exact hostname filter, 28-day preset, returned dates **21 October–15 November 2026** (26 date rows):
+Historical exact-host snapshot (21 October–15 November 2026) returned 10 clicks / 152 impressions. A fresh 28-day targeted exact-host read on 18 November 2026 returned **5 clicks / 221 impressions** across the available page rows for `hostname = slot-reviews.com`. The new read is a small sample and page rows may omit anonymised/low-volume data; it should not be treated as a complete query or conversion baseline.
 
-- **10 clicks**
-- **152 impressions**
-- **6.58% CTR** (derived from those totals)
-
-This is a small baseline, not enough volume to infer conversion performance, make confident keyword decisions, or justify publishing at scale. Query-level data returned only six one-impression queries and no clicks; it is not a useful keyword sample. Search Console data also lags, so the latest days are not necessarily complete.
+The connector's page-level output for the current 28-day preset included the HTTP homepage, HTTPS homepage, `/authors/` and `/faq/`. The old `/authors/` route is configured to redirect to editorial standards, so its Search Analytics row does not prove it remains a current landing page. Search Console data lags and the connector cannot perform URL Inspection.
 
 The highest returned page rows included the homepage (both HTTP and HTTPS variants), FAQ, and the legacy `/authors/` route. The authors route is configured to redirect to editorial standards and should not be counted as a current landing page without confirming the redirect and canonical treatment. Dimension rows are not expected to sum to totals because low-volume/anonymised data may be omitted.
 
