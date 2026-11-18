@@ -304,3 +304,8 @@ The current evidence therefore supports:
 A source-level comparison of the six current EN/DE guide pairs found broadly aligned editorial themes, but one clear user-facing feature gap: `/guides/bonus-terms/` has an interactive wagering calculator for bonus amount, deposit amount, multiplier and calculation basis, while `/de/guides/bonus-terms/` previously provided static examples only. PR #67 adds the same calculation and state behaviour in German. This is a narrow parity correction to an existing guide, not a new landing page or demand-led expansion.
 
 PR #67 adds bilingual Playwright coverage for initial values, multiplier changes, bonus-only vs combined calculation, deposit-field enabled/disabled state, and invalid negative input. Owner-run tests and Preview inspection remain pending; this chat has no Codespaces terminal and does not claim these tests passed.
+
+
+### PR #67 current-head Preview checkpoint — 18 November 2026
+
+The German bonus calculator parity change is on PR #67 head `29583659a3383d883790593e0dbcca08e4232c78`. Cloudflare Workers Preview build completed successfully (Build ID `eed72cd4-7dbb-400f-b8a7-8e46c3a17848`). Owner-run focused and full Codespaces tests have not yet been supplied, and route-level visual review of this current head remains pending. GitHub Actions failed before steps with `runner_id=0`; this is tracked separately in #52. No Production deployment has occurred.
