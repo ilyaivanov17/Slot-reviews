@@ -15,6 +15,8 @@ export function getStaticPaths() {
 
 const { provider, games } = Astro.props;
 const description = provider.summary.en + ' ' + provider.scopeNote.en;
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+
 ---
 <BaseLayout title={provider.name + ' Slot Games & Provider Profile | Slot Reviews'} description={description}>
   <SiteHeader active="providers" />
@@ -27,9 +29,9 @@ const description = provider.summary.en + ' ' + provider.scopeNote.en;
     '@type': 'CollectionPage',
     name: provider.name + ' slot game profiles',
     description,
-    url: Astro.url.href,
+    url: canonicalUrl,
     isPartOf: { '@type': 'WebSite', name: 'Slot Reviews', url: 'https://slot-reviews.com' },
     about: { '@type': 'Organization', name: provider.name, url: provider.websiteUrl },
-    mainEntity: { '@type': 'ItemList', numberOfItems: games.length, itemListElement: games.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.name, url: new URL('/slots/' + game.slug + '/', Astro.url).href })) }
+    mainEntity: { '@type': 'ItemList', numberOfItems: games.length, itemListElement: games.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.name, url: new URL('/slots/' + game.slug + '/', 'https://slot-reviews.com').href })) }
   })} />
 </BaseLayout>

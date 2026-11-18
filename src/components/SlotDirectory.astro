@@ -17,7 +17,8 @@ const copy = de ? {
   count: 'Spielprofile',
   empty: 'Keine Spiele entsprechen diesen Filtern.',
   reset: 'Filter zurücksetzen',
-  evidence: 'Quellenstatus: Herstellerinformationen geprüft. Keine Casino-Spielversion oder Echtgeld-Session getestet.'
+  evidence: 'Quellenstatus: Herstellerinformationen geprüft. Keine Casino-Spielversion oder Echtgeld-Session getestet.',
+  mathsGuide: 'RTP, Trefferhäufigkeit und Volatilität unterscheiden',
 } : {
   eyebrow: 'SLOT DATABASE',
   title: 'Explore the games.',
@@ -28,7 +29,8 @@ const copy = de ? {
   count: 'game profiles',
   empty: 'No games match these filters.',
   reset: 'Reset filters',
-  evidence: 'Evidence status: provider information reviewed. No casino-hosted game build or real-money session has been tested.'
+  evidence: 'Evidence status: provider information reviewed. No casino-hosted game build or real-money session has been tested.',
+  mathsGuide: 'Learn how RTP, hit frequency and volatility differ',
 };
 ---
 <section class="slot-directory">
@@ -60,7 +62,7 @@ const copy = de ? {
     {slots.map((slot) => <SlotCard slot={slot} locale={locale} />)}
   </div>
   <p id="slot-empty" class="slot-directory__empty" hidden>{copy.empty}</p>
-  <p class="slot-directory__evidence">{copy.evidence}</p>
+  <p class="slot-directory__evidence">{copy.evidence} <a href={localePath('/guides/rtp-house-edge-volatility/', locale)}>{copy.mathsGuide} ↗</a></p>
 </section>
 <script>
   const search = document.querySelector('#slot-search');
