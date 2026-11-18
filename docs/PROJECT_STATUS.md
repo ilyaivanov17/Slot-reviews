@@ -231,6 +231,13 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - New roadmap: `docs/PROJECT_ROADMAP.md`. Stage 1 (hostname, canonical, indexing and sitemap integrity) is next; Stage 2 closes remaining regulator evidence gaps; Stage 3 improves the existing guide cluster; Stage 4 evaluates privacy-conscious measurement; Stage 5 is controlled language/market expansion.
 - This chat has no Codespaces terminal. No npm command, browser screenshot review, local git command or live HTTP redirect verification was executed by this session. The Codespaces test and Cloudflare release results above are owner-provided evidence.
 
+### Stage 1 initial verification — 18 November 2026
+- Source configuration on main `43552c2` reviewed: `robots.txt` allows crawling and points to the apex sitemap; `BaseLayout.astro` generates apex HTTPS canonical and matching `og:url`; hreflang is limited to published EN/DE editions; sitemap generator rejects non-apex canonical URLs and excludes noindex pages.
+- Fresh search index snapshot (crawled 6 days ago) shows the current apex homepage and current `/guides/` hub. Older results for `www.slot-reviews.com/en` still show the previous slot catalogue, but are 4–6 months old and do not establish today's www response.
+- Exact-host Search Console page rows (28-day snapshot): HTTP homepage 2 clicks / 53 impressions; HTTPS homepage 1 click / 71 impressions; legacy `/authors/` 2 clicks / 45 impressions. These are search URL rows, not live HTTP status results. Prioritise live redirect and URL Inspection checks.
+- Direct response headers/redirect chains for the four host/protocol variants, live robots/sitemap fetch, and sitemap XML URL count remain NOT VERIFIED in this session. Browser automation wallet is USD -0.344; no paid tools were purchased. No DNS, Cloudflare or site source changes were made.
+- Disposition: source-level SEO configuration appears consistent; make no redirect/DNS/canonical changes until the owner-run read-only checks in issue #63 establish a live defect.
+
 ### Next actions
 1. Verify current Production behaviour for apex/www and HTTP/HTTPS variants, preserving paths and consolidating to apex HTTPS.
 2. Reconcile the Search Console sitemap observations and inspect representative EN/DE URLs via Search Console URL Inspection.
