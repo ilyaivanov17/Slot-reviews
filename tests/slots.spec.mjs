@@ -317,3 +317,50 @@ test('German homepage presents the same curated game selection in German', async
   await expect(page.locator('.slot-home-featured')).toContainText('Big Bass Bonanza');
   await expect(page.locator('.slot-home-featured')).toContainText('5 Walzen');
 });
+
+
+test.describe('Responsive slot-first experience', () => {
+  const routes = [
+    '/',
+    '/de/',
+    '/slots/',
+    '/de/slots/',
+    '/slots/starburst/',
+    '/de/slots/starburst/',
+    '/providers/pragmatic-play/',
+    '/de/providers/pragmatic-play/',
+    '/mechanics/free-spins/',
+    '/de/mechanics/free-spins/',
+    '/markets/germany/virtual-slots/',
+    '/de/markets/germany/virtual-slots/'
+  ];
+
+  for (const width of [360, 390, 768]) {
+    test('key EN/DE routes fit a ' + width + 'px viewport without horizontal overflow', async ({ page }) => {
+      await page.setViewportSize({ width, height: 820 });
+      for (const route of routes) {
+        const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
+        expect(response?.status(), route + ' should load at ' + width + 'px').toBe(200);
+        const metrics = await page.evaluate(() => ({
+          viewport: window.innerWidth,
+          document: document.documentElement.scrollWidth,
+          body: document.body.scrollWidth
+        }));
+        expect(metrics.document, route + ' document overflow at ' + width + 'px').toBeLessThanOrEqual(metrics.viewport);
+        expect(metrics.body, route + ' body overflow at ' + width + 'px').toBeLessThanOrEqual(metrics.viewport);
+        await expect(page.locator('main h1').first(), route + ' heading should remain visible').toBeVisible();
+      }
+    });
+  }
+
+  test('catalogue filters remain operable at a narrow mobile width', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 820 });
+    await page.goto('/de/slots/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#slot-search').fill('Big Bass');
+    await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
+    await page.locator('#slot-reset').click();
+    await expect(page.locator('[data-slot-card]:visible')).toHaveCount(13);
+    await expect(page.locator('#slot-provider')).toBeVisible();
+    await expect(page.locator('#slot-mechanic')).toBeVisible();
+  });
+});
