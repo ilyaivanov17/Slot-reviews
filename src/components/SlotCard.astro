@@ -23,11 +23,11 @@ const mechanics = slot.mechanics.slice(0, 3);
     <span class="slot-card__art-index">SLOT PROFILE / {slot.providerSlug.toUpperCase()}</span>
   </div>
   <div class="slot-card__body">
-    <div class="slot-card__eyebrow"><span>{slot.provider}</span><span>{slot.format}</span></div>
+    <div class="slot-card__eyebrow"><span>{slot.provider}</span><span>{isGerman ? slot.format.de : slot.format.en}</span></div>
     <h3>{slot.name}</h3>
     <p>{isGerman ? slot.summary.de : slot.summary.en}</p>
     <div class="slot-card__facts">
-      <span>{slot.grid}</span>
+      <span>{isGerman ? slot.grid.de : slot.grid.en}</span>
       <span>{slot.providerRtp ? text.rtp + ': ' + slot.providerRtp : text.rtpMissing}</span>
       {slot.maxWin && <span>{text.max}: {slot.maxWin}</span>}
       {slot.providerMaximum && <span>{isGerman ? slot.providerMaximum.label.de : slot.providerMaximum.label.en}: {slot.providerMaximum.value}</span>}

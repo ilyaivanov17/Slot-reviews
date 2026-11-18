@@ -9,9 +9,9 @@ export type SlotRecord = {
   name: string;
   provider: string;
   providerSlug: string;
-  format: string;
-  grid: string;
-  paylines: string;
+  format: { en: string; de: string };
+  grid: { en: string; de: string };
+  paylines: { en: string; de: string };
   providerRtp: string | null;
   rtpNote: { en: string; de: string };
   maxWin: string | null;
@@ -33,9 +33,9 @@ export const slots: SlotRecord[] = [
     name: 'Gates of Olympus',
     provider: 'Pragmatic Play',
     providerSlug: 'pragmatic-play',
-    format: 'Video slot',
-    grid: '5 reels × 6 rows',
-    paylines: '20 paylines + pay-anywhere wins (8+ matching symbols)',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '5 reels × 6 rows', de: '5 Walzen × 6 Reihen' },
+    paylines: { en: '20 paylines + pay-anywhere wins (8+ matching symbols)', de: '20 Gewinnlinien + Pay-Anywhere-Gewinne (ab 8 passenden Symbolen)' },
     providerRtp: null,
     rtpNote: {
       en: 'The provider release article reviewed does not state an RTP percentage. Operator-specific configurations have not been checked.',
@@ -71,9 +71,9 @@ export const slots: SlotRecord[] = [
     name: 'Sweet Bonanza',
     provider: 'Pragmatic Play',
     providerSlug: 'pragmatic-play',
-    format: 'Video slot',
-    grid: '6 reels × 5 rows',
-    paylines: 'Pay anywhere',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '6 reels × 5 rows', de: '6 Walzen × 5 Reihen' },
+    paylines: { en: 'Pay anywhere', de: 'Gewinne an beliebigen Positionen' },
     providerRtp: null,
     rtpNote: {
       en: 'The provider launch article reviewed does not state an RTP percentage. Operator-specific configurations have not been checked.',
@@ -109,9 +109,9 @@ export const slots: SlotRecord[] = [
     name: 'Starburst',
     provider: 'NetEnt',
     providerSlug: 'netent',
-    format: 'Video slot',
-    grid: '5 reels × 3 rows',
-    paylines: 'Up to 10 paylines (provider-listed)',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '5 reels × 3 rows', de: '5 Walzen × 3 Reihen' },
+    paylines: { en: 'Up to 10 paylines (provider-listed)', de: 'Bis zu 10 Gewinnlinien (Anbieterangabe)' },
     providerRtp: '96.08%',
     rtpNote: {
       en: '96.08% is the RTP published on NetEnt’s game page. It is a provider reference, not confirmation that every casino offers this configuration.',
@@ -146,9 +146,9 @@ export const slots: SlotRecord[] = [
     name: "Gonzo's Quest",
     provider: 'NetEnt',
     providerSlug: 'netent',
-    format: 'Video slot',
-    grid: '5 reels × 3 rows',
-    paylines: 'Up to 20 paylines (provider-listed)',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '5 reels × 3 rows', de: '5 Walzen × 3 Reihen' },
+    paylines: { en: 'Up to 20 paylines (provider-listed)', de: 'Bis zu 20 Gewinnlinien (Anbieterangabe)' },
     providerRtp: '95.97%',
     rtpNote: {
       en: '95.97% is the RTP published on NetEnt’s game page. It is a provider reference, not confirmation of an operator-specific build.',
@@ -184,9 +184,9 @@ export const slots: SlotRecord[] = [
     name: 'Book of Dead',
     provider: "Play'n GO",
     providerSlug: 'play-n-go',
-    format: 'Video slot',
-    grid: '5 reels × 3 rows',
-    paylines: '10 paylines (adjustable from 1 to 10)',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '5 reels × 3 rows', de: '5 Walzen × 3 Reihen' },
+    paylines: { en: '10 paylines (adjustable from 1 to 10)', de: '10 Gewinnlinien (von 1 bis 10 auswählbar)' },
     providerRtp: null,
     rtpNote: {
       en: 'The official guide reviewed explains the game and bonus but does not state an RTP percentage. Casino-specific versions have not been checked.',
@@ -222,9 +222,9 @@ export const slots: SlotRecord[] = [
     name: 'Reactoonz',
     provider: "Play'n GO",
     providerSlug: 'play-n-go',
-    format: 'Video slot',
-    grid: '7 × 7 grid',
-    paylines: 'Cluster wins (5+ matching symbols)',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '7 × 7 grid', de: '7 × 7-Raster' },
+    paylines: { en: 'Cluster wins (5+ matching symbols)', de: 'Cluster-Gewinne (ab 5 passenden Symbolen)' },
     providerRtp: null,
     rtpNote: {
       en: 'The official game page reviewed does not state an RTP percentage. Casino-specific versions have not been checked.',
@@ -258,9 +258,9 @@ export const slots: SlotRecord[] = [
     name: 'Money Train 4',
     provider: 'Relax Gaming',
     providerSlug: 'relax-gaming',
-    format: 'Video slot',
-    grid: 'Feature-led slot',
-    paylines: 'Scatter Pays',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: 'Feature-led slot', de: 'Feature-orientierter Slot' },
+    paylines: { en: 'Scatter Pays', de: 'Scatter-Pays-System' },
     providerRtp: null,
     rtpNote: {
       en: 'The official product page reviewed does not state an RTP percentage. Casino-specific configurations have not been checked.',
@@ -295,9 +295,9 @@ export const slots: SlotRecord[] = [
     name: 'Pirots 3',
     provider: 'ELK Studios',
     providerSlug: 'elk-studios',
-    format: 'Video slot',
-    grid: '6 × 7 grid',
-    paylines: 'Grid / CollectR mechanics',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '6 × 7 grid', de: '6 × 7-Raster' },
+    paylines: { en: 'Grid / CollectR mechanics', de: 'Raster-/CollectR-Mechanik' },
     providerRtp: null,
     rtpNote: {
       en: 'The official product page reviewed does not state an RTP percentage. Casino-specific versions have not been checked.',
@@ -332,9 +332,9 @@ export const slots: SlotRecord[] = [
     name: 'Jammin’ Jars',
     provider: 'Push Gaming',
     providerSlug: 'push-gaming',
-    format: 'Video slot',
-    grid: '8 × 8 grid',
-    paylines: 'Cluster wins (5+ matching symbols)',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '8 × 8 grid', de: '8 × 8-Raster' },
+    paylines: { en: 'Cluster wins (5+ matching symbols)', de: 'Cluster-Gewinne (ab 5 passenden Symbolen)' },
     providerRtp: '96.83% / 94.25%',
     rtpNote: {
       en: 'Push Gaming states that RTP may vary per casino and publishes 96.83% and 94.25% on its game page. The setting used by an individual casino must be checked in that game’s information panel or loading screen.',
@@ -373,9 +373,9 @@ export const slots: SlotRecord[] = [
     name: 'Pink Elephants',
     provider: 'Thunderkick',
     providerSlug: 'thunderkick',
-    format: 'Video slot',
-    grid: '6 reels',
-    paylines: '4,096 pay lines (provider-stated)',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '6 reels', de: '6 Walzen' },
+    paylines: { en: '4,096 pay lines (provider-stated)', de: '4.096 Gewinnlinien (Anbieterangabe)' },
     providerRtp: '96.1%',
     rtpNote: {
       en: '96.1% is the RTP currently listed on Thunderkick’s official game page. Casino-specific versions or alternate settings have not been checked.',

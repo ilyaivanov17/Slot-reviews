@@ -55,9 +55,9 @@ const copy = de ? {
   </header>
   <section class="slot-profile__facts" aria-label={de ? 'Spieldaten' : 'Game facts'}>
     <article><span>{copy.provider}</span><strong>{slot.provider}</strong></article>
-    <article><span>{copy.format}</span><strong>{slot.format}</strong></article>
-    <article><span>{copy.grid}</span><strong>{slot.grid}</strong></article>
-    <article><span>{copy.lines}</span><strong>{slot.paylines}</strong></article>
+    <article><span>{copy.format}</span><strong>{de ? slot.format.de : slot.format.en}</strong></article>
+    <article><span>{copy.grid}</span><strong>{de ? slot.grid.de : slot.grid.en}</strong></article>
+    <article><span>{copy.lines}</span><strong>{de ? slot.paylines.de : slot.paylines.en}</strong></article>
     <article><span>{copy.rtp}</span><strong>{slot.providerRtp ?? copy.rtpMissing}</strong><small>{de ? slot.rtpNote.de : slot.rtpNote.en}</small></article>
     {slot.maxWin && <article><span>{copy.max}</span><strong>{slot.maxWin}</strong></article>}
     {slot.providerMaximum && <article><span>{de ? slot.providerMaximum.label.de : slot.providerMaximum.label.en}</span><strong>{slot.providerMaximum.value}</strong></article>}

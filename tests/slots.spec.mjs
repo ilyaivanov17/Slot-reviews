@@ -42,6 +42,9 @@ test.describe('Bilingual slot database', () => {
       await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page.locator('.header-cta')).toHaveAttribute('href', item.code === 'de' ? '/de/slots/' : '/slots/');
       await expect(page.locator('[data-slot-card]')).toHaveCount(10);
+      if (item.code === 'de') {
+        await expect(page.locator('[data-slot-card]').first()).toContainText(/Walzen|Raster/);
+      }
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(item.directory, 'https://slot-reviews.com').toString());
       const directoryAlternate = item.code === 'de' ? 'en' : 'de';
