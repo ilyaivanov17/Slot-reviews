@@ -34,7 +34,7 @@ const slugs = [
 
 test.describe('Bilingual slot database', () => {
   for (const item of locales) {
-    test(item.code + ': catalogue exposes all eight source profiles and working filters', async ({ page }) => {
+    test(item.code + ': catalogue exposes all ten source profiles and working filters', async ({ page }) => {
       const response = await page.goto(item.directory, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1')).toBeVisible();
@@ -58,8 +58,8 @@ test.describe('Bilingual slot database', () => {
       await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
 
       await page.locator('#slot-reset').click();
-      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(8);
-      await expect(page.locator('#slot-count')).toContainText('8');
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(10);
+      await expect(page.locator('#slot-count')).toContainText('10');
     });
 
     test(item.code + ': providers and mechanics directories link to catalogue filters', async ({ page }) => {
@@ -104,7 +104,7 @@ test.describe('Slot source profiles', () => {
     await expect(page.locator('.slot-profile__evidence')).toContainText('RTP may vary per casino');
 
     await page.goto('/slots/pink-elephants/', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('.slot-profile__facts')).toContainText('96.10%');
+    await expect(page.locator('.slot-profile__facts')).toContainText('96.1%');
   });
 
   test('games without a provider-published RTP show an explicit missing-data state', async ({ page }) => {
@@ -138,7 +138,7 @@ test.describe('German long-tail market research', () => {
       await expect(page.locator('main')).toContainText('Rootz Limited');
       await expect(page.locator('main')).toContainText('Skill On Net Limited');
       await expect(page.locator('main')).toContainText(/virtual slot games|virtuelle Automatenspiele/i);
-      await expect(page.locator('main')).toContainText(/not.*authori[sz].*online-casino|keine.*Erlaubnis.*Online-Casinospiele/i);
+      await expect(page.locator('main')).toContainText(/not.*permission.*online-casino|keine.*Erlaubnis.*Online-Casinospiele/i);
       await expect(page.locator('a[href*="gluecksspiel-behoerde.de"]')).toBeVisible();
     });
   }

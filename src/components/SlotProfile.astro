@@ -1,11 +1,9 @@
 ---
 import type { SlotRecord } from '../data/slots';
-import { providers } from '../data/slots';
 import { localePath, type PublishedLocaleCode } from '../i18n/locales';
 interface Props { slot: SlotRecord; locale?: PublishedLocaleCode; }
 const { slot, locale = 'en' } = Astro.props;
 const de = locale === 'de';
-const provider = providers.find((item) => item.slug === slot.providerSlug);
 const copy = de ? {
   back: 'Zurück zum Slot-Katalog',
   provider: 'SPIELESTUDIO',

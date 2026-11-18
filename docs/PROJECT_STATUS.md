@@ -14,7 +14,7 @@
 **Scope:** align the product with the `slot-reviews.com` name while preserving the existing casino/operator evidence desk as a secondary section.
 
 - Added an evidence-led EN/DE slot catalogue foundation: ten named game profiles from seven providers, provider and mechanics directories, and bilingual detail routes.
-- The catalogue uses official provider pages/releases as primary sources. Numeric RTP is shown only for Starburst (96.08%) and Gonzo's Quest (95.97%) as provider-published reference values from NetEnt; these do **not** confirm a casino's configured RTP or available variants. Other profiles explicitly say when the provider source reviewed does not state RTP.
+- The catalogue uses official provider pages/releases as primary sources. Provider-published RTP references are shown for Starburst (96.08%) and Gonzo's Quest (95.97%) from NetEnt, Jammin’ Jars (96.83% / 94.25%) from Push Gaming, and Pink Elephants (96.1%) from Thunderkick. Push Gaming explicitly says RTP may vary by casino; any named casino’s selected configuration still needs separate verification. Other profiles say when the provider source reviewed does not state RTP.
 - Provider-stated mechanics and maximum-win figures are labelled as provider information, not independent gameplay tests. No star score, casino-specific configuration, payout result, or player-session outcome is invented.
 - EN and DE homepages, metadata, primary navigation and featured content are being shifted toward slots; casino research remains accessible. Casino profile statuses are being reframed as an evidence/review stage, not as a hollow rating field. EN/DE only; ES/FR remain planned.
 - **Validation not yet run in this session:** no Codespaces terminal is exposed. GitHub source/tree operations are not a substitute for `npm ci`, `npm test`, Astro Check, sitemap generation, or visual QA. GitHub Actions runner allocation remains separately blocked under #52.
@@ -40,7 +40,7 @@ Next actions: run `npm ci && npm test` in Codespaces; fix any compile, SEO, inte
 | GitHub Actions CI | BLOCKED — infrastructure | Repeated `Site checks` runs fail before any step: `runner_id=0`, no runner name, `steps=[]`, no logs; see #52. Owner-run Codespaces validation passed on the calculator feature tree. |
 | Sitemap / Search Console | MONITOR | Last known GSC download predates the 18 Nov release; live build generated 45 indexable URLs. Await next Google download and URL Inspection; do not resubmit without reason. |
 | Responsive visual QA | FOLLOW-UP | Automated viewport tests passed. Live EN/DE page content fetched; separate screenshot inspection at 1440/390/360 px is not recorded. |
-| Slot-first catalogue foundation | IN PROGRESS | PR #67 (DE wagering), PR #74 (EN/DE contribution + RTP) merged; 174/174 owner-run Playwright tests passed on the identical feature tree; SEO/editorial/CSS audits and `git diff --check` passed. |
+| Slot-first catalogue foundation | IN PROGRESS | Bilingual routes and 10 provider-sourced games across 7 studios added on `feat/slot-database-core-2026-11-18`; source-level changes only so far. Owner-run `npm test`, Preview and responsive visual QA remain pending. |
 
 ## 2. Production baseline — verified
 

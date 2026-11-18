@@ -89,7 +89,7 @@ export const slots: SlotRecord[] = [
     mechanics: [
       { slug: 'tumble', en: 'Tumbling reels', de: 'Kaskaden' },
       { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
-      { slug: 'free-spins', en: 'Free spins', de: ' Freispiele' },
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
       { slug: 'pay-anywhere', en: 'Pay anywhere', de: 'Gewinne überall' }
     ],
     sourceUrl: 'https://www.pragmaticplay.com/en/news/pragmatic-play-launches-sweet-bonanza/',
@@ -363,7 +363,7 @@ export const slots: SlotRecord[] = [
     format: 'Video slot',
     grid: '6 reels',
     paylines: '4,096 pay lines (provider-stated)',
-    providerRtp: '96.10%',
+    providerRtp: '96.1%',
     rtpNote: {
       en: '96.1% is the RTP currently listed on Thunderkick’s official game page. Casino-specific versions or alternate settings have not been checked.',
       de: '96,1 % ist der aktuell auf der offiziellen Spieleseite von Thunderkick angegebene RTP. Casino-spezifische Versionen oder alternative Einstellungen wurden nicht geprüft.'
