@@ -309,3 +309,15 @@ PR #67 adds bilingual Playwright coverage for initial values, multiplier changes
 ### PR #67 current-head Preview checkpoint — 18 November 2026
 
 The German bonus calculator parity change is on PR #67 head `aacfde23f959b37ee0c1f5fefa7aa1a7b2138508`. Cloudflare Workers Preview build completed successfully (Build ID `1abc3b08-53bf-4bb2-9d11-7d3a116d2765`). [Build details](https://dash.cloudflare.com/1fccc5f742c1e4bb43b2f592c6a2c55e/workers/services/view/slot-reviews/production/previews/docs-status-checkpoint-2026-11-18/builds/1abc3b08-53bf-4bb2-9d11-7d3a116d2765). Owner-run focused and full Codespaces tests have not yet been supplied, and route-level visual review of this current head remains pending. GitHub Actions run `44286335103` failed before steps with `runner_id=0`; this is tracked separately in #52. No Production deployment has occurred.
+
+
+### Stage 3 test-feedback checkpoint — 18 November 2026
+
+Owner-provided Codespaces output for PR #67 established:
+- Astro check succeeded: 0 errors, 0 warnings, 5 hints.
+- Build succeeded: 64 pages, sitemap 45 indexable URLs.
+- SEO, editorial/internal-link and CSS audits passed.
+- The initial targeted Playwright run was executed before `npm run build`, while Playwright uses Wrangler against built static assets. Thus the DE test hit an older `dist` without the new calculator. The EN test exposed an ambiguous accessible-name selector because the selected option text is included in the select's accessible name.
+- The latest test-only correction uses stable IDs for the fields. Full Playwright ran 170 tests during `npm test`, but the supplied output was truncated before the final summary; final outcome remains unverified.
+
+Run `npm run build` before the focused Playwright command, then rerun the full suite on the latest branch head.
