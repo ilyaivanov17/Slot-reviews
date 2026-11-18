@@ -246,3 +246,21 @@ Keep older material facts when useful, but remove stale claims when new evidence
 5. Retain the manual Codespaces release gate; no Production merge/deploy without the owner's explicit approval.
 
 See [docs/PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) for the staged plan and acceptance criteria.
+
+
+## 11. Stage 1 live redirect checkpoint — 18 November 2026
+
+Owner-run Codespaces curl output confirms all requested host/protocol variants converge to the canonical apex HTTPS host:
+
+- `https://slot-reviews.com/` → `200`.
+- `https://www.slot-reviews.com/` → `301` to `https://slot-reviews.com/` → `200`.
+- `http://slot-reviews.com/` → `301` to `https://slot-reviews.com/` → `200`.
+- `http://www.slot-reviews.com/` → `301` to `https://slot-reviews.com/` → `200`.
+- Path preservation is confirmed for www `/faq/`, `/de/` and `/casinos/pokerstars/`: each returns one 301 to the same path on apex HTTPS, then 200.
+- No redirect loop or extra hop observed. Response server: Cloudflare.
+
+**Stage 1 sub-result: hostname/protocol redirects PASS.** No redirect, DNS, Cloudflare or application-source change is justified by this evidence. The older www search result remains stale search-index evidence, not a live-host defect.
+
+The sitemap file download itself succeeded. Its local XML count did not run because `python` is unavailable in the Codespaces shell; the count and uniqueness are still NOT VERIFIED. Retry with `python3`. Live `robots.txt`, representative canonical/hreflang and legacy `/authors/` responses, and Search Console URL Inspection also remain open. The 40 / 80 / 45 sitemap observations are still unreconciled.
+
+Evidence was supplied by the repository owner from Codespaces in the 18 November 2026 conversation. This chat did not execute the curl commands. No Production code or infrastructure was changed.
