@@ -9,11 +9,24 @@ export function getStaticPaths() {
   return slots.map((slot) => ({ params: { slug: slot.slug }, props: { slot } }));
 }
 const { slot } = Astro.props;
+const description = 'Quellenbasiertes Profil von ' + slot.name + ' von ' + slot.provider + ': Spielformat, Mechaniken, veröffentlichte RTP-Angaben und Grenzen der verfügbaren Nachweise.';
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
 ---
-<BaseLayout title={slot.name + ' Slot-Profil: RTP, Funktionen & Mechaniken | Slot Reviews'} description={'Quellenbasiertes Profil von ' + slot.name + ' von ' + slot.provider + ': Spielformat, Mechaniken, veröffentlichte RTP-Angaben und Grenzen der verfügbaren Nachweise.'} lang="de">
+<BaseLayout title={slot.name + ' Slot-Profil: RTP, Funktionen & Mechaniken | Slot Reviews'} description={description} lang="de">
   <SiteHeader active="slots" />
   <main class="slot-page"><div class="slot-page__wrap">
     <SlotProfile slot={slot} locale="de" />
   </div></main>
   <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: slot.name + ' Slot-Profil',
+    description,
+    dateModified: slot.checkedOn,
+    inLanguage: 'de',
+    mainEntityOfPage: canonicalUrl,
+    publisher: { '@type': 'Organization', name: 'Slot Reviews', url: 'https://slot-reviews.com' },
+    about: { '@type': 'VideoGame', name: slot.name, gamePlatform: 'Online-Spielautomat', creator: { '@type': 'Organization', name: slot.provider } }
+  })} />
 </BaseLayout>

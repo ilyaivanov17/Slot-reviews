@@ -39,6 +39,7 @@ test.describe('Bilingual slot database', () => {
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.locator('.primary-nav')).toContainText(/Slots|Mechaniken/i);
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page.locator('.header-cta')).toHaveAttribute('href', item.code === 'de' ? '/de/slots/' : '/slots/');
       await expect(page.locator('[data-slot-card]')).toHaveCount(10);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
