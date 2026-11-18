@@ -87,7 +87,8 @@ const copy = de ? {
     if (mechanicValue) url.searchParams.set('mechanic', mechanicValue);
     else url.searchParams.delete('mechanic');
 
-    const nextUrl = url.pathname + (url.searchParams.size ? '?' + url.searchParams.toString() : '') + url.hash;
+    const queryString = url.searchParams.toString();
+    const nextUrl = url.pathname + (queryString ? '?' + queryString : '') + url.hash;
     window.history.replaceState({}, '', nextUrl);
   }
 

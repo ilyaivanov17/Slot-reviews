@@ -61,14 +61,17 @@ test.describe('Bilingual slot database', () => {
       await search.fill('');
       await provider.selectOption('pragmatic-play');
       await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
+      await expect(page).toHaveURL(/provider=pragmatic-play/);
 
       await provider.selectOption('');
       await mechanic.selectOption('tumble');
       await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
+      await expect(page).toHaveURL(/provider=pragmatic-play.*mechanic=tumble|mechanic=tumble.*provider=pragmatic-play/);
 
       await page.locator('#slot-reset').click();
       await expect(page.locator('[data-slot-card]:visible')).toHaveCount(10);
       await expect(page.locator('#slot-count')).toContainText('10');
+      await expect(page).not.toHaveURL(/provider=|mechanic=|q=/);
 
       await page.goto(item.directory + '?provider=netent', { waitUntil: 'domcontentloaded' });
       await expect(page.locator('#slot-provider')).toHaveValue('netent');
