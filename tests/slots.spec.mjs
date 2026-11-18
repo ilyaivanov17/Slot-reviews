@@ -38,6 +38,8 @@ test.describe('Bilingual slot database', () => {
       const response = await page.goto(item.directory, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('.primary-nav')).toContainText(/Slots|Mechaniken/i);
+      await expect(page.locator('.header-cta')).toHaveAttribute('href', item.code === 'de' ? '/de/slots/' : '/slots/');
       await expect(page.locator('[data-slot-card]')).toHaveCount(10);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(item.directory, 'https://slot-reviews.com').toString());
@@ -217,6 +219,11 @@ test.describe('Provider profile pages', () => {
         await expect(page.locator('main')).toContainText(/not a complete|keine vollständige/i);
         await expect(page.locator('main a[target="_blank"][rel="noopener noreferrer"]')).toBeVisible();
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(route, 'https://slot-reviews.com').toString());
+        const alternate = locale === 'de' ? 'en' : 'de';
+        const alternateRoute = locale === 'de' ? route.replace('/de/', '/') : '/de' + route;
+        await expect(page.locator('link[rel="alternate"][hreflang="' + alternate + '"]')).toHaveAttribute('href', new URL(alternateRoute, 'https://slot-reviews.com').toString());
+        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', new URL(locale === 'de' ? route.replace('/de/', '/') : route, 'https://slot-reviews.com').toString());
+
       });
     }
   }
@@ -239,6 +246,11 @@ test.describe('Mechanic guide pages', () => {
         await expect(page.locator('main .mechanic-detail__notes li')).toHaveCount(3);
         await expect(page.locator('main .slot-card').first()).toBeVisible();
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(route, 'https://slot-reviews.com').toString());
+        const alternate = locale === 'de' ? 'en' : 'de';
+        const alternateRoute = locale === 'de' ? route.replace('/de/', '/') : '/de' + route;
+        await expect(page.locator('link[rel="alternate"][hreflang="' + alternate + '"]')).toHaveAttribute('href', new URL(alternateRoute, 'https://slot-reviews.com').toString());
+        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', new URL(locale === 'de' ? route.replace('/de/', '/') : route, 'https://slot-reviews.com').toString());
+
       });
     }
   }
