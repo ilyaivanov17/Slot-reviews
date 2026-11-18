@@ -18,7 +18,7 @@
 | GitHub Actions CI | BLOCKED | Repeated `Site checks` runs fail before any step: `runner_id=0`, empty runner name, `steps=[]`; see #52. |
 | Sitemap / Search Console | MONITOR | Exact sitemap row returns 40 submitted, 0 errors/warnings; last Google download 16 Nov, before 18 Nov release. Live sitemap/build each show 45; wait for recrawl. |
 | Responsive visual QA | OPTIONAL / BLOCKED | Automated viewport tests passed on PR #62 and six EN/DE casino Preview routes were manually approved for PR #66. The eight PR #62 screenshot images have not been independently inspected here. |
-| Project documentation | IN PROGRESS | Refreshing the roadmap and status ledger after PR #66 in a docs-only PR. |
+| Stage 3 guide parity | IN PROGRESS | Focused EN/DE bonus-guide improvement in PR #67: the German version now includes the same interactive wagering calculator as English; owner tests/Preview pending. |
 
 ## 2. Production baseline — verified
 
@@ -38,6 +38,17 @@
 Previous production baseline PR #62 remains relevant for the responsive header/tablet change; PR #56's German checklist wording remains shipped. Do not treat older build IDs as the latest release.
 
 ## 3. Active work
+
+### PR #67 — German bonus wagering calculator parity (in progress)
+
+- **Status:** OPEN — source and bilingual Playwright coverage added; owner-run test and current-head Preview acceptance pending.
+- **PR:** https://github.com/ilyaivanov17/Slot-reviews/pull/67
+- **Branch:** `docs/status-checkpoint-2026-11-18` (also carries the current roadmap/status refresh).
+- **Change:** the English bonus-terms guide already provides an interactive calculator for bonus amount, deposit amount, wagering multiplier and calculation basis. The German guide previously supplied static examples only. A German-localized equivalent now uses the same calculation logic and safeguards, with localized field labels, number formatting, error messages and disclaimers.
+- **Tests added:** two Playwright cases exercise both locale routes, initial calculation, multiplier change, combined deposit+bonus basis, disabled/enabled deposit field and negative-value validation.
+- **Files:** `src/pages/de/guides/bonus-terms.astro`, `tests/site.spec.mjs`, `docs/PROJECT_STATUS.md`, `docs/PROJECT_ROADMAP.md`.
+- **Validation:** not run in this chat (no Codespaces terminal). Owner must run focused tests and full `npm test` on the latest PR head; no test result is claimed yet.
+- **Preview / Production:** waiting for a current-head Cloudflare Preview and visual review. No Production deploy or merge.
 
 ### PR #56 — German review checklist language clarity (completed)
 
@@ -186,9 +197,10 @@ Acceptance:
 
 1. **#63 / #53 — URL Inspection and recrawl:** inspect representative indexable URLs in Google Search Console (EN homepage, DE homepage, FAQ EN/DE, guide hub and one important guide); record user-declared canonical, Google-selected canonical and indexing status. Re-read the exact sitemap row after `last_downloaded` advances beyond 18 November 2026.
 2. **#52 — runner allocation:** leave CI config unchanged; investigate account runner/budget/support only when the owner has a usable GitHub billing/support path or a naturally triggered job obtains a non-zero runner ID.
-3. **Stage 3 discovery — guide-cluster review:** after URL Inspection is recorded, audit the six existing guide topics for distinct intent, first-party evidence, EN/DE parity, source dates and genuinely useful next-step links. Do not publish new thin pages or scale based on the current low-volume GSC sample.
-4. **#54 — optional visual QA:** inspect the PR #62 EN/DE screenshot set when a free/local browser workflow is available; keep screenshot-level verification separate from automated Playwright results.
-5. **Measurement readiness:** do not add analytics or affiliate event tracking until a privacy-conscious measurement plan and disclosure review are approved.
+3. **PR #67 — localized calculator validation:** run the two focused EN/DE calculator tests and full `npm test` in Codespaces; inspect the current-head Preview for desktop/mobile layout and German labels. This is a narrow parity correction, not new content or SEO scaling.
+4. **Stage 3 discovery — guide-cluster review:** after URL Inspection is recorded, audit the six existing guide topics for distinct intent, first-party evidence, EN/DE parity, source dates and genuinely useful next-step links. Do not publish thin pages or scale based on the current low-volume GSC sample.
+5. **#54 — optional visual QA:** inspect the PR #62 EN/DE screenshot set when a free/local browser workflow is available; keep screenshot-level verification separate from automated Playwright results.
+6. **Measurement readiness:** do not add analytics or affiliate event tracking until a privacy-conscious measurement plan and disclosure review are approved.
 
 ## 8. Session update template
 
@@ -243,3 +255,14 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - Blockers: GitHub Actions still has pre-step runner allocation failures (`runner_id=0`, `steps=[]`); issue #52. URL Inspection requires the owner to use Search Console because the connected connector is read-only.
 - Not run by this chat: no Codespaces terminal or local npm commands; no independent API URL Inspection; no screenshot inspection of the PR #62 image set.
 - Next: collect EN/DE URL Inspection results, monitor GSC post-release sitemap download, begin Stage 3 guide-cluster review only after indexing evidence is recorded.
+
+
+### 2026-11-18 — Guide-cluster parity audit and PR #67 update (10:30 UTC)
+
+- Completed: reviewed all six existing English/German guide pairs and both guide hubs at source level.
+- Finding: the English bonus-terms guide contained an interactive wagering calculator (bonus, deposit, multiplier and basis), while the German guide contained only static examples. This is a concrete feature-parity gap in existing content.
+- Change proposed in PR #67: added a German-localized equivalent with matching arithmetic, disabled-deposit behaviour for bonus-only calculations, locale-specific number formatting, accessible live result region, localized validation text and the same non-promotional disclaimer.
+- Tests added: two Playwright tests for EN and DE cover initial output, changed multiplier, combined basis, deposit control state and negative input handling.
+- Tests not run by this chat. Owner-run focused and full Codespaces validation is pending on the current PR head; current-head Cloudflare Preview is also pending.
+- No new pages, locales, markets, tracking, DNS, redirects, sitemap changes or Production actions.
+- Stage 1 still awaits Google URL Inspection and a post-18-November sitemap download. The calculator parity fix does not depend on GSC demand and does not broaden publication scope.
