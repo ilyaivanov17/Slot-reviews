@@ -26,6 +26,10 @@ for (const edition of editions) {
 
         const layout = await page.evaluate(() => {
           const selectors = [
+            '.site-header',
+            '.header-inner',
+            '.primary-nav',
+            '.header-actions',
             '.change-log-hero-copy',
             '.change-log-intro',
             '.change-log-stats',
@@ -51,6 +55,8 @@ for (const edition of editions) {
           const changeLayout = document.querySelector('.change-log-layout');
           const index = document.querySelector('.change-log-index');
           const nav = document.querySelector('.change-log-index nav');
+          const headerNav = document.querySelector('.primary-nav');
+          const menuToggle = document.querySelector('.menu-toggle');
           return {
             viewportWidth: window.innerWidth,
             documentScrollWidth: document.documentElement.scrollWidth,
@@ -59,6 +65,8 @@ for (const edition of editions) {
             layoutColumns: getComputedStyle(changeLayout).gridTemplateColumns.split(' ').length,
             indexPosition: getComputedStyle(index).position,
             navColumns: getComputedStyle(nav).gridTemplateColumns.split(' ').length,
+            headerNavDisplay: getComputedStyle(headerNav).display,
+            menuToggleDisplay: getComputedStyle(menuToggle).display,
             sourceLinks: [...document.querySelectorAll('.change-log-source-links a')].map((link) => ({
               text: link.textContent.trim(),
               clientWidth: link.clientWidth,
@@ -66,6 +74,14 @@ for (const edition of editions) {
             }))
           };
         });
+
+        if (viewport.width <= 900) {
+          expect(layout.headerNavDisplay, 'tablet/mobile header should collapse the full navigation').toBe('none');
+          expect(layout.menuToggleDisplay, 'tablet/mobile header should expose the menu toggle').not.toBe('none');
+        } else {
+          expect(layout.headerNavDisplay, 'desktop header should retain the full navigation').not.toBe('none');
+          expect(layout.menuToggleDisplay, 'desktop header should not show the mobile menu toggle').toBe('none');
+        }
 
         expect(layout.documentScrollWidth, 'document must not scroll sideways').toBeLessThanOrEqual(viewport.width + 1);
         expect(layout.bodyScrollWidth, 'body must not scroll sideways').toBeLessThanOrEqual(viewport.width + 1);
