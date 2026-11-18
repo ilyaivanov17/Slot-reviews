@@ -1,0 +1,219 @@
+# Slot Reviews — Project Analysis & Execution Roadmap
+
+**Checkpoint:** 18 November 2026  
+**Repository:** `ilyaivanov17/Slot-reviews`  
+**Base branch / baseline commit:** `main` / `43552c264a63c601681351aff04b8d26f34971f7`  
+**Production:** https://slot-reviews.com  
+**Primary objective:** build a reliable, useful, evidence-led publication about online casino websites, legal operators, terms, jurisdictional context and player-facing features — not a generic affiliate ranking directory.
+
+> This roadmap is a planning and prioritisation document. A status of DONE requires verifiable evidence. Historical audit findings, search snippets and connector snapshots are not treated as live proof where their scope or freshness is limited.
+
+## 1. Executive decision
+
+The technical foundation is now stable enough to move from release fixes into controlled quality and discovery work. The next project stage is **domain, indexing and Search Console integrity**, not expansion into more casinos, countries or languages.
+
+The recommended sequence is:
+
+1. Confirm that every public hostname and URL variant resolves to one canonical production site, and reconcile the sitemap/Search Console discrepancy.
+2. Complete the remaining regulator-evidence follow-ups without weakening the distinction between operator claims and regulator-verified facts.
+3. Improve the existing editorial clusters and internal links using reliable first-party search data.
+4. Add privacy-conscious measurement before running conversion or affiliate experiments.
+5. Expand markets/languages only when editorial capacity, primary-source coverage and maintenance cadence are demonstrably sufficient.
+
+This order reduces the risk of growing traffic to the wrong host, scaling pages whose indexation is uncertain, or publishing unsupported legal/product claims.
+
+## 2. Current verified baseline
+
+### Product and content
+
+- Astro static publication deployed to Cloudflare Workers Static Assets.
+- Published editions: English at root URLs and German under `/de/`. Spanish and French remain planned, not published.
+- Seven initial casino profiles: 888casino, Stake, Betway, LeoVegas, Unibet, Grosvenor Casinos and PokerStars. These are public-source research profiles, not completed hands-on reviews or scored recommendations.
+- Market Explorers: Germany (GGL) and Great Britain (UKGC).
+- Six guide topics are present in the editorial cluster: how to read a review, check a licence, withdrawal terms, bonus terms, RTP/house edge/volatility, and player-protection tools.
+- Regulatory Watch represented 18 licence records across five authorities in the November 17 audit snapshot. Treat this as a count of records represented in this publication, not a count of all licences held by the brands.
+- Core editorial rule: separate brand, exact domain, contracting operator, licence holder, regulator, jurisdiction, operator statements, official evidence, hands-on tests and editorial interpretation. Do not award scores before the documented testing threshold is met.
+
+### Latest production release
+
+- PR #60 regulatory-data correction merged as `3631fd82c91e2b44265b9cbc6d6201ed7277bccb`.
+- PR #62 responsive tablet/header correction merged as `43552c264a63c601681351aff04b8d26f34971f7`.
+- Owner-run Codespaces validation for PR #62: `npm test` completed with **162 passed / 0 failed**; Astro check had 0 errors and 0 warnings (5 existing hints); build produced 64 HTML pages and 45 indexable sitemap URLs; SEO, editorial-link and CSS audits passed; `git diff --check` was clean.
+- Eight EN/DE full-page screenshots were generated at 1440, 768, 390 and 360 pixels. Automated layout, overflow, keyboard and reduced-motion assertions passed; the images themselves have not been independently inspected visually in this chat.
+- Cloudflare Production build `565d7991` deployed main commit `43552c2`. The owner-provided dashboard reports successful `npm run build`, successful `npx wrangler deploy`, 64 generated pages, 45 indexable sitemap URLs and Worker Version `ac2b7d97-dcc1-4d88-96c2-5c3d0a1f4a7a`.
+- This chat does not have a Codespaces terminal. The test results above are owner-provided terminal output, not commands executed by this session.
+
+### Open operational work
+
+- #52 GitHub Actions runner allocation failures: parked for budget reasons. Keep workflow configuration unchanged; use owner-run Codespaces validation.
+- #53 sitemap/Search Console refresh: monitoring, now with a newly observed count discrepancy (see Section 3).
+- #54 responsive visual QA: automated checks passed; only optional human review of the eight generated screenshots remains.
+- PR #59 is a dated, docs-only audit created before PR #60 implementation. Its findings are a historical baseline, not the current source-of-truth state.
+- PR #61 is a stale status-documentation update from before PR #62. Do not merge either PR unchanged.
+
+## 3. Search and indexing evidence — what the data does and does not say
+
+The connected Search Console account is the domain property `sc-domain:slot-reviews.com`, which includes subdomains. For site-level conclusions, always filter Search Analytics to exact hostname `slot-reviews.com`; unfiltered rows also include other hosts and must not be attributed to this publication.
+
+### Search Analytics snapshot
+
+Exact hostname filter, 28-day preset, returned dates **21 October–15 November 2026** (26 date rows):
+
+- **10 clicks**
+- **152 impressions**
+- **6.58% CTR** (derived from those totals)
+
+This is a small baseline, not enough volume to infer conversion performance, make confident keyword decisions, or justify publishing at scale. Query-level data returned only six one-impression queries and no clicks; it is not a useful keyword sample. Search Console data also lags, so the latest days are not necessarily complete.
+
+The highest returned page rows included the homepage (both HTTP and HTTPS variants), FAQ, and the legacy `/authors/` route. The authors route is configured to redirect to editorial standards and should not be counted as a current landing page without confirming the redirect and canonical treatment. Dimension rows are not expected to sum to totals because low-volume/anonymised data may be omitted.
+
+### Sitemap count discrepancy — unresolved
+
+Three observations currently disagree:
+
+- Current Production build from Cloudflare: **45 indexable canonical URLs**.
+- Earlier project tracker snapshot: **40 submitted URLs**.
+- Latest Search Console connector row for the exact sitemap `https://slot-reviews.com/sitemap.xml`: **80 submitted**, 0 errors, 0 warnings; last downloaded `2026-11-16T07:04:48.828Z`; last submitted `2026-11-10T14:33:48.914Z`.
+
+The 80 value is a new connector observation, not yet reconciled to the earlier 40 or the 45 URLs generated by the site. The same last-downloaded timestamp means Google has not recorded a newer download in this snapshot. Do not call the sitemap healthy or broken based only on this discrepancy, and do not resubmit it just to move a metric. Windsor's Search Console connector is read-only and cannot submit sitemaps or inspect individual URL indexing states.
+
+### Hostname/search-result risk — requires live verification
+
+The canonical-generation code uses `https://slot-reviews.com`; the sitemap generator includes only indexable canonical URLs on that origin; `robots.txt` and redirects should be checked against the current Production deployment.
+
+A web search/open snapshot for `www.slot-reviews.com` returned an older slot-catalogue publication and was explicitly marked as crawled six months ago. This is **stale search evidence, not proof of the current live response**. It is nevertheless important enough to verify that `www.slot-reviews.com`, HTTP variants and the apex hostname all converge to the intended site, and that no duplicate or legacy site is currently served.
+
+### Measurement limitation
+
+The connected Windsor account exposes Search Console but no connected GA4 or Microsoft Clarity account was returned in the connector inventory. We therefore do not have a reliable funnel, session, engagement or affiliate-click conversion baseline in this audit. Do not infer these metrics from Search Console.
+
+## 4. Regulatory evidence follow-up
+
+PR #60 already addressed the highest-priority implementation defects from the 17 November audit, including the PokerStars Great Britain domain/account distinction and the German Stake conflict display. The old PR #59 report must therefore remain historical and should not be merged unchanged.
+
+The remaining research follow-ups are narrower:
+
+1. **888 Eire / Gibraltar:** keep the RGL 112 Casino/Poker assertion explicitly attributed to the operator until the regulator record or another primary source reconciles the exact legal entity, activity and brand.
+2. **Unibet / Ireland:** the GRAI index identifies Platinum Gaming Limited, but the available detail/terms did not confirm the exact Irish licence number, activity and dates. Do not present those fields as independently verified.
+3. **Unibet / Gibraltar:** preserve the operator-terms attribution for RGL 91/92 unless the regulator's approved-brand record can be retrieved and checked directly.
+4. **Grosvenor / Ireland:** operator terms name Ireland as a permitted jurisdiction; this alone is not an independent regulator confirmation for the specific online activity.
+5. Keep the Betway Ireland issue-date difference and Stake Curaçao regulator-source conflict visible in the audit trail; do not silently collapse competing source statements.
+
+These are evidence-quality follow-ups, not grounds to make broader legal conclusions. Any change must be reflected in both EN and DE, with exact source URLs, dates and entity/domain scope.
+
+## 5. Phased delivery plan
+
+### Stage 0 — Release baseline and responsive regression fix
+
+**Status: DONE**
+
+- Merge the regulator-data correction and the bilingual responsive tablet/header fix.
+- Record the owner-run Codespaces test evidence and Cloudflare Production deployment.
+- Keep #54 open only for optional visual inspection of the generated screenshots.
+
+**Exit criteria:** merged commits recorded, full owner-run test output captured, Production build/deploy success evidenced. Met for PRs #60 and #62.
+
+### Stage 1 — Production hostname, canonical and indexing integrity
+
+**Status: NEXT / highest priority**
+
+Scope:
+
+- Verify `https://slot-reviews.com`, `https://www.slot-reviews.com`, `http://slot-reviews.com` and `http://www.slot-reviews.com`.
+- Confirm the apex canonical is the only indexable host; other variants should redirect in one hop, preserve the requested path and avoid redirect loops.
+- Verify current Production responses for homepage, EN/DE directories, casino profiles, market pages, guides, methodology, FAQ, editorial standards and the legacy authors redirect.
+- Confirm `robots.txt`, sitemap contents, canonical tags, `hreflang`, Open Graph URLs and redirect destinations are mutually consistent.
+- Reconcile the 40 / 80 / 45 sitemap observations. Distinguish a connector/reporting issue from actual sitemap contents or Google indexing status.
+- Use Search Console URL-level inspection for a representative set of important EN and DE URLs; the available connector does not provide this operation.
+
+**Exit criteria:**
+
+- Apex homepage and intended routes serve the expected content with successful status codes.
+- All non-canonical host/protocol variants redirect directly to the apex HTTPS equivalent, preserving paths.
+- No duplicate legacy publication is served on a hostname that should resolve to the current site.
+- Every intended indexable route has one self-canonical URL; EN/DE hreflang pairs are reciprocal and point only to existing indexable routes.
+- Live sitemap contains exactly the current indexable canonical routes (currently 45 after the latest confirmed build), with no preview URLs, redirects, noindex URLs or duplicate hosts.
+- GSC sitemap submission/download counts and any reported errors are reconciled or the remaining connector discrepancy is documented with evidence.
+- Representative priority routes have recorded URL Inspection outcomes.
+
+**Guardrail:** no sitemap resubmission, canonical rewrite, redirect change or broad indexing change without a confirmed defect and Preview validation.
+
+### Stage 2 — Close the remaining regulator-evidence gaps
+
+**Status: TODO; research-only subtask can proceed after Stage 1 is scoped**
+
+- Resolve or explicitly preserve the 888 Eire/Gibraltar, Unibet Ireland/GRAI, Unibet/Gibraltar and Grosvenor/Ireland uncertainties.
+- Prefer current regulator registers and exact approved-brand/domain records; use operator terms only as operator claims.
+- Add company identifiers only where they clarify contracting, licensing or payment roles and where a primary source supports the value.
+- Recheck both EN and DE pages and both affected Market Explorers where applicable.
+- Update evidence checked dates; do not let internal review reminders masquerade as regulator deadlines.
+
+**Exit criteria:** every displayed material claim has provenance, jurisdiction, exact entity/domain and checked date; conflicts and unverified fields remain clearly labelled; EN/DE meaning is consistent; no unsupported legal or availability claim is introduced.
+
+### Stage 3 — Content usefulness and organic search foundations
+
+**Status: TODO; do not scale publishing before Stage 1**
+
+- Improve the existing guide cluster before adding large numbers of new pages.
+- Map each guide to a distinct reader task and remove overlap/cannibalisation.
+- Add useful links between guides, casino profiles, regulator explainers and market snapshots where they answer the reader's next question.
+- Improve page titles/descriptions and visible page introductions only where the underlying page offers distinct, evidence-backed value.
+- Use exact-host Search Console query/page data once it reaches a meaningful sample; inspect country/device slices without treating tiny samples as stable demand.
+- Add no thin templated pages, synthetic ratings, untested payout claims or generic “best casino” rankings.
+
+**Exit criteria:** each existing guide has a defined intent, original substance, authoritative sources, a clear next-step internal link and a reviewed EN/DE counterpart where published; Search Console measurement uses the exact apex host and records the reporting window.
+
+### Stage 4 — Measurement and commercial integrity
+
+**Status: TODO; depends on privacy and product decisions**
+
+- Decide whether analytics are necessary and which minimum measurement questions need answers.
+- If adding GA4 or an alternative, review consent requirements, privacy disclosures, retention, data minimisation and regional configuration before enabling it.
+- Define events only for useful product questions (for example, outbound affiliate link click, comparison interaction, guide navigation); do not collect unnecessary personal data.
+- Test affiliate disclosures, destination URLs and language/jurisdiction clarity.
+- Evaluate commercial experiments only after a trustworthy baseline exists; never make editorial rankings depend on commission.
+
+**Exit criteria:** a documented measurement plan, reviewed privacy/disclosure copy, verified event behaviour and a small set of decision-useful KPIs. No new tracking is enabled before its privacy review.
+
+### Stage 5 — Controlled expansion
+
+**Status: LATER**
+
+- Keep English and German as the only published editions until the existing pair is maintained well.
+- Spanish/French remain unpublished until each page is professionally translated/reviewed, semantically aligned, internally linked, tested, canonicalised and included in reciprocal hreflang only when both routes exist.
+- Add another regulated market only when primary-source access, exact-domain/operator coverage, update frequency and editorial ownership are sustainable.
+- Expand the casino directory only when a new profile has a clear reader purpose and meets the evidence threshold.
+
+**Exit criteria:** a documented editorial capacity and regulator-source maintenance process; complete localised content and QA; no planned-language URL leaks into navigation, sitemap or hreflang.
+
+## 6. Operating cadence and release gates
+
+For each stage:
+
+1. Open or update one issue with scope, exact acceptance criteria and source evidence.
+2. Create one focused branch from current `main`; keep one coherent task per PR.
+3. Inspect both EN and DE whenever shared data, components, metadata or policies change.
+4. Run the relevant owner-side Codespaces commands and record actual output. CI runner allocation failures are not test results.
+5. Obtain the Cloudflare Preview result and test changed routes before merge.
+6. Do not merge or deploy production until the existing release gate is met and the owner has explicitly authorised release.
+7. After deployment, record merge SHA, Cloudflare build/version and route-level evidence.
+
+Budget constraints are respected: no paid runner, browser or analytics purchases are assumed. Use the already available Codespaces workflow; use manual browser inspection where a free/local browser is available.
+
+## 7. Prioritised next 5 actions
+
+1. **Start Stage 1:** verify the public hostname/protocol redirects and inspect the current apex Production responses; specifically investigate the stale www search snapshot without assuming it is live.
+2. **Reconcile Search Console:** recheck the exact sitemap row and compare the connector's 80 submitted value with the previous 40 and the 45 URLs in the build output; record what is and is not available through the read-only connector.
+3. **Inspect important URLs:** record Google URL Inspection outcomes for a representative EN/DE set: home, casino directory, seven profiles, two market pages, guides, methodology and FAQ.
+4. **Stage 2 evidence research:** open a separate focused issue for the remaining 888/Unibet/Grosvenor evidence gaps; do not reopen already corrected PR #60 defects without new primary evidence.
+5. **Keep maintenance work accurate:** #52 stays parked, #54 remains open only for optional screenshot visual review, and superseded PRs #59/#61 must not be merged unchanged.
+
+## 8. Known limitations and non-goals
+
+- This roadmap is not legal advice or a certification that any gambling service is lawful or available to a particular reader.
+- Search Console data is a low-volume snapshot, not proof of conversion or sustainable organic demand.
+- The old www search result is stale evidence and has not been confirmed against a current live HTTP response.
+- The 40 / 80 / 45 sitemap counts are unresolved observations with different provenance.
+- No GA4/Clarity behaviour dataset is currently available through the connected Windsor connector inventory.
+- No paid CI/browser tooling, bulk country launch, mass AI-generated content or synthetic ratings are part of the next stage.
+- Do not store credentials, personal data or secrets in project docs/issues.
