@@ -4,6 +4,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import GuideEditorialMeta from '../../components/GuideEditorialMeta.astro';
 import GuideRelatedReading from '../../components/GuideRelatedReading.astro';
+import BonusContributionCalculator from '../../components/BonusContributionCalculator.astro';
 ---
 <BaseLayout title="How Online Casino Bonuses Work | Slot Reviews" description="Understand wagering requirements, eligible games, contribution rates, expiry dates and the conditions behind online casino promotions.">
   <div id="top"></div><SiteHeader active="guides" />
@@ -52,6 +53,8 @@ import GuideRelatedReading from '../../components/GuideRelatedReading.astro';
       <h2>Check which games count</h2>
       <p>Different game categories may contribute at different rates, and some titles may be excluded altogether. If the terms say that a game contributes 10% towards wagering, 100 units staked on that game would count as 10 units of qualifying turnover. A 0% contribution means that the game does not help meet the requirement.</p>
       <p>Contribution rates can differ between titles and promotions. Do not assume that every slot, table game, live game or sports market counts equally. A promotion should be assessed against the exact eligible-game list and contribution table that apply to it.</p>
+
+      <BonusContributionCalculator locale="en" />
 
       <h2>Look for the restrictions that change the outcome</h2>
       <p>Read the maximum stake while a bonus is active, the expiry date, the maximum cashout, excluded payment methods, withdrawal restrictions and any rules about cancelling an offer. Also check whether a withdrawal request automatically forfeits bonus funds or associated winnings. These conditions can matter more than the headline amount.</p>
