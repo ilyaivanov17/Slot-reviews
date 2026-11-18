@@ -25,7 +25,7 @@ This is a controlled product repositioning, not a blanket indexation or Producti
 
 ### Local market discovery — German virtual slot domains
 
-To address the high competition around the largest international casino brands, the project now has a first evidence-led German long-tail target: a bilingual register note that identifies selected domains and legal entities in the GGL whitelist's **Virtuelle Automatenspiele** category. It distinguishes the newer jollie.de entry from established domain groups under Rootz Limited and Skill On Net Limited.
+To address the high competition around the largest international casino brands, the project now has a first evidence-led German long-tail target: a bilingual register note that identifies selected domains and legal entities in the GGL whitelist's **Virtuelle Automatenspiele** category. It distinguishes recent jollie.de (Aurora Alea A/S, 28 Sep 2026) and spinmodo.de (Modo Operations Limited, 30 Sep 2026) entries from established domain groups under Rootz Limited and Skill On Net Limited. The separate Skill On Net drueckglueck.de/casino online-casino-games entry for Schleswig-Holstein is included as a separate state-specific product category.
 
 The page is not a “best casinos” ranking, an operator review, or proof of availability for every user. Keep legal product categories separate: a virtual-slot entry is not an online-casino/table-games permission. Expand this approach to other local markets only after confirming the relevant regulator's current primary register and the precise licensed product/domain scope.
 

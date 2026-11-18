@@ -153,6 +153,10 @@ test.describe('German long-tail market research', () => {
       await expect(page.locator('main')).toContainText(item.domain);
       await expect(page.locator('main')).toContainText('Rootz Limited');
       await expect(page.locator('main')).toContainText('Skill On Net Limited');
+      await expect(page.locator('main')).toContainText('spinmodo.de');
+      await expect(page.locator('main')).toContainText('Modo Operations Limited');
+      await expect(page.locator('main')).toContainText('drueckglueck.de/casino');
+      await expect(page.locator('main')).toContainText('Schleswig-Holstein');
       await expect(page.locator('main')).toContainText(/virtual slot games|virtuelle Automatenspiele/i);
       await expect(page.locator('main')).toContainText(/not.*permission.*online-casino|keine.*Erlaubnis.*Online-Casinospiele/i);
       await expect(page.locator('a[href*="gluecksspiel-behoerde.de"]')).toBeVisible();
