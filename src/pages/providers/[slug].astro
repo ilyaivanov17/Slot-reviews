@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ProviderProfile from '../../components/ProviderProfile.astro';
+import { providers, getProviderSlots } from '../../data/slots';
+import '../../styles/slot-database.css';
+
+export function getStaticPaths() {
+  return providers.map((provider) => ({
+    params: { slug: provider.slug },
+    props: { provider, games: getProviderSlots(provider.slug) }
+  }));
+}
+
+const { provider, games } = Astro.props;
+const description = provider.summary.en + ' ' + provider.scopeNote.en;
+---
+<BaseLayout title={provider.name + ' Slot Games & Provider Profile | Slot Reviews'} description={description}>
+  <SiteHeader active="providers" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <ProviderProfile provider={provider} games={games} locale="en" />
+  </div></main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: provider.name + ' slot game profiles',
+    description,
+    url: Astro.url.href,
+    isPartOf: { '@type': 'WebSite', name: 'Slot Reviews', url: 'https://slot-reviews.com' },
+    about: { '@type': 'Organization', name: provider.name, url: provider.websiteUrl },
+    mainEntity: { '@type': 'ItemList', numberOfItems: games.length, itemListElement: games.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.name, url: new URL('/slots/' + game.slug + '/', Astro.url).href })) }
+  })} />
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import MechanicProfile from '../../components/MechanicProfile.astro';
+import { mechanicGuides, getMechanicSlots } from '../../data/slot-taxonomy';
+import '../../styles/slot-database.css';
+
+export function getStaticPaths() {
+  return mechanicGuides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide, games: getMechanicSlots(guide.slug) }
+  }));
+}
+
+const { guide, games } = Astro.props;
+const description = guide.summary.en + ' ' + guide.explanation.en[0];
+---
+<BaseLayout title={guide.name.en + ' in Slots: How the Mechanic Works | Slot Reviews'} description={description}>
+  <SiteHeader active="mechanics" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <MechanicProfile guide={guide} games={games} locale="en" />
+  </div></main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.name.en + ' in slot games',
+    description,
+    inLanguage: 'en',
+    mainEntityOfPage: Astro.url.href,
+    publisher: { '@type': 'Organization', name: 'Slot Reviews', url: 'https://slot-reviews.com' },
+    about: games.map((game) => ({ '@type': 'VideoGame', name: game.name, gamePlatform: 'Online slot game' }))
+  })} />
+</BaseLayout>
