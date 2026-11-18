@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | Production baseline | DONE | PR #55 merged; Production build reported successful; EN/DE Editorial Updates pages fetched and checked. |
 | German checklist language clarity | DONE | PR #56 merged; Cloudflare Production build succeeded; live DE FAQ/methodology content and canonical/OG verified. |
-| GitHub Actions CI | BLOCKED | Fresh run on merge commit and its retry both failed before the first step; the owner-run Codespaces suite passed separately (150/150 Playwright). |
+| GitHub Actions CI | PARKED / MANUAL FALLBACK | No budget allocated to diagnose hosted-runner failures. Run the full suite manually in Codespaces and record the output before each merge. |
 | Sitemap / Search Console | MONITOR | 18 Nov connector check: 40 submitted vs 45 current indexable URLs; last downloaded 16 Nov; 0 errors/warnings. |
 | Responsive visual QA | BLOCKED | Source-level review only; real screenshot/viewport/keyboard QA not completed. |
 | Project operating documentation | DONE | PR #57 merged as `45bd371`; AGENTS.md and both docs files fetched and confirmed on main. |
@@ -69,7 +69,7 @@ Evidence:
 - Do not change Node/Playwright/project dependencies to address a failure that occurs before runner startup.
 - Do not repeatedly rerun identical jobs without evidence of GitHub recovery.
 
-**Next:** investigate with repository-owner GitHub Support / account-level billing and runner diagnostics. On 18 Nov, the push run on `main` and its one retry both failed before steps (`runner_id` unavailable, `steps: null`, no logs). Workflow remains unchanged; do not infer root cause.
+**Decision (18 Nov 2026): PARKED — no budget for paid diagnostics or hosted-runner troubleshooting at this stage.** Leave `.github/workflows/ci.yml` unchanged. Use the Codespaces manual validation procedure below; revisit hosted CI only when budget/time is allocated or GitHub provides a clear recovery signal.
 
 Additional diagnosis checkpoint (2026-11-16):
 - GitHub Status showed Actions **Operational** and no incident reported on Nov 16. This does not rule out account-level billing restrictions or intermittent runner dispatch faults.
@@ -207,8 +207,23 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - **Implementation merge:** PR #60 was squash-merged into `main`; merge commit `3631fd82c91e2b44265b9cbc6d6201ed7277bccb`. Main now points to this commit. PR #59 (the audit-only PR) remains open and unmerged.
 - **Owner-run test evidence:** on exact source head `c6e646673d06ea24e34b6e0f4dc95d7f8717fd0f`, the owner ran `git pull --ff-only && npm test` in Codespaces. All steps passed; Playwright was 150/150. The five Astro hints and >500 kB Vite advisory were non-fatal.
 - **Cloudflare after merge:** Workers Build on `main` succeeded (Build ID `7ba08255-f39a-4e3b-9ddc-3950cadd359c`; Worker Version ID `8d11e3e1-db01-4c6d-8f7b-19713d0cacc6`). Cloudflare's GitHub integration states it automatically deploys on merge. This session did not invoke `npm run deploy`; a separate route-by-route visual recheck after this build was not completed.
-- **GitHub Actions #52:** push run [44249794775](https://github.com/ilyaivanov17/Slot-reviews/actions/runs/44249794775), initial job `134617384324`, failed before steps; retry attempt 2 / job `134617812796` did the same (`steps: null`, no logs). The workflow on `main` was not modified. No cause is confirmed.
+- **GitHub Actions #52:** push run [44249794775](https://github.com/ilyaivanov17/Slot-reviews/actions/runs/44249794775), initial job `134617384324`, failed before steps; retry attempt 2 / job `134617812796` did the same (`steps: null`, no logs). No cause is confirmed. **Decision: park this investigation until budget is available; do not spend on runner diagnostics or third-party browser automation.** Use manual Codespaces testing instead.
 - **Search Console #53:** for `sc-domain:slot-reviews.com`, the root sitemap row still reports 40 submitted URLs, 0 errors, 0 warnings; last submitted 10 November 2026 and last downloaded 16 November 2026 07:04:48 UTC. The built sitemap contains 45 indexable URLs. No resubmission or Search Console setting change was made.
 - **Responsive QA #54:** the 18 November browser automation attempt could not start because TinyFish reported a negative wallet balance of USD -0.344. No screenshots, viewport measurements or keyboard walkthrough were completed; keep the issue open.
 - **CI, GSC and visual QA remain open:** do not mark them complete based on the successful local test suite or Cloudflare build alone.
 
+
+
+## 11. Manual validation policy while hosted CI is parked
+
+Effective 18 November 2026: no budget is allocated to investigate or repair hosted GitHub Actions runner allocation. Issue #52 remains open but parked; do not change workflow configuration or spend on external runner/browser services solely to make its status green.
+
+For code changes, use the repository owner's Codespaces as the validation environment:
+1. Start from the latest intended base and confirm the working tree is clean before switching or pulling.
+2. Work on a dedicated topic branch; do not develop directly on `main`.
+3. After pulling the latest branch changes, run `git pull --ff-only && npm test` (or the project's full `npm test` suite after the implementation changes) and retain the complete terminal output. The full suite includes Astro check, static build, SEO, editorial-link, CSS and Playwright tests.
+4. Run `git diff --check` and inspect the final diff before opening/updating the PR.
+5. Report manual Codespaces results separately from GitHub Actions status. A red Actions runner-startup job is not a project test result; a successful Cloudflare build is not a substitute for `npm test`.
+6. Merge only after the manual suite passes and the PR diff/evidence have been reviewed. Keep CI issue #52 parked/open until a genuine runner recovery is demonstrated.
+
+The owner-provided 18 November 2026 run for PR #60 is the initial example: `npm test` passed with 150/150 Playwright tests, Astro check 0 errors / 5 hints, build 64 pages / 45 sitemap URLs, and SEO/editorial/CSS audits all passed.
