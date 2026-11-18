@@ -581,3 +581,72 @@ test.describe('Casino regulator evidence attribution — Ireland and Gibraltar',
     });
   }
 });
+
+
+test.describe('Bilingual bonus wagering calculator', () => {
+  const calculatorPages = [
+    {
+      route: '/guides/bonus-terms/',
+      bonusId: '#bonus-calc-bonus',
+      depositId: '#bonus-calc-deposit',
+      multiplierId: '#bonus-calc-multiplier',
+      basisId: '#bonus-calc-basis',
+      resultId: '#bonus-calc-result',
+      explanationId: '#bonus-calc-explanation',
+      initialResult: '3,000 units',
+      updatedResult: '4,000 units',
+      combinedResult: '6,000 units',
+      invalidResult: 'Check the values',
+      bonusLabel: 'Bonus amount',
+      depositLabel: 'Deposit amount',
+      multiplierLabel: 'Wagering multiplier',
+      basisLabel: 'Requirement applies to'
+    },
+    {
+      route: '/de/guides/bonus-terms/',
+      bonusId: '#bonus-calc-de-bonus',
+      depositId: '#bonus-calc-de-deposit',
+      multiplierId: '#bonus-calc-de-multiplier',
+      basisId: '#bonus-calc-de-basis',
+      resultId: '#bonus-calc-de-result',
+      explanationId: '#bonus-calc-de-explanation',
+      initialResult: '3.000 Einheiten',
+      updatedResult: '4.000 Einheiten',
+      combinedResult: '6.000 Einheiten',
+      invalidResult: 'Werte prüfen',
+      bonusLabel: 'Bonusbetrag',
+      depositLabel: 'Einzahlungsbetrag',
+      multiplierLabel: 'Umsatzmultiplikator',
+      basisLabel: 'Berechnungsgrundlage'
+    }
+  ];
+
+  for (const item of calculatorPages) {
+    test(`${item.route} has a localized, working wagering calculator`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status(), item.route).toBe(200);
+
+      const calculator = page.locator('[data-bonus-calculator]');
+      await expect(calculator).toBeVisible();
+      await expect(calculator.locator('[aria-live="polite"]')).toBeVisible();
+      await expect(calculator.locator(item.resultId)).toHaveText(item.initialResult);
+      // Use stable control IDs: the selected <option> text is part of the select's accessible name.
+      await expect(calculator.locator(item.bonusId)).toHaveValue('100');
+      await expect(calculator.locator(item.depositId)).toHaveValue('100');
+      await expect(calculator.locator(item.multiplierId)).toHaveValue('30');
+      await expect(calculator.locator(item.basisId)).toHaveValue('bonus');
+      await expect(calculator.locator(item.depositId)).toBeDisabled();
+
+      await calculator.locator(item.multiplierId).fill('40');
+      await expect(calculator.locator(item.resultId)).toHaveText(item.updatedResult);
+
+      await calculator.locator(item.basisId).selectOption('combined');
+      await expect(calculator.locator(item.depositId)).toBeEnabled();
+      await calculator.locator(item.depositId).fill('50');
+      await expect(calculator.locator(item.resultId)).toHaveText(item.combinedResult);
+
+      await calculator.locator(item.bonusId).fill('-1');
+      await expect(calculator.locator(item.resultId)).toHaveText(item.invalidResult);
+    });
+  }
+});

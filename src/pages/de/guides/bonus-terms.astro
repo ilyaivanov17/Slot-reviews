@@ -12,6 +12,35 @@ import GuideRelatedReading from '../../../components/GuideRelatedReading.astro';
     <section class="guide-article-body section-light"><div class="wrap guide-article-content">
       <p class="article-intro">Ein beworbener Bonusbetrag ist nur ein Teil eines Angebots. Die vollständigen Bedingungen legen fest, wer teilnehmen darf, welche Aktivität zählt, wie lange die Aktion gilt und wann damit verbundene Beträge auszahlbar werden können. Eine hohe Werbeziffer sagt wenig über den tatsächlichen Wert oder die Eignung eines Angebots aus.</p>
       <GuideEditorialMeta />
+      <section class="bonus-calculator" data-bonus-calculator aria-labelledby="bonus-calculator-title-de">
+        <p class="eyebrow light-eyebrow">INTERAKTIVE RECHENHILFE</p>
+        <h2 id="bonus-calculator-title-de">Umsatzanforderung berechnen</h2>
+        <p class="bonus-calculator__intro">Nutzen Sie die Zahlen und die Berechnungsgrundlage aus einem konkreten Angebot, um den erforderlichen qualifizierenden Umsatz zu schätzen. Das ist eine Rechenhilfe und keine Empfehlung, Einsätze zu platzieren.</p>
+        <div class="bonus-calculator__fields">
+          <label for="bonus-calc-de-bonus">Bonusbetrag
+            <input id="bonus-calc-de-bonus" type="number" min="0" step="any" value="100" inputmode="decimal">
+          </label>
+          <label for="bonus-calc-de-deposit">Einzahlungsbetrag
+            <input id="bonus-calc-de-deposit" type="number" min="0" step="any" value="100" inputmode="decimal">
+          </label>
+          <label for="bonus-calc-de-multiplier">Umsatzmultiplikator
+            <input id="bonus-calc-de-multiplier" type="number" min="0" step="any" value="30" inputmode="decimal">
+          </label>
+          <label for="bonus-calc-de-basis">Berechnungsgrundlage
+            <select id="bonus-calc-de-basis">
+              <option value="bonus">Nur der Bonusbetrag</option>
+              <option value="combined">Einzahlung plus Bonus</option>
+            </select>
+          </label>
+        </div>
+        <div class="bonus-calculator__result" aria-live="polite" aria-atomic="true">
+          <span>Qualifizierender Umsatz laut Angebot</span>
+          <strong id="bonus-calc-de-result">3.000 Einheiten</strong>
+          <p id="bonus-calc-de-explanation">30× auf den Bonusbetrag (100 Einheiten).</p>
+        </div>
+        <p class="bonus-calculator__note">Diese Schätzung berücksichtigt keine Anrechnungsquoten, ausgeschlossenen Spiele, Höchsteinsätze, Ablaufregeln oder sonstigen Bedingungen. Lesen Sie die vollständigen Aktionsbedingungen.</p>
+      </section>
+
       <h2>Beginnen Sie mit der Teilnahmeberechtigung</h2><p>Prüfen Sie, ob sich das Angebot nur an Neukunden, ausgewählte Konten, ein bestimmtes Land, eine Website-Version oder eine bestimmte Einzahlungsmethode richtet. Achten Sie auf Mindesteinzahlung, Aktionscode, Opt-in und zeitliche Einschränkungen. Eine Aktion auf einer regionalen Website gilt nicht automatisch für andere Länder.</p>
       <h2>Verstehen Sie die Umsatzanforderung</h2><p>Die Umsatzanforderung beschreibt, wie oft ein bestimmter Betrag umgesetzt werden muss, bevor bonusbezogene Bedingungen erfüllt sind. Entscheidend ist die Berechnungsgrundlage: Nur der Bonusbetrag, die Einzahlung plus Bonus oder eine andere im Angebot definierte Summe. Ein Multiplikator ohne diese Grundlage ist unvollständig.</p>
       <h2>Achten Sie auf Spielbeiträge</h2><p>Nicht jedes Spiel trägt gleich zur Umsatzanforderung bei. Manche Spiele sind ausgeschlossen; andere werden nur teilweise berücksichtigt. Die Anrechnungsquote kann nach Spieltyp variieren. Selbst wenn ein Spiel im Lobby-Menü sichtbar ist, muss es deshalb nicht für die Bonusbedingungen zählen.</p>
@@ -24,4 +53,68 @@ import GuideRelatedReading from '../../../components/GuideRelatedReading.astro';
     <GuideRelatedReading locale="de" current="bonus-terms" />
     </div></section>
   </main><SiteFooter />
+  <script>
+    const calculator = document.querySelector<HTMLElement>('[data-bonus-calculator]');
+    if (calculator) {
+      const bonusInput = calculator.querySelector<HTMLInputElement>('#bonus-calc-de-bonus');
+      const depositInput = calculator.querySelector<HTMLInputElement>('#bonus-calc-de-deposit');
+      const multiplierInput = calculator.querySelector<HTMLInputElement>('#bonus-calc-de-multiplier');
+      const basisInput = calculator.querySelector<HTMLSelectElement>('#bonus-calc-de-basis');
+      const result = calculator.querySelector<HTMLElement>('#bonus-calc-de-result');
+      const explanation = calculator.querySelector<HTMLElement>('#bonus-calc-de-explanation');
+      const numberFormat = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
+
+      if (bonusInput && depositInput && multiplierInput && basisInput && result && explanation) {
+        const calculate = () => {
+          const bonus = bonusInput.valueAsNumber;
+          const deposit = depositInput.valueAsNumber;
+          const multiplier = multiplierInput.valueAsNumber;
+          depositInput.disabled = basisInput.value === 'bonus';
+
+          if (![bonus, deposit, multiplier].every((value) => Number.isFinite(value) && value >= 0)) {
+            result.textContent = 'Werte prüfen';
+            explanation.textContent = 'Geben Sie in jedem Feld null oder eine positive Zahl ein.';
+            return;
+          }
+
+          const base = basisInput.value === 'combined' ? bonus + deposit : bonus;
+          const turnover = base * multiplier;
+          if (!Number.isFinite(turnover)) {
+            result.textContent = 'Wert zu groß';
+            explanation.textContent = 'Verwenden Sie kleinere Zahlen für diese Berechnung.';
+            return;
+          }
+
+          result.textContent = numberFormat.format(turnover) + ' Einheiten';
+          const basisLabel = basisInput.value === 'combined'
+            ? 'Einzahlung plus Bonus (' + numberFormat.format(base) + ' Einheiten)'
+            : 'Bonusbetrag (' + numberFormat.format(base) + ' Einheiten)';
+          explanation.textContent = numberFormat.format(multiplier) + '× auf ' + basisLabel + '.';
+        };
+
+        [bonusInput, depositInput, multiplierInput, basisInput].forEach((field) => {
+          field.addEventListener('input', calculate);
+          field.addEventListener('change', calculate);
+        });
+        calculate();
+      }
+    }
+  </script>
+  <style>
+    .bonus-calculator{margin:38px 0;padding:26px;border:1px solid #bda879;border-radius:8px;background:#f8f6ee;box-shadow:0 10px 28px #151a2b0b}
+    .bonus-calculator .eyebrow{margin:0 0 12px}
+    .bonus-calculator h2{margin:0 0 10px;font:600 clamp(25px,3.2vw,34px)/1 var(--display);letter-spacing:-.055em;color:var(--ink)}
+    .bonus-calculator__intro{margin:0 0 22px!important;max-width:68ch;color:#626a68!important}
+    .bonus-calculator__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .bonus-calculator__fields label{display:flex;flex-direction:column;gap:8px;color:#666c65;font:700 9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .bonus-calculator__fields input,.bonus-calculator__fields select{width:100%;min-width:0;padding:13px 12px;border:1px solid #c7c3b7;border-radius:4px;background:#fffefa;color:#171b19;font:600 15px var(--sans);letter-spacing:0;text-transform:none}
+    .bonus-calculator__fields input:focus,.bonus-calculator__fields select:focus{outline:2px solid #8a9d5b;outline-offset:2px}
+    .bonus-calculator__fields input:disabled{background:#ebe9e1;color:#8a8d85}
+    .bonus-calculator__result{margin-top:19px;padding:20px 22px;border-radius:5px;background:#101b14;color:#f4efdf}
+    .bonus-calculator__result span{display:block;color:#c4b791;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .bonus-calculator__result strong{display:block;margin:10px 0 5px;color:#f0d79d;font:600 clamp(28px,4vw,40px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    .bonus-calculator__result p{margin:0!important;color:#cbd2c5!important;font:11px/1.6 var(--sans)}
+    .bonus-calculator__note{margin:13px 0 0!important;color:#777d75!important;font-size:10px!important;line-height:1.65!important}
+    @media(max-width:560px){.bonus-calculator{padding:19px}.bonus-calculator__fields{grid-template-columns:1fr;gap:12px}.bonus-calculator__result{padding:18px}}
+  </style>
 </BaseLayout>
