@@ -1,6 +1,6 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-17 18:25 UTC  
+**Last verified checkpoint:** 2026-11-18 10:20 UTC  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
@@ -12,30 +12,30 @@
 
 | Area | Status | Verified state / caveat |
 | --- | --- | --- |
-| Production baseline | DONE | PR #55 merged; Production build reported successful; EN/DE Editorial Updates pages fetched and checked. |
-| German checklist language clarity | DONE | PR #56 merged; Cloudflare Production build succeeded; live DE FAQ/methodology content and canonical/OG verified. |
-| GitHub Actions CI | BLOCKED | Repeated jobs failed before runner allocation/first step; no npm/Astro/Playwright tests ran in those attempts. |
-| Sitemap / Search Console | MONITOR | The 5-URL gap is explained by five pages added after Google's last download; wait for a later download to confirm 45 submitted, 0 errors/warnings. |
-| Responsive visual QA | BLOCKED | Source-level review only; real screenshot/viewport/keyboard QA not completed. |
-| Project operating documentation | DONE | PR #57 merged as `45bd371`; AGENTS.md and both docs files fetched and confirmed on main. |
+| Production baseline | DONE | PR #66 merged as `ac8593a69da7aa8b31d4f576e37d70b33c54a7ac`; Cloudflare Workers Production check succeeded (Build `7247bf5b-5134-4820-9205-546c9dde6cc5`, Worker Version `2609b7d2-5a27-4da9-8f98-1e2def9f1981`). |
+| Stage 1 host / sitemap integrity | MONITOR | Redirects, path preservation, robots, 45-URL sitemap, and EN/DE canonical metadata confirmed by owner-run checks. Waiting for post-release GSC download and URL Inspection. |
+| Stage 2 regulator evidence | DONE — gaps preserved | PR #66 shipped bilingual corrections; Issue #64 closed after explicitly preserving unresolved entity/domain/regulator boundaries. |
+| GitHub Actions CI | BLOCKED | Repeated `Site checks` runs fail before any step: `runner_id=0`, empty runner name, `steps=[]`; see #52. |
+| Sitemap / Search Console | MONITOR | Exact sitemap row returns 40 submitted, 0 errors/warnings; last Google download 16 Nov, before 18 Nov release. Live sitemap/build each show 45; wait for recrawl. |
+| Responsive visual QA | OPTIONAL / BLOCKED | Automated viewport tests passed on PR #62 and six EN/DE casino Preview routes were manually approved for PR #66. The eight PR #62 screenshot images have not been independently inspected here. |
+| Project documentation | IN PROGRESS | Refreshing the roadmap and status ledger after PR #66 in a docs-only PR. |
 
-## 2. Production baseline — verified
+## 2. Production baseline — verified## 2. Production baseline — verified
 
-### Latest known release
+### Latest known release — PR #66
 
-- PR #56: **Clarify German access to the review evidence checklist** — merged.
-- Merge commit: `e03d846189ab686f2c208a3ed9b550e458e46275`.
-- Cloudflare Production build: **Success** at 2026-11-16 18:03:36 UTC.
-- Build ID: `8f1a8242-9a6d-4eac-9be4-f6b8f08ea1a1`.
-- Worker Version ID: `e13c89be-a561-4f44-9dee-b8c3014d7664`.
-- Production routes fetched after build success:
-  - `https://slot-reviews.com/de/faq/`
-  - `https://slot-reviews.com/de/methodology/`
-- The DE FAQ now labels the checklist “Interaktive Prüf-Checkliste öffnen (auf Englisch)” and states “Das Werkzeug ist derzeit nur auf Englisch verfügbar.” The DE methodology callout labels its checklist link as English-only. Both pages have self-canonical Production URLs and matching Open Graph URLs, with `de_DE` locale metadata.
+- PR #66: [Clarify Irish and Gibraltar casino licence evidence](https://github.com/ilyaivanov17/Slot-reviews/pull/66) — merged 18 November 2026.
+- Source head: `6294791561f74c763a8b0754f48a7ed345fa0d31`.
+- Merge commit / current `main`: `ac8593a69da7aa8b31d4f576e37d70b33c54a7ac`.
+- Cloudflare Workers Production check: **Success** at 2026-11-18 09:58:26 UTC.
+- Build ID: `7247bf5b-5134-4820-9205-546c9dde6cc5`.
+- Worker Version ID: `2609b7d2-5a27-4da9-8f98-1e2def9f1981`.
+- Build record: https://dash.cloudflare.com/1fccc5f742c1e4bb43b2f592c6a2c55e/workers/services/view/slot-reviews/production/builds/7247bf5b-5134-4820-9205-546c9dde6cc5
+- Owner-run Codespaces validation on source head `6294791`: full `npm test` **168/168 Playwright passed**; focused Regulatory Watch tests 2/2; Astro check 0 errors / 0 warnings / 5 hints; build 64 pages; sitemap 45 indexable URLs; SEO, editorial/internal-link and CSS audits passed; `git diff --check` clean.
+- The owner visually approved all six EN/DE casino-profile Preview routes. This was human visual review of PR #66 Preview; it does not complete the separate optional screenshot review for PR #62.
+- GitHub Actions `Site checks` still fails before executing steps, even on the merge commit. This is tracked in #52 and is not a project-test result.
 
-Previous baseline PR #55 also remains verified: its EN/DE Editorial Updates pages and build ID `5af86683-2d40-454d-968f-92f0726aa1f0` were checked on 2026-11-16.
-
-Do not treat this baseline as proof that later PRs have shipped.
+Previous production baseline PR #62 remains relevant for the responsive header/tablet change; PR #56's German checklist wording remains shipped. Do not treat older build IDs as the latest release.
 
 ## 3. Active work
 
@@ -62,42 +62,71 @@ Do not treat this baseline as proof that later PRs have shipped.
 **Status: BLOCKED / MONITOR**
 
 Evidence:
-- Multiple runs across earlier PRs and PR #56 failed before the first step.
-- Runner ID absent/zero, empty runner name, no steps, no logs; some log endpoints returned 404/BlobNotFound.
-- The workflow itself uses `ubuntu-24.04`, Node 22.23.4, `npm ci`, Playwright Chromium install, and `npm test`.
-- These failures indicate runner startup/allocation, not a failing project test. They also do not mean tests passed.
-- Do not change Node/Playwright/project dependencies to address a failure that occurs before runner startup.
-- Do not repeatedly rerun identical jobs without evidence of GitHub recovery.
+- The PR #66 source-head run `44275458916` failed on both attempts before steps.
+- The post-merge run `44280767852` on `main` commit `ac8593a` also failed in about two seconds.
+- In all inspected jobs: `runner_id=0`, empty `runner_name`, and `steps=[]`. No repository command ran.
+- Owner-run Codespaces `npm test` on the PR source head passed 168/168 Playwright tests.
+- This signature confirms runner allocation failure before workflow code starts; the precise account/billing cause is still unknown.
 
-**Next:** check GitHub Actions status and a new naturally triggered run or a meaningful recovery signal. If a job reaches steps, inspect logs and then address actual test/build errors if any.
+Do not change Node, Playwright, package dependencies or workflow YAML to address a job that never starts. Do not repeatedly rerun identical jobs without a recovery signal. No workflow changes were made.
 
-Additional diagnosis checkpoint (2026-11-16):
-- GitHub Status showed Actions **Operational** and no incident reported on Nov 16. This does not rule out account-level billing restrictions or intermittent runner dispatch faults.
-- Public GitHub Community posts from other private repositories report the same `runner_id=0`, no steps and missing logs signature. These are reports, not authoritative diagnoses for this repository.
-- Official GitHub billing documentation says standard hosted runners in private repositories draw from monthly included compute; budgets with “Stop usage when budget limit is reached” can block hosted-runner usage. This is a diagnostic lead only, not a confirmed cause here.
-- The exact failure annotation is not exposed by the available repository tool responses, and account billing usage/budget cannot be inspected from this session. Do not assume billing exhaustion or change the workflow without evidence.
-- References: [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions), [GitHub budgets](https://docs.github.com/en/billing/how-tos/set-up-budgets), [GitHub Status](https://www.githubstatus.com/).
+References:
+- PR check run: https://github.com/ilyaivanov17/Slot-reviews/actions/runs/44275458916
+- Post-merge check run: https://github.com/ilyaivanov17/Slot-reviews/actions/runs/44280767852
+- GitHub Actions billing: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- GitHub budgets: https://docs.github.com/en/billing/how-tos/set-up-budgets
+- GitHub Status: https://www.githubstatus.com/
 
 ### #53 — Verify Google Search Console sitemap refresh
 
-**Status: MONITOR**
+**Status: MONITOR — wait for a post-release Google download and URL Inspection**
 
-Last connector snapshot (2026-11-16 17:50:22 UTC):
+Latest exact-row connector read (18 November 2026):
 - Property: `sc-domain:slot-reviews.com`.
 - Sitemap: `https://slot-reviews.com/sitemap.xml`.
-- GSC submitted URLs: 40.
-- Last submitted: 2026-11-10 14:33:48 UTC.
-- Last downloaded by Google: 2026-11-16 07:04:48 UTC.
-- Errors: 0; warnings: 0.
-- Current live sitemap: 45 URLs, all HTTPS on `slot-reviews.com`.
-- Difference: 5 URLs, now explained by pages added to Production after Google's last download: PR #39 added `/regulatory-watch/` and `/de/regulatory-watch/`; PR #44 added `/review-checklist/`; PR #46 added `/faq/` and `/de/faq/`. These five routes are present in the live sitemap and were checked in Production. Keep monitoring until a later Google download reports 45 submitted URLs.
-- Domain property contains other subdomains; do not mix them into the main host sitemap.
-- A prior aggregate GSC query returned figures inconsistent with the page-level breakdown; treat performance figures as directional only until reconciled.
-- Old `/authors/` routes redirect 301 to `/editorial-standards/`; HTTP homepage redirects to HTTPS. Those historical Search Console rows are not by themselves evidence of broken redirects.
-- Production robots.txt points to sitemap; live sitemap excludes old authors paths and includes the editorial standards pages.
-- EN/DE homepage, FAQ, and editorial standards canonical/OG/locale metadata were checked.
+- Submitted URLs: **40** (the earlier 80 observation did not recur in the exact targeted row).
+- Errors: **0**; warnings: **0**.
+- Last submitted: `2026-11-10T14:33:48.914Z`.
+- Last downloaded by Google: `2026-11-16T07:04:48.828Z`.
+- Owner-provided live XML enumeration: **45 distinct apex HTTPS URLs**, matching the current 45 indexable URLs from the build.
+- Five routes were added after Google's last download: `/regulatory-watch/`, `/de/regulatory-watch/`, `/review-checklist/`, `/faq/`, `/de/faq/`.
+- The last download predates the 18 November PR #66 Production release; wait for a new download before expecting the submitted count to catch up.
+- The domain property also contains separate sitemaps for `beef.slot-reviews.com` and `instant.slot-reviews.com`. Filter Search Analytics to exact hostname `slot-reviews.com`; do not attribute their URLs or clicks to this publication.
+- Exact-host 28-day Search Analytics targeted read returned 5 clicks / 221 impressions for `slot-reviews.com`. The volume is too small to infer stable query demand or conversion performance.
+- Windsor's connector is read-only and cannot perform URL Inspection or submit sitemaps.
 
-**Next:** re-read exact sitemap row after Google’s next download; compare the current live sitemap URL set with GSC submitted count and inspect any reported errors/warnings. Do not resubmit or alter sitemap without evidence.
+No sitemap resubmission or sitemap-code change is indicated. Do not infer an indexing failure from the stale pre-release download time.
+
+**Next:** after Google's next download, re-read this exact sitemap row; use Search Console URL Inspection for representative indexable EN/DE URLs; record user-provided inspection outcomes.
+
+### #63 — Stage 1 host, canonical and indexing integrity
+
+**Status: MONITOR — core technical checks passed; URL Inspection / post-release re-crawl pending**
+
+Owner-run Codespaces evidence recorded in [PR #65](https://github.com/ilyaivanov17/Slot-reviews/pull/65):
+- Apex HTTPS, www HTTPS, apex HTTP and www HTTP converge to apex HTTPS; non-apex/protocol variants use one 301 hop.
+- Representative www paths `/faq/`, `/de/`, `/casinos/pokerstars/` were preserved.
+- Downloaded sitemap enumeration found 45 unique apex HTTPS URLs, matching the 45 indexable build count.
+- Live robots.txt allows crawling and declares the apex sitemap.
+- `/authors/` redirects to `/editorial-standards/`.
+- EN/DE homepage self-canonical, matching `og:url`, and reciprocal `hreflang` were checked. Casino-profile pages intentionally carry noindex and are excluded from the sitemap/hreflang set.
+- Current source on `main` still sets `astro.config.mjs` site origin and shared canonical/OG URLs to `https://slot-reviews.com`; sitemap generation filters noindex pages and rejects non-apex canonical origins.
+- Public fetches in this checkpoint again resolved www and HTTP homepage variants to apex HTTPS, with matching content for HTTP paths `/faq/`, `/de/` and `/casinos/unibet/`.
+
+No DNS, Cloudflare routing, redirect, canonical or sitemap change is indicated.
+
+**Still open:** Google URL Inspection outcomes for representative indexable EN/DE routes and a Search Console sitemap download later than the 18 November Production release.
+
+### #64 — Stage 2 regulator-evidence follow-up
+
+**Status: DONE — Issue closed 18 November 2026 after evidence boundaries were preserved**
+
+- PR #66 shipped English/German updates for 888 Eire, Unibet and Grosvenor, including six bilingual Playwright evidence-attribution assertions.
+- 888 Eire's operator-published Gibraltar RGL 112 Casino/Poker assertion remains distinct from Gibraltar's regulator-listed Virtual Global Digital Services Limited entry; exact entity relationship unresolved.
+- Unibet GRAI evidence is Remote Betting only; the stale Revenue number in operator disclosures is labelled, and no Irish casino licence or .ie Gibraltar domain scope is inferred.
+- Grosvenor Ireland remains explicitly operator-stated only. Gibraltar's approved-brand record lists the brand and RGL 133/134 but not the website; no independent Irish authorisation or legal conclusion is claimed.
+- A 15 November independent republication of GRAI register data showed betting categories but no Remote Gaming category; the direct GRAI public register page could not be fetched in this review. Treat that copy as context, not as a primary-source legal determination.
+- PR #66 merge and Cloudflare Production evidence are recorded above. Issue #64 is closed because the remaining gaps are now visibly preserved in EN/DE rather than falsely presented as resolved facts.
 
 ### #54 — Complete responsive visual QA for bilingual Editorial Updates release
 
@@ -155,12 +184,13 @@ Acceptance:
 
 ## 7. Prioritised next actions
 
-1. **CI #52:** diagnose the pre-runner failure using the exact GitHub check annotation and repository-owner billing usage/budget when available; do not change workflow config blindly.
-2. **Visual QA #54:** arrange real browser screenshots and keyboard checks once browser automation is available; source review is not enough.
-3. **GSC #53:** recheck after the next sitemap download and reconcile 40 submitted vs 45 live URLs.
-4. Continue the next highest-impact trust/SEO/UX audit and add the selected task to this ledger before implementation.
+1. **#63 / #53 — URL Inspection and recrawl:** inspect representative indexable URLs in Google Search Console (EN homepage, DE homepage, FAQ EN/DE, guide hub and one important guide); record user-declared canonical, Google-selected canonical and indexing status. Re-read the exact sitemap row after `last_downloaded` advances beyond 18 November 2026.
+2. **#52 — runner allocation:** leave CI config unchanged; investigate account runner/budget/support only when the owner has a usable GitHub billing/support path or a naturally triggered job obtains a non-zero runner ID.
+3. **Stage 3 discovery — guide-cluster review:** after URL Inspection is recorded, audit the six existing guide topics for distinct intent, first-party evidence, EN/DE parity, source dates and genuinely useful next-step links. Do not publish new thin pages or scale based on the current low-volume GSC sample.
+4. **#54 — optional visual QA:** inspect the PR #62 EN/DE screenshot set when a free/local browser workflow is available; keep screenshot-level verification separate from automated Playwright results.
+5. **Measurement readiness:** do not add analytics or affiliate event tracking until a privacy-conscious measurement plan and disclosure review are approved.
 
-## 8. Session update template
+## 8. Session update template## 8. Session update template
 
 Append or update a dated checkpoint using this structure:
 
@@ -200,3 +230,16 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - Execution boundary: this chat does not have a Codespaces terminal attachment. The repository branch/commit state was checked through GitHub; `pwd`, local `git status`, `git branch -vv`, `git fetch origin main`, and local npm commands were not run in Codespaces. The source commits were pushed through the GitHub repository API as a disclosed fallback.
 - Production: no Production deploy was run; `npm run deploy` was not run. Do not merge PR #60 or PR #59 from this session.
 - Next step: open the implementation branch in the owner’s Codespace, run the requested npm commands individually, record each exit code and output, run `git diff --check`, fix any actual errors, and update PR #60. Keep both PRs open until those checks and human review are complete.
+
+
+### 2026-11-18 — Post-PR #66 and Stage 1 checkpoint (10:20 UTC)
+
+- Completed: PR #66 merged; Production Worker build succeeded; Stage 2 issue #64 closed with uncertainties explicitly preserved.
+- Evidence: main commit `ac8593a69da7aa8b31d4f576e37d70b33c54a7ac`; Cloudflare Build `7247bf5b-5134-4820-9205-546c9dde6cc5`; Worker Version `2609b7d2-5a27-4da9-8f98-1e2def9f1981`.
+- Tests: owner-run Codespaces `npm test` on source head `6294791`: 168/168 Playwright passed; focused tests 2/2; Astro 0 errors/0 warnings/5 hints; build 64 pages, sitemap 45; SEO/editorial/CSS audits passed; diff check clean.
+- Preview: Cloudflare Preview for source head succeeded; owner visually approved all six EN/DE casino profile pages.
+- Production: Cloudflare Workers Production check for merge commit succeeded. The owner reports the live site works.
+- Search Console: exact apex sitemap row = 40 submitted, 0 errors/warnings, last downloaded 16 Nov (pre-release); live sitemap and build = 45 URLs. URL Inspection is still outstanding.
+- Blockers: GitHub Actions still has pre-step runner allocation failures (`runner_id=0`, `steps=[]`); issue #52. URL Inspection requires the owner to use Search Console because the connected connector is read-only.
+- Not run by this chat: no Codespaces terminal or local npm commands; no independent API URL Inspection; no screenshot inspection of the PR #62 image set.
+- Next: collect EN/DE URL Inspection results, monitor GSC post-release sitemap download, begin Stage 3 guide-cluster review only after indexing evidence is recorded.
