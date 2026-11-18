@@ -47,7 +47,7 @@ const copy = de ? {
   <header class="slot-profile__hero">
     <div class="slot-profile__art" aria-hidden="true"><span>{slot.name.split(' ').map((word) => word[0]).join('').slice(0, 3)}</span><small>{slot.provider}</small></div>
     <div class="slot-profile__intro">
-      <p class="slot-eyebrow"><a href={localePath('/slots/', locale) + '?provider=' + slot.providerSlug}>{slot.provider}</a> / {de ? 'QUELLENPROFIL' : 'SOURCE PROFILE'}</p>
+      <p class="slot-eyebrow"><a href={localePath('/providers/' + slot.providerSlug + '/', locale)}>{slot.provider}</a> / {de ? 'QUELLENPROFIL' : 'SOURCE PROFILE'}</p>
       <h1>{slot.name}</h1>
       <p>{de ? slot.summary.de : slot.summary.en}</p>
       <div class="slot-profile__status">{de ? 'HERSTELLERQUELLE GEPRÜFT' : 'PROVIDER SOURCE REVIEWED'} · {de ? 'KEIN SPIELTEST' : 'NO GAMEPLAY TEST'}</div>
@@ -69,7 +69,7 @@ const copy = de ? {
       <ul>{slot.features[locale].map((feature) => <li>{feature}</li>)}</ul>
       <div class="slot-profile__mechanics">
         <h3>{de ? 'Mechaniken' : 'Mechanics'}</h3>
-        {slot.mechanics.map((item) => <a href={localePath('/mechanics/', locale) + '?mechanic=' + item.slug}>{de ? item.de : item.en}</a>)}
+        {slot.mechanics.map((item) => <a href={localePath('/mechanics/' + item.slug + '/', locale)}>{de ? item.de : item.en}</a>)}
       </div>
     </div>
     <aside class="slot-profile__evidence">

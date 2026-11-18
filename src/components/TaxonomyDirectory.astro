@@ -9,19 +9,33 @@ const items = isProviders ? providers.map((item) => ({
   slug: item.slug,
   name: item.name,
   description: de ? item.summary.de : item.summary.en,
-  count: slots.filter((slot) => slot.providerSlug === item.slug).length
+  count: slots.filter((slot) => slot.providerSlug === item.slug).length,
+  href: localePath('/providers/' + item.slug + '/', locale),
+  filterHref: localePath('/slots/', locale) + '?provider=' + item.slug,
+  kindLabel: de ? 'SPIELESTUDIO' : 'GAME PROVIDER',
+  openLabel: de ? 'Studio-Profil öffnen' : 'Open provider profile',
+  filterLabel: de ? 'Spiele im Katalog filtern' : 'Filter games in catalogue'
 })) : mechanics.map((item) => ({
   slug: item.slug,
   name: de ? item.de : item.en,
-  description: de ? 'Spielprofile mit dieser dokumentierten Mechanik.' : 'Game profiles tagged with this documented mechanic.',
-  count: slots.filter((slot) => slot.mechanics.some((entry) => entry.slug === item.slug)).length
+  description: de ? 'Erklärung und Spielbeispiele zu dieser dokumentierten Mechanik.' : 'An explanation and game examples for this documented mechanic.',
+  count: slots.filter((slot) => slot.mechanics.some((entry) => entry.slug === item.slug)).length,
+  href: localePath('/mechanics/' + item.slug + '/', locale),
+  filterHref: localePath('/slots/', locale) + '?mechanic=' + item.slug,
+  kindLabel: de ? 'SPIELMECHANIK' : 'GAME MECHANIC',
+  openLabel: de ? 'Leitfaden öffnen' : 'Read mechanic guide',
+  filterLabel: de ? 'Passende Spiele filtern' : 'Filter matching games'
 })).filter((item) => item.count > 0);
 ---
 <div class="slot-taxonomy-grid">
-  {items.map((item) => <a class="slot-taxonomy-card" href={localePath('/slots/', locale) + '?' + (isProviders ? 'provider=' : 'mechanic=') + item.slug}>
-    <span>{isProviders ? (de ? 'SPIELESTUDIO' : 'GAME PROVIDER') : (de ? 'SPIELMECHANIK' : 'GAME MECHANIC')}</span>
-    <h2>{item.name}</h2>
+  {items.map((item) => <article class="slot-taxonomy-card">
+    <span>{item.kindLabel}</span>
+    <h2><a href={item.href}>{item.name}</a></h2>
     <p>{item.description}</p>
-    <strong>{item.count} {de ? 'Spielprofile' : 'game profiles'} ↗</strong>
-  </a>)}
+    <div class="slot-taxonomy-card__footer">
+      <strong>{item.count} {de ? 'Spielprofile' : 'game profiles'}</strong>
+      <a href={item.href}>{item.openLabel} ↗</a>
+      <a class="slot-taxonomy-card__filter" href={item.filterHref}>{item.filterLabel}</a>
+    </div>
+  </article>)}
 </div>
