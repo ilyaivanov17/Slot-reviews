@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SlotProfile from '../../components/SlotProfile.astro';
+import { slots } from '../../data/slots';
+import '../../styles/slot-database.css';
+export function getStaticPaths() {
+  return slots.map((slot) => ({ params: { slug: slot.slug }, props: { slot } }));
+}
+const { slot } = Astro.props;
+---
+<BaseLayout title={slot.name + ' Slot Profile: RTP, Features & Mechanics | Slot Reviews'} description={'Provider-sourced profile of ' + slot.name + ' by ' + slot.provider + ': game format, mechanics, published RTP data and evidence limitations.'}>
+  <SiteHeader active="slots" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <SlotProfile slot={slot} locale="en" />
+  </div></main>
+  <SiteFooter />
+</BaseLayout>

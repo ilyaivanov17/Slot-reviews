@@ -1,0 +1,84 @@
+---
+import type { SlotRecord } from '../data/slots';
+import { providers } from '../data/slots';
+import { localePath, type PublishedLocaleCode } from '../i18n/locales';
+interface Props { slot: SlotRecord; locale?: PublishedLocaleCode; }
+const { slot, locale = 'en' } = Astro.props;
+const de = locale === 'de';
+const provider = providers.find((item) => item.slug === slot.providerSlug);
+const copy = de ? {
+  back: 'Zurück zum Slot-Katalog',
+  provider: 'SPIELESTUDIO',
+  format: 'SPIELFORMAT',
+  grid: 'RASTER',
+  lines: 'GEWINNSTRUKTUR',
+  rtp: 'ANBIETER-REFERENZ RTP',
+  rtpMissing: 'RTP in der geprüften Anbieterquelle nicht angegeben',
+  max: 'MAXIMALGEWINN (ANBIETERANGABE)',
+  volatility: 'VOLATILITÄT',
+  features: 'Spielmechanik und Funktionen',
+  source: 'Primärquelle des Anbieters',
+  checked: 'Quelle zuletzt geprüft',
+  evidence: 'Was diese Seite bestätigt — und was nicht',
+  evidenceBody: 'Dieses Profil fasst öffentlich zugängliche Informationen des Spieleherstellers zusammen. Es bestätigt weder, dass ein bestimmtes Casino diese Konfiguration anbietet, noch dass RTP-Varianten, Häufigkeiten oder Ergebnisse einer Echtgeld-Session geprüft wurden. Es gibt keine unabhängige Spielbewertung und keine Gewinnprognose.',
+  operator: 'Casino-Versionen',
+  operatorBody: 'Nicht verifiziert. Eine veröffentlichte Anbieter-RTP ist kein Beleg für die Einstellung eines bestimmten Casinos.'
+} : {
+  back: 'Back to the slot database',
+  provider: 'GAME PROVIDER',
+  format: 'GAME FORMAT',
+  grid: 'GRID',
+  lines: 'WIN STRUCTURE',
+  rtp: 'PROVIDER RTP REFERENCE',
+  rtpMissing: 'RTP not stated in the provider source reviewed',
+  max: 'MAX WIN (PROVIDER-STATED)',
+  volatility: 'VOLATILITY',
+  features: 'Mechanics and features',
+  source: 'Primary provider source',
+  checked: 'Source last checked',
+  evidence: 'What this page does — and does not — verify',
+  evidenceBody: 'This profile summarises public information from the game provider. It does not confirm that a particular casino offers this configuration, and it does not verify RTP variants, feature frequency or real-money session outcomes. No independent gameplay score or prediction is published.',
+  operator: 'Casino game versions',
+  operatorBody: 'Not verified. A provider-published RTP is not evidence of the setting used by a particular casino.'
+};
+---
+<article class="slot-profile">
+  <a class="slot-profile__back" href={localePath('/slots/', locale)}>← {copy.back}</a>
+  <header class="slot-profile__hero">
+    <div class="slot-profile__art" aria-hidden="true"><span>{slot.name.split(' ').map((word) => word[0]).join('').slice(0, 3)}</span><small>{slot.provider}</small></div>
+    <div class="slot-profile__intro">
+      <p class="slot-eyebrow">{slot.provider} / {de ? 'QUELLENPROFIL' : 'SOURCE PROFILE'}</p>
+      <h1>{slot.name}</h1>
+      <p>{de ? slot.summary.de : slot.summary.en}</p>
+      <div class="slot-profile__status">{de ? 'HERSTELLERQUELLE GEPRÜFT' : 'PROVIDER SOURCE REVIEWED'} · {de ? 'KEIN SPIELTEST' : 'NO GAMEPLAY TEST'}</div>
+    </div>
+  </header>
+  <section class="slot-profile__facts" aria-label={de ? 'Spieldaten' : 'Game facts'}>
+    <article><span>{copy.provider}</span><strong>{slot.provider}</strong></article>
+    <article><span>{copy.format}</span><strong>{slot.format}</strong></article>
+    <article><span>{copy.grid}</span><strong>{slot.grid}</strong></article>
+    <article><span>{copy.lines}</span><strong>{slot.paylines}</strong></article>
+    <article><span>{copy.rtp}</span><strong>{slot.providerRtp ?? copy.rtpMissing}</strong><small>{de ? slot.rtpNote.de : slot.rtpNote.en}</small></article>
+    {slot.maxWin && <article><span>{copy.max}</span><strong>{slot.maxWin}</strong></article>}
+    <article><span>{copy.volatility}</span><strong>{de ? slot.volatility.de : slot.volatility.en}</strong></article>
+  </section>
+  <section class="slot-profile__content">
+    <div>
+      <h2>{copy.features}</h2>
+      <ul>{slot.features[locale].map((feature) => <li>{feature}</li>)}</ul>
+      <div class="slot-profile__mechanics">
+        <h3>{de ? 'Mechaniken' : 'Mechanics'}</h3>
+        {slot.mechanics.map((item) => <a href={localePath('/mechanics/', locale) + '?mechanic=' + item.slug}>{de ? item.de : item.en}</a>)}
+      </div>
+    </div>
+    <aside class="slot-profile__evidence">
+      <h2>{copy.evidence}</h2>
+      <p>{de ? slot.evidenceNote.de : slot.evidenceNote.en}</p>
+      <h3>{copy.operator}</h3>
+      <p>{copy.operatorBody}</p>
+      <p><strong>{copy.checked}:</strong> {slot.checkedOn}</p>
+      <a href={slot.sourceUrl} target="_blank" rel="noopener noreferrer">{copy.source}: {slot.sourceLabel} ↗</a>
+    </aside>
+  </section>
+  <p class="slot-profile__disclaimer">{copy.evidenceBody}</p>
+</article>

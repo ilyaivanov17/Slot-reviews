@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import TaxonomyDirectory from '../../components/TaxonomyDirectory.astro';
+import '../../styles/slot-database.css';
+---
+<BaseLayout title="Slot Mechanics Explained: Features, Cascades, Wilds & RTP | Slot Reviews" description="Browse documented slot mechanics and find games that use features such as cascades, multipliers, free spins, Wilds and cluster pays.">
+  <SiteHeader active="mechanics" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <header class="slot-page__intro"><p class="slot-eyebrow">GAME MECHANICS</p><h1>Understand how each feature works.</h1><p>Mechanics are described from provider documentation. Similar labels do not mean two games have identical rules, volatility or odds.</p><nav class="slot-page__subnav" aria-label="Slot database sections"><a href="/slots/">All slots</a><a href="/providers/">Providers</a><a href="/mechanics/">Mechanics</a></nav></header>
+    <TaxonomyDirectory kind="mechanics" locale="en" />
+  </div></main>
+  <SiteFooter />
+</BaseLayout>

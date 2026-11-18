@@ -1,0 +1,350 @@
+export type SlotMechanic = {
+  slug: string;
+  en: string;
+  de: string;
+};
+
+export type SlotRecord = {
+  slug: string;
+  name: string;
+  provider: string;
+  providerSlug: string;
+  format: string;
+  grid: string;
+  paylines: string;
+  providerRtp: string | null;
+  rtpNote: { en: string; de: string };
+  maxWin: string | null;
+  volatility: { en: string; de: string };
+  summary: { en: string; de: string };
+  features: { en: string[]; de: string[] };
+  mechanics: SlotMechanic[];
+  sourceUrl: string;
+  sourceLabel: string;
+  checkedOn: string;
+  evidenceNote: { en: string; de: string };
+};
+
+export const slots: SlotRecord[] = [
+  {
+    slug: 'gates-of-olympus',
+    name: 'Gates of Olympus',
+    provider: 'Pragmatic Play',
+    providerSlug: 'pragmatic-play',
+    format: 'Video slot',
+    grid: '5 reels × 6 rows',
+    paylines: 'Pay anywhere (8+ matching symbols)',
+    providerRtp: null,
+    rtpNote: {
+      en: 'The provider release article reviewed does not state an RTP percentage. Operator-specific configurations have not been checked.',
+      de: 'Der geprüfte Veröffentlichungsartikel des Anbieters nennt keinen RTP-Prozentsatz. Betreiberbezogene Konfigurationen wurden nicht geprüft.'
+    },
+    maxWin: null,
+    volatility: { en: 'Described by the provider as high volatility', de: 'Vom Anbieter als hohe Volatilität beschrieben' },
+    summary: {
+      en: 'A 5×6 cascading slot in which symbol matches can trigger multipliers that are collected during a win sequence.',
+      de: 'Ein Slot mit 5×6-Raster und Kaskaden, bei dem Symbolkombinationen Multiplikatoren auslösen können, die während einer Gewinnfolge gesammelt werden.'
+    },
+    features: {
+      en: ['Pay-anywhere wins require at least 8 matching symbols', 'Winning symbols tumble away and are replaced', 'Displayed multipliers range from 2× to 500×', 'Four or more scatter symbols trigger the free-spins feature'],
+      de: ['Gewinne entstehen ab mindestens 8 passenden Symbolen an beliebiger Position', 'Gewinnende Symbole verschwinden und werden ersetzt', 'Angezeigte Multiplikatoren reichen von 2× bis 500×', 'Vier oder mehr Scatter-Symbole lösen Freispiele aus']
+    },
+    mechanics: [
+      { slug: 'tumble', en: 'Tumbling reels', de: 'Kaskaden' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'free-spins', en: 'Free spins', de: ' Freispiele' },
+      { slug: 'pay-anywhere', en: 'Pay anywhere', de: 'Gewinne überall' }
+    ],
+    sourceUrl: 'https://www.pragmaticplay.com/en/news/pragmatic-play-aims-for-the-heavens-in-gates-of-olympus/',
+    sourceLabel: 'Pragmatic Play — Gates of Olympus release information',
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'Features are summarised from the provider’s launch material. This is not a test of a casino-hosted game build.',
+      de: 'Die Funktionen wurden anhand des Veröffentlichungsmaterials des Anbieters zusammengefasst. Eine von einem Casino bereitgestellte Spielversion wurde nicht getestet.'
+    }
+  },
+  {
+    slug: 'sweet-bonanza',
+    name: 'Sweet Bonanza',
+    provider: 'Pragmatic Play',
+    providerSlug: 'pragmatic-play',
+    format: 'Video slot',
+    grid: '6 reels × 5 rows',
+    paylines: 'Pay anywhere',
+    providerRtp: null,
+    rtpNote: {
+      en: 'The provider launch article reviewed does not state an RTP percentage. Operator-specific configurations have not been checked.',
+      de: 'Der geprüfte Launch-Artikel des Anbieters nennt keinen RTP-Prozentsatz. Betreiberbezogene Konfigurationen wurden nicht geprüft.'
+    },
+    maxWin: null,
+    volatility: { en: 'Described by the provider as high volatility', de: 'Vom Anbieter als hohe Volatilität beschrieben' },
+    summary: {
+      en: 'A candy-themed 6×5 slot built around tumbling symbol groups and a free-spins feature with multipliers.',
+      de: 'Ein thematischer Slot mit 6×5-Raster, Kaskaden und einer Freispiele-Funktion mit Multiplikatoren.'
+    },
+    features: {
+      en: ['Winning symbol groups tumble and new symbols fall into place', 'Four or more scatters trigger free spins', 'Multipliers can appear during the free-spins feature'],
+      de: ['Gewinnende Symbolgruppen verschwinden und neue Symbole fallen nach', 'Vier oder mehr Scatter lösen Freispiele aus', 'Während der Freispiele können Multiplikatoren erscheinen']
+    },
+    mechanics: [
+      { slug: 'tumble', en: 'Tumbling reels', de: 'Kaskaden' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'free-spins', en: 'Free spins', de: ' Freispiele' },
+      { slug: 'pay-anywhere', en: 'Pay anywhere', de: 'Gewinne überall' }
+    ],
+    sourceUrl: 'https://www.pragmaticplay.com/en/news/pragmatic-play-launches-sweet-bonanza/',
+    sourceLabel: 'Pragmatic Play — Sweet Bonanza launch information',
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'The volatility label follows the provider’s launch description. RTP and operator configuration are not confirmed by this source.',
+      de: 'Die Volatilitätsangabe folgt der Beschreibung des Anbieters zum Start. RTP und Betreiberkonfiguration werden durch diese Quelle nicht bestätigt.'
+    }
+  },
+  {
+    slug: 'starburst',
+    name: 'Starburst',
+    provider: 'NetEnt',
+    providerSlug: 'netent',
+    format: 'Video slot',
+    grid: '5 reels × 3 rows',
+    paylines: '10 fixed paylines',
+    providerRtp: '96.08%',
+    rtpNote: {
+      en: '96.08% is the RTP published on NetEnt’s game page. It is a provider reference, not confirmation that every casino offers this configuration.',
+      de: '96,08 % ist der auf der Spieleseite von NetEnt veröffentlichte RTP-Wert. Er dient als Anbieterreferenz und bestätigt nicht, dass jedes Casino diese Konfiguration anbietet.'
+    },
+    maxWin: '800×',
+    volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
+    summary: {
+      en: 'A 5×3 classic slot featuring expanding Wild symbols and respins when the Wild feature activates.',
+      de: 'Ein klassischer Slot mit 5×3-Raster, expandierenden Wild-Symbolen und Respins bei Aktivierung der Wild-Funktion.'
+    },
+    features: {
+      en: ['Five reels and three rows', '10 paylines', 'Expanding Wilds can cover a reel', 'Wild respins can extend a feature sequence'],
+      de: ['Fünf Walzen und drei Reihen', '10 Gewinnlinien', 'Expandierende Wilds können eine Walze ausfüllen', 'Wild-Respins können eine Sequenz verlängern']
+    },
+    mechanics: [
+      { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
+      { slug: 'respins', en: 'Respins', de: 'Respins' },
+      { slug: 'fixed-paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
+    ],
+    sourceUrl: 'https://netent.com/games/starburst/',
+    sourceLabel: 'NetEnt — Starburst official game page',
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'The numeric RTP and maximum payout are taken from NetEnt’s current public game page. Casino-level RTP variants have not been verified.',
+      de: 'Der numerische RTP-Wert und der maximale Gewinn stammen von der aktuellen öffentlichen Spieleseite von NetEnt. RTP-Varianten auf Casino-Ebene wurden nicht überprüft.'
+    }
+  },
+  {
+    slug: 'gonzos-quest',
+    name: "Gonzo's Quest",
+    provider: 'NetEnt',
+    providerSlug: 'netent',
+    format: 'Video slot',
+    grid: '5 reels × 3 rows',
+    paylines: 'Ways-to-win / Avalanche format',
+    providerRtp: '95.97%',
+    rtpNote: {
+      en: '95.97% is the RTP published on NetEnt’s game page. It is a provider reference, not confirmation of an operator-specific build.',
+      de: '95,97 % ist der auf der Spieleseite von NetEnt veröffentlichte RTP-Wert. Er ist eine Anbieterreferenz und bestätigt keine betreiberspezifische Spielversion.'
+    },
+    maxWin: '2,200×',
+    volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
+    summary: {
+      en: 'An adventure-themed slot using the Avalanche mechanic: winning symbols disappear and new symbols fall into the grid.',
+      de: 'Ein Abenteuer-Slot mit Avalanche-Mechanik: Gewinnsymbole verschwinden und neue Symbole fallen in das Raster.'
+    },
+    features: {
+      en: ['Avalanche replaces winning symbols instead of spinning new reels', 'Multipliers can increase during consecutive wins', 'The provider lists a maximum payout of 2,200×'],
+      de: ['Bei Avalanche werden Gewinnsymbole ersetzt, statt neue Walzen zu drehen', 'Multiplikatoren können bei aufeinanderfolgenden Treffern steigen', 'Der Anbieter nennt einen maximalen Gewinn von 2.200×']
+    },
+    mechanics: [
+      { slug: 'avalanche', en: 'Avalanche', de: 'Avalanche' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'cascades', en: 'Cascading symbols', de: 'Kaskadierende Symbole' }
+    ],
+    sourceUrl: 'https://beta.netent.com/games/gonzos-quest',
+    sourceLabel: "NetEnt — Gonzo's Quest official game page",
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'RTP and maximum payout are provider-published values. Casino-level configuration and any alternate RTP versions remain unverified.',
+      de: 'RTP und maximaler Gewinn sind vom Anbieter veröffentlichte Werte. Casino-Konfigurationen und alternative RTP-Versionen bleiben ungeprüft.'
+    }
+  },
+  {
+    slug: 'book-of-dead',
+    name: 'Book of Dead',
+    provider: "Play'n GO",
+    providerSlug: 'play-n-go',
+    format: 'Video slot',
+    grid: '5 reels × 3 rows',
+    paylines: '10 paylines',
+    providerRtp: null,
+    rtpNote: {
+      en: 'The official guide reviewed explains the game and bonus but does not state an RTP percentage. Casino-specific versions have not been checked.',
+      de: 'Der geprüfte offizielle Leitfaden erklärt Spiel und Bonus, nennt jedoch keinen RTP-Prozentsatz. Casino-spezifische Versionen wurden nicht geprüft.'
+    },
+    maxWin: null,
+    volatility: { en: 'Not stated in the provider guide reviewed', de: 'Im geprüften Anbieterleitfaden nicht angegeben' },
+    summary: {
+      en: 'A 5×3 Egyptian-themed slot where three or more scatter symbols trigger free spins with an expanding symbol.',
+      de: 'Ein ägyptisch gestalteter Slot mit 5×3-Raster, bei dem mindestens drei Scatter Freispiele mit einem expandierenden Symbol auslösen.'
+    },
+    features: {
+      en: ['Five reels, three rows and 10 paylines', 'Three or more scatters trigger 10 free spins', 'A special expanding symbol is selected for the free-spins round'],
+      de: ['Fünf Walzen, drei Reihen und 10 Gewinnlinien', 'Mindestens drei Scatter lösen 10 Freispiele aus', 'Für die Freispiele wird ein spezielles expandierendes Symbol ausgewählt']
+    },
+    mechanics: [
+      { slug: 'free-spins', en: 'Free spins', de: ' Freispiele' },
+      { slug: 'expanding-symbols', en: 'Expanding symbols', de: 'Expandierende Symbole' },
+      { slug: 'fixed-paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' }
+    ],
+    sourceUrl: 'https://www.playngo.com/post/a-complete-guide-on-how-to-play-book-of-dead',
+    sourceLabel: "Play'n GO — Book of Dead official game guide",
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'The feature summary follows the provider’s guide. RTP, volatility and casino-specific game builds are not confirmed by this page.',
+      de: 'Die Funktionsübersicht folgt dem Leitfaden des Anbieters. RTP, Volatilität und casino-spezifische Spielversionen werden durch diese Seite nicht bestätigt.'
+    }
+  },
+  {
+    slug: 'reactoonz',
+    name: 'Reactoonz',
+    provider: "Play'n GO",
+    providerSlug: 'play-n-go',
+    format: 'Video slot',
+    grid: '7 × 7 grid',
+    paylines: 'Cluster wins (5+ matching symbols)',
+    providerRtp: null,
+    rtpNote: {
+      en: 'The official game page reviewed does not state an RTP percentage. Casino-specific versions have not been checked.',
+      de: 'Die geprüfte offizielle Spieleseite nennt keinen RTP-Prozentsatz. Casino-spezifische Versionen wurden nicht geprüft.'
+    },
+    maxWin: null,
+    volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
+    summary: {
+      en: 'A 7×7 cluster slot with cascading symbols and a power meter that unlocks additional alien-themed features.',
+      de: 'Ein Cluster-Slot mit 7×7-Raster, kaskadierenden Symbolen und einer Energieleiste, die zusätzliche Alien-Funktionen freischaltet.'
+    },
+    features: {
+      en: ['Cluster wins require five or more matching symbols', 'Winning symbols disappear and the grid refills', 'Flux and Wild features interact with the power meter', 'Gargantoon is an additional feature state'],
+      de: ['Cluster-Gewinne benötigen mindestens fünf passende Symbole', 'Gewinnende Symbole verschwinden und das Raster füllt sich neu', 'Flux- und Wild-Funktionen interagieren mit der Energieleiste', 'Gargantoon ist ein zusätzlicher Feature-Zustand']
+    },
+    mechanics: [
+      { slug: 'cluster-pays', en: 'Cluster pays', de: 'Cluster-Gewinne' },
+      { slug: 'cascades', en: 'Cascading symbols', de: 'Kaskadierende Symbole' },
+      { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' }
+    ],
+    sourceUrl: 'https://www.playngo.com/games/reactoonz',
+    sourceLabel: "Play'n GO — Reactoonz official game page",
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'The mechanics are taken from the provider’s public game description. RTP and operator configuration are not published on the page reviewed.',
+      de: 'Die Mechaniken stammen aus der öffentlichen Spielbeschreibung des Anbieters. RTP und Betreiberkonfiguration werden auf der geprüften Seite nicht angegeben.'
+    }
+  },
+  {
+    slug: 'money-train-4',
+    name: 'Money Train 4',
+    provider: 'Relax Gaming',
+    providerSlug: 'relax-gaming',
+    format: 'Video slot',
+    grid: 'Feature-led slot',
+    paylines: 'Scatter Pays',
+    providerRtp: null,
+    rtpNote: {
+      en: 'The official product page reviewed does not state an RTP percentage. Casino-specific configurations have not been checked.',
+      de: 'Die geprüfte offizielle Produktseite nennt keinen RTP-Prozentsatz. Casino-spezifische Konfigurationen wurden nicht geprüft.'
+    },
+    maxWin: '150,000×',
+    volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
+    summary: {
+      en: 'A feature-heavy sequel built around Scatter Pays and interacting bonus functions.',
+      de: 'Eine feature-orientierte Fortsetzung mit Scatter Pays und miteinander kombinierbaren Bonusfunktionen.'
+    },
+    features: {
+      en: ['Scatter Pays format', 'Provider lists more than 20 features', 'Arms Dealer, Respin, Upgrader, Unlocker and Reset feature families', 'Provider-listed maximum win: 150,000×'],
+      de: ['Scatter-Pays-Format', 'Der Anbieter nennt mehr als 20 Funktionen', 'Arms Dealer, Respin, Upgrader, Unlocker und Reset als Feature-Familien', 'Vom Anbieter genannter Maximalgewinn: 150.000×']
+    },
+    mechanics: [
+      { slug: 'scatter-pays', en: 'Scatter Pays', de: 'Scatter Pays' },
+      { slug: 'respins', en: 'Respins', de: 'Respins' },
+      { slug: 'feature-collectors', en: 'Feature interactions', de: 'Feature-Kombinationen' }
+    ],
+    sourceUrl: 'https://www.relax-gaming.com/products/casino/moneytrain4',
+    sourceLabel: 'Relax Gaming — Money Train 4 official product page',
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'The feature count and maximum-win figure are provider-published. No casino build, RTP setting or feature frequency has been independently tested.',
+      de: 'Funktionsanzahl und Maximalgewinn sind vom Anbieter veröffentlicht. Casino-Version, RTP-Einstellung und Feature-Häufigkeit wurden nicht unabhängig getestet.'
+    }
+  },
+  {
+    slug: 'pirots-3',
+    name: 'Pirots 3',
+    provider: 'ELK Studios',
+    providerSlug: 'elk-studios',
+    format: 'Video slot',
+    grid: '6 × 7 grid',
+    paylines: 'Grid / CollectR mechanics',
+    providerRtp: null,
+    rtpNote: {
+      en: 'The official product page reviewed does not state an RTP percentage. Casino-specific versions have not been checked.',
+      de: 'Die geprüfte offizielle Produktseite nennt keinen RTP-Prozentsatz. Casino-spezifische Versionen wurden nicht geprüft.'
+    },
+    maxWin: '10,000×',
+    volatility: { en: 'Not stated in the provider page reviewed', de: 'Auf der geprüften Anbieterseite nicht angegeben' },
+    summary: {
+      en: 'A grid-based slot combining the CollectR mechanic, an expanding play area and symbol upgrades.',
+      de: 'Ein Raster-Slot mit CollectR-Mechanik, wachsendem Spielfeld und Symbol-Upgrades.'
+    },
+    features: {
+      en: ['6×7 game grid', 'CollectR mechanic', 'Expanding grid and symbol upgrades', 'Coin wins and bonus / super-bonus features', 'Provider-listed maximum win: 10,000×'],
+      de: ['6×7-Spielraster', 'CollectR-Mechanik', 'Erweiterbares Raster und Symbol-Upgrades', 'Münzgewinne sowie Bonus- und Superbonus-Funktionen', 'Vom Anbieter genannter Maximalgewinn: 10.000×']
+    },
+    mechanics: [
+      { slug: 'grid-expansion', en: 'Grid expansion', de: 'Raster-Erweiterung' },
+      { slug: 'symbol-upgrades', en: 'Symbol upgrades', de: 'Symbol-Upgrades' },
+      { slug: 'collectors', en: 'Collectors', de: 'Sammelmechaniken' }
+    ],
+    sourceUrl: 'https://www.elk-studios.com/games/pirots3/',
+    sourceLabel: 'ELK Studios — Pirots 3 official game page',
+    checkedOn: '2026-11-18',
+    evidenceNote: {
+      en: 'The mechanics and stated maximum win follow the provider’s public product page. RTP and casino-specific settings are not confirmed.',
+      de: 'Mechaniken und angegebener Maximalgewinn folgen der öffentlichen Produktseite des Anbieters. RTP und casino-spezifische Einstellungen sind nicht bestätigt.'
+    }
+  }
+];
+
+export const providers = [
+  { slug: 'pragmatic-play', name: 'Pragmatic Play', summary: { en: 'Provider-source profiles for cascading slots and multiplier features.', de: 'Anbieterbasierte Spielprofile zu Kaskaden und Multiplikator-Funktionen.' } },
+  { slug: 'netent', name: 'NetEnt', summary: { en: 'Classic video-slot profiles, with provider-published reference RTP values where stated.', de: 'Profile klassischer Video-Slots mit veröffentlichten RTP-Referenzwerten, sofern angegeben.' } },
+  { slug: 'play-n-go', name: "Play'n GO", summary: { en: 'Mechanics-led games including free spins and cluster-based grids.', de: 'Mechanik-orientierte Spiele mit Freispielen und Cluster-Rastern.' } },
+  { slug: 'relax-gaming', name: 'Relax Gaming', summary: { en: 'Feature-heavy slot profiles and provider-described bonus systems.', de: 'Profile feature-reicher Slots und vom Anbieter beschriebener Bonussysteme.' } },
+  { slug: 'elk-studios', name: 'ELK Studios', summary: { en: 'Grid-based games, CollectR and symbol-upgrade mechanics.', de: 'Rasterbasierte Spiele, CollectR und Symbol-Upgrade-Mechaniken.' } }
+];
+
+export const mechanics = [
+  { slug: 'tumble', en: 'Tumbling reels', de: 'Kaskaden' },
+  { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+  { slug: 'free-spins', en: 'Free spins', de: ' Freispiele' },
+  { slug: 'pay-anywhere', en: 'Pay anywhere', de: 'Gewinne überall' },
+  { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
+  { slug: 'respins', en: 'Respins', de: 'Respins' },
+  { slug: 'fixed-paylines', en: 'Fixed paylines', de: 'Feste Gewinnlinien' },
+  { slug: 'avalanche', en: 'Avalanche', de: 'Avalanche' },
+  { slug: 'cascades', en: 'Cascading symbols', de: 'Kaskadierende Symbole' },
+  { slug: 'expanding-symbols', en: 'Expanding symbols', de: 'Expandierende Symbole' },
+  { slug: 'cluster-pays', en: 'Cluster pays', de: 'Cluster-Gewinne' },
+  { slug: 'scatter-pays', en: 'Scatter Pays', de: 'Scatter Pays' },
+  { slug: 'feature-collectors', en: 'Feature interactions', de: 'Feature-Kombinationen' },
+  { slug: 'grid-expansion', en: 'Grid expansion', de: 'Raster-Erweiterung' },
+  { slug: 'symbol-upgrades', en: 'Symbol upgrades', de: 'Symbol-Upgrades' },
+  { slug: 'collectors', en: 'Collectors', de: 'Sammelmechaniken' }
+];
+
+export function getSlot(slug: string): SlotRecord | undefined {
+  return slots.find((slot) => slot.slug === slug);
+}

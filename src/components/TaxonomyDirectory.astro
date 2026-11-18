@@ -1,0 +1,27 @@
+---
+import { slots, providers, mechanics } from '../data/slots';
+import { localePath, type PublishedLocaleCode } from '../i18n/locales';
+interface Props { kind: 'providers' | 'mechanics'; locale?: PublishedLocaleCode; }
+const { kind, locale = 'en' } = Astro.props;
+const de = locale === 'de';
+const isProviders = kind === 'providers';
+const items = isProviders ? providers.map((item) => ({
+  slug: item.slug,
+  name: item.name,
+  description: de ? item.summary.de : item.summary.en,
+  count: slots.filter((slot) => slot.providerSlug === item.slug).length
+})) : mechanics.map((item) => ({
+  slug: item.slug,
+  name: de ? item.de : item.en,
+  description: de ? 'Spielprofile mit dieser dokumentierten Mechanik.' : 'Game profiles tagged with this documented mechanic.',
+  count: slots.filter((slot) => slot.mechanics.some((entry) => entry.slug === item.slug)).length
+})).filter((item) => item.count > 0);
+---
+<div class="slot-taxonomy-grid">
+  {items.map((item) => <a class="slot-taxonomy-card" href={localePath('/slots/', locale) + '?' + (isProviders ? 'provider=' : 'mechanic=') + item.slug}>
+    <span>{isProviders ? (de ? 'SPIELESTUDIO' : 'GAME PROVIDER') : (de ? 'SPIELMECHANIK' : 'GAME MECHANIC')}</span>
+    <h2>{item.name}</h2>
+    <p>{item.description}</p>
+    <strong>{item.count} {de ? 'Spielprofile' : 'game profiles'} ↗</strong>
+  </a>)}
+</div>

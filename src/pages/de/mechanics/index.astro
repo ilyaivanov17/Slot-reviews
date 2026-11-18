@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import TaxonomyDirectory from '../../../components/TaxonomyDirectory.astro';
+import '../../../styles/slot-database.css';
+---
+<BaseLayout title="Slot-Mechaniken erklärt: Features, Kaskaden, Wilds | Slot Reviews" description="Durchsuchen Sie dokumentierte Slot-Mechaniken und finden Sie Spiele mit Kaskaden, Multiplikatoren, Freispielen, Wilds und Cluster-Gewinnen." lang="de">
+  <SiteHeader active="mechanics" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <header class="slot-page__intro"><p class="slot-eyebrow">SPIELMECHANIKEN</p><h1>Funktionen besser verstehen.</h1><p>Mechaniken werden anhand von Herstellerinformationen beschrieben. Ähnliche Begriffe bedeuten nicht, dass zwei Spiele dieselben Regeln, dieselbe Volatilität oder dieselben Gewinnchancen haben.</p><nav class="slot-page__subnav" aria-label="Bereiche der Slot-Datenbank"><a href="/de/slots/">Alle Slots</a><a href="/de/providers/">Anbieter</a><a href="/de/mechanics/">Mechaniken</a></nav></header>
+    <TaxonomyDirectory kind="mechanics" locale="de" />
+  </div></main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import SlotDirectory from '../../../components/SlotDirectory.astro';
+import '../../../styles/slot-database.css';
+---
+<BaseLayout title="Slot-Datenbank: RTP, Mechaniken und Funktionen | Slot Reviews" description="Quellenbasierte Profile von Spielautomaten nach Spiel, Anbieter, Mechanik und veröffentlichtem RTP. Anbieterangaben werden von Casino-Konfigurationen getrennt." lang="de">
+  <SiteHeader active="slots" />
+  <main class="slot-page">
+    <div class="slot-page__wrap">
+      <header class="slot-page__intro">
+        <p class="slot-eyebrow">UNABHÄNGIGE SLOT-DATENBANK</p>
+        <h1>Reale Spiele.<br/>Mehr als nur Walzen.</h1>
+        <p>Entdecken Sie konkrete Slot-Spiele, veröffentlichte Mechaniken und Herstellerinformationen. Wir unterscheiden Anbieterangaben von Casino-spezifischen Einstellungen und kennzeichnen, was nicht unabhängig getestet wurde.</p>
+        <nav class="slot-page__subnav" aria-label="Bereiche der Slot-Datenbank">
+          <a href="/de/slots/">Alle Slots</a><a href="/de/providers/">Spieleentwickler</a><a href="/de/mechanics/">Mechaniken</a><a href="/de/casinos/">Casino-Profile</a>
+        </nav>
+      </header>
+      <SlotDirectory locale="de" />
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

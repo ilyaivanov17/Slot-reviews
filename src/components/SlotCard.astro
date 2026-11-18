@@ -1,0 +1,38 @@
+---
+import type { SlotRecord } from '../data/slots';
+import { localePath, type PublishedLocaleCode } from '../i18n/locales';
+interface Props { slot: SlotRecord; locale?: PublishedLocaleCode; }
+const { slot, locale = 'en' } = Astro.props;
+const isGerman = locale === 'de';
+const text = isGerman ? {
+  source: 'Anbieterquelle · keine Spielversion getestet',
+  rtp: 'Anbieter-RTP',
+  rtpMissing: 'RTP in der Quelle nicht angegeben',
+  max: 'Max. Gewinn'
+} : {
+  source: 'Provider source · no game build tested',
+  rtp: 'Provider RTP',
+  rtpMissing: 'RTP not stated in source reviewed',
+  max: 'Max win'
+};
+const mechanics = slot.mechanics.slice(0, 3);
+---
+<a class="slot-card" data-slot-card data-title={slot.name.toLowerCase()} data-provider={slot.providerSlug} data-mechanics={slot.mechanics.map((item) => item.slug).join(' ')} href={localePath('/slots/' + slot.slug + '/', locale)}>
+  <div class="slot-card__art" aria-hidden="true">
+    <span class="slot-card__art-mark">{slot.name.split(' ').map((word) => word[0]).join('').slice(0, 3)}</span>
+    <span class="slot-card__art-index">SLOT PROFILE / {slot.providerSlug.toUpperCase()}</span>
+  </div>
+  <div class="slot-card__body">
+    <div class="slot-card__eyebrow"><span>{slot.provider}</span><span>{slot.format}</span></div>
+    <h3>{slot.name}</h3>
+    <p>{isGerman ? slot.summary.de : slot.summary.en}</p>
+    <div class="slot-card__facts">
+      <span>{slot.grid}</span>
+      <span>{slot.providerRtp ? text.rtp + ': ' + slot.providerRtp : text.rtpMissing}</span>
+      {slot.maxWin && <span>{text.max}: {slot.maxWin}</span>}
+    </div>
+    <div class="slot-card__tags">{mechanics.map((item) => <span>{isGerman ? item.de : item.en}</span>)}</div>
+    <div class="slot-card__source">{text.source}</div>
+    <div class="slot-card__open">{isGerman ? 'Spielprofil öffnen' : 'Open game profile'} <span aria-hidden="true">↗</span></div>
+  </div>
+</a>

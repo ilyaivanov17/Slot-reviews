@@ -1,0 +1,104 @@
+---
+import { slots, providers, mechanics } from '../data/slots';
+import SlotCard from './SlotCard.astro';
+import type { PublishedLocaleCode } from '../i18n/locales';
+interface Props { locale?: PublishedLocaleCode; }
+const { locale = 'en' } = Astro.props;
+const de = locale === 'de';
+const initialProvider = Astro.url.searchParams.get('provider') ?? '';
+const initialMechanic = Astro.url.searchParams.get('mechanic') ?? '';
+const copy = de ? {
+  eyebrow: 'SPIELE-DATENBANK',
+  title: 'Slot-Katalog.',
+  intro: 'Spielprofile auf Basis öffentlicher Herstellerinformationen. RTP-Angaben werden als Anbieterreferenz gekennzeichnet; die tatsächlich angebotene Casino-Version ist damit nicht bestätigt.',
+  search: 'Spiel oder Anbieter suchen',
+  provider: 'Alle Anbieter',
+  mechanic: 'Alle Mechaniken',
+  count: 'Spielprofile',
+  empty: 'Keine Spiele entsprechen diesen Filtern.',
+  reset: 'Filter zurücksetzen',
+  evidence: 'Quellenstatus: Herstellerinformationen geprüft. Keine Casino-Spielversion oder Echtgeld-Session getestet.'
+} : {
+  eyebrow: 'SLOT DATABASE',
+  title: 'Explore the games.',
+  intro: 'Game profiles based on public provider information. RTP values are labelled as provider references; they do not confirm the configuration offered by a particular casino.',
+  search: 'Search games or providers',
+  provider: 'All providers',
+  mechanic: 'All mechanics',
+  count: 'game profiles',
+  empty: 'No games match these filters.',
+  reset: 'Reset filters',
+  evidence: 'Evidence status: provider information reviewed. No casino-hosted game build or real-money session has been tested.'
+};
+---
+<section class="slot-directory">
+  <div class="slot-directory__tools" aria-label={de ? 'Spiele filtern' : 'Filter games'}>
+    <label class="slot-directory__search">
+      <span>{de ? 'SUCHE' : 'SEARCH'}</span>
+      <input id="slot-search" type="search" placeholder={copy.search} autocomplete="off" />
+    </label>
+    <label>
+      <span>{de ? 'ANBIETER' : 'PROVIDER'}</span>
+      <select id="slot-provider">
+        <option value="">{copy.provider}</option>
+        {providers.map((provider) => <option value={provider.slug} selected={initialProvider === provider.slug}>{provider.name}</option>)}
+      </select>
+    </label>
+    <label>
+      <span>{de ? 'MECHANIK' : 'MECHANIC'}</span>
+      <select id="slot-mechanic">
+        <option value="">{copy.mechanic}</option>
+        {mechanics.map((item) => <option value={item.slug} selected={initialMechanic === item.slug}>{de ? item.de : item.en}</option>)}
+      </select>
+    </label>
+  </div>
+  <div class="slot-directory__result-row">
+    <p id="slot-count" aria-live="polite">{slots.length} {copy.count}</p>
+    <button id="slot-reset" type="button">{copy.reset}</button>
+  </div>
+  <div class="slot-card-grid" id="slot-grid">
+    {slots.map((slot) => <SlotCard slot={slot} locale={locale} />)}
+  </div>
+  <p id="slot-empty" class="slot-directory__empty" hidden>{copy.empty}</p>
+  <p class="slot-directory__evidence">{copy.evidence}</p>
+</section>
+<script>
+  const search = document.querySelector('#slot-search');
+  const provider = document.querySelector('#slot-provider');
+  const mechanic = document.querySelector('#slot-mechanic');
+  const cards = Array.from(document.querySelectorAll('[data-slot-card]'));
+  const count = document.querySelector('#slot-count');
+  const empty = document.querySelector('#slot-empty');
+  const reset = document.querySelector('#slot-reset');
+  const labels = document.documentElement.lang === 'de'
+    ? { count: 'Spielprofile', empty: 'Keine Spiele entsprechen diesen Filtern.' }
+    : { count: 'game profiles', empty: 'No games match these filters.' };
+
+  function applySlotFilters() {
+    const query = (search?.value ?? '').trim().toLowerCase();
+    const providerValue = provider?.value ?? '';
+    const mechanicValue = mechanic?.value ?? '';
+    let visible = 0;
+    for (const card of cards) {
+      const matchesQuery = !query || (card.dataset.title + ' ' + card.dataset.provider).includes(query);
+      const matchesProvider = !providerValue || card.dataset.provider === providerValue;
+      const matchesMechanic = !mechanicValue || (card.dataset.mechanics ?? '').split(' ').includes(mechanicValue);
+      const show = matchesQuery && matchesProvider && matchesMechanic;
+      card.hidden = !show;
+      if (show) visible += 1;
+    }
+    if (count) count.textContent = visible + ' ' + labels.count;
+    if (empty) empty.hidden = visible !== 0;
+  }
+
+  search?.addEventListener('input', applySlotFilters);
+  provider?.addEventListener('change', applySlotFilters);
+  mechanic?.addEventListener('change', applySlotFilters);
+  reset?.addEventListener('click', () => {
+    if (search) search.value = '';
+    if (provider) provider.value = '';
+    if (mechanic) mechanic.value = '';
+    applySlotFilters();
+  });
+  applySlotFilters();
+</script>
