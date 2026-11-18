@@ -8,6 +8,8 @@ import '../../styles/slot-database.css';
 import { casinos } from '../../data/casinos';
 import { slots } from '../../data/slots';
 import SlotCard from '../../components/SlotCard.astro';
+const featuredSlotSlugs = ['gates-of-olympus', 'sweet-bonanza', 'starburst', 'gonzos-quest', 'the-dog-house', 'big-bass-bonanza'];
+const featuredSlots = slots.filter((slot) => featuredSlotSlugs.includes(slot.slug));
 
 const germanDescriptions: Record<string, string> = {
   '888casino': 'Eine internationale Marke mit unterschiedlichen Betreibergesellschaften und Genehmigungen je nach Markt.',
@@ -77,7 +79,7 @@ const germanDescriptions: Record<string, string> = {
 
     <section class="slot-home-featured"><div class="wrap">
       <div class="slot-home-featured__heading"><div><p class="eyebrow">01 / SLOT-DATENBANK</p><h2>Spielprofile.<br/><em>Quellen zuerst.</em></h2></div><div><p>Beginnen Sie mit konkreten Spielen und entdecken Sie Mechaniken, Spielmathematik und tatsächlich veröffentlichte Herstellerangaben. Fehlende Daten bleiben sichtbar, statt geschätzt zu werden.</p><a href="/de/slots/">Alle Slot-Profile ansehen ↗</a></div></div>
-      <div class="slot-card-grid">{slots.slice(0, 6).map((slot) => <SlotCard slot={slot} locale="de" />)}</div>
+      <div class="slot-card-grid">{featuredSlots.map((slot) => <SlotCard slot={slot} locale="de" />)}</div>
       <div class="slot-home-featured__links"><a href="/de/providers/">Spieleentwickler ansehen ↗</a><a href="/de/mechanics/">Spielmechaniken entdecken ↗</a></div>
     </div></section>
 

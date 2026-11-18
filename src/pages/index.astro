@@ -8,6 +8,8 @@ import '../styles/slot-database.css';
 import { casinos } from '../data/casinos';
 import { slots } from '../data/slots';
 import SlotCard from '../components/SlotCard.astro';
+const featuredSlotSlugs = ['gates-of-olympus', 'sweet-bonanza', 'starburst', 'gonzos-quest', 'the-dog-house', 'big-bass-bonanza'];
+const featuredSlots = slots.filter((slot) => featuredSlotSlugs.includes(slot.slug));
 
 ---
 <BaseLayout
@@ -150,7 +152,7 @@ import SlotCard from '../components/SlotCard.astro';
 
     <section class="slot-home-featured"><div class="wrap">
       <div class="slot-home-featured__heading"><div><p class="eyebrow">01 / SLOT DATABASE</p><h2>Game profiles.<br/><em>Source first.</em></h2></div><div><p>Start with named games, then explore their mechanics, game maths and the information their publishers actually disclose. Missing data stays visible instead of being guessed.</p><a href="/slots/">Browse all slot profiles ↗</a></div></div>
-      <div class="slot-card-grid">{slots.slice(0, 6).map((slot) => <SlotCard slot={slot} locale="en" />)}</div>
+      <div class="slot-card-grid">{featuredSlots.map((slot) => <SlotCard slot={slot} locale="en" />)}</div>
       <div class="slot-home-featured__links"><a href="/providers/">Explore game providers ↗</a><a href="/mechanics/">Browse game mechanics ↗</a></div>
     </div></section>
 

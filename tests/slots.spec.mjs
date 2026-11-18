@@ -193,6 +193,8 @@ test('homepage is slot-first while preserving the existing roulette demo compone
   await expect(page.locator('.home-roulette-3d')).toBeVisible();
   await expect(page.locator('.home-roulette-demo-link')).toHaveAttribute('href', '/roulette/');
   await expect(page.locator('.slot-home-featured [data-slot-card]')).toHaveCount(6);
+  await expect(page.locator('.slot-home-featured')).toContainText('The Dog House');
+  await expect(page.locator('.slot-home-featured')).toContainText('Big Bass Bonanza');
   await expect(page.locator('.slot-home-featured')).toHaveCount(1);
 });
 
@@ -304,4 +306,15 @@ test.describe('Mechanic guide pages', () => {
       });
     }
   }
+});
+
+
+test('German homepage presents the same curated game selection in German', async ({ page }) => {
+  await page.goto('/de/', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveTitle(/Slot-Datenbank/i);
+  await expect(page.locator('main h1')).toContainText('Das Spiel verstehen');
+  await expect(page.locator('.slot-home-featured [data-slot-card]')).toHaveCount(6);
+  await expect(page.locator('.slot-home-featured')).toContainText('The Dog House');
+  await expect(page.locator('.slot-home-featured')).toContainText('Big Bass Bonanza');
+  await expect(page.locator('.slot-home-featured')).toContainText('5 Walzen');
 });
