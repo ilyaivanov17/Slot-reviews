@@ -84,11 +84,22 @@ test.describe('Slot source profiles', () => {
         expect(response?.status()).toBe(200);
         await expect(page.locator('main h1')).toBeVisible();
         await expect(page.locator('.slot-profile__status')).toContainText(/NO GAMEPLAY TEST|KEIN SPIELTEST/);
+      await expect(page.locator('.slot-profile__intro .slot-eyebrow a')).toHaveAttribute('href', /provider=/);
         await expect(page.locator('.slot-profile__evidence a[href^="https://"]')).toBeVisible();
         await expect(page.locator('.slot-profile__disclaimer')).toContainText(/No independent gameplay score|keine unabhängige Spielbewertung/i);
       });
     }
   }
+
+  test('published provider game maths is separated from verified casino configurations', async ({ page }) => {
+    await page.goto('/slots/gates-of-olympus/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__math')).toContainText('20 paylines');
+    await expect(page.locator('.slot-profile__math')).toContainText('2× to 500×');
+
+    await page.goto('/slots/sweet-bonanza/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('21,175×');
+    await expect(page.locator('.slot-profile__math')).toContainText('10 free spins');
+  });
 
   test('published NetEnt RTP values are labelled as provider references', async ({ page }) => {
     await page.goto('/slots/starburst/', { waitUntil: 'domcontentloaded' });

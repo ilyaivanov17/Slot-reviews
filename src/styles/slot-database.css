@@ -105,3 +105,5 @@
 @media(max-width:620px){.ggl-brand-groups{grid-template-columns:1fr}}
 
 .slot-profile__math{margin:1.25rem 0;padding:1.35rem 1.5rem;border:1px solid #4a5d41;border-radius:15px;background:#172219}.slot-profile__math h2{margin:0 0 .65rem;font:700 1.25rem 'Manrope',sans-serif}.slot-profile__math p{margin:.3rem 0;color:#e1e9db;font-size:.9rem;line-height:1.75}.slot-profile__math small{display:block;margin-top:.6rem;color:#aebda8;font-size:.72rem;line-height:1.6}
+
+.slot-profile__intro .slot-eyebrow a{color:inherit;text-decoration:underline;text-decoration-color:#819b69;text-underline-offset:4px}
