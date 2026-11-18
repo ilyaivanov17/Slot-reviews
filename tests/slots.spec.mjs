@@ -44,6 +44,9 @@ test.describe('Bilingual slot database', () => {
       await expect(page.locator('[data-slot-card]')).toHaveCount(10);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(item.directory, 'https://slot-reviews.com').toString());
+      const directoryAlternate = item.code === 'de' ? 'en' : 'de';
+      const directoryAlternateRoute = item.code === 'de' ? item.directory.replace('/de/', '/') : '/de' + item.directory;
+      await expect(page.locator('link[rel="alternate"][hreflang="' + directoryAlternate + '"]')).toHaveAttribute('href', new URL(directoryAlternateRoute, 'https://slot-reviews.com').toString());
 
       const search = page.locator('#slot-search');
       const provider = page.locator('#slot-provider');
@@ -77,12 +80,16 @@ test.describe('Bilingual slot database', () => {
       await page.goto(item.providers, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.locator('.slot-taxonomy-card')).toHaveCount(7);
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
+      await expect(page.locator('link[rel="alternate"][hreflang="' + (item.code === 'de' ? 'en' : 'de') + '"]')).toHaveAttribute('href', new URL(item.code === 'de' ? '/providers/' : '/de/providers/', 'https://slot-reviews.com').toString());
       await expect(page.locator('.slot-taxonomy-card').filter({ hasText: item.providerName }).locator('h2 a')).toHaveAttribute('href', /providers\/netent/);
       await expect(page.locator('.slot-taxonomy-card').filter({ hasText: item.providerName }).locator('.slot-taxonomy-card__filter')).toHaveAttribute('href', /provider=netent/);
 
       await page.goto(item.mechanics, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.locator('.slot-taxonomy-card')).toHaveCount(20);
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
+      await expect(page.locator('link[rel="alternate"][hreflang="' + (item.code === 'de' ? 'en' : 'de') + '"]')).toHaveAttribute('href', new URL(item.code === 'de' ? '/mechanics/' : '/de/mechanics/', 'https://slot-reviews.com').toString());
       await expect(page.locator('.slot-taxonomy-card').filter({ hasText: /Multipliers|Multiplikatoren/ }).locator('h2 a')).toHaveAttribute('href', /mechanics\/multipliers/);
       await expect(page.locator('.slot-taxonomy-card').filter({ hasText: /Multipliers|Multiplikatoren/ }).locator('.slot-taxonomy-card__filter')).toHaveAttribute('href', /mechanic=multipliers/);
     });
