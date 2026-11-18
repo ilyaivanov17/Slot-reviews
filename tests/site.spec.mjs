@@ -650,3 +650,102 @@ test.describe('Bilingual bonus wagering calculator', () => {
     });
   }
 });
+
+
+test.describe('Bilingual game contribution calculator', () => {
+  const pages = [
+    { route: '/guides/bonus-terms/', result: '10 units', changed: '25 units', zero: '0 units', invalid: 'Check the values' },
+    { route: '/de/guides/bonus-terms/', result: '10 Einheiten', changed: '25 Einheiten', zero: '0 Einheiten', invalid: 'Werte prüfen' }
+  ];
+
+  for (const item of pages) {
+    test(`${item.route} explains the effect of a stated contribution rate`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+
+      const calculator = page.locator('[data-contribution-calculator]');
+      const amount = calculator.locator('[data-contribution-stake]');
+      const rate = calculator.locator('[data-contribution-rate]');
+      const result = calculator.locator('[data-contribution-result]');
+      const explanation = calculator.locator('[data-contribution-explanation]');
+
+      await expect(calculator).toBeVisible();
+      await expect(calculator.locator('[aria-live="polite"]')).toBeVisible();
+      await expect(amount).toHaveValue('100');
+      await expect(rate).toHaveValue('10');
+      await expect(result).toHaveText(item.result);
+      await expect(explanation).toBeVisible();
+
+      await amount.fill('250');
+      await expect(result).toHaveText(item.changed);
+
+      await rate.fill('0');
+      await expect(result).toHaveText(item.zero);
+
+      await rate.fill('-1');
+      await expect(result).toHaveText(item.invalid);
+
+      await rate.fill('150');
+      await expect(result).toHaveText(item.invalid);
+    });
+  }
+});
+
+
+test.describe('Bilingual RTP and theoretical house-margin calculator', () => {
+  const pages = [
+    {
+      route: '/guides/rtp-house-edge-volatility/',
+      result: '960 units',
+      updated: '2,400 units',
+      initialMargin: '40 units (4%',
+      updatedMargin: '100 units (4%',
+      invalid: 'Check the values'
+    },
+    {
+      route: '/de/guides/rtp-house-edge-volatility/',
+      result: '960 Einheiten',
+      updated: '2.400 Einheiten',
+      initialMargin: '40 Einheiten (4 %',
+      updatedMargin: '100 Einheiten (4 %',
+      invalid: 'Werte prüfen'
+    }
+  ];
+
+  for (const item of pages) {
+    test(`${item.route} calculates theoretical return without implying a session prediction`, async ({ page }) => {
+      const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+
+      const calculator = page.locator('[data-rtp-calculator]');
+      const stakes = calculator.locator('[data-rtp-stakes]');
+      const rtp = calculator.locator('[data-rtp-rate]');
+      const result = calculator.locator('[data-rtp-return]');
+      const explanation = calculator.locator('[data-rtp-explanation]');
+
+      await expect(calculator).toBeVisible();
+      await expect(calculator.locator('[aria-live="polite"]')).toBeVisible();
+      await expect(stakes).toHaveValue('1000');
+      await expect(rtp).toHaveValue('96');
+      await expect(result).toHaveText(item.result);
+      await expect(explanation).toContainText(item.initialMargin);
+
+      await stakes.fill('2500');
+      await expect(result).toHaveText(item.updated);
+      await expect(explanation).toContainText(item.updatedMargin);
+
+      await rtp.fill('0');
+      await expect(result).toHaveText('0' + (item.route.startsWith('/de/') ? ' Einheiten' : ' units'));
+
+      await rtp.fill('101');
+      await expect(result).toHaveText(item.invalid);
+
+      await rtp.fill('96');
+      await stakes.fill('-1');
+      await expect(result).toHaveText(item.invalid);
+
+      const caution = await calculator.locator('.guide-calculator__note').innerText();
+      expect(caution).toMatch(item.route.startsWith('/de/') ? /einzelnes Ergebnis|einzelne/i : /individual result/i);
+    });
+  }
+});

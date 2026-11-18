@@ -1,0 +1,98 @@
+---
+interface Props {
+  locale?: 'en' | 'de';
+}
+
+const { locale = 'en' } = Astro.props;
+const german = locale === 'de';
+---
+<section class="guide-calculator" data-contribution-calculator data-locale={locale} aria-labelledby="contribution-calculator-title">
+  <p class="eyebrow light-eyebrow">{german ? 'INTERAKTIVE RECHENHILFE' : 'INTERACTIVE EXPLAINER'}</p>
+  <h3 id="contribution-calculator-title">{german ? 'Anrechnung eines Spiels berechnen' : 'Calculate a game contribution'}</h3>
+  <p class="guide-calculator__intro">
+    {german
+      ? 'Die Anrechnungsquote aus den konkreten Aktionsbedingungen zeigt, welcher Anteil eines beispielhaften Betrags für die Umsatzanforderung berücksichtigt wird.'
+      : 'The contribution rate in the specific offer terms determines how much of an illustrative amount counts towards its wagering requirement.'}
+  </p>
+  <div class="guide-calculator__fields">
+    <label for="contribution-stake">
+      {german ? 'Beispielbetrag' : 'Illustrative amount'}
+      <input id="contribution-stake" data-contribution-stake type="number" min="0" step="any" value="100" inputmode="decimal">
+    </label>
+    <label for="contribution-rate">
+      {german ? 'Anrechnungsquote laut Bedingungen (%)' : 'Contribution rate stated in the terms (%)'}
+      <input id="contribution-rate" data-contribution-rate type="number" min="0" max="100" step="any" value="10" inputmode="decimal">
+    </label>
+  </div>
+  <div class="guide-calculator__result" aria-live="polite" aria-atomic="true">
+    <span>{german ? 'Anrechenbarer Beitrag dieses Beispiels' : 'Qualifying contribution from this example'}</span>
+    <strong data-contribution-result>{german ? '10 Einheiten' : '10 units'}</strong>
+    <p data-contribution-explanation>{german ? '10 % von 100 Einheiten.' : '10% of 100 units.'}</p>
+  </div>
+  <p class="guide-calculator__note">
+    {german
+      ? 'Dies ist nur eine Rechenhilfe. Verwenden Sie ausschließlich die Quote für das konkrete Spiel und Angebot. Sie ist keine Empfehlung für einen Einsatz und berücksichtigt keine Ausschlüsse oder weiteren Bedingungen.'
+      : 'This is arithmetic only. Use the rate for the exact game and offer. It is not a suggested stake and does not account for exclusions or other terms.'}
+  </p>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-contribution-calculator]').forEach((calculator) => {
+    const amountInput = calculator.querySelector<HTMLInputElement>('[data-contribution-stake]');
+    const rateInput = calculator.querySelector<HTMLInputElement>('[data-contribution-rate]');
+    const result = calculator.querySelector<HTMLElement>('[data-contribution-result]');
+    const explanation = calculator.querySelector<HTMLElement>('[data-contribution-explanation]');
+    const german = calculator.dataset.locale === 'de';
+    const format = new Intl.NumberFormat(german ? 'de-DE' : 'en-GB', { maximumFractionDigits: 2 });
+
+    if (!amountInput || !rateInput || !result || !explanation) return;
+
+    const calculate = () => {
+      const amount = amountInput.valueAsNumber;
+      const rate = rateInput.valueAsNumber;
+
+      if (!Number.isFinite(amount) || amount < 0 || !Number.isFinite(rate) || rate < 0 || rate > 100) {
+        result.textContent = german ? 'Werte prüfen' : 'Check the values';
+        explanation.textContent = german
+          ? 'Geben Sie einen nicht negativen Betrag und eine Anrechnungsquote von 0 bis 100 % ein.'
+          : 'Enter a non-negative amount and a contribution rate from 0 to 100%.';
+        return;
+      }
+
+      const qualifyingAmount = amount * (rate / 100);
+      if (!Number.isFinite(qualifyingAmount)) {
+        result.textContent = german ? 'Wert zu groß' : 'Value too large';
+        explanation.textContent = german
+          ? 'Verwenden Sie einen kleineren Beispielbetrag.'
+          : 'Use a smaller illustrative amount.';
+        return;
+      }
+
+      result.textContent = format.format(qualifyingAmount) + (german ? ' Einheiten' : ' units');
+      explanation.textContent = german
+        ? format.format(rate) + ' % von ' + format.format(amount) + ' Einheiten.'
+        : format.format(rate) + '% of ' + format.format(amount) + ' units.';
+    };
+
+    [amountInput, rateInput].forEach((input) => {
+      input.addEventListener('input', calculate);
+      input.addEventListener('change', calculate);
+    });
+    calculate();
+  });
+</script>
+<style>
+  .guide-calculator{margin:30px 0;padding:24px;border:1px solid #bda879;border-radius:8px;background:#f8f6ee;box-shadow:0 10px 28px #151a2b0b}
+  .guide-calculator .eyebrow{margin:0 0 12px}
+  .guide-calculator h3{margin:0 0 10px;color:var(--ink);font:600 clamp(22px,2.8vw,30px)/1.1 var(--display);letter-spacing:-.045em}
+  .guide-calculator__intro{margin:0 0 18px!important;max-width:68ch;color:#626a68!important}
+  .guide-calculator__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+  .guide-calculator__fields label{display:flex;flex-direction:column;gap:8px;min-width:0;color:#666c65;font:700 9px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+  .guide-calculator__fields input{width:100%;min-width:0;padding:13px 12px;border:1px solid #c7c3b7;border-radius:4px;background:#fffefa;color:#171b19;font:600 15px var(--sans);letter-spacing:0;text-transform:none}
+  .guide-calculator__fields input:focus{outline:2px solid #8a9d5b;outline-offset:2px}
+  .guide-calculator__result{margin-top:17px;padding:18px 20px;border-radius:5px;background:#101b14;color:#f4efdf}
+  .guide-calculator__result span{display:block;color:#c4b791;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .guide-calculator__result strong{display:block;margin:9px 0 5px;color:#f0d79d;font:600 clamp(26px,3.6vw,36px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .guide-calculator__result p{margin:0!important;color:#cbd2c5!important;font:11px/1.6 var(--sans)}
+  .guide-calculator__note{margin:12px 0 0!important;color:#777d75!important;font-size:10px!important;line-height:1.65!important}
+  @media(max-width:560px){.guide-calculator{padding:18px}.guide-calculator__fields{grid-template-columns:1fr;gap:12px}}
+</style>
