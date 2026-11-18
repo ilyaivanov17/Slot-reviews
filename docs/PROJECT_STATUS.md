@@ -275,3 +275,14 @@ Owner-provided Production output confirms:
 - EN and DE casino profile routes have apex HTTPS canonical and no hreflang. Source review confirms both profile templates deliberately pass `noindex={true}`; `BaseLayout` omits alternates for noindex pages. This is consistent with the current indexation policy and is not recorded as a defect.
 
 Live sitemap XML parsing is still outstanding. The Python attempt failed with `ModuleNotFoundError: No module named 'xml'`; no sitemap count has been inferred. Search Console URL Inspection also remains unavailable through the connected read-only connector. No Production changes made.
+
+
+## 13. Stage 1 live sitemap and metadata checkpoint — 18 November 2026
+
+Owner-provided output from the downloaded Production sitemap enumerates 45 distinct URL entries (indexes 0–44), all on `https://slot-reviews.com`. No duplicates or alternate hosts are visible in the supplied list. This matches the latest Cloudflare Production build count of 45 indexable canonical URLs.
+
+The live EN/DE homepage checks confirm self-canonical, matching `og:url`, and reciprocal `hreflang=en`, `de`, `x-default`. Casino profile URLs have apex HTTPS canonical and matching `og:url`, and explicitly emit `noindex,nofollow`; their lack of hreflang is intentional under the current BaseLayout rule for noindex pages. `robots.txt` and the legacy `/authors/` → `/editorial-standards/` redirect also passed.
+
+The older project tracker count of 40 is superseded by the current 45-entry live sitemap/build evidence. Search Console still reports 80 submitted in the last connected snapshot (last downloaded 16 Nov 2026); the connector cannot explain the 80-vs-45 difference and cannot run URL Inspection. Do not resubmit the sitemap or alter it just to change that metric.
+
+**Stage 1 status:** core host, redirect, robots, sitemap and representative metadata checks PASS. Keep the stage open pending explanation of the Search Console 80-vs-45 discrepancy and owner-run URL Inspection for representative priority routes. No Production source, DNS or Cloudflare change is indicated.
