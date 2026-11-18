@@ -630,10 +630,11 @@ test.describe('Bilingual bonus wagering calculator', () => {
       await expect(calculator).toBeVisible();
       await expect(calculator.locator('[aria-live="polite"]')).toBeVisible();
       await expect(calculator.locator(item.resultId)).toHaveText(item.initialResult);
-      await expect(calculator.getByLabel(item.bonusLabel)).toHaveValue('100');
-      await expect(calculator.getByLabel(item.depositLabel)).toHaveValue('100');
-      await expect(calculator.getByLabel(item.multiplierLabel)).toHaveValue('30');
-      await expect(calculator.getByLabel(item.basisLabel)).toHaveValue('bonus');
+      // Use stable control IDs: the selected <option> text is part of the select's accessible name.
+      await expect(calculator.locator(item.bonusId)).toHaveValue('100');
+      await expect(calculator.locator(item.depositId)).toHaveValue('100');
+      await expect(calculator.locator(item.multiplierId)).toHaveValue('30');
+      await expect(calculator.locator(item.basisId)).toHaveValue('bonus');
       await expect(calculator.locator(item.depositId)).toBeDisabled();
 
       await calculator.locator(item.multiplierId).fill('40');
