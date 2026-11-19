@@ -448,7 +448,7 @@ export const slots: SlotRecord[] = [
     additionalSources: [
       { label: { en: 'Pragmatic Play — The Dog House launch article (9 May 2019)', de: 'Pragmatic Play — Veröffentlichungsartikel zu The Dog House (9. Mai 2019)' }, url: 'https://www.pragmaticplay.com/en/news/pragmatic-play-launches-the-dog-house/' }
     ],
-    checkedOn: '2026-11-18',
+    checkedOn: '2026-11-19',
     evidenceNote: {
       en: 'The game page describes the format, payline count, multipliers on reels 2–4 and sticky-Wild feature; the launch article states the randomly assigned free-spins count and 6,750× potential win. The provider sources reviewed do not state RTP or the exact random free-spin count.',
       de: 'Die Spieleseite beschreibt Format, Gewinnlinien, Multiplikatoren auf Walze 2–4 und Sticky-Wild-Funktion; der Veröffentlichungsartikel nennt die zufällige Freispiele-Anzahl und das Gewinnpotenzial von 6.750×. Die geprüften Anbieterquellen nennen weder RTP noch die genaue zufällige Anzahl der Freispiele.'

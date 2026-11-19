@@ -1,6 +1,6 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-18 — implementation PR #76 source review  
+**Last verified checkpoint:** 2026-11-19 — implementation PR #76 source review  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
@@ -8,7 +8,7 @@
 
 > Update this file in the same PR as any material project change. “DONE” means verified, not merely implemented.
 
-## Current implementation checkpoint — 18 November 2026
+## Current implementation checkpoint — 19 November 2026
 
 **Implementation:** [Draft PR #76](https://github.com/ilyaivanov17/Slot-reviews/pull/76)  
 **Branch:** `feat/slot-database-core-2026-11-18`  
@@ -22,7 +22,7 @@
 - Casino profile cards and detail pages now describe public-source research separately from hands-on review. Editorial scores remain withheld until the review threshold is met.
 - The bilingual German local-market note covers selected GGL whitelist entries for virtual slot games (including Jollie, Spinmodo, Spinz, Wildz and Skill On Net domains) and separately explains the state-specific Schleswig-Holstein online-casino-games entry for drueckglueck.de/casino. It is a dated register snapshot, not a recommendation or user-availability check.
 - A slot-specific methodology is now linked from the main navigation, catalogue and game profiles; the existing casino review methodology remains separately accessible.
-- Playwright coverage has been authored for 13 game routes per language, catalogue search and shareable filters, seven studio pages per language, 20 mechanic guides per language, structured data, canonical/hreflang, German game-fact localisation, homepage preservation, casino review-stage language and the German register note.
+- Playwright coverage has been authored for 13 game routes per language, catalogue search and shareable filters, seven studio pages per language, 21 mechanic guides per language, structured data, canonical/hreflang, German game-fact localisation, homepage preservation, casino review-stage language and the German register note.
 
 ### Validation and release gate
 
