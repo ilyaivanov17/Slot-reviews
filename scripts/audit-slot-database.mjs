@@ -123,9 +123,10 @@ function recordsFromSlots(source) {
 }
 
 async function audit() {
-  const [slotSource, taxonomySource] = await Promise.all([
+  const [slotSource, taxonomySource, directoryComponent] = await Promise.all([
     readFile(path.join(sourceRoot, 'data/slots.ts'), 'utf8'),
-    readFile(path.join(sourceRoot, 'data/slot-taxonomy.ts'), 'utf8')
+    readFile(path.join(sourceRoot, 'data/slot-taxonomy.ts'), 'utf8'),
+    readFile(path.join(sourceRoot, 'components/SlotDirectory.astro'), 'utf8')
   ]);
 
   const gameRecords = recordsFromSlots(slotSource);
@@ -164,6 +165,10 @@ async function audit() {
     if (!examples.has(slug)) errors.push('Mechanic guide has no game example: ' + slug);
   }
 
+  if (!directoryComponent.includes('new URLSearchParams(window.location.search)') || !directoryComponent.includes('history.replaceState')) {
+    errors.push('SlotDirectory component: query initialisation or shareable URL synchronisation is missing');
+  }
+
   for (const locale of ['en', 'de']) {
     const prefix = locale === 'de' ? '/de' : '';
     for (const record of gameRecords) {
@@ -185,9 +190,6 @@ async function audit() {
     if (catalogue) {
       const cardCount = [...catalogue.matchAll(/class="slot-card(?:\s|")/g)].length;
       if (cardCount !== gameRecords.length) errors.push(prefix + '/slots/: expected ' + gameRecords.length + ' game cards, found ' + cardCount);
-      if (!catalogue.includes('URLSearchParams') || !catalogue.includes('searchParams') || !catalogue.includes('replaceState')) {
-        errors.push(prefix + '/slots/: deep-link filter initialisation or URL synchronisation is missing');
-      }
     }
     const providerDirectory = await page(prefix + '/providers/', 'directory', 'CollectionPage');
     const mechanicDirectory = await page(prefix + '/mechanics/', 'directory', 'CollectionPage');
