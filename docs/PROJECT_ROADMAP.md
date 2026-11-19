@@ -22,6 +22,10 @@ The catalogue intentionally distinguishes three kinds of number: provider-publis
 
 The German local-market cluster is a register snapshot checked 19 November 2026 of selected GGL whitelist domains in the virtual-slot category, with the state-specific Schleswig-Holstein online-casino-games entry for drueckglueck.de/casino kept distinct. It is designed for discovery and legal-scope explanation, not for ranking or endorsing operators.
 
+### Validation tooling
+
+The standard `npm test` sequence now includes `test:slots`, a post-build integrity audit for the source catalogue and generated EN/DE pages. It verifies game/provider/mechanic counts from source data, unique slugs, evidence fields, linked mechanic examples, page existence, canonical/hreflang, structured data, provider/game card parity and static filter initialization. It complements the Playwright suite; it does not replace visual review or an operator-specific game test.
+
 ### Release acceptance criteria
 
 1. Owner-run `npm ci && npm test` passes on the latest PR head, including the new Playwright route, filter, canonical/hreflang and source-status coverage.
