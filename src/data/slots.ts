@@ -540,6 +540,377 @@ export const slots: SlotRecord[] = [
     }
   },
 
+
+  {
+    slug: 'dead-or-alive',
+    name: 'Dead or Alive',
+    provider: 'NetEnt',
+    providerSlug: 'netent',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '5 reels × 3 rows', de: '5 Walzen × 3 Reihen' },
+    paylines: { en: 'Up to 9 paylines (provider-listed)', de: 'Bis zu 9 Gewinnlinien (Anbieterangabe)' },
+    providerRtp: '96.82%',
+    rtpNote: {
+      en: '96.82% is the RTP published on NetEnt’s current game page. It is a provider reference; operator-specific game configurations have not been checked.',
+      de: '96,82 % ist der auf der aktuellen Spieleseite von NetEnt veröffentlichte RTP-Wert. Er ist eine Anbieterreferenz; betreiberspezifische Spielkonfigurationen wurden nicht geprüft.'
+    },
+    maxWin: '8,600×',
+    gameMath: {
+      en: 'Provider lists 30% hit frequency, 96.82% RTP, a 5×3 layout, up to 9 paylines and a maximum payout of 8,600×. Two or more Scatters can pay immediately; 3+ Scatters award 12 free spins. During free spins, line wins are doubled and Sticky Wilds on every reel award 5 extra spins.',
+      de: 'Der Anbieter nennt 30 % Trefferhäufigkeit, 96,82 % RTP, ein 5×3-Raster, bis zu 9 Gewinnlinien und eine maximale Auszahlung von 8.600×. Ab 2 Scattern sind direkte Scatter-Gewinne möglich; ab 3 Scattern gibt es 12 Freispiele. Während der Freispiele werden Liniengewinne verdoppelt; Sticky Wilds auf jeder Walze gewähren 5 zusätzliche Freispiele.'
+    },
+    volatility: { en: 'Not stated in the provider game page reviewed', de: 'Auf der geprüften Spieleseite des Anbieters nicht angegeben' },
+    summary: {
+      en: 'A classic Wild West slot with scatter payouts and a choice of free-spins features built around Sticky Wilds and multipliers.',
+      de: 'Ein klassischer Western-Slot mit Scatter-Auszahlungen und mehreren Freispiele-Varianten rund um Sticky Wilds und Multiplikatoren.'
+    },
+    features: {
+      en: ['5×3 layout and up to 9 paylines', 'Two or more Scatters can award an immediate payout', 'Three or more Scatters trigger 12 free spins', 'Free spins include Sticky Wilds and a 2× line-win multiplier', 'Additional free spins can be awarded when Sticky Wilds appear on every reel'],
+      de: ['5×3-Raster und bis zu 9 Gewinnlinien', 'Ab 2 Scattern kann eine direkte Auszahlung erfolgen', 'Mindestens 3 Scatter lösen 12 Freispiele aus', 'Die Freispiele enthalten Sticky Wilds und einen 2×-Multiplikator auf Liniengewinne', 'Weitere Freispiele sind möglich, wenn Sticky Wilds auf jeder Walze erscheinen']
+    },
+    mechanics: [
+      { slug: 'paylines', en: 'Paylines', de: 'Gewinnlinien' },
+      { slug: 'scatter-pays', en: 'Scatter Pays', de: 'Scatter Pays' },
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
+      { slug: 'sticky-wilds', en: 'Sticky Wilds', de: 'Sticky Wilds' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' }
+    ],
+    sourceUrl: 'https://netent.com/games/dead-or-alive',
+    sourceLabel: 'NetEnt — Dead or Alive official game page',
+    checkedOn: '2026-11-19',
+    evidenceNote: {
+      en: 'The RTP, hit frequency, payout and feature rules are taken from the current NetEnt game page. The page does not provide an operator-specific configuration check.',
+      de: 'RTP, Trefferhäufigkeit, Auszahlung und Funktionsregeln stammen von der aktuellen Spieleseite von NetEnt. Eine Prüfung der Konfiguration eines bestimmten Betreibers liegt nicht vor.'
+    }
+  },
+  {
+    slug: 'rise-of-olympus',
+    name: 'Rise of Olympus',
+    provider: "Play'n GO",
+    providerSlug: 'play-n-go',
+    format: { en: 'Grid slot', de: 'Grid-Slot' },
+    grid: { en: 'Grid dimensions not stated in the provider page reviewed', de: 'Rastergröße auf der geprüften Anbieterseite nicht angegeben' },
+    paylines: { en: 'Grid-based win structure; detailed pay rules not stated', de: 'Rasterbasierte Gewinnstruktur; genaue Auszahlungsregeln nicht angegeben' },
+    providerRtp: null,
+    rtpNote: {
+      en: 'The provider game page reviewed describes the features but does not publish an RTP percentage. Casino-specific versions have not been checked.',
+      de: 'Die geprüfte Spieleseite des Anbieters beschreibt die Funktionen, nennt jedoch keinen RTP-Prozentsatz. Casino-spezifische Versionen wurden nicht geprüft.'
+    },
+    maxWin: null,
+    gameMath: {
+      en: 'Released 22 August 2018. Play’n GO identifies the game type as Grid Slot. The Round Multiplier can build during a single spin; Hand of God and Wrath of God are feature states, and the Clear the Grid bonus during Free Spins awards 100× the bet.',
+      de: 'Veröffentlicht am 22. August 2018. Play’n GO ordnet das Spiel als Grid-Slot ein. Der Round-Multiplikator kann sich innerhalb eines Spins aufbauen; Hand of God und Wrath of God sind Feature-Zustände. Der Clear-the-Grid-Bonus während der Freispiele gewährt das 100-Fache des Einsatzes.'
+    },
+    volatility: { en: 'Not stated in the provider game page reviewed', de: 'Auf der geprüften Spieleseite des Anbieters nicht angegeben' },
+    summary: {
+      en: 'A mythology-themed grid slot built around three gods, a Round Multiplier and feature states that culminate in a Clear the Grid bonus.',
+      de: 'Ein mythologischer Grid-Slot mit drei Göttern, einem Round-Multiplikator und Feature-Zuständen bis zum Clear-the-Grid-Bonus.'
+    },
+    features: {
+      en: ['Grid Slot format; dimensions and paytable are not stated on the reviewed page', 'Round Multiplier builds during a single spin', 'Hand of God and Wrath of God are named feature states', 'Free Spins let the player choose a god that assists on non-winning spins', 'Clear the Grid bonus during Free Spins awards 100× the bet'],
+      de: ['Grid-Slot-Format; Rastergröße und Auszahlungstabelle sind auf der geprüften Seite nicht genannt', 'Der Round-Multiplikator baut sich innerhalb eines Spins auf', 'Hand of God und Wrath of God sind benannte Feature-Zustände', 'Während der Freispiele wird ein Gott gewählt, der bei nicht gewinnenden Spins hilft', 'Der Clear-the-Grid-Bonus während der Freispiele gewährt 100× den Einsatz']
+    },
+    mechanics: [
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
+      { slug: 'feature-collectors', en: 'Feature interactions', de: 'Feature-Kombinationen' }
+    ],
+    sourceUrl: 'https://www.playngo.com/games/rise-of-olympus',
+    sourceLabel: "Play'n GO — Rise of Olympus official game page",
+    checkedOn: '2026-11-19',
+    evidenceNote: {
+      en: 'The profile records the game type, features and named bonus value visible on the provider page. RTP, volatility, grid dimensions and a general maximum payout are not stated in that source.',
+      de: 'Das Profil übernimmt Spieltyp, Funktionen und den benannten Bonuswert von der Anbieterseite. RTP, Volatilität, Rastergröße und ein allgemeiner Maximalgewinn werden dort nicht angegeben.'
+    }
+  },
+  {
+    slug: 'temple-tumble',
+    name: 'Temple Tumble',
+    provider: 'Relax Gaming',
+    providerSlug: 'relax-gaming',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '6 × 6 grid', de: '6 × 6-Raster' },
+    paylines: { en: '46,656 ways to win (provider-listed)', de: '46.656 Gewinnwege (Anbieterangabe)' },
+    providerRtp: '90.00% (German game ID)',
+    rtpNote: {
+      en: 'Relax Gaming lists 90.00% as German RTP and names the German GameID templetumble_90. The same page also lists an alternative UK GameID templetumble_92 but does not state its RTP alongside that ID. This is not a universal casino setting.',
+      de: 'Relax Gaming nennt 90,00 % als deutschen RTP und führt die deutsche GameID templetumble_90 auf. Dieselbe Seite nennt außerdem die alternative UK-GameID templetumble_92, weist dieser ID aber keinen RTP-Wert ausdrücklich zu. Dies ist keine allgemeine Casino-Einstellung.'
+    },
+    maxWin: null,
+    gameMath: {
+      en: '6×6 video slot with 46,656 ways to win. The provider page lists a German RTP of 90.00%, German GameID templetumble_90, alternative UK GameID templetumble_92 and a published bet range of €0.20–€100. In Free Spins, the player chooses between three hidden underground worlds.',
+      de: '6×6-Video-Slot mit 46.656 Gewinnwegen. Die Anbieterseite nennt 90,00 % deutschen RTP, die deutsche GameID templetumble_90, die alternative UK-GameID templetumble_92 und einen veröffentlichten Einsatzbereich von 0,20 € bis 100 €. Während der Freispiele wird zwischen drei verborgenen unterirdischen Welten gewählt.'
+    },
+    volatility: { en: 'Not stated in the provider product page reviewed', de: 'Auf der geprüften Produktseite des Anbieters nicht angegeben' },
+    summary: {
+      en: 'A 6×6 ways slot whose Free Spins feature lets the player choose between three hidden worlds.',
+      de: 'Ein 6×6-Slot mit Gewinnwegen, bei dem während der Freispiele zwischen drei verborgenen Welten gewählt wird.'
+    },
+    features: {
+      en: ['6×6 grid and 46,656 ways to win', 'Free Spins offer a choice between three hidden underground worlds', 'Provider lists German RTP and a separate German GameID', 'An alternative UK GameID is listed separately', 'Published bet range: €0.20–€100'],
+      de: ['6×6-Raster und 46.656 Gewinnwege', 'Die Freispiele bieten eine Wahl zwischen drei verborgenen unterirdischen Welten', 'Der Anbieter nennt deutschen RTP und eine separate deutsche GameID', 'Eine alternative UK-GameID wird gesondert aufgeführt', 'Veröffentlichter Einsatzbereich: 0,20 €–100 €']
+    },
+    mechanics: [
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' }
+    ],
+    sourceUrl: 'https://www.relax-gaming.com/products/casino/templetumble',
+    sourceLabel: 'Relax Gaming — Temple Tumble official product page',
+    checkedOn: '2026-11-19',
+    evidenceNote: {
+      en: 'The RTP is explicitly scoped to the German GameID. Do not infer that the alternative UK GameID has the same RTP or that all casino builds use either listed value.',
+      de: 'Der RTP ist ausdrücklich der deutschen GameID zugeordnet. Daraus folgt weder, dass die alternative UK-GameID denselben RTP hat, noch dass alle Casino-Versionen einen der beiden Werte verwenden.'
+    }
+  },
+  {
+    slug: 'money-train-3',
+    name: 'Money Train 3',
+    provider: 'Relax Gaming',
+    providerSlug: 'relax-gaming',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: 'Feature-led slot; reel dimensions not stated', de: 'Feature-orientierter Slot; Walzenmaße nicht angegeben' },
+    paylines: { en: '40 fixed lines (provider-listed)', de: '40 feste Gewinnlinien (Anbieterangabe)' },
+    providerRtp: '90.00% (German) / 94.00% (alternative RTP)',
+    rtpNote: {
+      en: 'Relax Gaming lists 90.00% German RTP and a separate 94.00% alternative RTP. The page also lists alternative UK GameID moneytrain3_92. The published values are variants, not proof of the setting used by a particular casino.',
+      de: 'Relax Gaming nennt 90,00 % deutschen RTP und einen separaten alternativen RTP von 94,00 %. Außerdem führt die Seite die alternative UK-GameID moneytrain3_92 auf. Die veröffentlichten Werte sind Varianten und kein Nachweis der Einstellung eines bestimmten Casinos.'
+    },
+    maxWin: '100,000×',
+    gameMath: {
+      en: '40 fixed lines; provider-stated win potential up to 100,000× the bet. The product page lists German RTP 90.00%, alternative RTP 94.00%, min/max bets €0.10/€10 and four Bonus Buy options: 100×, 2 Spin Bonus, 1 Spin Bonus and 500× Persistent Bonus.',
+      de: '40 feste Gewinnlinien; der Anbieter nennt ein Gewinnpotenzial bis zum 100.000-Fachen des Einsatzes. Die Produktseite führt 90,00 % deutschen RTP, 94,00 % alternativen RTP, Mindest-/Höchsteinsatz von 0,10 €/10 € und vier Bonuskauf-Optionen auf: 100×, 2 Spin Bonus, 1 Spin Bonus und 500× Persistent Bonus.'
+    },
+    volatility: { en: 'Not stated in the provider product page reviewed', de: 'Auf der geprüften Produktseite des Anbieters nicht angegeben' },
+    summary: {
+      en: 'A feature-heavy Money Train sequel with 40 fixed lines, persistent bonus systems and a provider-stated 100,000× potential win.',
+      de: 'Eine feature-reiche Money-Train-Fortsetzung mit 40 festen Gewinnlinien, persistenten Bonus-Systemen und einem vom Anbieter genannten Gewinnpotenzial von 100.000×.'
+    },
+    features: {
+      en: ['40 fixed paylines', 'Necromancer, Sniper, Collector and Collector-Payer return with persistent features', 'Persistent Shapeshifter can transform into another feature', 'Absorber gathers multipliers; Tommy Gun targets a symbol type', 'Provider-stated potential win up to 100,000×'],
+      de: ['40 feste Gewinnlinien', 'Necromancer, Sniper, Collector und Collector-Payer kehren mit persistenten Funktionen zurück', 'Persistent Shapeshifter kann sich in eine andere Funktion verwandeln', 'Absorber sammelt Multiplikatoren; Tommy Gun zielt auf einen Symboltyp', 'Vom Anbieter genanntes Gewinnpotenzial bis 100.000×']
+    },
+    mechanics: [
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'symbol-transform', en: 'Symbol transformation', de: 'Symboltransformation' },
+      { slug: 'collectors', en: 'Collection mechanics', de: 'Sammelmechaniken' },
+      { slug: 'feature-collectors', en: 'Feature interactions', de: 'Feature-Kombinationen' }
+    ],
+    sourceUrl: 'https://www.relax-gaming.com/products/casino/moneytrain3',
+    sourceLabel: 'Relax Gaming — Money Train 3 official product page',
+    checkedOn: '2026-11-19',
+    evidenceNote: {
+      en: 'RTP variants, bet range, line count and potential win are transcribed from Relax Gaming. The page does not identify which RTP variant a particular casino enables.',
+      de: 'RTP-Varianten, Einsatzbereich, Gewinnlinienzahl und Gewinnpotenzial wurden von Relax Gaming übernommen. Die Seite weist nicht aus, welche RTP-Variante ein bestimmtes Casino aktiviert.'
+    }
+  },
+  {
+    slug: 'nitropolis-4',
+    name: 'Nitropolis 4',
+    provider: 'ELK Studios',
+    providerSlug: 'elk-studios',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '6 reels × 4 rows', de: '6 Walzen × 4 Reihen' },
+    paylines: { en: 'Expanding reels and Both Ways feature; line count not stated', de: 'Erweiterbare Walzen und Both-Ways-Funktion; Gewinnlinienzahl nicht angegeben' },
+    providerRtp: null,
+    rtpNote: {
+      en: 'The ELK Studios product page reviewed lists the features and win potential but does not state an RTP percentage.',
+      de: 'Die geprüfte Produktseite von ELK Studios nennt Funktionen und Gewinnpotenzial, aber keinen RTP-Prozentsatz.'
+    },
+    maxWin: '50,000×',
+    gameMath: {
+      en: '6 reels × 4 rows with provider-stated potential up to 50,000× the bet. Three or more Bonus symbols trigger Free Spins with sticky Nitro Reels. A combination of Bonus and Super Bonus symbols triggers the Super Bonus with Max Rows and Both Ways activated. Nitro Multipliers multiply wins in view and can multiply each other.',
+      de: '6 Walzen × 4 Reihen mit einem vom Anbieter genannten Gewinnpotenzial bis zum 50.000-Fachen des Einsatzes. Mindestens 3 Bonus-Symbole lösen Freispiele mit Sticky Nitro Reels aus. Eine Kombination aus Bonus- und Super-Bonus-Symbolen startet den Super-Bonus mit aktivierten Max Rows und Both Ways. Nitro-Multiplikatoren vervielfachen sichtbare Gewinne und können sich gegenseitig multiplizieren.'
+    },
+    volatility: { en: 'Not stated in the provider game page reviewed', de: 'Auf der geprüften Spieleseite des Anbieters nicht angegeben' },
+    summary: {
+      en: 'A 6×4 drilling slot with Nitro Booster features, sticky Nitro Reels, expanding rows and compounding multipliers.',
+      de: 'Ein Bohr-Slot mit 6×4-Raster, Nitro-Booster-Funktionen, Sticky Nitro Reels, erweiterbaren Reihen und sich multiplizierenden Multiplikatoren.'
+    },
+    features: {
+      en: ['Six reels and four rows', 'Eight Nitro Booster feature types can be triggered randomly', 'Three or more Bonus symbols trigger Free Spins', 'Nitro Reels remain sticky through the free-spins feature', 'Nitro Multipliers can multiply one another', 'Provider-stated potential win up to 50,000×'],
+      de: ['Sechs Walzen und vier Reihen', 'Acht Nitro-Booster-Funktionstypen können zufällig ausgelöst werden', 'Mindestens drei Bonus-Symbole lösen Freispiele aus', 'Nitro Reels bleiben während der Freispiele sticky', 'Nitro-Multiplikatoren können sich gegenseitig multiplizieren', 'Vom Anbieter genanntes Gewinnpotenzial bis 50.000×']
+    },
+    mechanics: [
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
+      { slug: 'grid-expansion', en: 'Grid expansion', de: 'Raster-Erweiterung' },
+      { slug: 'sticky-reels', en: 'Sticky reels', de: 'Sticky Reels' }
+    ],
+    sourceUrl: 'https://www.elk-studios.com/games/nitropolis-4/',
+    sourceLabel: 'ELK Studios — Nitropolis 4 official game page',
+    checkedOn: '2026-11-19',
+    evidenceNote: {
+      en: 'The grid, named features and 50,000× potential are taken from the ELK Studios page. RTP and volatility are not stated there.',
+      de: 'Raster, benannte Funktionen und Gewinnpotenzial von 50.000× stammen von der Seite von ELK Studios. RTP und Volatilität werden dort nicht angegeben.'
+    }
+  },
+  {
+    slug: 'oxygen-3',
+    name: 'Oxygen 3',
+    provider: 'ELK Studios',
+    providerSlug: 'elk-studios',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '6 columns × 7 rows', de: '6 Spalten × 7 Reihen' },
+    paylines: { en: 'Grid-based drops; payline count not stated', de: 'Rasterbasierte Drops; Gewinnlinienzahl nicht angegeben' },
+    providerRtp: null,
+    rtpNote: {
+      en: 'The official ELK Studios page reviewed does not state an RTP percentage.',
+      de: 'Die geprüfte offizielle Seite von ELK Studios nennt keinen RTP-Prozentsatz.'
+    },
+    maxWin: '25,000×',
+    gameMath: {
+      en: '6 columns × 7 rows and provider-stated potential up to 25,000× the bet. Multipliers build on symbol positions when wins repeat there; Multiplier Strike can add multipliers on any drop. Three Bonus symbols trigger a bonus game with an Oxygen Meter that upgrades a cluster of multipliers when filled.',
+      de: '6 Spalten × 7 Reihen und ein vom Anbieter genanntes Gewinnpotenzial bis zum 25.000-Fachen des Einsatzes. Multiplikatoren bauen sich auf Symbolpositionen auf, wenn dort wiederholt Gewinne entstehen; Multiplier Strike kann bei jedem Drop weitere Multiplikatoren platzieren. Drei Bonus-Symbole starten ein Bonusspiel mit Oxygen Meter, das bei vollständiger Füllung einen Multiplikator-Cluster verbessert.'
+    },
+    volatility: { en: 'Not stated in the provider game page reviewed', de: 'Auf der geprüften Spieleseite des Anbieters nicht angegeben' },
+    summary: {
+      en: 'A 6×7 underwater slot with position-based multipliers, special Wilds and a Clam feature that can trigger redrops, moving Wilds or symbol removal.',
+      de: 'Ein Unterwasser-Slot mit 6×7-Raster, positionsbasierten Multiplikatoren, besonderen Wilds und einer Clam-Funktion für Redrops, bewegliche Wilds oder Symbolentfernung.'
+    },
+    features: {
+      en: ['The Clam can trigger Pearl redrops, a moving Squid Wild or a Starfish that removes symbols and raises multipliers', 'Exploding Wild and Blaster Wild have distinct effects', 'Three Bonus symbols trigger a bonus game', 'The Oxygen Meter upgrades a cluster of multipliers when filled', 'Provider-stated potential win up to 25,000×'],
+      de: ['The Clam kann Pearl-Redrops, ein bewegliches Squid-Wild oder einen Starfish auslösen, der Symbole entfernt und Multiplikatoren erhöht', 'Exploding Wild und Blaster Wild haben unterschiedliche Effekte', 'Drei Bonus-Symbole starten ein Bonusspiel', 'Das Oxygen Meter verbessert bei vollständiger Füllung einen Multiplikator-Cluster', 'Vom Anbieter genanntes Gewinnpotenzial bis 25.000×']
+    },
+    mechanics: [
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
+      { slug: 'cascades', en: 'Cascading symbols', de: 'Kaskadierende Symbole' },
+      { slug: 'feature-collectors', en: 'Feature interactions', de: 'Feature-Kombinationen' }
+    ],
+    sourceUrl: 'https://www.elk-studios.com/games/oxygen-3/',
+    sourceLabel: 'ELK Studios — Oxygen 3 official game page',
+    checkedOn: '2026-11-19',
+    evidenceNote: {
+      en: 'The 6×7 grid, feature names and potential win are transcribed from ELK Studios. The source does not state RTP or volatility.',
+      de: '6×7-Raster, Funktionsnamen und Gewinnpotenzial wurden von ELK Studios übernommen. Die Quelle nennt weder RTP noch Volatilität.'
+    }
+  },
+  {
+    slug: 'razor-shark',
+    name: 'Razor Shark',
+    provider: 'Push Gaming',
+    providerSlug: 'push-gaming',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '5 reels × 4 rows', de: '5 Walzen × 4 Reihen' },
+    paylines: { en: '20 paylines', de: '20 Gewinnlinien' },
+    providerRtp: '96.70% / 94.06%',
+    rtpNote: {
+      en: 'Push Gaming lists 96.70% and 94.06% RTP variants and explicitly says RTP may vary by casino. The exact value for a casino version must be checked in its game panel or loading screen.',
+      de: 'Push Gaming nennt RTP-Varianten von 96,70 % und 94,06 % und weist ausdrücklich darauf hin, dass der RTP je nach Casino variieren kann. Der konkrete Wert muss im Spiel-Informationsfenster oder Ladebildschirm des Casinos geprüft werden.'
+    },
+    maxWin: null,
+    providerMaximum: { label: { en: 'Razor Reveal instant multiplier range', de: 'Sofort-Multiplikatorbereich bei Razor Reveal' }, value: '1×–2,500×' },
+    gameMath: {
+      en: '5×4 layout with 20 paylines. Mystery Stacks appear in stacks of four and can trigger Nudge and Reveal. The Golden Shark triggers Razor Reveal, turning mystery symbols into mini-reels with instant multipliers from 1× to 2,500×. Three or more Scatters trigger Free Games; extra Scatters enhance the feature. During Free Games, reels 2 and 4 fill with Mystery symbols that nudge down and increase win multipliers.',
+      de: '5×4-Raster mit 20 Gewinnlinien. Mystery Stacks erscheinen in Viererblöcken und können Nudge and Reveal auslösen. Der Golden Shark startet Razor Reveal und verwandelt Mystery-Symbole in Mini-Walzen mit Sofort-Multiplikatoren von 1× bis 2.500×. Mindestens drei Scatter lösen Free Games aus; zusätzliche Scatter verbessern die Funktion. Während Free Games füllen Mystery-Symbole Walze 2 und 4, rücken nach unten und erhöhen Gewinnmultiplikatoren.'
+    },
+    volatility: { en: 'Described by Push Gaming as high volatility', de: 'Von Push Gaming als hohe Volatilität beschrieben' },
+    summary: {
+      en: 'A 5×4 underwater slot with Mystery Stacks, a Golden Shark reveal feature and nudging mystery reels during Free Games.',
+      de: 'Ein Unterwasser-Slot mit 5×4-Raster, Mystery Stacks, Golden-Shark-Reveal-Funktion und nachrückenden Mystery-Walzen während Free Games.'
+    },
+    features: {
+      en: ['20 paylines and four-symbol Mystery Stacks', 'Golden Shark triggers Razor Reveal and mini-reels', 'Razor Reveal multipliers range from 1× to 2,500×', 'Three or more Scatters trigger Free Games', 'Mystery symbols on reels 2 and 4 nudge down and raise multipliers'],
+      de: ['20 Gewinnlinien und vier Symbole hohe Mystery Stacks', 'Golden Shark löst Razor Reveal und Mini-Walzen aus', 'Razor-Reveal-Multiplikatoren reichen von 1× bis 2.500×', 'Mindestens drei Scatter lösen Free Games aus', 'Mystery-Symbole auf Walze 2 und 4 rücken nach unten und erhöhen Multiplikatoren']
+    },
+    mechanics: [
+      { slug: 'paylines', en: 'Paylines', de: 'Gewinnlinien' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'free-spins', en: 'Free games', de: 'Free Games' },
+      { slug: 'nudge-reveal', en: 'Nudge and reveal', de: 'Nudge und Reveal' }
+    ],
+    sourceUrl: 'https://www.pushgaming.com/games/razor-shark.html',
+    sourceLabel: 'Push Gaming — Razor Shark official game page',
+    checkedOn: '2026-11-19',
+    evidenceNote: {
+      en: 'The RTP variants and high-volatility label are provider-published; Push Gaming says the RTP can vary by casino. The 2,500× figure is the Razor Reveal instant-multiplier range, not an overall maximum game win.',
+      de: 'RTP-Varianten und die Einstufung als hohe Volatilität stammen vom Anbieter; Push Gaming weist auf casinoabhängige RTP-Werte hin. Die 2.500× bezeichnen den Sofort-Multiplikator bei Razor Reveal und nicht den allgemeinen Maximalgewinn des Spiels.'
+    }
+  },
+  {
+    slug: 'sword-of-khans-reborn',
+    name: 'Sword of Khans – Reborn',
+    provider: 'Thunderkick',
+    providerSlug: 'thunderkick',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '5 reels; row count not stated', de: '5 Walzen; Reihenanzahl nicht angegeben' },
+    paylines: { en: '10 paylines', de: '10 Gewinnlinien' },
+    providerRtp: '95.36%',
+    rtpNote: {
+      en: '95.36% is the RTP displayed on Thunderkick’s official game page. It is a provider reference and is not verified against a particular casino build.',
+      de: '95,36 % ist der auf der offiziellen Spieleseite von Thunderkick angezeigte RTP-Wert. Er ist eine Anbieterreferenz und wurde nicht mit einer bestimmten Casino-Version abgeglichen.'
+    },
+    maxWin: null,
+    providerMaximum: { label: { en: 'Max exposure', de: 'Max Exposure' }, value: '10,000×' },
+    gameMath: {
+      en: 'Five reels and 10 paylines. Thunderkick lists 95.36% RTP, High volatility and max exposure of 10,000×. The Bonus Game unlocks Free Spins with retriggers, Expanding Symbols and increasing multipliers.',
+      de: 'Fünf Walzen und 10 Gewinnlinien. Thunderkick nennt 95,36 % RTP, hohe Volatilität und Max Exposure von 10.000×. Das Bonusspiel schaltet Freispiele mit Retriggern, expandierenden Symbolen und steigenden Multiplikatoren frei.'
+    },
+    volatility: { en: 'High (provider-stated)', de: 'Hoch (Anbieterangabe)' },
+    summary: {
+      en: 'A five-reel mythological slot with retriggering Free Spins, Expanding Symbols and increasing multipliers.',
+      de: 'Ein mythologischer Slot mit fünf Walzen, erneut auslösbaren Freispielen, expandierenden Symbolen und steigenden Multiplikatoren.'
+    },
+    features: {
+      en: ['Five reels and 10 paylines', 'Bonus Game unlocks Free Spins', 'Free Spins can retrigger', 'Expanding Symbols and increasing multipliers', 'Provider lists 10,000× max exposure'],
+      de: ['Fünf Walzen und 10 Gewinnlinien', 'Das Bonusspiel schaltet Freispiele frei', 'Freispiele können erneut ausgelöst werden', 'Expandierende Symbole und steigende Multiplikatoren', 'Der Anbieter nennt 10.000× Max Exposure']
+    },
+    mechanics: [
+      { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' },
+      { slug: 're-triggers', en: 'Retriggers', de: 'Retrigger' },
+      { slug: 'expanding-symbols', en: 'Expanding symbols', de: 'Expandierende Symbole' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' }
+    ],
+    sourceUrl: 'https://www.thunderkick.com/games/sword-of-khans-reborn/',
+    sourceLabel: 'Thunderkick — Sword of Khans – Reborn official game page',
+    checkedOn: '2026-11-19',
+    evidenceNote: {
+      en: 'RTP, volatility and max exposure are taken from Thunderkick. Max exposure is not presented as the game’s maximum payout.',
+      de: 'RTP, Volatilität und Max Exposure stammen von Thunderkick. Max Exposure wird nicht als maximaler Spielgewinn dargestellt.'
+    }
+  },
+  {
+    slug: 'midas-golden-touch-2',
+    name: 'Midas Golden Touch 2',
+    provider: 'Thunderkick',
+    providerSlug: 'thunderkick',
+    format: { en: 'Video slot', de: 'Video-Slot' },
+    grid: { en: '5 reels × 3 rows', de: '5 Walzen × 3 Reihen' },
+    paylines: { en: '15 paylines', de: '15 Gewinnlinien' },
+    providerRtp: '94.27%',
+    rtpNote: {
+      en: '94.27% is the RTP displayed on Thunderkick’s official game page. It is a provider reference, not a verified casino-specific configuration.',
+      de: '94,27 % ist der auf der offiziellen Spieleseite von Thunderkick angezeigte RTP-Wert. Er ist eine Anbieterreferenz und keine bestätigte casino-spezifische Konfiguration.'
+    },
+    maxWin: null,
+    providerMaximum: { label: { en: 'Max exposure', de: 'Max Exposure' }, value: '15,000×' },
+    gameMath: {
+      en: '3×5 layout with 15 paylines. Thunderkick lists RTP 94.27%, Medium volatility and max exposure of 15,000×. Named features include Multiplier Wilds, Gift of Midas, Sticky Respins and an Epic Wild.',
+      de: '3×5-Raster mit 15 Gewinnlinien. Thunderkick nennt 94,27 % RTP, mittlere Volatilität und Max Exposure von 15.000×. Zu den benannten Funktionen gehören Multiplier Wilds, Gift of Midas, Sticky Respins und ein Epic Wild.'
+    },
+    volatility: { en: 'Medium (provider-stated)', de: 'Mittel (Anbieterangabe)' },
+    summary: {
+      en: 'A five-reel Midas sequel with Multiplier Wilds, Gift of Midas and a bonus game featuring Sticky Respins.',
+      de: 'Eine Midas-Fortsetzung mit fünf Walzen, Multiplier Wilds, Gift of Midas und einem Bonusspiel mit Sticky Respins.'
+    },
+    features: {
+      en: ['5×3 layout and 15 paylines', 'Multiplier Wilds', 'Gift of Midas feature', 'Bonus Game with Sticky Respins and an Epic Wild', 'Provider lists 15,000× max exposure'],
+      de: ['5×3-Raster und 15 Gewinnlinien', 'Multiplier Wilds', 'Gift-of-Midas-Funktion', 'Bonusspiel mit Sticky Respins und einem Epic Wild', 'Der Anbieter nennt 15.000× Max Exposure']
+    },
+    mechanics: [
+      { slug: 'paylines', en: 'Paylines', de: 'Gewinnlinien' },
+      { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
+      { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
+      { slug: 'respins', en: 'Respins', de: 'Respins' }
+    ],
+    sourceUrl: 'https://www.thunderkick.com/games/midas-golden-touch-2/',
+    sourceLabel: 'Thunderkick — Midas Golden Touch 2 official game page',
+    checkedOn: '2026-11-19',
+    evidenceNote: {
+      en: 'RTP, volatility, line count and max exposure are published by Thunderkick. Max exposure is distinct from a maximum payout.',
+      de: 'RTP, Volatilität, Gewinnlinienzahl und Max Exposure werden von Thunderkick veröffentlicht. Max Exposure ist nicht mit einem maximalen Gewinn gleichzusetzen.'
+    }
+  },
+
 ];
 
 export type ProviderRecord = {
@@ -552,12 +923,12 @@ export type ProviderRecord = {
 
 export const providers: ProviderRecord[] = [
   { slug: 'pragmatic-play', name: 'Pragmatic Play', websiteUrl: 'https://www.pragmaticplay.com/', summary: { en: 'Provider-source profiles for cascading slots, pay-anywhere wins and multiplier features.', de: 'Anbieterbasierte Spielprofile zu Kaskaden, Pay-Anywhere-Gewinnen und Multiplikator-Funktionen.' }, scopeNote: { en: 'The current catalogue includes Gates of Olympus, Sweet Bonanza, The Dog House, Big Bass Bonanza and Big Bass Bonanza 1000. It is a selection of titles, not a complete studio catalogue.', de: 'Der aktuelle Katalog enthält Gates of Olympus, Sweet Bonanza, The Dog House, Big Bass Bonanza und Big Bass Bonanza 1000. Es handelt sich um eine Auswahl, nicht um das vollständige Spieleangebot des Studios.' } },
-  { slug: 'netent', name: 'NetEnt', websiteUrl: 'https://netent.com/', summary: { en: 'Classic video-slot profiles with published reference RTP, hit-frequency and payline data where available.', de: 'Profile klassischer Video-Slots mit veröffentlichten RTP-, Trefferhäufigkeits- und Gewinnlinien-Referenzwerten, sofern verfügbar.' }, scopeNote: { en: 'The current catalogue includes Starburst and Gonzo’s Quest. Values are provider references and may not match a casino’s selected game configuration.', de: 'Der aktuelle Katalog enthält Starburst und Gonzo’s Quest. Die Werte sind Anbieterreferenzen und müssen nicht der im Casino gewählten Spielkonfiguration entsprechen.' } },
-  { slug: 'play-n-go', name: "Play'n GO", websiteUrl: 'https://www.playngo.com/', summary: { en: 'Mechanics-led game profiles, including expanding symbols, free spins and cluster-based grids.', de: 'Mechanik-orientierte Spielprofile mit expandierenden Symbolen, Freispielen und Cluster-Rastern.' }, scopeNote: { en: 'The current catalogue includes Book of Dead and Reactoonz. Game rules are taken from the publisher’s public game pages and guides.', de: 'Der aktuelle Katalog enthält Book of Dead und Reactoonz. Die Spielregeln stammen aus den öffentlichen Spieleseiten und Leitfäden des Anbieters.' } },
-  { slug: 'relax-gaming', name: 'Relax Gaming', websiteUrl: 'https://www.relax-gaming.com/', summary: { en: 'A source profile of feature-heavy slot systems, Scatter Pays and bonus feature combinations.', de: 'Ein Quellenprofil zu feature-reichen Slot-Systemen, Scatter Pays und kombinierten Bonusfunktionen.' }, scopeNote: { en: 'The current catalogue includes Money Train 4. Bet limits and maximum-win figures are shown only as published on the official product page.', de: 'Der aktuelle Katalog enthält Money Train 4. Einsatzlimits und Maximalgewinn-Angaben werden nur so wiedergegeben, wie sie auf der offiziellen Produktseite veröffentlicht sind.' } },
-  { slug: 'elk-studios', name: 'ELK Studios', websiteUrl: 'https://www.elk-studios.com/', summary: { en: 'A grid-based game profile featuring CollectR, grid expansion and symbol-upgrade mechanics.', de: 'Ein rasterbasiertes Spielprofil mit CollectR, Raster-Erweiterung und Symbol-Upgrades.' }, scopeNote: { en: 'The current catalogue includes Pirots 3. The 10,000× potential is a provider statement, not a prediction or expected result.', de: 'Der aktuelle Katalog enthält Pirots 3. Das Potenzial von 10.000× ist eine Anbieterangabe, keine Prognose oder erwartetes Ergebnis.' } },
-  { slug: 'push-gaming', name: 'Push Gaming', websiteUrl: 'https://www.pushgaming.com/', summary: { en: 'A source profile of cascading cluster mechanics and game-specific RTP variants.', de: 'Ein Quellenprofil zu kaskadierenden Cluster-Mechaniken und spielbezogenen RTP-Varianten.' }, scopeNote: { en: 'The current catalogue includes Jammin’ Jars. Push Gaming explicitly says its RTP may vary by casino and points players to the game information panel or loading screen.', de: 'Der aktuelle Katalog enthält Jammin’ Jars. Push Gaming weist ausdrücklich darauf hin, dass der RTP je nach Casino variieren kann, und verweist auf das Spiel-Informationsfenster oder den Ladebildschirm.' } },
-  { slug: 'thunderkick', name: 'Thunderkick', websiteUrl: 'https://www.thunderkick.com/', summary: { en: 'A game profile featuring a six-reel grid, Mystery Scatter and a free-spins bonus feature.', de: 'Ein Spielprofil mit sechs Walzen, Mystery Scatter und einer Freispiele-Bonusfunktion.' }, scopeNote: { en: 'The current catalogue includes Pink Elephants. RTP, volatility and max exposure are transcribed from the official game page and are not verified against individual casinos.', de: 'Der aktuelle Katalog enthält Pink Elephants. RTP, Volatilität und Max Exposure wurden von der offiziellen Spieleseite übernommen und nicht mit einzelnen Casinos abgeglichen.' } }
+  { slug: 'netent', name: 'NetEnt', websiteUrl: 'https://netent.com/', summary: { en: 'Classic video-slot profiles with published reference RTP, hit-frequency and payline data where available.', de: 'Profile klassischer Video-Slots mit veröffentlichten RTP-, Trefferhäufigkeits- und Gewinnlinien-Referenzwerten, sofern verfügbar.' }, scopeNote: { en: 'The current catalogue includes Starburst, Gonzo’s Quest and Dead or Alive. Values are provider references and may not match a casino’s selected game configuration.', de: 'Der aktuelle Katalog enthält Starburst, Gonzo’s Quest und Dead or Alive. Die Werte sind Anbieterreferenzen und müssen nicht der im Casino gewählten Spielkonfiguration entsprechen.' } },
+  { slug: 'play-n-go', name: "Play'n GO", websiteUrl: 'https://www.playngo.com/', summary: { en: 'Mechanics-led game profiles, including expanding symbols, free spins and cluster-based grids.', de: 'Mechanik-orientierte Spielprofile mit expandierenden Symbolen, Freispielen und Cluster-Rastern.' }, scopeNote: { en: 'The current catalogue includes Book of Dead, Reactoonz and Rise of Olympus. Game rules are taken from the publisher’s public game pages and guides.', de: 'Der aktuelle Katalog enthält Book of Dead, Reactoonz und Rise of Olympus. Die Spielregeln stammen aus den öffentlichen Spieleseiten und Leitfäden des Anbieters.' } },
+  { slug: 'relax-gaming', name: 'Relax Gaming', websiteUrl: 'https://www.relax-gaming.com/', summary: { en: 'A source profile of feature-heavy slot systems, Scatter Pays and bonus feature combinations.', de: 'Ein Quellenprofil zu feature-reichen Slot-Systemen, Scatter Pays und kombinierten Bonusfunktionen.' }, scopeNote: { en: 'The current catalogue includes Temple Tumble, Money Train 3 and Money Train 4. Bet limits and maximum-win figures are shown only as published on the official product page.', de: 'Der aktuelle Katalog enthält Temple Tumble, Money Train 3 und Money Train 4. Einsatzlimits und Maximalgewinn-Angaben werden nur so wiedergegeben, wie sie auf der offiziellen Produktseite veröffentlicht sind.' } },
+  { slug: 'elk-studios', name: 'ELK Studios', websiteUrl: 'https://www.elk-studios.com/', summary: { en: 'A grid-based game profile featuring CollectR, grid expansion and symbol-upgrade mechanics.', de: 'Ein rasterbasiertes Spielprofil mit CollectR, Raster-Erweiterung und Symbol-Upgrades.' }, scopeNote: { en: 'The current catalogue includes Pirots 3, Nitropolis 4 and Oxygen 3. The 10,000× potential is a provider statement, not a prediction or expected result.', de: 'Der aktuelle Katalog enthält Pirots 3, Nitropolis 4 und Oxygen 3. Das Potenzial von 10.000× ist eine Anbieterangabe, keine Prognose oder erwartetes Ergebnis.' } },
+  { slug: 'push-gaming', name: 'Push Gaming', websiteUrl: 'https://www.pushgaming.com/', summary: { en: 'A source profile of cascading cluster mechanics and game-specific RTP variants.', de: 'Ein Quellenprofil zu kaskadierenden Cluster-Mechaniken und spielbezogenen RTP-Varianten.' }, scopeNote: { en: 'The current catalogue includes Jammin’ Jars and Razor Shark. Push Gaming explicitly says its RTP may vary by casino and points players to the game information panel or loading screen.', de: 'Der aktuelle Katalog enthält Jammin’ Jars und Razor Shark. Push Gaming weist ausdrücklich darauf hin, dass der RTP je nach Casino variieren kann, und verweist auf das Spiel-Informationsfenster oder den Ladebildschirm.' } },
+  { slug: 'thunderkick', name: 'Thunderkick', websiteUrl: 'https://www.thunderkick.com/', summary: { en: 'A game profile featuring a six-reel grid, Mystery Scatter and a free-spins bonus feature.', de: 'Ein Spielprofil mit sechs Walzen, Mystery Scatter und einer Freispiele-Bonusfunktion.' }, scopeNote: { en: 'The current catalogue includes Pink Elephants, Sword of Khans – Reborn and Midas Golden Touch 2. RTP, volatility and max exposure are transcribed from the official game page and are not verified against individual casinos.', de: 'Der aktuelle Katalog enthält Pink Elephants, Sword of Khans – Reborn und Midas Golden Touch 2. RTP, Volatilität und Max Exposure wurden von der offiziellen Spieleseite übernommen und nicht mit einzelnen Casinos abgeglichen.' } }
 ];
 
 export const mechanics = [
@@ -581,7 +952,9 @@ export const mechanics = [
   { slug: 'mystery-scatter', en: 'Mystery Scatter', de: 'Mystery Scatter' },
   { slug: 'symbol-transform', en: 'Symbol transformation', de: 'Symboltransformation' },
   { slug: 're-triggers', en: 'Retriggers', de: 'Retrigger' },
-  { slug: 'sticky-wilds', en: 'Sticky Wilds', de: 'Sticky Wilds' }
+  { slug: 'sticky-wilds', en: 'Sticky Wilds', de: 'Sticky Wilds' },
+  { slug: 'sticky-reels', en: 'Sticky reels', de: 'Sticky Reels' },
+  { slug: 'nudge-reveal', en: 'Nudge and reveal', de: 'Nudge und Reveal' }
 ];
 
 export function getSlot(slug: string): SlotRecord | undefined {

@@ -222,6 +222,32 @@ export const mechanicGuides: MechanicGuide[] = [
       de: ['Wie viele Spins oder Feature-Schritte bleibt das Wild stehen?', 'Behält das Sticky Wild einen Multiplikator oder eine andere Eigenschaft?', 'Können neue Sticky Wilds bestehende Symbole stapeln, ersetzen oder verlängern?']
     }
   },
+  {
+    slug: 'sticky-reels',
+    name: { en: 'Sticky reels', de: 'Sticky Reels' },
+    summary: { en: 'Reels or reel elements that remain locked in place for part of a feature.', de: 'Walzen oder Walzenelemente, die während eines Teils einer Funktion an ihrer Position fixiert bleiben.' },
+    explanation: {
+      en: ['A sticky reel or reel element remains fixed for a defined part of a feature rather than being replaced on every spin. The exact object that sticks can be a full reel, a special reel or a set of symbols; the term must be read in the context of the game rules.', 'ELK Studios describes Nitropolis 4 Nitro Reels as sticky during Free Spins. The provider does not describe them as Wilds on that page, so this guide keeps Sticky Reels separate from Sticky Wilds.'],
+      de: ['Eine Sticky-Walze oder ein Walzenelement bleibt während eines festgelegten Teils einer Funktion fixiert, statt bei jedem Spin ersetzt zu werden. Was genau bestehen bleibt — eine ganze Walze, eine Spezialwalze oder einzelne Symbole — ergibt sich aus den jeweiligen Spielregeln.', 'ELK Studios beschreibt die Nitro Reels in Nitropolis 4 während der Freispiele als sticky. Auf der Anbieterseite werden sie nicht als Wilds bezeichnet; deshalb unterscheiden wir Sticky Reels von Sticky Wilds.']
+    },
+    checks: {
+      en: ['What exactly remains fixed: a reel, a symbol stack or individual symbols?', 'For how many spins or feature steps does it remain fixed?', 'Does the sticky element carry a multiplier or change the grid layout?'],
+      de: ['Was bleibt genau fixiert: eine Walze, ein Symbolstapel oder einzelne Symbole?', 'Für wie viele Spins oder Feature-Schritte bleibt es fixiert?', 'Trägt das fixierte Element einen Multiplikator oder verändert es das Raster?']
+    }
+  },
+  {
+    slug: 'nudge-reveal',
+    name: { en: 'Nudge and reveal', de: 'Nudge und Reveal' },
+    summary: { en: 'A feature in which symbol stacks move by a position and reveal a hidden result or multiplier.', de: 'Eine Funktion, bei der Symbolstapel um eine Position rücken und ein verborgenes Ergebnis oder einen Multiplikator aufdecken.' },
+    explanation: {
+      en: ['A nudge moves a reel symbol or stack by one position according to the game rules. In a reveal feature, the movement can uncover a hidden symbol, mini-reel or value. The trigger and whether each nudge increases a multiplier are game-specific.', 'Push Gaming describes Razor Shark Mystery Stacks that can trigger Nudge and Reveal. Its Razor Reveal feature turns mystery symbols into mini-reels with instant multipliers; during Free Games, mystery symbols on reels two and four nudge down and increase win multipliers.'],
+      de: ['Bei einem Nudge wird ein Walzensymbol oder Symbolstapel nach den Spielregeln um eine Position verschoben. Eine Reveal-Funktion kann dadurch ein verborgenes Symbol, eine Mini-Walze oder einen Wert aufdecken. Auslöser und mögliche Multiplikator-Steigerungen hängen vom jeweiligen Spiel ab.', 'Push Gaming beschreibt bei Razor Shark Mystery Stacks, die Nudge und Reveal auslösen können. Razor Reveal verwandelt Mystery-Symbole in Mini-Walzen mit Sofort-Multiplikatoren; während Free Games rücken Mystery-Symbole auf Walze zwei und vier nach unten und erhöhen Gewinnmultiplikatoren.']
+    },
+    checks: {
+      en: ['What triggers the nudge or reveal?', 'Which position or reel moves, and by how many steps?', 'Does the reveal show a symbol, a multiplier or a separate mini-reel?'],
+      de: ['Was löst Nudge oder Reveal aus?', 'Welche Position oder Walze bewegt sich und um wie viele Schritte?', 'Deckt das Reveal ein Symbol, einen Multiplikator oder eine separate Mini-Walze auf?']
+    }
+  },
 ];
 
 export function getMechanicGuide(slug: string): MechanicGuide | undefined {
