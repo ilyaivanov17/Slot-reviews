@@ -1,6 +1,6 @@
 # Slot Reviews — Project Analysis & Execution Roadmap
 
-**Checkpoint:** 19 November 2026  
+**Checkpoint:** 19 November 2026 — 22 game / 23 mechanic source review  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Base branch / baseline commit:** `main` / `d28c20a08604a50b5d672ba731b0b3732ce87da0`  
 **Production:** https://slot-reviews.com  

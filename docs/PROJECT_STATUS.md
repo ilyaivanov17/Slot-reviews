@@ -26,6 +26,14 @@
 
 ### Validation and release gate
 
+### Latest validation checkpoint — 19 November 2026, latest branch head
+
+- Latest checked branch head before this checkpoint: `9ae9eb49fb42f9cc1a56e61e30f9ef9f8d1cfb6d`; PR #76 is still draft, open and unmerged.
+- GitHub Actions build jobs `135473006049` and `135472966195` both failed before any steps (`steps=[]`); both log downloads return `BlobNotFound`. No application commands ran in either job. This repeats the pre-step runner issue tracked in #52.
+- Cloudflare `Workers Builds: slot-reviews` failed for the same head; build ID `ea58241c-dd91-43cc-b469-4173da6cd335`. The check exposes no compiler output and no Preview URL. The root cause is not established from the available output.
+- The current 22-game / 23-mechanic PR changes remain unverified by `npm ci`, `npm test`, Astro Check, build, sitemap/SEO/editorial/CSS audits or screenshot-based visual QA. These must be run by the repository owner in Codespaces and the real Cloudflare Preview.
+- No Production code has been merged or deployed from this PR.
+
 - **Automated project tests have not been run by this session.** This environment has GitHub source access but no Codespaces terminal. The Playwright and audit commands remain prepared for the owner-run check after implementation.
 - GitHub Actions attempts on this PR repeatedly failed before the first application step (`steps=[]`, log downloads return `BlobNotFound`), matching the runner startup issue in #52. This is not evidence that the application tests passed or failed.
 - Cloudflare Worker builds on recent PR heads have also reported immediate failure without compiler output or a Preview URL. A current-head Preview still needs to be confirmed.
