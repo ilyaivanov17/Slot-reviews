@@ -41,6 +41,7 @@ npm ci
 npm run dev
 npm run check
 npm run build
+npm run test:slots
 ```
 
 Use `npm ci` for clean, reproducible installs. When changing dependencies, update both `package.json` and `package-lock.json` and commit them together.
