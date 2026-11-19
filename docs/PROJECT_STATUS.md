@@ -26,14 +26,14 @@
 
 ### Validation and release gate
 
-**Latest source checkpoint:** `5438cd31710a609b06c49294352d10303ae58899`  
-**PR #76:** open, draft, unmerged; 66 commits ahead of `main`, 0 behind at last comparison.
+**Latest source checkpoint:** `a008d4a56885dfd7e8d0b4878d0d4673d57eed65`  
+**PR #76:** open, draft, unmerged; 68 commits ahead of `main`, 0 behind at last known comparison.
 
 - **Not run in this session:** `npm ci`, `npm test`, Astro Check, full Astro build, sitemap generation, SEO/editorial/CSS/slot-database audits, Playwright execution or screenshot-based visual QA. GitHub source editing is not a substitute for a Codespaces terminal.
-- **New automated gate:** `npm run test:slots` is part of `npm test`, after the site build and CSS audit. It checks the 22 EN/DE game routes, seven studio pages, 23 mechanic guides, canonical/hreflang, JSON-LD, source links, review-status evidence, provider/game counts, mechanic examples and catalogue filter logic. The audit and Playwright scenarios are authored but have not been executed in this session.
-- **GitHub Actions:** latest observed jobs `135482293688` and `135482245689` both failed before any step (`steps=[]`); both log downloads return `BlobNotFound`. No application commands ran. This repeats the runner-startup issue tracked in #52.
-- **Cloudflare:** latest completed Worker build for this source head is build ID `9f617216-94c7-4814-8f02-5007b6624958`, conclusion `failure`, with no compiler/build output or Preview URL.
-- The root cause of the runner startup and Cloudflare failures is not established by available output. Do not classify them as successful validation or assume they are application-code failures.
+- **Automated coverage:** `npm run test:slots` is part of `npm test`. It checks the 22 EN/DE game routes, seven studio pages, 23 mechanic guides, canonical/hreflang, JSON-LD, sources, review-status evidence, provider/game counts, mechanic examples and shareable filters. Responsive Playwright coverage now also includes Temple Tumble, Razor Shark, Midas Golden Touch 2 and Big Bass Bonanza 1000 in EN/DE at 360, 390 and 768 px. These tests are authored but have not been executed in this session.
+- **GitHub Actions:** the latest inspected PR-triggered run on head `a008d4a` is [run 44505363510](https://github.com/ilyaivanov17/Slot-reviews/actions/runs/44505363510), job `135495434635`. It failed before any workflow step; the steps endpoint returned an empty array and the log download returned `BlobNotFound`. The immediately preceding head `2d42780` showed the same result in PR run `44501866004` / job `135483421762`. The push-triggered job `135483390337` on that prior head also had no steps or downloadable logs. No application command ran in these jobs. This reproduces the runner-allocation issue tracked in #52; the workflow definition remains unchanged.
+- **Cloudflare:** the latest confirmed Worker build for prior source head `2d42780` is build ID `ef3d6bf5-2ddb-41f4-ab7f-be7454d22ecb`, conclusion `failure`, without compiler output or a Preview URL. A Cloudflare result for the newer test-only head `a008d4a` has not been verified in this checkpoint.
+- The root cause of both the Actions runner-startup failure and the Cloudflare build failure is not established by the available output. Do not classify either as successful validation or assume the Cloudflare failure is an application-code failure.
 - **No Production code has been merged or deployed from this PR.** Keep PR #76 in draft until owner-run tests, a successful latest-head Cloudflare Preview/build and desktop/mobile visual inspection are recorded.
 
 ## Current work — slot-first product shift (IN PROGRESS, 18 November 2026)
@@ -88,7 +88,7 @@ Next actions: run `npm ci && npm test` in Codespaces; fix any compile, SEO, inte
 | GitHub Actions CI | BLOCKED — infrastructure | Repeated `Site checks` runs fail before any step: `runner_id=0`, no runner name, `steps=[]`, no logs; see #52. Owner-run Codespaces validation passed on the calculator feature tree. |
 | Sitemap / Search Console | MONITOR | Last known GSC download predates the 18 Nov release; live build generated 45 indexable URLs. Await next Google download and URL Inspection; do not resubmit without reason. |
 | Responsive visual QA | FOLLOW-UP | Automated viewport tests passed. Live EN/DE page content fetched; separate screenshot inspection at 1440/390/360 px is not recorded. |
-| Slot-first catalogue foundation | IN PROGRESS | Ten provider-sourced games across seven studios, bilingual catalogue and German niche-domain discovery page added on `feat/slot-database-core-2026-11-18`; source-level changes only. Owner-run `npm test`, Preview and responsive visual QA remain pending. Narrow-viewport Playwright scenarios at 360, 390 and 768 pixels have been added but not executed. |
+| Slot-first catalogue foundation | IN PROGRESS | 22 provider-sourced game profiles across seven studios, seven bilingual provider pages, 23 mechanic guides and dedicated EN/DE slot methodology are implemented on `feat/slot-database-core-2026-11-18`. Owner-run `npm test`, current-head Preview and responsive visual QA remain pending. Narrow-viewport Playwright coverage includes representative long-title and maths-heavy profiles at 360, 390 and 768 pixels; tests are authored but not executed in this session. |
 
 ## 2. Production baseline — verified
 
