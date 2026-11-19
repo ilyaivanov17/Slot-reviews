@@ -15,16 +15,16 @@ function between(source, startMarker, endMarker) {
 }
 
 function getAttr(tag, name) {
-  const match = tag.match(new RegExp('(?:^|\\\\s)' + name + '\\\\s*=\\\\s*"([^"]*)"', 'i'));
+  const match = tag.match(new RegExp('(?:^|\\s)' + name + '\\s*=\\s*"([^"]*)"', 'i'));
   return match?.[1] ?? null;
 }
 
 function linkTags(html) {
-  return html.match(/<link\\b[^>]*>/gi) ?? [];
+  return html.match(/<link\b[^>]*>/gi) ?? [];
 }
 
 function jsonLdObjects(html, route) {
-  const blocks = [...html.matchAll(/<script\\b(?=[^>]*type="application\\/ld\\+json")[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const blocks = [...html.matchAll(/<script\b(?=[^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/gi)];
   const values = [];
   for (const block of blocks) {
     try {
@@ -37,7 +37,7 @@ function jsonLdObjects(html, route) {
 }
 
 function htmlPath(route) {
-  return path.join(root, route.replace(/^\\/+|\\/+$/g, ''), 'index.html');
+  return path.join(root, route.replace(/^\/+|\/+$/g, ''), 'index.html');
 }
 
 async function page(route, kind, expectedSchema) {
@@ -52,20 +52,20 @@ async function page(route, kind, expectedSchema) {
   }
 
   const links = linkTags(html);
-  const canonicals = links.filter((tag) => (getAttr(tag, 'rel') ?? '').toLowerCase().split(/\\s+/).includes('canonical'));
+  const canonicals = links.filter((tag) => (getAttr(tag, 'rel') ?? '').toLowerCase().split(/\s+/).includes('canonical'));
   const expectedCanonical = new URL(route, origin).href;
   if (canonicals.length !== 1 || getAttr(canonicals[0] ?? '', 'href') !== expectedCanonical) {
     errors.push(route + ': canonical is missing, duplicated or not the production route');
   }
 
-  const htmlTag = (html.match(/<html\\b[^>]*>/i) ?? [''])[0];
+  const htmlTag = (html.match(/<html\b[^>]*>/i) ?? [''])[0];
   const expectedLanguage = route === '/de/' || route.startsWith('/de/') ? 'de' : 'en';
   if (getAttr(htmlTag, 'lang') !== expectedLanguage) {
     errors.push(route + ': html lang does not match the route');
   }
 
   const alternates = new Map();
-  for (const tag of links.filter((item) => (getAttr(item, 'rel') ?? '').toLowerCase().split(/\\s+/).includes('alternate'))) {
+  for (const tag of links.filter((item) => (getAttr(item, 'rel') ?? '').toLowerCase().split(/\s+/).includes('alternate'))) {
     const code = getAttr(tag, 'hreflang');
     const href = getAttr(tag, 'href');
     if (code && href) alternates.set(code, href);
@@ -84,7 +84,7 @@ async function page(route, kind, expectedSchema) {
     errors.push(route + ': expected Organization and ' + expectedSchema + ' JSON-LD');
   }
 
-  const robotsTag = (html.match(/<meta\\b(?=[^>]*name="robots")[^>]*>/i) ?? [''])[0];
+  const robotsTag = (html.match(/<meta\b(?=[^>]*name="robots")[^>]*>/i) ?? [''])[0];
   if (/noindex/i.test(getAttr(robotsTag, 'content') ?? '')) {
     errors.push(route + ': slot catalogue pages must remain indexable');
   }
@@ -93,10 +93,10 @@ async function page(route, kind, expectedSchema) {
     const evidenceStart = html.indexOf('class="slot-profile__evidence"');
     const evidenceEnd = evidenceStart >= 0 ? html.indexOf('</aside>', evidenceStart) : -1;
     const evidence = evidenceStart >= 0 && evidenceEnd > evidenceStart ? html.slice(evidenceStart, evidenceEnd) : '';
-    if (!evidence || !/href="https?:\\/\\//i.test(evidence)) errors.push(route + ': primary provider source link is missing');
+    if (!evidence || !/href="https?:\/\//i.test(evidence)) errors.push(route + ': primary provider source link is missing');
     if (!/Quelle zuletzt geprüft|Source last checked/.test(evidence)) errors.push(route + ': source check date label is missing');
-    if (!/href="\\/providers\\//.test(html)) errors.push(route + ': provider profile link is missing');
-    if (!/href="\\/mechanics\\//.test(html)) errors.push(route + ': mechanic guide links are missing');
+    if (!/href="\/providers\//.test(html)) errors.push(route + ': provider profile link is missing');
+    if (!/href="\/mechanics\//.test(html)) errors.push(route + ': mechanic guide links are missing');
     if (!/NO GAMEPLAY TEST|KEIN SPIELTEST/.test(html)) errors.push(route + ': source-only review status is not explicit');
   }
 
@@ -107,7 +107,7 @@ async function page(route, kind, expectedSchema) {
   if (kind === 'mechanic') {
     if (!html.includes('mechanic-detail__explanation')) errors.push(route + ': mechanic explanation block is missing');
     if (!html.includes('mechanic-detail__notes')) errors.push(route + ': verification checklist block is missing');
-    if (!/class="slot-card(?:\\s|")/.test(html)) errors.push(route + ': no documented game example is linked');
+    if (!/class="slot-card(?:\s|")/.test(html)) errors.push(route + ': no documented game example is linked');
   }
 
   return html;
@@ -115,9 +115,9 @@ async function page(route, kind, expectedSchema) {
 
 function recordsFromSlots(source) {
   const block = between(source, 'export const slots:', 'export type ProviderRecord');
-  return block.split("\\n  {\\n    slug: '").slice(1).map((raw) => {
+  return block.split("\n  {\n    slug: '").slice(1).map((raw) => {
     const slug = raw.split("'")[0];
-    const end = raw.indexOf("\\n  },");
+    const end = raw.indexOf("\n  },");
     return { slug, source: end >= 0 ? raw.slice(0, end) : raw };
   });
 }
@@ -151,7 +151,7 @@ async function audit() {
       errors.push(record.slug + ': primary source URL, label or checked date is missing');
     }
     if (!record.source.includes('evidenceNote:')) errors.push(record.slug + ': evidence-scope note is missing');
-    const tags = [...record.source.matchAll(/\\{ slug: '([^']+)', en:/g)].map((match) => match[1]);
+    const tags = [...record.source.matchAll(/\{ slug: '([^']+)', en:/g)].map((match) => match[1]);
     for (const tag of tags) {
       if (!guideSet.has(tag)) errors.push(record.slug + ': mechanic tag has no matching guide: ' + tag);
       examples.add(tag);
@@ -174,7 +174,7 @@ async function audit() {
       const html = await page(route, 'provider', 'CollectionPage');
       if (html) {
         const expectedCount = gameRecords.filter((record) => record.source.includes("providerSlug: '" + slug + "'")).length;
-        const actualCount = [...html.matchAll(/class="slot-card(?:\\s|")/g)].length;
+        const actualCount = [...html.matchAll(/class="slot-card(?:\s|")/g)].length;
         if (actualCount !== expectedCount) errors.push(route + ': expected ' + expectedCount + ' game cards, found ' + actualCount);
       }
     }
@@ -183,7 +183,7 @@ async function audit() {
     }
     const catalogue = await page(prefix + '/slots/', 'directory', 'CollectionPage');
     if (catalogue) {
-      const cardCount = [...catalogue.matchAll(/class="slot-card(?:\\s|")/g)].length;
+      const cardCount = [...catalogue.matchAll(/class="slot-card(?:\s|")/g)].length;
       if (cardCount !== gameRecords.length) errors.push(prefix + '/slots/: expected ' + gameRecords.length + ' game cards, found ' + cardCount);
       if (!catalogue.includes('new URLSearchParams(window.location.search)') || !catalogue.includes('history.replaceState')) {
         errors.push(prefix + '/slots/: deep-link filter initialisation or URL synchronisation is missing');
