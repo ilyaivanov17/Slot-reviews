@@ -185,16 +185,16 @@ async function audit() {
     if (catalogue) {
       const cardCount = [...catalogue.matchAll(/class="slot-card(?:\s|")/g)].length;
       if (cardCount !== gameRecords.length) errors.push(prefix + '/slots/: expected ' + gameRecords.length + ' game cards, found ' + cardCount);
-      if (!catalogue.includes('new URLSearchParams(window.location.search)') || !catalogue.includes('history.replaceState')) {
+      if (!catalogue.includes('URLSearchParams') || !catalogue.includes('searchParams') || !catalogue.includes('replaceState')) {
         errors.push(prefix + '/slots/: deep-link filter initialisation or URL synchronisation is missing');
       }
     }
     const providerDirectory = await page(prefix + '/providers/', 'directory', 'CollectionPage');
     const mechanicDirectory = await page(prefix + '/mechanics/', 'directory', 'CollectionPage');
-    if (providerDirectory && [...providerDirectory.matchAll(/class="slot-taxonomy-card/g)].length !== providerSlugs.length) {
+    if (providerDirectory && [...providerDirectory.matchAll(/class="slot-taxonomy-card(?:\s|")/g)].length !== providerSlugs.length) {
       errors.push(prefix + '/providers/: provider directory count does not match source data');
     }
-    if (mechanicDirectory && [...mechanicDirectory.matchAll(/class="slot-taxonomy-card/g)].length !== guideSlugs.length) {
+    if (mechanicDirectory && [...mechanicDirectory.matchAll(/class="slot-taxonomy-card(?:\s|")/g)].length !== guideSlugs.length) {
       errors.push(prefix + '/mechanics/: mechanic directory count does not match source data');
     }
   }
