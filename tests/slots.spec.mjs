@@ -46,7 +46,7 @@ const slugs = [
 
 test.describe('Bilingual slot database', () => {
   for (const item of locales) {
-    test(item.code + ': catalogue exposes all thirteen source profiles and working filters', async ({ page }) => {
+    test(item.code + ': catalogue exposes all twenty-two source profiles and working filters', async ({ page }) => {
       const response = await page.goto(item.directory, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('main h1')).toBeVisible();
@@ -393,6 +393,14 @@ test.describe('Responsive slot-first experience', () => {
     '/de/slots/',
     '/slots/starburst/',
     '/de/slots/starburst/',
+    '/slots/temple-tumble/',
+    '/de/slots/temple-tumble/',
+    '/slots/razor-shark/',
+    '/de/slots/razor-shark/',
+    '/slots/midas-golden-touch-2/',
+    '/de/slots/midas-golden-touch-2/',
+    '/slots/big-bass-bonanza-1000/',
+    '/de/slots/big-bass-bonanza-1000/',
     '/providers/pragmatic-play/',
     '/de/providers/pragmatic-play/',
     '/mechanics/free-spins/',
