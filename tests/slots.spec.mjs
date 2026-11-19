@@ -32,7 +32,16 @@ const slugs = [
   'pink-elephants',
   'the-dog-house',
   'big-bass-bonanza',
-  'big-bass-bonanza-1000'
+  'big-bass-bonanza-1000',
+  'dead-or-alive',
+  'rise-of-olympus',
+  'temple-tumble',
+  'money-train-3',
+  'nitropolis-4',
+  'oxygen-3',
+  'razor-shark',
+  'sword-of-khans-reborn',
+  'midas-golden-touch-2'
 ];
 
 test.describe('Bilingual slot database', () => {
@@ -44,7 +53,7 @@ test.describe('Bilingual slot database', () => {
       await expect(page.locator('.primary-nav')).toContainText(/Slots|Mechaniken/i);
       await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page.locator('.header-cta')).toHaveAttribute('href', item.code === 'de' ? '/de/slots/' : '/slots/');
-      await expect(page.locator('[data-slot-card]')).toHaveCount(13);
+      await expect(page.locator('[data-slot-card]')).toHaveCount(22);
       if (item.code === 'de') {
         await expect(page.locator('[data-slot-card]').first()).toContainText(/Walzen|Raster/);
       }
@@ -71,8 +80,8 @@ test.describe('Bilingual slot database', () => {
       await expect(page).toHaveURL(/provider=pragmatic-play.*mechanic=tumble|mechanic=tumble.*provider=pragmatic-play/);
 
       await page.locator('#slot-reset').click();
-      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(13);
-      await expect(page.locator('#slot-count')).toContainText('13');
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(22);
+      await expect(page.locator('#slot-count')).toContainText('22');
       await expect(page).not.toHaveURL(/provider=|mechanic=|q=/);
 
       await page.goto(item.directory + '?q=Starburst', { waitUntil: 'domcontentloaded' });
@@ -99,7 +108,7 @@ test.describe('Bilingual slot database', () => {
 
       await page.goto(item.mechanics, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main h1')).toBeVisible();
-      await expect(page.locator('.slot-taxonomy-card')).toHaveCount(21);
+      await expect(page.locator('.slot-taxonomy-card')).toHaveCount(23);
       await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page.locator('link[rel="alternate"][hreflang="' + (item.code === 'de' ? 'en' : 'de') + '"]')).toHaveAttribute('href', new URL(item.code === 'de' ? '/mechanics/' : '/de/mechanics/', 'https://slot-reviews.com').toString());
       await expect(page.locator('.slot-taxonomy-card').filter({ hasText: /Multipliers|Multiplikatoren/ }).locator('h2 a')).toHaveAttribute('href', /mechanics\/multipliers/);
@@ -180,9 +189,55 @@ test.describe('Slot source profiles', () => {
     await expect(page.locator('.slot-profile__facts')).toContainText('Highest observed win');
     await expect(page.locator('.slot-profile__evidence')).toContainText('RTP may vary per casino');
 
+    await page.goto('/slots/dead-or-alive/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('96.82%');
+    await expect(page.locator('.slot-profile__math')).toContainText('30% hit frequency');
+    await expect(page.locator('.slot-profile__facts')).toContainText('8,600×');
+
     await page.goto('/slots/pink-elephants/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('96.1%');
     await expect(page.locator('.slot-profile__math')).toContainText('8,200×');
+    await expect(page.locator('.slot-profile__facts')).toContainText('Max exposure');
+  });
+
+
+
+  test('additional provider profiles preserve RTP variants and distinct payout metrics', async ({ page }) => {
+    await page.goto('/slots/rise-of-olympus/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__math')).toContainText('100× the bet');
+    await expect(page.locator('.slot-profile__facts')).toContainText('RTP not stated');
+
+    await page.goto('/slots/temple-tumble/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('90.00%');
+    await expect(page.locator('.slot-profile__math')).toContainText('templetumble_90');
+    await expect(page.locator('.slot-profile__evidence')).toContainText('alternative UK GameID');
+
+    await page.goto('/slots/money-train-3/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('90.00%');
+    await expect(page.locator('.slot-profile__facts')).toContainText('94.00%');
+    await expect(page.locator('.slot-profile__facts')).toContainText('100,000×');
+
+    await page.goto('/slots/nitropolis-4/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('50,000×');
+    await expect(page.locator('.slot-profile__math')).toContainText('sticky Nitro Reels');
+
+    await page.goto('/slots/oxygen-3/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('25,000×');
+    await expect(page.locator('.slot-profile__math')).toContainText('Oxygen Meter');
+
+    await page.goto('/slots/razor-shark/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('96.70% / 94.06%');
+    await expect(page.locator('.slot-profile__facts')).toContainText('1×–2,500×');
+    await expect(page.locator('.slot-profile__facts')).not.toContainText(/Max Win/);
+
+    await page.goto('/slots/sword-of-khans-reborn/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('95.36%');
+    await expect(page.locator('.slot-profile__facts')).toContainText('10,000×');
+    await expect(page.locator('.slot-profile__facts')).toContainText('Max exposure');
+
+    await page.goto('/slots/midas-golden-touch-2/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__facts')).toContainText('94.27%');
+    await expect(page.locator('.slot-profile__facts')).toContainText('15,000×');
     await expect(page.locator('.slot-profile__facts')).toContainText('Max exposure');
   });
 
@@ -259,12 +314,12 @@ test.describe('Casino review-stage language', () => {
 test.describe('Provider profile pages', () => {
   const providers = [
     { slug: 'pragmatic-play', count: 5 },
-    { slug: 'netent', count: 2 },
-    { slug: 'play-n-go', count: 2 },
-    { slug: 'relax-gaming', count: 1 },
-    { slug: 'elk-studios', count: 1 },
-    { slug: 'push-gaming', count: 1 },
-    { slug: 'thunderkick', count: 1 }
+    { slug: 'netent', count: 3 },
+    { slug: 'play-n-go', count: 3 },
+    { slug: 'relax-gaming', count: 3 },
+    { slug: 'elk-studios', count: 3 },
+    { slug: 'push-gaming', count: 2 },
+    { slug: 'thunderkick', count: 3 }
   ];
 
   for (const locale of ['en', 'de']) {
@@ -295,7 +350,8 @@ test.describe('Mechanic guide pages', () => {
       'tumble','multipliers','free-spins','pay-anywhere','wilds','respins','paylines',
       'avalanche','cascades','expanding-symbols','cluster-pays','scatter-pays',
       'feature-collectors','grid-expansion','symbol-upgrades','collectors',
-      'rainbow-feature','mystery-scatter','symbol-transform','re-triggers','sticky-wilds'
+      'rainbow-feature','mystery-scatter','symbol-transform','re-triggers','sticky-wilds',
+      'sticky-reels','nudge-reveal'
     ]) {
       const route = locale === 'de' ? '/de/mechanics/' + mechanic + '/' : '/mechanics/' + mechanic + '/';
       test(route + ' explains the mechanic and links documented game examples', async ({ page }) => {
@@ -345,6 +401,10 @@ test.describe('Responsive slot-first experience', () => {
     '/de/slot-methodology/',
     '/mechanics/sticky-wilds/',
     '/de/mechanics/sticky-wilds/',
+    '/mechanics/sticky-reels/',
+    '/de/mechanics/sticky-reels/',
+    '/mechanics/nudge-reveal/',
+    '/de/mechanics/nudge-reveal/',
     '/markets/germany/virtual-slots/',
     '/de/markets/germany/virtual-slots/'
   ];
@@ -373,7 +433,7 @@ test.describe('Responsive slot-first experience', () => {
     await page.locator('#slot-search').fill('Big Bass');
     await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
     await page.locator('#slot-reset').click();
-    await expect(page.locator('[data-slot-card]:visible')).toHaveCount(13);
+    await expect(page.locator('[data-slot-card]:visible')).toHaveCount(22);
     await expect(page.locator('#slot-provider')).toBeVisible();
     await expect(page.locator('#slot-mechanic')).toBeVisible();
   });
