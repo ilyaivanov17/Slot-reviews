@@ -1,6 +1,6 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-19 — implementation PR #76 source review  
+**Last verified checkpoint:** 2026-11-19 — PR #76 merged; Production release blocked by Cloudflare build failure  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
@@ -8,75 +8,37 @@
 
 > Update this file in the same PR as any material project change. “DONE” means verified, not merely implemented.
 
-## Current implementation checkpoint — 19 November 2026
+## Current implementation and release checkpoint — 19 November 2026
 
-**Implementation:** [Draft PR #76](https://github.com/ilyaivanov17/Slot-reviews/pull/76)  
-**Branch:** `feat/slot-database-core-2026-11-18`  
-**Scope:** slot-first repositioning, source-backed content and EN/DE information architecture.
+**Current main commit:** `3cbb06e3bb917bedfb5e83d596d8b0ee00d581c0`  
+**Merged PR:** [#76 — evidence-led bilingual slot database](https://github.com/ilyaivanov17/Slot-reviews/pull/76)  
+**Current diagnostic PR:** [#77 — test Wrangler 4.162 against current slot database](https://github.com/ilyaivanov17/Slot-reviews/pull/77) (Draft; not merged).
 
-- The homepage, metadata, main navigation and prominent CTA now lead with slot games. The existing casino/operator research, legal evidence pages and roulette demo are retained as secondary content.
-- The catalogue contains 22 named game profiles across seven studios, with a wider spread across the six previously underrepresented studios. New additions include Dead or Alive, Rise of Olympus, Temple Tumble, Money Train 3, Nitropolis 4, Oxygen 3, Razor Shark, Sword of Khans – Reborn and Midas Golden Touch 2. Profiles distinguish source-published RTP variants, missing RTP, maximum payouts, highest observed wins, feature multipliers and max-exposure metrics; the last two are not promoted to overall maximum-win claims. Each game page exposes the provider source, checked date, game format, pay structure, features, declared RTP/volatility where the reviewed source states it, and a separate provider-maths block where appropriate. Provider-published values are not presented as verified casino configurations.
-- Dedicated EN/DE studio profiles now exist for all seven providers. Each explains the scope of the profile, links the official studio website and lists only titles currently in this catalogue; it explicitly avoids implying that the selection is the complete studio portfolio.
-- Dedicated EN/DE mechanic guides now exist for 23 mechanics. A separate EN/DE slot-review methodology explains provider research, operator-version checks, hands-on testing, evidence recording and the distinction between RTP, hit frequency, volatility, maximum win, observed win and max exposure. Each guide explains the mechanic, identifies questions to check in the rules and links to documented example games. Shared labels are not treated as proof of identical game mathematics.
-- Catalogue search, provider and mechanic filters, provider/mechanic detail pages, game cards, mechanic tags and studio links are cross-connected. EN/DE route alternates are declared for all newly added studio, mechanic and game pages. Static catalogue query links initialise their filters in the browser and keep provider/mechanic/search state shareable in the URL.
-- Casino profile cards and detail pages now describe public-source research separately from hands-on review. Editorial scores remain withheld until the review threshold is met.
-- The bilingual German local-market note covers selected GGL whitelist entries for virtual slot games (including Jollie, Spinmodo, Spinz, Wildz and Skill On Net domains) and separately explains the state-specific Schleswig-Holstein online-casino-games entry for drueckglueck.de/casino. It is a dated register snapshot, not a recommendation or user-availability check.
-- A slot-specific methodology is now linked from the main navigation, catalogue and game profiles; the existing casino review methodology remains separately accessible.
-- Playwright coverage has been authored for 22 game routes per language, catalogue search and shareable filters, seven studio pages per language, 23 mechanic guides per language, structured data, canonical/hreflang, German game-fact localisation, homepage preservation, casino review-stage language and the German register note.
+### Product implementation now on main
 
-### Validation and release gate
+- EN/DE homepages, navigation, metadata and featured content are slot-first; previous casino/operator research, regulatory notes and roulette demo remain available as supporting sections.
+- The catalogue contains 22 source-led game profiles across seven studios, seven bilingual provider profiles and 23 bilingual mechanic guides.
+- Dedicated EN/DE slot-review methodology distinguishes provider-published facts, operator-specific game configurations and hands-on testing.
+- RTP variants, maximum payouts, observed wins, feature-specific multipliers and max exposure are kept separate; missing RTP values are not inferred.
+- Search/provider/mechanic filters, bilingual routes, canonical/hreflang and structured data are included. `npm run test:slots` is part of `npm test`.
+- Casino review scores remain withheld until hands-on testing evidence is sufficient.
 
-**Latest source checkpoint:** `a008d4a56885dfd7e8d0b4878d0d4673d57eed65`  
-**PR #76:** open, draft, unmerged; 68 commits ahead of `main`, 0 behind at last known comparison.
+### Production release state
 
-- **Not run in this session:** `npm ci`, `npm test`, Astro Check, full Astro build, sitemap generation, SEO/editorial/CSS/slot-database audits, Playwright execution or screenshot-based visual QA. GitHub source editing is not a substitute for a Codespaces terminal.
-- **Automated coverage:** `npm run test:slots` is part of `npm test`. It checks the 22 EN/DE game routes, seven studio pages, 23 mechanic guides, canonical/hreflang, JSON-LD, sources, review-status evidence, provider/game counts, mechanic examples and shareable filters. Responsive Playwright coverage now also includes Temple Tumble, Razor Shark, Midas Golden Touch 2 and Big Bass Bonanza 1000 in EN/DE at 360, 390 and 768 px. These tests are authored but have not been executed in this session.
-- **GitHub Actions:** the latest inspected PR-triggered run on head `a008d4a` is [run 44505363510](https://github.com/ilyaivanov17/Slot-reviews/actions/runs/44505363510), job `135495434635`. It failed before any workflow step; the steps endpoint returned an empty array and the log download returned `BlobNotFound`. The immediately preceding head `2d42780` showed the same result in PR run `44501866004` / job `135483421762`. The push-triggered job `135483390337` on that prior head also had no steps or downloadable logs. No application command ran in these jobs. This reproduces the runner-allocation issue tracked in #52; the workflow definition remains unchanged.
-- **Cloudflare:** the latest confirmed Worker build for prior source head `2d42780` is build ID `ef3d6bf5-2ddb-41f4-ab7f-be7454d22ecb`, conclusion `failure`, without compiler output or a Preview URL. A Cloudflare result for the newer test-only head `a008d4a` has not been verified in this checkpoint.
-- The root cause of both the Actions runner-startup failure and the Cloudflare build failure is not established by the available output. Do not classify either as successful validation or assume the Cloudflare failure is an application-code failure.
-- **No Production code has been merged or deployed from this PR.** Keep PR #76 in draft until owner-run tests, a successful latest-head Cloudflare Preview/build and desktop/mobile visual inspection are recorded.
+- PR #76 was squash-merged on 19 November 2026 as commit `3cbb06e3bb917bedfb5e83d596d8b0ee00d581c0`; the GitHub `main` branch points to this exact commit.
+- Cloudflare Production Build [#7be6d333](https://dash.cloudflare.com/1fccc5f742c1e4bb43b2f592c6a2c55e/workers/services/view/slot-reviews/production/builds/7be6d333-54d8-4f88-b08b-aed8805d587c) completed as **failure**. It is not a successful release.
+- The owner-provided log excerpt confirms Node.js 22.23.4 was installed, `npm clean-install` installed 298 packages, npm reported zero vulnerabilities, and `npm run build` entered Astro's “Building static entrypoints” stage. The excerpt ends before the failure message and exit code. The exact failing command/stage remains unconfirmed; do not infer an Astro compiler error from the truncated excerpt.
+- GitHub Actions push run [44509297182](https://github.com/ilyaivanov17/Slot-reviews/actions/runs/44509297182), job `135509021052`, failed before any workflow step with `runner_id=0`, no runner name and `steps=[]`. No checkout, npm command, Astro build or Playwright test ran.
+- A live fetch of `https://slot-reviews.com/` on 19 November still returned the previous casino-first homepage/navigation. The web fetcher could not verify the new deep routes; this is not recorded as a 404. Production is therefore **not confirmed updated**.
+- Do not mark the slot-first Production launch complete until a successful Cloudflare Production build/deployment and live EN/DE route verification are recorded.
 
-## Current work — slot-first product shift (IN PROGRESS, 18 November 2026)
+### Build and test constraints
 
-**Branch:** `feat/slot-database-core-2026-11-18`  
-**Scope:** align the product with the `slot-reviews.com` name while preserving the existing casino/operator evidence desk as a secondary section.
-
-- Expanded the initial catalogue to 22 source-led EN/DE game profiles across seven providers, with bilingual provider and mechanic directories/detail routes, shareable filters and a dedicated post-build database-integrity audit.
-- The catalogue uses official provider pages/releases as primary sources. Game profiles now show a separate provider-maths panel when sources disclose hit frequency, paylines, min/max bets, bonus-spin counts or exposure; the panel is labelled as provider data, not an independent test. Provider-published RTP references are shown for Starburst (96.08%) and Gonzo's Quest (95.97%) from NetEnt, Jammin’ Jars (96.83% / 94.25%) from Push Gaming, and Pink Elephants (96.1%) from Thunderkick. Push Gaming explicitly says RTP may vary by casino; any named casino’s selected configuration still needs separate verification. Other profiles say when the provider source reviewed does not state RTP.
-- Provider-stated mechanics, game-maths data (including hit-frequency where published) and maximum-win / maximum-exposure figures are labelled as provider information, not independent gameplay tests. No star score, casino-specific configuration, payout result, or player-session outcome is invented.
-- EN and DE homepages, metadata, primary navigation and featured content are being shifted toward slots; casino research remains accessible. Casino profile statuses are being reframed as an evidence/review stage, not as a hollow rating field. EN/DE only; ES/FR remain planned.
-- **Validation not yet run in this session:** no Codespaces terminal is exposed. GitHub source/tree operations are not a substitute for `npm ci`, `npm test` (including `test:slots`), Astro Check, sitemap generation, or visual QA. GitHub Actions runner allocation remains separately blocked under #52.
-- **Preview / Production:** no Preview URL has been obtained and no Production change or deployment has been made. Keep the PR open until owner-run validation and a real Cloudflare Preview are available; do not merge or deploy on source inspection alone.
-
-
-
-
-### Draft implementation PR — #76
-
-- Pull request: https://github.com/ilyaivanov17/Slot-reviews/pull/76
-- Branch head at checkpoint: `a5dd3a474f22e49c2c254776290ba272790e798f` (10 commits ahead of `main`, 0 behind at comparison).
-- Draft PR is open; not merged; no Production deployment.
-- GitHub Actions `Site checks` for the PR failed before any steps: job `134830389748`, `steps=[]`, logs return `BlobNotFound`. This matches the established runner-allocation signature tracked in #52; no npm tests ran in that job.
-- Cloudflare `Workers Builds: slot-reviews` also returned `failure` immediately (build ID `1fe09807-c3f9-4c75-a003-bf2682a46cc8`). The check supplied no compiler/build output or Preview URL. Do not assume this is the same failure as #52; treat Preview as unavailable and investigate after owner-run validation.
-- No Codespaces terminal was exposed to this session; full project validation has not been executed by the assistant.
-
-
-### Latest validation checkpoint — 18 November 2026, 13:35 UTC
-
-- Branch checkpoint: `8319d0c6dcc471b2a131a309a5eb6d989566f9c4`; comparison against `main`: 14 commits ahead, 0 behind, 29 changed files.
-- Draft PR #76 remains open and unmerged: https://github.com/ilyaivanov17/Slot-reviews/pull/76.
-- Latest GitHub Actions build jobs `134839119067` and `134839164114` both expose `steps=[]`; log downloads return `BlobNotFound`. No app commands were executed by these jobs. This repeats the runner/startup failure pattern under #52.
-- Latest confirmed Cloudflare Workers Build status belongs to the immediately preceding source checkpoint `454788e754d60f76dff4c97f3beeed008ff30779`: it failed immediately with build ID `44f3bd1c-a318-46bf-9b16-c5939816f4a4`, with no build output or Preview URL. The newest head `8319d0c...` had no Cloudflare check result at this checkpoint; no Preview URL is available.
-- Owner-run `npm ci`, `npm test`, Astro Check, SEO/editorial/CSS audits, sitemap inspection and desktop/mobile visual QA remain NOT RUN on this branch.
-- No merge and no Production deployment.
-
-### German local-brand discovery — IN PROGRESS
-
-- Added a bilingual, source-linked market note for selected domains listed by the GGL under **Virtuelle Automatenspiele**: jollie.de (Aurora Alea A/S; first permission 28 Sep 2026), spinmodo.de (Modo Operations Limited; 30 Sep 2026), spinz.de and wildz.de (Rootz Limited; 15 Sep 2022), and examples from Skill On Net Limited (including 44-aces.de, ahtigames.de, knight-slots.de, lordping.de and luckylouis.de). The current whitelist renders duplicate Skill On Net domain blocks with dates 29 Dec 2022 and 31 Mar 2025; the relationship is unexplained, so both displayed dates are reported without inferring a renewal or replacement.
-- This is a register-based discovery list only. It is not a quality review, user-availability confirmation, table-games authorisation, or proof of operator terms. GGL's FAQ states that online-casino games (as distinct from virtual slot games) fall under the relevant Länder authorities.
-- The GGL page reviewed states that the whitelist was last updated 15 Nov 2026. The live official list is dynamic and must be rechecked before relying on it. Source review date: 19 Nov 2026. Skill On Net's drueckglueck.de/casino state-specific online-casino-games entry (Schleswig-Holstein, first permission 18 Sep 2024) is described separately from its virtual-slot domain group. Primary source links are embedded on the page.
-
-Next actions: run `npm ci && npm test` in Codespaces; fix any compile, SEO, internal-link or responsive regressions; inspect the actual Cloudflare Preview in EN and DE; expand the database only with additional primary-source-backed game records; then seek explicit release approval.
+- The owner reports no current access to GitHub Codespaces. This assistant session has no attached Node.js/terminal environment. Therefore `npm ci`, Astro Check, `npm run build`, sitemap generation, SEO/editorial/CSS/slot audits and Playwright have not been executed on current `main` by this session.
+- GitHub Actions runner allocation remains blocked under [Issue #52](https://github.com/ilyaivanov17/Slot-reviews/issues/52). The issue records repeated `runner_id=0` / empty-step failures; its investigation was parked rather than resolved. Do not treat these red jobs as application test failures or as passing tests.
+- Dependabot PR #72 (Astro 7.4.12) also produced a failed Cloudflare build `4607af49-a000-4133-a015-862305c89de7`; this does not establish that Astro 7.4.7 caused the failure.
+- Dependabot PR #70 (Wrangler 4.162.0) had a successful Cloudflare Preview build `76b69085-b165-45c3-816e-a24a96808cba`, but it was based on pre-PR #76 code. It is not evidence that the new slot-first code builds with Wrangler 4.162.0.
+- Draft PR #77 updates only Wrangler from 4.158.0 to 4.162.0 and applies the matching Dependabot lockfile resolution. It is a diagnostic Preview experiment against current `main`, not a proven fix. No local npm tests have been run for it and it must not be merged or deployed on the Preview result alone.
 
 ## 1. Current snapshot
 
@@ -88,7 +50,7 @@ Next actions: run `npm ci && npm test` in Codespaces; fix any compile, SEO, inte
 | GitHub Actions CI | BLOCKED — infrastructure | Repeated `Site checks` runs fail before any step: `runner_id=0`, no runner name, `steps=[]`, no logs; see #52. Owner-run Codespaces validation passed on the calculator feature tree. |
 | Sitemap / Search Console | MONITOR | Last known GSC download predates the 18 Nov release; live build generated 45 indexable URLs. Await next Google download and URL Inspection; do not resubmit without reason. |
 | Responsive visual QA | FOLLOW-UP | Automated viewport tests passed. Live EN/DE page content fetched; separate screenshot inspection at 1440/390/360 px is not recorded. |
-| Slot-first catalogue foundation | IN PROGRESS | 22 provider-sourced game profiles across seven studios, seven bilingual provider pages, 23 mechanic guides and dedicated EN/DE slot methodology are implemented on `feat/slot-database-core-2026-11-18`. Owner-run `npm test`, current-head Preview and responsive visual QA remain pending. Narrow-viewport Playwright coverage includes representative long-title and maths-heavy profiles at 360, 390 and 768 pixels; tests are authored but not executed in this session. |
+| Slot-first catalogue foundation | MERGED TO MAIN — PRODUCTION BLOCKED | 22 provider-sourced game profiles across seven studios, seven bilingual provider pages, 23 mechanic guides and dedicated EN/DE slot methodology are on main via PR #76. Cloudflare Production Build failed; deployment and new routes are not verified. Current diagnostic Preview experiment is Draft PR #77. |
 
 ## 2. Production baseline — verified
 
@@ -263,12 +225,12 @@ Acceptance:
 
 ## 7. Prioritised next actions
 
-1. **#63 / #53 — URL Inspection and recrawl:** inspect representative indexable URLs in Google Search Console (EN homepage, DE homepage, FAQ EN/DE, guide hub and one important guide); record user-declared canonical, Google-selected canonical and indexing status. Re-read the exact sitemap row after `last_downloaded` advances beyond 18 November 2026.
-2. **#52 — runner allocation:** leave CI config unchanged; investigate account runner/budget/support only when the owner has a usable GitHub billing/support path or a naturally triggered job obtains a non-zero runner ID.
-3. **Stage 3 evidence dossier work:** proceed through the seven existing casino profiles one at a time, beginning with unresolved legal-entity/licence scope, then dated public product evidence and owner-observed usability where lawful.
-4. **Stage 3 guide-cluster review:** now that the three educational calculators are released, audit the six guide topics for distinct intent, first-party evidence, EN/DE parity, source dates and genuinely useful next-step links. Do not publish thin pages or scale based on the current low-volume GSC sample.
-5. **#54 — optional visual QA:** inspect the PR #62 EN/DE screenshot set when a free/local browser workflow is available; keep screenshot-level verification separate from automated Playwright results.
-6. **Measurement readiness:** do not add analytics or affiliate event tracking until a privacy-conscious measurement plan and disclosure review are approved.
+1. **PR #77 — current-head Cloudflare Preview experiment:** inspect the Cloudflare result for Wrangler 4.162.0 on the current slot-first source. Compare its exact build stage/result with Production Build #7be6d333; keep the PR Draft until local validation is available.
+2. **Cloudflare failure diagnosis:** obtain the complete failure output/exit code for Build #7be6d333 or the next current-head build. Do not change Astro, Node, route code or build commands speculatively.
+3. **Independent project validation:** when a local Node 22.23.4 environment is available, run `npm ci`, `npm test`, `git diff --check` on exact current main and retain complete outputs. Codespaces is currently unavailable to the owner; do not claim these checks passed.
+4. **Preview/live verification:** after a successful Cloudflare Preview, verify EN/DE homepage, catalogue, provider, mechanic and methodology routes, canonical/hreflang, sitemap and responsive presentation. Only then consider a separate Production release.
+5. **#52 — runner allocation:** leave CI workflow unchanged; investigation remains parked unless the owner has a usable GitHub support/billing route or a naturally triggered job receives a non-zero runner ID.
+6. Resume #63/#53 Search Console checks and the remaining evidence-led Stage 3 work only after the Production release blocker is resolved.
 
 ## 8. Session update template
 
@@ -356,3 +318,15 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - The subsequent `npm test` run successfully completed Astro check (0 errors, 0 warnings, 5 hints), production build (64 pages, 45 indexable sitemap URLs), SEO audit, editorial/internal-link audit and CSS audit. Vite emitted the existing >500 kB chunk-size warning.
 - Playwright then started 170 tests; the user-provided excerpt did not include the final pass/fail summary. Do not mark the full suite as passed until that summary is supplied.
 - Next validation order: `npm run build`, then focused calculator Playwright tests, then `npm test`, then `git diff --check`. The latest branch commit must be pulled before rerunning.
+
+
+### 2026-11-19 — Post-merge Cloudflare diagnosis and Wrangler experiment
+
+- Completed: verified PR #76 merge and that `main` points to `3cbb06e3bb917bedfb5e83d596d8b0ee00d581c0`; reviewed current check-runs and the public homepage.
+- Evidence: PR #76 merge at 10:50:02 UTC; Production Build #7be6d333 failure; GitHub Actions push run #44509297182 / job #135509021052 failed before steps; live homepage still showed casino-first content at time of fetch.
+- Owner-provided Cloudflare excerpt: initialization, clone, Node 22.23.4, dependency install (298 packages, 0 npm vulnerabilities) succeeded; `npm run build` entered “Building static entrypoints”. The excerpt stops there, so no exact error or exit code is known.
+- Change in progress: PR #77 / branch `fix/wrangler-4-162-cloudflare-preview` updates Wrangler 4.158.0 to 4.162.0 and the matching lockfile as a narrow Preview experiment. This re-tests an update that had a successful Preview on an older code base against the current slot-first main.
+- Tests: no `npm ci`, Astro Check, `npm run build`, `npm test`, audits, Playwright or screenshot QA run by this session. Codespaces access is currently unavailable to the owner; no terminal is attached to this assistant session.
+- Preview: PR #77 awaits current-head Cloudflare result; the previous Astro 7.4.12 PR #72 Preview failed. Neither outcome is represented as a successful code validation.
+- Production: no successful deployment is recorded. Stop further Production changes until the Cloudflare failure is understood and a successful current-head build/deployment is verified.
+- Next: inspect PR #77 Cloudflare check; obtain full failing build output if it remains red; arrange a local Node 22.23.4 validation environment when possible; run full checks before any further release.
