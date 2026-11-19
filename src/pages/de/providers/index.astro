@@ -5,9 +5,9 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import TaxonomyDirectory from '../../../components/TaxonomyDirectory.astro';
 import '../../../styles/slot-database.css';
 import { providers } from '../../../data/slots';
----
 const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
 const providerList = providers;
+---
 <BaseLayout title="Slot-Anbieter: Spieleentwickler und Slot-Profile | Slot Reviews" description="Entdecken Sie Slot-Entwickler und Studios sowie quellenbasierte Profile ihrer Spiele." lang="de">
   <SiteHeader active="providers" />
   <main class="slot-page"><div class="slot-page__wrap">
