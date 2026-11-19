@@ -149,6 +149,10 @@ test.describe('Slot source profiles', () => {
     await expect(page.locator('.slot-profile__math')).toContainText('2× to 500×');
     await expect(page.locator('.slot-profile__math')).toContainText('15 free spins');
 
+    await page.goto('/slots/the-dog-house/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.slot-profile__math')).toContainText('reels 2, 3 and 4');
+    await expect(page.locator('.slot-profile__facts')).toContainText('6,750×');
+
     await page.goto('/slots/sweet-bonanza/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.slot-profile__facts')).toContainText('21,175×');
     await expect(page.locator('.slot-profile__math')).toContainText('21,175×');
@@ -216,6 +220,8 @@ test.describe('German long-tail market research', () => {
       await expect(page.locator('main')).toContainText('Skill On Net Limited');
       await expect(page.locator('main')).toContainText('spinmodo.de');
       await expect(page.locator('main')).toContainText('Modo Operations Limited');
+      await expect(page.locator('main')).toContainText('31 March 2025');
+      await expect(page.locator('main')).toContainText('29 December 2022');
       await expect(page.locator('main')).toContainText('drueckglueck.de/casino');
       await expect(page.locator('main')).toContainText('Schleswig-Holstein');
       await expect(page.locator('main')).toContainText(/virtual slot games|virtuelle Automatenspiele/i);
@@ -289,7 +295,7 @@ test.describe('Mechanic guide pages', () => {
       'tumble','multipliers','free-spins','pay-anywhere','wilds','respins','paylines',
       'avalanche','cascades','expanding-symbols','cluster-pays','scatter-pays',
       'feature-collectors','grid-expansion','symbol-upgrades','collectors',
-      'rainbow-feature','mystery-scatter','symbol-transform','re-triggers'
+      'rainbow-feature','mystery-scatter','symbol-transform','re-triggers', 'sticky-wilds'
     ]) {
       const route = locale === 'de' ? '/de/mechanics/' + mechanic + '/' : '/mechanics/' + mechanic + '/';
       test(route + ' explains the mechanic and links documented game examples', async ({ page }) => {

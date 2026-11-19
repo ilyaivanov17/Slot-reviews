@@ -424,8 +424,8 @@ export const slots: SlotRecord[] = [
     },
     maxWin: '6,750×',
     gameMath: {
-      en: '5×3 grid with 20 paylines. Three Bonus Paws trigger the Free Spins mode and the provider says the spin count is randomly allocated. The launch article states potential wins up to 6,750× the original stake.',
-      de: '5×3-Raster mit 20 Gewinnlinien. Drei Bonuspfoten lösen Freispiele aus; die Anzahl wird laut Anbieter zufällig vergeben. Der Veröffentlichungsartikel nennt ein Gewinnpotenzial bis zum 6.750-Fachen des ursprünglichen Einsatzes.'
+      en: '5×3 grid with 20 paylines. Wilds carry multipliers on reels 2, 3 and 4; the free-spins feature uses sticky Wilds. Three Bonus Paws trigger Free Spins with a randomly allocated spin count. The launch article states potential wins up to 6,750× the original stake.',
+      de: '5×3-Raster mit 20 Gewinnlinien. Wild-Symbole tragen auf Walze 2, 3 und 4 Multiplikatoren; in den Freispielen gibt es Sticky Wilds. Drei Bonuspfoten lösen Freispiele mit zufällig vergebener Anzahl aus. Der Veröffentlichungsartikel nennt ein Gewinnpotenzial bis zum 6.750-Fachen des ursprünglichen Einsatzes.'
     },
     volatility: { en: 'Not stated in the provider sources reviewed', de: 'In den geprüften Anbieterquellen nicht angegeben' },
     summary: {
@@ -433,11 +433,12 @@ export const slots: SlotRecord[] = [
       de: 'Ein Slot mit 5×3-Raster, Hundesymbolen, Bonuspfoten und Sticky Wilds in der Freispiele-Funktion.'
     },
     features: {
-      en: ['5×3 grid and 20 paylines according to the provider game page', 'Three Bonus Paws activate a free-spins feature', 'The number of free spins is randomly allocated', 'Sticky Wilds feature during free spins', 'Provider launch article lists potential wins up to 6,750×'],
-      de: ['5×3-Raster und 20 Gewinnlinien laut Spieleseite des Anbieters', 'Drei Bonuspfoten lösen eine Freispiele-Funktion aus', 'Die Anzahl der Freispiele wird zufällig vergeben', 'Sticky-Wild-Funktion während der Freispiele', 'Der Veröffentlichungsartikel des Anbieters nennt ein Gewinnpotenzial bis 6.750×']
+      en: ['5×3 grid and 20 paylines according to the provider game page', 'Three Bonus Paws activate a free-spins feature', 'The number of free spins is randomly allocated', 'Wild multipliers on reels 2, 3 and 4; Sticky Wilds during free spins', 'Provider launch article lists potential wins up to 6,750×'],
+      de: ['5×3-Raster und 20 Gewinnlinien laut Spieleseite des Anbieters', 'Drei Bonuspfoten lösen eine Freispiele-Funktion aus', 'Die Anzahl der Freispiele wird zufällig vergeben', 'Wild-Multiplikatoren auf Walze 2, 3 und 4; Sticky Wilds während der Freispiele', 'Der Veröffentlichungsartikel des Anbieters nennt ein Gewinnpotenzial bis 6.750×']
     },
     mechanics: [
       { slug: 'paylines', en: 'Paylines', de: 'Gewinnlinien' },
+      { slug: 'sticky-wilds', en: 'Sticky Wilds', de: 'Sticky Wilds' },
       { slug: 'wilds', en: 'Wild symbols', de: 'Wild-Symbole' },
       { slug: 'multipliers', en: 'Multipliers', de: 'Multiplikatoren' },
       { slug: 'free-spins', en: 'Free spins', de: 'Freispiele' }
@@ -449,8 +450,8 @@ export const slots: SlotRecord[] = [
     ],
     checkedOn: '2026-11-18',
     evidenceNote: {
-      en: 'The game page describes the format, lines and Wild feature; the launch article states the 6,750× potential win. The provider sources reviewed do not state RTP or the exact random free-spin count.',
-      de: 'Die Spieleseite beschreibt Format, Gewinnlinien und Wild-Funktion; der Veröffentlichungsartikel nennt das Gewinnpotenzial von 6.750×. Die geprüften Anbieterquellen nennen weder RTP noch die genaue zufällige Anzahl der Freispiele.'
+      en: 'The game page describes the format, payline count, multipliers on reels 2–4 and sticky-Wild feature; the launch article states the randomly assigned free-spins count and 6,750× potential win. The provider sources reviewed do not state RTP or the exact random free-spin count.',
+      de: 'Die Spieleseite beschreibt Format, Gewinnlinien, Multiplikatoren auf Walze 2–4 und Sticky-Wild-Funktion; der Veröffentlichungsartikel nennt die zufällige Freispiele-Anzahl und das Gewinnpotenzial von 6.750×. Die geprüften Anbieterquellen nennen weder RTP noch die genaue zufällige Anzahl der Freispiele.'
     }
   },
   {
@@ -579,7 +580,8 @@ export const mechanics = [
   { slug: 'rainbow-feature', en: 'Rainbow feature', de: 'Rainbow-Funktion' },
   { slug: 'mystery-scatter', en: 'Mystery Scatter', de: 'Mystery Scatter' },
   { slug: 'symbol-transform', en: 'Symbol transformation', de: 'Symboltransformation' },
-  { slug: 're-triggers', en: 'Retriggers', de: 'Retrigger' }
+  { slug: 're-triggers', en: 'Retriggers', de: 'Retrigger' },
+  { slug: 'sticky-wilds', en: 'Sticky Wilds', de: 'Sticky Wilds' }
 ];
 
 export function getSlot(slug: string): SlotRecord | undefined {

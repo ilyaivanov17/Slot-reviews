@@ -20,7 +20,7 @@ The current draft PR #76 extends the catalogue beyond cards and filter controls.
 
 The catalogue intentionally distinguishes three kinds of number: provider-published RTP references, provider-published game-maths facts (such as hit frequency or paylines), and maximum-win / highest-observed-win / max-exposure metrics. They are separate fields with separate labels. None proves the RTP variant or game build selected by a named casino.
 
-The German local-market cluster is a register snapshot of selected GGL whitelist domains in the virtual-slot category, with the state-specific Schleswig-Holstein online-casino-games entry for drueckglueck.de/casino kept distinct. It is designed for discovery and legal-scope explanation, not for ranking or endorsing operators.
+The German local-market cluster is a register snapshot checked 19 November 2026 of selected GGL whitelist domains in the virtual-slot category, with the state-specific Schleswig-Holstein online-casino-games entry for drueckglueck.de/casino kept distinct. It is designed for discovery and legal-scope explanation, not for ranking or endorsing operators.
 
 ### Release acceptance criteria
 
