@@ -5,8 +5,8 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import SlotDirectory from '../../components/SlotDirectory.astro';
 import '../../styles/slot-database.css';
 import { slots } from '../../data/slots';
----
 const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+---
 <BaseLayout title="Slot Database & Reviews: RTP, Mechanics and Features | Slot Reviews" description="Explore evidence-led slot profiles by game, provider, mechanics and published RTP. Provider data is separated from casino-specific configurations.">
   <SiteHeader active="slots" />
   <main class="slot-page">
