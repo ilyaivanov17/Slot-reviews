@@ -95,8 +95,8 @@ async function page(route, kind, expectedSchema) {
     const evidence = evidenceStart >= 0 && evidenceEnd > evidenceStart ? html.slice(evidenceStart, evidenceEnd) : '';
     if (!evidence || !/href="https?:\/\//i.test(evidence)) errors.push(route + ': primary provider source link is missing');
     if (!/Quelle zuletzt geprüft|Source last checked/.test(evidence)) errors.push(route + ': source check date label is missing');
-    if (!/href="\/providers\//.test(html)) errors.push(route + ': provider profile link is missing');
-    if (!/href="\/mechanics\//.test(html)) errors.push(route + ': mechanic guide links are missing');
+    if (!/href="(?:\/de)?\/providers\//.test(html)) errors.push(route + ': provider profile link is missing');
+    if (!/href="(?:\/de)?\/mechanics\//.test(html)) errors.push(route + ': mechanic guide links are missing');
     if (!/NO GAMEPLAY TEST|KEIN SPIELTEST/.test(html)) errors.push(route + ': source-only review status is not explicit');
   }
 
