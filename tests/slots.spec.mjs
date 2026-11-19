@@ -295,7 +295,7 @@ test.describe('Mechanic guide pages', () => {
       'tumble','multipliers','free-spins','pay-anywhere','wilds','respins','paylines',
       'avalanche','cascades','expanding-symbols','cluster-pays','scatter-pays',
       'feature-collectors','grid-expansion','symbol-upgrades','collectors',
-      'rainbow-feature','mystery-scatter','symbol-transform','re-triggers','sticky-wilds', 'sticky-wilds'
+      'rainbow-feature','mystery-scatter','symbol-transform','re-triggers','sticky-wilds'
     ]) {
       const route = locale === 'de' ? '/de/mechanics/' + mechanic + '/' : '/mechanics/' + mechanic + '/';
       test(route + ' explains the mechanic and links documented game examples', async ({ page }) => {
@@ -341,6 +341,10 @@ test.describe('Responsive slot-first experience', () => {
     '/de/providers/pragmatic-play/',
     '/mechanics/free-spins/',
     '/de/mechanics/free-spins/',
+    '/slot-methodology/',
+    '/de/slot-methodology/',
+    '/mechanics/sticky-wilds/',
+    '/de/mechanics/sticky-wilds/',
     '/markets/germany/virtual-slots/',
     '/de/markets/germany/virtual-slots/'
   ];
