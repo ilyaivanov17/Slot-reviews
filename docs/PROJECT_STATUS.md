@@ -1,6 +1,6 @@
 # Slot Reviews — Live Project Status
 
-**Last verified checkpoint:** 2026-11-19 — PR #78 source correction drafted; Production release blocked pending Cloudflare Preview  
+**Last verified checkpoint:** 2026-11-19 — PR #78 source correction Preview failed; Production release remains blocked  
 **Repository:** `ilyaivanov17/Slot-reviews`  
 **Production:** https://slot-reviews.com  
 **Base branch:** `main`  
@@ -226,11 +226,11 @@ Acceptance:
 
 ## 7. Prioritised next actions
 
-1. **PR #78 — verify Astro frontmatter correction:** inspect its current-head Cloudflare Preview build. If successful, verify all six EN/DE directory routes and JSON-LD before considering further changes.
-2. **Cloudflare failure diagnosis:** if PR #78 still fails, obtain the full log/exit code for that build. The excerpt for Production Build #7be6d333 and the API check summary do not expose the stack trace; do not make another speculative dependency change.
-3. **Independent project validation:** when a local Node 22.23.4 environment is available, run `npm ci`, `npm test`, `git diff --check` on the exact PR head and retain complete outputs. Codespaces is currently unavailable to the owner; do not claim these checks passed.
+1. **Cloudflare failure diagnosis:** obtain the full build output/exit code for failed PR #78 Preview build `27f15847-be4e-4535-a4f8-6bd5d2e27934`. The check-run contains no compiler text, and the owner-provided Production excerpt is truncated; exact root cause remains unknown.
+2. **Inspect additional Astro routes:** continue a source-level pass for declarations or render-time variables outside frontmatter, and inspect the build/sitemap pipeline. Do not infer that the six-page fix resolved the build.
+3. **Independent project validation:** when a local Node 22.23.4 environment is available, run `npm ci`, `npm run check`, `npm run build`, `npm test` and `git diff --check` on the exact PR head and retain complete outputs. Codespaces is currently unavailable to the owner; do not claim these checks passed.
 4. **Preview/live verification:** after a successful Cloudflare Preview, verify EN/DE homepage, catalogue, provider, mechanic and methodology routes, canonical/hreflang, sitemap and responsive presentation. Only then consider a separate Production release.
-5. **PR #77 — Wrangler experiment:** keep it separate and Draft; Wrangler 4.162 did not by itself change the failing Preview result.
+5. **PR #77 — Wrangler experiment:** keep it separate and Draft; Wrangler 4.162 did not change the failing Preview result.
 6. **#52 — runner allocation:** leave CI workflow unchanged; investigation remains parked unless the owner has a usable GitHub support/billing route or a naturally triggered job receives a non-zero runner ID.
 7. Resume #63/#53 Search Console checks and the remaining evidence-led Stage 3 work only after the Production release blocker is resolved.
 
@@ -344,3 +344,12 @@ Keep older material facts when useful, but remove stale claims when new evidence
 - Tests: no Node terminal/Codespaces available; `npm ci`, Astro Check, `npm run build`, sitemap, audits, Playwright and screenshots have not run. A Cloudflare Preview result is pending at this checkpoint.
 - Production: unchanged and still not confirmed updated. Do not merge or deploy until the exact Preview result and route verification are reviewed; arrange independent full tests when a local runtime is available.
 - Next: inspect PR #78 Cloudflare check; if it fails, collect full exception and inspect the next actual failure rather than guessing; if it succeeds, verify EN/DE directory pages and JSON-LD, then run full npm checks in a local Node environment.
+
+
+### 2026-11-19 — PR #78 Cloudflare Preview failure update
+
+- New evidence: Cloudflare Workers Preview build `27f15847-be4e-4535-a4f8-6bd5d2e27934` for PR #78 head `4f3e66ce64016aa61aa9bfc96d946937dff2d0e4` completed as **failure** at 14:01 UTC. The GitHub check summary contains no compiler output/annotations and no Preview URL.
+- Conclusion: moving the six directory-page declarations into Astro frontmatter corrects a real source-scope defect, but does **not** yet establish the cause of or fix the Cloudflare build failure.
+- GitHub Actions jobs `135612233573` and `135612190291` also failed before steps (`steps=[]`, logs `BlobNotFound`); no test commands ran.
+- Keep PR #78 Draft and unmerged. No Production deployment.
+- Next: inspect the full Cloudflare log for build `27f15847-be4e-4535-a4f8-6bd5d2e27934`, continue source inspection only for concrete defects, then use a local Node 22 environment for Astro/build/test validation when available.
