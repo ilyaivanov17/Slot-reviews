@@ -1,12 +1,54 @@
 # Slot Reviews — Project Analysis & Execution Roadmap
 
-**Checkpoint:** 18 November 2026  
+**Checkpoint:** 19 November 2026 — 22 game / 23 mechanic source review  
 **Repository:** `ilyaivanov17/Slot-reviews`  
-**Base branch / baseline commit:** `main` / `aee4f164bfc25d22a08af8d12b6c3dea8ddc7c74`  
+**Base branch / baseline commit:** `main` / `d28c20a08604a50b5d672ba731b0b3732ce87da0`  
 **Production:** https://slot-reviews.com  
-**Primary objective:** build a reliable, useful, evidence-led publication about online casino websites, legal operators, terms, jurisdictional context and player-facing features — not a generic affiliate ranking directory.
+**Primary objective:** build an evidence-led slot database and game-review publication covering real game titles, provider-published RTP, mechanics, features and clearly sourced mathematics; retain casino operators, licensing and market research as a supporting layer — not a generic affiliate ranking directory.
 
 > This roadmap is a planning and prioritisation document. A status of DONE requires verifiable evidence. Historical audit findings, search snippets and connector snapshots are not treated as live proof where their scope or freshness is limited.
+
+## Current product direction — 18 November 2026
+
+The domain and product promise have been realigned toward **slots first, casino operators second**. The existing operator/legal research remains useful and should not be removed, but it is no longer the primary homepage proposition or top-level navigation.
+
+The implementation now introduces 22 source-led game profiles across seven providers: Pragmatic Play, NetEnt, Play'n GO, Relax Gaming, ELK Studios, Push Gaming and Thunderkick, with EN/DE catalogue, game detail, provider and mechanic routes. These are provider-source profiles, not hands-on gameplay reviews. RTP values appear only where the provider page reviewed publishes a number. Where a provider also publishes hit frequency, paylines, bet range, feature-spin count or maximum exposure, the profile records it separately as provider data. Jammin’ Jars explicitly lists 96.83% and 94.25% and says RTP may vary by casino; Starburst, Gonzo's Quest and Pink Elephants have provider-published reference values. None of these values confirms the selected configuration of a named casino until that game build is checked. Do not invent missing RTP, volatility, features, ratings, availability or outcomes.
+
+### Implementation status — bilingual catalogue and topic clusters
+
+The current draft PR #76 extends the catalogue beyond cards and filter controls. It adds 22 source-led game profiles, seven bilingual studio detail pages, 23 bilingual mechanic guides and a separate bilingual slot-review methodology. Studio pages define the current catalogue scope and link official studio sites; mechanic guides explain the rules, identify what to verify in the paytable or game information and cross-link documented example games. The site now has a coherent route and content cluster for each game, provider and mechanic in EN and DE.
+
+The catalogue intentionally distinguishes three kinds of number: provider-published RTP references, provider-published game-maths facts (such as hit frequency or paylines), and maximum-win / highest-observed-win / max-exposure metrics. They are separate fields with separate labels. None proves the RTP variant or game build selected by a named casino.
+
+The German local-market cluster is a register snapshot checked 19 November 2026 of selected GGL whitelist domains in the virtual-slot category, with the state-specific Schleswig-Holstein online-casino-games entry for drueckglueck.de/casino kept distinct. It is designed for discovery and legal-scope explanation, not for ranking or endorsing operators.
+
+### Validation tooling
+
+The standard `npm test` sequence now includes `test:slots`, a post-build integrity audit for the source catalogue and generated EN/DE pages. It verifies game/provider/mechanic counts from source data, unique slugs, evidence fields, linked mechanic examples, page existence, canonical/hreflang, structured data, provider/game card parity and static filter initialization. It complements the Playwright suite; it does not replace visual review or an operator-specific game test.
+
+### Release acceptance criteria
+
+1. Owner-run `npm ci && npm test` passes on the latest PR head, including the new Playwright route, filter, canonical/hreflang and source-status coverage.
+2. Astro build, sitemap generation and project SEO/editorial/CSS audits complete without new errors.
+3. A real Cloudflare Preview/build for the latest PR head succeeds and all EN/DE new routes return the expected pages.
+4. Desktop and narrow mobile layouts are visually inspected for the homepage, catalogue, game detail, provider detail, mechanic guide and GGL market note.
+5. Only after those gates are met should the PR be converted from draft and considered for merge. Production release remains a separate explicit approval.
+
+**Growth sequence:**
+1. Complete owner-run validation and Preview/visual QA for the current 22-game / 7-provider / 23-mechanic bilingual cluster.
+2. Expand the catalogue with further games only when official game pages or rule sheets substantiate the mechanics, math, RTP, volatility and payout facts.
+3. Add genuine hands-on review data for selected operators and specific casino-hosted game builds before any rating or casino-specific RTP claim.
+4. Keep legal/operator research as a distinct supporting layer, preserving separate entity, licence, domain and product scopes.
+5. Use fresh exact-host Search Console query/page data to prioritise new topics; do not claim “pogo-sticking” is a confirmed ranking signal.
+
+This is a controlled product repositioning, not a blanket indexation or Production-release approval. All new routes require successful owner-run tests and a real Cloudflare Preview before merge.
+
+### Local market discovery — German virtual slot domains
+
+To address the high competition around the largest international casino brands, the project now has a first evidence-led German long-tail target: a bilingual register note that identifies selected domains and legal entities in the GGL whitelist's **Virtuelle Automatenspiele** category. It distinguishes recent jollie.de (Aurora Alea A/S, 28 Sep 2026) and spinmodo.de (Modo Operations Limited, 30 Sep 2026) entries from established domain groups under Rootz Limited and Skill On Net Limited. The separate Skill On Net drueckglueck.de/casino online-casino-games entry for Schleswig-Holstein is included as a separate state-specific product category.
+
+The page is not a “best casinos” ranking, an operator review, or proof of availability for every user. Keep legal product categories separate: a virtual-slot entry is not an online-casino/table-games permission. Expand this approach to other local markets only after confirming the relevant regulator's current primary register and the precise licensed product/domain scope.
+
 
 ## 1. Executive decision
 
@@ -332,3 +374,7 @@ Run `npm run build` before the focused Playwright command, then rerun the full s
 - Live Production fetches confirm the contribution calculator on EN/DE bonus guides and the RTP / theoretical-margin calculator on EN/DE RTP guides.
 - The combined feature tree had owner-run full test coverage (174/174 Playwright) and passing Astro / SEO / editorial / CSS / diff checks before merge.
 - Manual screenshot QA at desktop/mobile widths remains unrecorded. GitHub Actions runner-allocation issue remains open in #52.
+
+### Draft implementation
+
+Implementation is tracked in [PR #76](https://github.com/ilyaivanov17/Slot-reviews/pull/76), branch `feat/slot-database-core-2026-11-18`. It remains a draft pending Codespaces `npm ci && npm test`, successful Cloudflare Preview/build diagnostics and bilingual responsive review. No merge or Production deployment has occurred.

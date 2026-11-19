@@ -15,8 +15,9 @@
     "test:seo": "node scripts/audit-seo.mjs",
     "test:css": "node scripts/audit-css.mjs",
     "test:site": "playwright test",
-    "test": "npm run check && npm run build && npm run test:seo && npm run test:editorial && npm run test:css && npm run test:site",
-    "test:editorial": "node scripts/audit-editorial-links.mjs"
+    "test": "npm run check && npm run build && npm run test:seo && npm run test:editorial && npm run test:css && npm run test:slots && npm run test:site",
+    "test:editorial": "node scripts/audit-editorial-links.mjs",
+    "test:slots": "node scripts/audit-slot-database.mjs"
   },
   "dependencies": {
     "astro": "7.4.7",

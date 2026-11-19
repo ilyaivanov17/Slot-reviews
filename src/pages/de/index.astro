@@ -4,7 +4,12 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import HomeRouletteHero from '../../components/HomeRouletteHero.astro';
 import '../../styles/casino-home.css';
+import '../../styles/slot-database.css';
 import { casinos } from '../../data/casinos';
+import { slots } from '../../data/slots';
+import SlotCard from '../../components/SlotCard.astro';
+const featuredSlotSlugs = ['gates-of-olympus', 'sweet-bonanza', 'starburst', 'gonzos-quest', 'the-dog-house', 'big-bass-bonanza'];
+const featuredSlots = slots.filter((slot) => featuredSlotSlugs.includes(slot.slug));
 
 const germanDescriptions: Record<string, string> = {
   '888casino': 'Eine internationale Marke mit unterschiedlichen Betreibergesellschaften und Genehmigungen je nach Markt.',
@@ -17,8 +22,8 @@ const germanDescriptions: Record<string, string> = {
 };
 ---
 <BaseLayout
-  title="Online-Casinos prüfen: Anbieter, Lizenzen & Bedingungen | Slot Reviews"
-  description="Unabhängige Recherche zu Online-Casino-Websites: Betreibergesellschaften, Lizenzregister, Bonusbedingungen, Auszahlungen und Spielerschutz."
+  title="Slot-Datenbank: RTP, Mechaniken und Funktionen | Slot Reviews"
+  description="Entdecken Sie Spielautomaten, Hersteller-RTP, Mechaniken und Funktionen in einer unabhängigen Slot-Datenbank. Casino-spezifische Spielversionen werden von Herstellerangaben getrennt."
   lang="de"
 >
   <div id="top"></div>
@@ -28,12 +33,12 @@ const germanDescriptions: Record<string, string> = {
       <div class="review-hero-grid"></div>
       <div class="wrap review-hero-layout">
         <div class="review-hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> UNABHÄNGIGE RECHERCHE ZU ONLINE-CASINOS</p>
-          <h1>Hinter dem Glanz.<br/><em>Fakten zuerst.</em></h1>
-          <p class="review-hero-lede">Wir prüfen Online-Casino-Websites als Produkte: Wer betreibt sie? Was steht in den Bedingungen? Wie funktionieren Ein- und Auszahlungen? Welche Funktionen bietet die Plattform – und was sollten Nutzer vor einer Anmeldung wissen?</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> UNABHÄNGIGE SLOT-DATENBANK & SPIELPROFILE</p>
+          <h1>Das Spiel verstehen.<br/><em>Mehr als der erste Eindruck.</em></h1>
+          <p class="review-hero-lede">Entdecken Sie konkrete Slots, dokumentierte Spielmechaniken, vom Hersteller veröffentlichte RTP-Werte und Funktionen. Wir trennen offizielle Spielinformationen von nicht verifizierten Casino-Konfigurationen.</p>
           <div class="review-hero-actions">
-            <a class="button button-lime" href="/de/casinos/">Casino-Profile ansehen <span>↗</span></a>
-            <a class="button button-outline" href="/de/compare/">Websites vergleichen <span>↗</span></a>
+            <a class="button button-lime" href="/de/slots/">Slot-Datenbank öffnen <span>↗</span></a>
+            <a class="button button-outline" href="/de/providers/">Spieleentwickler ansehen <span>↗</span></a>
             <a class="button button-outline" href="/de/roulette/">Kostenloses Roulette-Demo testen <span>↗</span></a>
           </div>
           <div class="review-hero-meta"><span>INTERNATIONALE MARKEN</span><i></i><span>MARKTBEZOGENE PRÜFUNGEN</span><i></i><span>KEINE ERFUNDENEN BEWERTUNGEN</span></div>
@@ -41,17 +46,17 @@ const germanDescriptions: Record<string, string> = {
         <div class="review-hero-visual home-hero-art">
           <HomeRouletteHero locale="de" />
           <div class="home-review-card">
-            <div class="home-review-card-head"><span>DER REVIEW-CHECK</span><b>01 — 05</b></div>
-            <div class="home-review-row"><b>01</b><span>Wer betreibt diese Website?</span></div>
-            <div class="home-review-row"><b>02</b><span>Welche Lizenz gilt für genau diese Version?</span></div>
-            <div class="home-review-row"><b>03</b><span>Was sagen die Bonus- und Auszahlungsbedingungen?</span></div>
-            <div class="home-review-row"><b>04</b><span>Welche Spiele und Zahlungsmethoden werden angeboten?</span></div>
-            <div class="home-review-row"><b>05</b><span>Was wurde getestet – und was ist noch ungeklärt?</span></div>
-            <p class="home-review-foot">EIN MARKENNAME IST NOCH KEIN REVIEW.</p>
+            <div class="home-review-card-head"><span>DER SLOT-CHECK</span><b>01 — 05</b></div>
+            <div class="home-review-row"><b>01</b><span>Wer hat diesen Slot entwickelt?</span></div>
+            <div class="home-review-row"><b>02</b><span>Wie sind Raster und Gewinnstruktur aufgebaut?</span></div>
+            <div class="home-review-row"><b>03</b><span>Welche Mechaniken bestimmen die Features?</span></div>
+            <div class="home-review-row"><b>04</b><span>Welchen RTP-Wert veröffentlicht der Anbieter?</span></div>
+            <div class="home-review-row"><b>05</b><span>Was ist dokumentiert – und was bleibt offen?</span></div>
+            <p class="home-review-foot">HERSTELLERDATEN SIND KEIN CASINO-TEST.</p>
           </div>
         </div>
       </div>
-      <div class="wrap review-hero-bottom"><span>CASINO-PROFILE / VERGLEICHE / RATGEBER</span><span>18+ · GLÜCKSSPIEL MIT VERANTWORTUNG</span></div>
+      <div class="wrap review-hero-bottom"><span>SLOT-DATENBANK / ANBIETER / SPIELMECHANIKEN</span><span>18+ · GLÜCKSSPIEL MIT VERANTWORTUNG</span></div>
     </section>
 
     <div class="review-marquee" aria-label="Themen unserer Recherche"><div class="review-marquee-track">
@@ -63,7 +68,7 @@ const germanDescriptions: Record<string, string> = {
       <div class="wrap">
         <div class="review-section-heading"><div><p class="eyebrow">01 / DIGITALE SPIELWELTEN</p><h2 id="de-experience-title">Vier Formate.<br/><em>Ein genauer Blick.</em></h2></div><p>Slots, Live-Tische, Sportwetten und schnelle Runden unterscheiden sich in Ablauf und Regeln. Wir erklären die Formate – und prüfen die Bedingungen hinter der Oberfläche.</p></div>
         <div class="experience-grid">
-          <a class="experience-card experience-slots" data-experience-card href="/de/casinos/" aria-label="Casino-Profile ansehen"><div class="experience-card-top"><span>01 / SLOTS</span><span>REELS & BONUSRUNDE</span></div><div class="experience-art slots-art" aria-hidden="true"><img class="experience-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async"/></div><div class="experience-card-copy"><h3>Slots & Sofortspiele</h3><p>Spielmechanik, Bonusfunktionen und Volatilität – erklärt, ohne daraus ein Gewinnversprechen zu machen.</p><span class="experience-card-open">CASINO-PROFILE ANSEHEN <b>↗</b></span></div></a>
+          <a class="experience-card experience-slots" data-experience-card href="/de/slots/" aria-label="Slot-Datenbank ansehen"><div class="experience-card-top"><span>01 / SLOTS</span><span>REELS & BONUSRUNDE</span></div><div class="experience-art slots-art" aria-hidden="true"><img class="experience-photo" src="https://images.pexels.com/photos/7594128/pexels-photo-7594128.jpeg?cs=srgb&amp;dl=pexels-pavel-danilyuk-7594128.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async"/></div><div class="experience-card-copy"><h3>Slots & Sofortspiele</h3><p>Spielmechanik, Bonusfunktionen und Volatilität – erklärt, ohne daraus ein Gewinnversprechen zu machen.</p><span class="experience-card-open">SLOT-DATENBANK ÖFFNEN <b>↗</b></span></div></a>
           <a class="experience-card experience-live" data-experience-card href="/de/casinos/" aria-label="Live-Casino-Profile ansehen"><div class="experience-card-top"><span>02 / LIVE-CASINO</span><span>AM SPIELTISCH</span></div><div class="experience-art live-art" aria-hidden="true"><img class="experience-photo" src="https://images.pexels.com/photos/6664144/pexels-photo-6664144.jpeg?cs=srgb&amp;dl=pexels-shvetsa-6664144.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async"/></div><div class="experience-card-copy"><h3>Live-Casino & Tischspiele</h3><p>Spielregeln, Dealer-Formate, Studios und die Details, die das Live-Angebot prägen.</p><span class="experience-card-open">CASINO-PROFILE ANSEHEN <b>↗</b></span></div></a>
           <a class="experience-card experience-sports" data-experience-card href="/de/casinos/" aria-label="Profile mit Sportwetten ansehen"><div class="experience-card-top"><span>03 / SPORTWETTEN</span><span>LIVE-MÄRKTE</span></div><div class="experience-art sports-art" aria-hidden="true"><img class="experience-photo" src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?cs=srgb&amp;dl=pexels-siarhei-nester-318033361-28827841.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async"/></div><div class="experience-card-copy"><h3>Sportwetten & Live-Märkte</h3><p>Sportangebot, Wettmärkte, Live-Funktionen und Regeln für Abrechnung und Limits.</p><span class="experience-card-open">CASINO-PROFILE ANSEHEN <b>↗</b></span></div></a>
           <a class="experience-card experience-crash" data-experience-card href="/de/casinos/" aria-label="Profile mit Arcade-Spielen ansehen"><div class="experience-card-top"><span>04 / ARCADE</span><span>KURZE SPIELRUNDEN</span></div><div class="experience-art crash-art" aria-hidden="true"><img class="experience-photo" src="https://images.pexels.com/photos/9072202/pexels-photo-9072202.jpeg?cs=srgb&amp;dl=pexels-yankrukov-9072202.jpg&amp;fm=jpg" alt="" loading="lazy" decoding="async"/></div><div class="experience-card-copy"><h3>Crash-, Arcade- & Quick-Play-Spiele</h3><p>Schnelle Runden brauchen klare Regeln, nachvollziehbare Historien und sinnvolle Grenzen.</p><span class="experience-card-open">CASINO-PROFILE ANSEHEN <b>↗</b></span></div></a>
@@ -72,10 +77,16 @@ const germanDescriptions: Record<string, string> = {
       </div>
     </section>
 
+    <section class="slot-home-featured"><div class="wrap">
+      <div class="slot-home-featured__heading"><div><p class="eyebrow">01 / SLOT-DATENBANK</p><h2>Spielprofile.<br/><em>Quellen zuerst.</em></h2></div><div><p>Beginnen Sie mit konkreten Spielen und entdecken Sie Mechaniken, Spielmathematik und tatsächlich veröffentlichte Herstellerangaben. Fehlende Daten bleiben sichtbar, statt geschätzt zu werden.</p><a href="/de/slots/">Alle Slot-Profile ansehen ↗</a></div></div>
+      <div class="slot-card-grid">{featuredSlots.map((slot) => <SlotCard slot={slot} locale="de" />)}</div>
+      <div class="slot-home-featured__links"><a href="/de/providers/">Spieleentwickler ansehen ↗</a><a href="/de/mechanics/">Spielmechaniken entdecken ↗</a></div>
+    </div></section>
+
     <section class="review-featured section-light"><div class="wrap">
-      <div class="review-section-heading"><div><p class="eyebrow light-eyebrow">02 / UNSERE DATENBANK</p><h2>Casino-Profile.<br/><em>Fakten zuerst.</em></h2></div><p>Die ersten Profile beruhen auf öffentlich zugänglichen Unternehmens-, Lizenz- und Vertragsinformationen. Es handelt sich um Rechercheeinträge – nicht um bezahlte Ranglisten oder abgeschlossene Praxistests.</p></div>
+      <div class="review-section-heading"><div><p class="eyebrow light-eyebrow">02 / UNSERE DATENBANK</p><h2>Betreiber und Lizenzen.<br/><em>Die ergänzende Ebene.</em></h2></div><p>Die ersten Profile beruhen auf öffentlich zugänglichen Unternehmens-, Lizenz- und Vertragsinformationen. Es handelt sich um Rechercheeinträge – nicht um bezahlte Ranglisten oder abgeschlossene Praxistests.</p></div>
       <div class="review-card-grid">
-        {casinos.map((casino,index) => <a class="review-casino-card" href={`/de/casinos/${casino.slug}/`}><span class="review-card-index">ANBIETERPROFIL · 0{index+1}</span><span class="review-card-monogram">{casino.name.slice(0,1).toUpperCase()}</span><h3>{casino.name}</h3><p>{germanDescriptions[casino.slug] ?? 'Öffentlich dokumentierte Angaben zu Unternehmen, Lizenz und Website.'}</p><span class="review-card-status">QUELLENRECHERCHE · NOCH NICHT BEWERTET</span><div class="review-card-bottom"><span>GEPRÜFT: {casino.lastChecked}</span><span>PROFIL ÖFFNEN</span></div></a>)}
+        {casinos.map((casino,index) => <a class="review-casino-card" href={`/de/casinos/${casino.slug}/`}><span class="review-card-index">ANBIETERPROFIL · 0{index+1}</span><span class="review-card-monogram">{casino.name.slice(0,1).toUpperCase()}</span><h3>{casino.name}</h3><p>{germanDescriptions[casino.slug] ?? 'Öffentlich dokumentierte Angaben zu Unternehmen, Lizenz und Website.'}</p><span class="review-card-status">QUELLENRECHERCHE · PRAXISTEST AUSSTEHEND</span><div class="review-card-bottom"><span>GEPRÜFT: {casino.lastChecked}</span><span>PROFIL ÖFFNEN</span></div></a>)}
       </div>
       <p class="directory-disclaimer">Eine Lizenz oder ein Unternehmenseintrag ist keine Qualitätsbewertung. Wir vergeben keine Punktzahl, solange dafür nicht genügend aktuelle und dokumentierte Produkttests vorliegen.</p>
     </div></section>

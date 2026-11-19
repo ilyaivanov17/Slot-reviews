@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import TaxonomyDirectory from '../../../components/TaxonomyDirectory.astro';
+import '../../../styles/slot-database.css';
+import { providers } from '../../../data/slots';
+---
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+const providerList = providers;
+<BaseLayout title="Slot-Anbieter: Spieleentwickler und Slot-Profile | Slot Reviews" description="Entdecken Sie Slot-Entwickler und Studios sowie quellenbasierte Profile ihrer Spiele." lang="de">
+  <SiteHeader active="providers" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <header class="slot-page__intro"><p class="slot-eyebrow">SPIELEENTWICKLER</p><h1>Die Studios hinter den Spielen.</h1><p>Entdecken Sie Entwicklerstudios und die Spiele in unserer Datenbank. Ein Anbieterprofil ist eine Quellenübersicht, keine Empfehlung und keine Aussage zur Verfügbarkeit in einem Casino.</p><nav class="slot-page__subnav" aria-label="Bereiche der Slot-Datenbank"><a href="/de/slots/">Alle Slots</a><a href="/de/providers/">Anbieter</a><a href="/de/mechanics/">Mechaniken</a></nav></header>
+    <TaxonomyDirectory kind="providers" locale="de" />
+  </div></main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Slot-Anbieter und Spieleentwickler',
+    url: canonicalUrl,
+    inLanguage: 'de',
+    mainEntity: { '@type': 'ItemList', numberOfItems: providerList.length, itemListElement: providerList.map((provider, index) => ({ '@type': 'ListItem', position: index + 1, name: provider.name, url: new URL('/de/providers/' + provider.slug + '/', 'https://slot-reviews.com').href })) }
+  })} />
+</BaseLayout>

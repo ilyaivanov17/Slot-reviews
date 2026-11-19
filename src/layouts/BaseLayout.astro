@@ -11,8 +11,8 @@ interface Props {
   lang?: string;
 }
 const {
-  title = 'Slot Reviews — Online Casino Website Reviews',
-  description = 'Independent online casino website reviews, comparisons and practical guides. Research the operator, terms, payments and player protections.',
+  title = 'Slot Reviews — Slot Database, Game Mechanics & RTP',
+  description = 'Independent slot database and game research. Explore provider-sourced information about RTP, mechanics and features, with casino-specific configurations clearly distinguished.',
   image = '/social-card.svg',
   noindex = false,
   lang = getLocaleFromPath(Astro.url.pathname)
@@ -27,8 +27,8 @@ const localeAlternates: LocaleEdition[] = !noindex && hasLocaleRoute(cleanPath)
 const englishAlternate = new URL(cleanPath, 'https://slot-reviews.com').toString();
 const ogLocale: Record<string, string> = { en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' };
 const organizationDescription: Record<string, string> = {
-  en: 'Independent online casino website reviews and comparisons.',
-  de: 'Unabhängige Recherche und Einordnung von Online-Casino-Websites.',
+  en: 'Independent slot database and game research, with provider-sourced mechanics and game information.',
+  de: 'Unabhängige Slot-Datenbank und Spielrecherche mit Mechaniken und Informationen aus Herstellerquellen.',
   es: 'Investigación independiente y análisis de sitios web de casinos en línea.',
   fr: 'Recherche indépendante et analyse de sites de casino en ligne.'
 };

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SlotProfile from '../../components/SlotProfile.astro';
+import { slots } from '../../data/slots';
+import '../../styles/slot-database.css';
+export function getStaticPaths() {
+  return slots.map((slot) => ({ params: { slug: slot.slug }, props: { slot } }));
+}
+const { slot } = Astro.props;
+const description = 'Provider-sourced profile of ' + slot.name + ' by ' + slot.provider + ': game format, mechanics, published RTP data and evidence limitations.';
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+---
+<BaseLayout title={slot.name + ' Slot Profile: RTP, Features & Mechanics | Slot Reviews'} description={description}>
+  <SiteHeader active="slots" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <SlotProfile slot={slot} locale="en" />
+  </div></main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: slot.name + ' slot profile',
+    description,
+    dateModified: slot.checkedOn,
+    inLanguage: 'en',
+    mainEntityOfPage: canonicalUrl,
+    publisher: { '@type': 'Organization', name: 'Slot Reviews', url: 'https://slot-reviews.com' },
+    about: { '@type': 'VideoGame', name: slot.name, gamePlatform: 'Online slot game', creator: { '@type': 'Organization', name: slot.provider } }
+  })} />
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import TaxonomyDirectory from '../../../components/TaxonomyDirectory.astro';
+import '../../../styles/slot-database.css';
+import { mechanics, slots } from '../../../data/slots';
+---
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+const activeMechanics = mechanics.filter((item) => slots.some((slot) => slot.mechanics.some((mechanic) => mechanic.slug === item.slug)));
+<BaseLayout title="Slot-Mechaniken erklärt: Features, Kaskaden, Wilds | Slot Reviews" description="Durchsuchen Sie dokumentierte Slot-Mechaniken und finden Sie Spiele mit Kaskaden, Multiplikatoren, Freispielen, Wilds und Cluster-Gewinnen." lang="de">
+  <SiteHeader active="mechanics" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <header class="slot-page__intro"><p class="slot-eyebrow">SPIELMECHANIKEN</p><h1>Funktionen besser verstehen.</h1><p>Mechaniken werden anhand von Herstellerinformationen beschrieben. Ähnliche Begriffe bedeuten nicht, dass zwei Spiele dieselben Regeln, dieselbe Volatilität oder dieselben Gewinnchancen haben.</p><nav class="slot-page__subnav" aria-label="Bereiche der Slot-Datenbank"><a href="/de/slots/">Alle Slots</a><a href="/de/providers/">Anbieter</a><a href="/de/mechanics/">Mechaniken</a></nav></header>
+    <TaxonomyDirectory kind="mechanics" locale="de" />
+  </div></main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Slot-Spielmechaniken',
+    url: canonicalUrl,
+    inLanguage: 'de',
+    mainEntity: { '@type': 'ItemList', numberOfItems: activeMechanics.length, itemListElement: activeMechanics.map((mechanic, index) => ({ '@type': 'ListItem', position: index + 1, name: mechanic.de, url: new URL('/de/mechanics/' + mechanic.slug + '/', 'https://slot-reviews.com').href })) }
+  })} />
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SlotDirectory from '../../components/SlotDirectory.astro';
+import '../../styles/slot-database.css';
+import { slots } from '../../data/slots';
+---
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+<BaseLayout title="Slot Database & Reviews: RTP, Mechanics and Features | Slot Reviews" description="Explore evidence-led slot profiles by game, provider, mechanics and published RTP. Provider data is separated from casino-specific configurations.">
+  <SiteHeader active="slots" />
+  <main class="slot-page">
+    <div class="slot-page__wrap">
+      <header class="slot-page__intro">
+        <p class="slot-eyebrow">INDEPENDENT SLOT DATABASE</p>
+        <h1>Real games.<br/>The details behind the reels.</h1>
+        <p>Explore named slot games, published mechanics and provider documentation. We distinguish provider-stated figures from casino-specific settings and clearly mark what has not been independently tested.</p>
+        <nav class="slot-page__subnav" aria-label="Slot database sections">
+          <a href="/slots/">All slots</a><a href="/providers/">Game providers</a><a href="/mechanics/">Mechanics</a><a href="/casinos/">Casino profiles</a>
+        </nav>
+      </header>
+      <SlotDirectory locale="en" />
+    </div>
+  </main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Slot database',
+    url: canonicalUrl,
+    inLanguage: 'en',
+    mainEntity: { '@type': 'ItemList', numberOfItems: slots.length, itemListElement: slots.map((slot, index) => ({ '@type': 'ListItem', position: index + 1, name: slot.name, url: new URL('/slots/' + slot.slug + '/', 'https://slot-reviews.com').href })) }
+  })} />
+</BaseLayout>

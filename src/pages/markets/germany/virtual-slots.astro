@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import '../../../styles/slot-database.css';
+const checkedOn = '19 November 2026';
+---
+<BaseLayout title="German Virtual Slot Sites: GGL Whitelist Domains | Slot Reviews" description="A source-led snapshot of selected German virtual-slot domains in the GGL whitelist, with listed legal entities, product categories and register dates. Not a casino ranking.">
+  <SiteHeader active="markets" />
+  <main class="slot-page">
+    <div class="slot-page__wrap">
+      <header class="slot-page__intro">
+        <p class="slot-eyebrow">GERMANY / LOCAL MARKET RESEARCH</p>
+        <h1>German virtual slot sites in the GGL whitelist.</h1>
+        <p>Selected German domains listed by the regulator for virtual slot games, including a more recent entry and several smaller brand domains. Each row is tied to the legal entity and product category shown in the official register.</p>
+        <nav class="slot-page__subnav" aria-label="Related research">
+          <a href="/markets/germany/">Germany Market Explorer</a><a href="/casinos/">Casino profiles</a><a href="/slots/">Slot database</a>
+        </nav>
+      </header>
+      <section class="ggl-brand-note">
+        <p><strong>Register snapshot checked:</strong> {checkedOn} · <strong>Scope:</strong> GGL whitelist category “Virtuelle Automatenspiele”.</p>
+        <p>The GGL whitelist page reviewed was last updated on 15 November 2026; this page was checked on 18 November 2026. The first-permission dates below are those displayed in the register. They are not claims about brand launch, current terms or user-specific access.</p>
+      </section>
+      <div class="ggl-brand-groups">
+        <article class="ggl-brand-group">
+          <div><span>NEWER REGISTER ENTRY · 30 SEP 2026</span><h2>spinmodo.de</h2><p>Legal entity: Modo Operations Limited</p></div>
+          <dl><div><dt>Product category</dt><dd>Virtual slot games</dd></div><div><dt>First permission date</dt><dd>30 September 2026</dd></div></dl>
+          <a href="https://www.spinmodo.de/" target="_blank" rel="noopener noreferrer">Visit the listed domain ↗</a>
+        </article>
+        <article class="ggl-brand-group">
+          <div><span>REGISTER ENTRY · 28 SEP 2026</span><h2>jollie.de</h2><p>Legal entity: Aurora Alea A/S</p></div>
+          <dl><div><dt>Product category</dt><dd>Virtual slot games</dd></div><div><dt>First permission date</dt><dd>28 September 2026</dd></div></dl>
+          <a href="https://www.jollie.de/" target="_blank" rel="noopener noreferrer">Visit the listed domain ↗</a>
+        </article>
+        <article class="ggl-brand-group">
+          <div><span>ROOTZ LIMITED</span><h2>Spinz and Wildz domains</h2><p>Legal entity: Rootz Limited</p></div>
+          <dl><div><dt>Listed domains</dt><dd>spinz.de · wildz.de</dd></div><div><dt>Product category</dt><dd>Virtual slot games</dd></div><div><dt>First permission date</dt><dd>15 September 2022</dd></div></dl>
+          <p><a href="https://www.spinz.de/" target="_blank" rel="noopener noreferrer">spinz.de ↗</a> · <a href="https://www.wildz.de/" target="_blank" rel="noopener noreferrer">wildz.de ↗</a></p>
+        </article>
+        <article class="ggl-brand-group">
+          <div><span>SKILL ON NET LIMITED</span><h2>Smaller brand domains</h2><p>Legal entity: Skill On Net Limited</p></div>
+          <dl><div><dt>Examples listed</dt><dd>44-aces.de · ahtigames.de · bacanaplay.de · knight-slots.de · lordping.de · luckylouis.de</dd></div><div><dt>Product category</dt><dd>Virtual slot games</dd></div><div><dt>Dates displayed in the register</dt><dd>29 December 2022 and 31 March 2025</dd></div></dl>
+          <p><a href="https://www.44-aces.de/" target="_blank" rel="noopener noreferrer">44-aces.de ↗</a> · <a href="https://www.knight-slots.de/" target="_blank" rel="noopener noreferrer">knight-slots.de ↗</a> · <a href="https://www.lordping.de/" target="_blank" rel="noopener noreferrer">lordping.de ↗</a> · <a href="https://www.luckylouis.de/" target="_blank" rel="noopener noreferrer">luckylouis.de ↗</a></p>
+        </article>
+      </div>
+      <section class="ggl-brand-caveats">
+        <h2>One legal entity can appear under more than one product category</h2>
+        <p>The same GGL whitelist separately lists <strong>drueckglueck.de/casino</strong> for online-casino games in Schleswig-Holstein, under the state gambling authority, with a first permission date of 18 September 2024. That is a separate, state-specific entry from Skill On Net Limited’s virtual-slot domains listed by the GGL. Do not treat one category, domain path or territory as covering another.</p>
+        <p><a href="https://www.drueckglueck.de/casino" target="_blank" rel="noopener noreferrer">drueckglueck.de/casino ↗</a></p>
+        <h2>Duplicate Skill On Net records need careful reading</h2>
+        <p>The live whitelist page renders the same Skill On Net virtual-slot domains in two separate blocks: one displays 29 December 2022 and another displays 31 March 2025 as the first-permission date. The page does not explain the relationship between these duplicate records. We therefore report both displayed dates and do not infer whether the later block is a renewal, replacement or another record.</p>
+        <h2>What this register entry does — and does not — tell you</h2>
+        <ul>
+          <li>It is evidence that the named entity/domain appears under the virtual slot-games category in the regulator’s whitelist snapshot checked above.</li>
+          <li>It is not a rating, endorsement, hands-on review, confirmation of current availability for a particular person, or verification of bonus, withdrawal, RTP or support terms.</li>
+          <li>It does not establish permission for online-casino table games. The GGL explains that online-casino games are handled by the relevant state authorities; those permissions are a separate product and jurisdictional question.</li>
+          <li>Domains and permissions can change. Check the current regulator entry and the exact domain before relying on this snapshot.</li>
+        </ul>
+        <p><a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/uebersicht-erlaubter-anbieter-whitelist" target="_blank" rel="noopener noreferrer">Official GGL whitelist — source for entities, domains, categories and dates ↗</a></p>
+        <p><a href="https://www.gluecksspiel-behoerde.de/de/fuer-spielende/informationen-fuer-spielende-faqs/faq-was-sind-legale-online-casinos-in-deutschland" target="_blank" rel="noopener noreferrer">GGL FAQ — separate authority for online-casino games ↗</a></p>
+      </section>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

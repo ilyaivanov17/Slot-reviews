@@ -1,0 +1,65 @@
+---
+import type { ProviderRecord, SlotRecord } from '../data/slots';
+import SlotCard from './SlotCard.astro';
+import { localePath, type PublishedLocaleCode } from '../i18n/locales';
+interface Props { provider: ProviderRecord; games: SlotRecord[]; locale?: PublishedLocaleCode; }
+const { provider, games, locale = 'en' } = Astro.props;
+const de = locale === 'de';
+const copy = de ? {
+  back: 'Zurück zu allen Spieleentwicklern',
+  eyebrow: 'STUDIO-PROFIL',
+  title: 'Spiele in unserem Katalog',
+  scope: 'Umfang dieses Profils',
+  scopeLead: 'Was diese Seite abdeckt',
+  scopeBody: 'Dieses Profil umfasst nur die Spiele, die aktuell in unserer Datenbank dokumentiert sind. Es ist keine vollständige Liste des Spielekatalogs des Studios und keine Empfehlung des Anbieters.',
+  official: 'Offizielle Website des Studios',
+  count: 'Spieleprofile',
+  method: 'Quellen- und Bewertungsstandard',
+  methodBody: 'Spielmechaniken, RTP, Volatilität und Gewinnangaben werden nur dann aufgenommen, wenn die geprüfte Primärquelle des Spieleherstellers sie nennt. Anbieterangaben bestätigen nicht automatisch die in einem bestimmten Casino verwendete Spielversion.',
+  noGames: 'Derzeit sind keine Spiele dieses Studios im Katalog eingetragen.',
+  catalogue: 'Alle Einträge ansehen',
+  mechanics: 'Spielmechaniken'
+} : {
+  back: 'Back to all game providers',
+  eyebrow: 'PROVIDER PROFILE',
+  title: 'Games in our catalogue',
+  scope: 'Scope of this profile',
+  scopeLead: 'What this page covers',
+  scopeBody: 'This profile covers only the titles currently documented in our database. It is not a complete list of the studio’s catalogue and is not an endorsement of the provider.',
+  official: 'Official studio website',
+  count: 'game profiles',
+  method: 'Evidence and review standard',
+  methodBody: 'Mechanics, RTP, volatility and win figures are included only when stated by the game provider’s reviewed primary source. Provider information does not automatically confirm the game version or configuration used by a particular casino.',
+  noGames: 'There are currently no games from this studio in the catalogue.',
+  catalogue: 'Browse all entries',
+  mechanics: 'Game mechanics'
+};
+---
+<article class="slot-taxonomy-detail provider-detail">
+  <a class="slot-profile__back" href={localePath('/providers/', locale)}>← {copy.back}</a>
+  <header class="slot-taxonomy-detail__hero">
+    <p class="slot-eyebrow">{copy.eyebrow} / {provider.slug.toUpperCase()}</p>
+    <h1>{provider.name}</h1>
+    <p>{de ? provider.summary.de : provider.summary.en}</p>
+    <div class="slot-taxonomy-detail__actions">
+      <a class="slot-taxonomy-detail__primary" href={provider.websiteUrl} target="_blank" rel="noopener noreferrer">{copy.official} ↗</a>
+      <a href={localePath('/slots/', locale) + '?provider=' + provider.slug}>{copy.catalogue} ↗</a>
+    </div>
+  </header>
+  <section class="slot-taxonomy-detail__stats">
+    <article><span>{copy.count.toUpperCase()}</span><strong>{games.length}</strong></article>
+    <article><span>{copy.scope.toUpperCase()}</span><strong>{de ? 'Ausgewählte Titel' : 'Selected titles'}</strong></article>
+    <article><span>{copy.method.toUpperCase()}</span><strong>{de ? 'Primärquellen' : 'Primary sources'}</strong></article>
+  </section>
+  <section class="slot-taxonomy-detail__section">
+    <div class="slot-taxonomy-detail__section-heading">
+      <div><p class="slot-eyebrow">{de ? '01 / KATALOG' : '01 / CATALOGUE'}</p><h2>{copy.title}</h2></div>
+      <p>{games.length} {copy.count}</p>
+    </div>
+    {games.length > 0 ? <div class="slot-card-grid">{games.map((slot) => <SlotCard slot={slot} locale={locale} />)}</div> : <p class="slot-directory__empty">{copy.noGames}</p>}
+  </section>
+  <section class="slot-taxonomy-detail__notes">
+    <div><h2>{copy.scopeLead}</h2><p>{de ? provider.scopeNote.de : provider.scopeNote.en}</p><p>{copy.scopeBody}</p></div>
+    <div><h2>{copy.method}</h2><p>{copy.methodBody}</p></div>
+  </section>
+</article>

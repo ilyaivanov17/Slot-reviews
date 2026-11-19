@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import ProviderProfile from '../../../components/ProviderProfile.astro';
+import { providers, getProviderSlots } from '../../../data/slots';
+import '../../../styles/slot-database.css';
+
+export function getStaticPaths() {
+  return providers.map((provider) => ({
+    params: { slug: provider.slug },
+    props: { provider, games: getProviderSlots(provider.slug) }
+  }));
+}
+
+const { provider, games } = Astro.props;
+const description = provider.summary.de + ' ' + provider.scopeNote.de;
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+
+---
+<BaseLayout title={provider.name + ' Slot-Spiele & Anbieterprofil | Slot Reviews'} description={description} lang="de">
+  <SiteHeader active="providers" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <ProviderProfile provider={provider} games={games} locale="de" />
+  </div></main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: provider.name + ' Slot-Spielprofile',
+    description,
+    url: canonicalUrl,
+    inLanguage: 'de',
+    isPartOf: { '@type': 'WebSite', name: 'Slot Reviews', url: 'https://slot-reviews.com' },
+    about: { '@type': 'Organization', name: provider.name, url: provider.websiteUrl },
+    mainEntity: { '@type': 'ItemList', numberOfItems: games.length, itemListElement: games.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.name, url: new URL('/de/slots/' + game.slug + '/', 'https://slot-reviews.com').href })) }
+  })} />
+</BaseLayout>

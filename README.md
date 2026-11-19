@@ -1,14 +1,17 @@
 # Slot Reviews
 
-International editorial publication reviewing online casino websites, operating companies, product terms and player-facing features.
+Independent slot database and game-research publication. The primary focus is real game titles, provider-published game data, RTP references, mechanics and transparent source records. Casino operators, licences, terms and local market research remain a supporting section rather than the main product.
 
 ## Product structure
 
-- Casino reviews: one profile per brand / website, with exact operator, source links and review status.
+- Slot database: 22 source-led game profiles across seven studios, with bilingual EN/DE catalogue and game detail pages.
+- Game mechanics: 23 bilingual guides explaining game rules, feature terminology and what readers should verify in a paytable or information panel.
+- Provider profiles: a scoped index of the seven studios represented in the catalogue. These are selected game profiles, not claims of a complete provider portfolio.
+- Slot review methodology: separates provider-published information, operator-displayed game configurations and hands-on usability checks. RTP, hit frequency, volatility, maximum win, observed wins and max exposure are treated as different data points.
+- Casino reviews: supporting profiles for brands and websites, with exact operator, licence, source links and review status.
 - Comparison: side-by-side comparison of casino websites and review evidence.
-- Guides: practical explanations about operator identity, licences, bonus terms and withdrawals.
-- Methodology: transparent review criteria, testing requirements and commercial disclosure.
-- Market Explorers: dated, source-linked comparisons of exact domains and regulator-recorded activities for the seven directory profiles in Germany (GGL) and Great Britain (UKGC). Both markets use a shared schema and bilingual rendering; see `docs/market-data-policy.md`.
+- Guides: practical explanations about operator identity, licences, bonus terms, withdrawals and game mathematics.
+- Market Explorers: dated, source-linked comparisons of exact domains and regulator-recorded activities for Germany (GGL) and Great Britain (UKGC). Both markets use a shared schema and bilingual rendering; see `docs/market-data-policy.md`.
 - Language editions are separate editorial publications, not country landing pages. English remains at the existing root URLs; the authored German edition lives under `/de/`. Spanish (`/es/`) and French (`/fr/`) are planned and must not be exposed as published until their content is translated and reviewed.
 - Each published translation has its own canonical URL and reciprocal `hreflang` metadata. The language switcher is only enabled for editions and pages that actually exist.
 - Casino operator, regulator, licensing, availability and safer-play details remain market-specific within each language edition. Translation does not imply local authorisation or availability.
@@ -38,6 +41,7 @@ npm ci
 npm run dev
 npm run check
 npm run build
+npm run test:slots
 ```
 
 Use `npm ci` for clean, reproducible installs. When changing dependencies, update both `package.json` and `package-lock.json` and commit them together.

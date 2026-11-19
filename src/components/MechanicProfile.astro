@@ -1,0 +1,68 @@
+---
+import type { MechanicGuide } from '../data/slot-taxonomy';
+import type { SlotRecord } from '../data/slots';
+import SlotCard from './SlotCard.astro';
+import { localePath, type PublishedLocaleCode } from '../i18n/locales';
+interface Props { guide: MechanicGuide; games: SlotRecord[]; locale?: PublishedLocaleCode; }
+const { guide, games, locale = 'en' } = Astro.props;
+const de = locale === 'de';
+const copy = de ? {
+  back: 'Zurück zu allen Spielmechaniken',
+  eyebrow: 'MECHANIK-LEITFADEN',
+  examples: 'Spiele in unserem Katalog',
+  checks: 'Was Sie in den Spielregeln prüfen sollten',
+  scope: 'Spielregeln unterscheiden sich je nach Titel',
+  scopeBody: 'Der Mechanikname beschreibt nur eine allgemeine Funktion. Aus der gleichen Bezeichnung lassen sich weder identische Regeln noch RTP, Volatilität, Trefferhäufigkeit oder Gewinnwahrscheinlichkeiten ableiten. Öffnen Sie das jeweilige Spielprofil und die dort verlinkte Herstellerquelle.',
+  none: 'Derzeit sind keine Spiele mit dieser Mechanik im Katalog dokumentiert.',
+  count: 'Spieleprofile',
+  method: 'Redaktioneller Hinweis',
+  methodBody: 'Wir erklären die Mechanik anhand der öffentlich dokumentierten Spiele in unserem Katalog. Wo die Primärquelle keine Detailregel oder Kennzahl nennt, ergänzen wir keine Vermutung.'
+} : {
+  back: 'Back to all game mechanics',
+  eyebrow: 'MECHANIC GUIDE',
+  examples: 'Games in our catalogue',
+  checks: 'What to check in the game rules',
+  scope: 'Rules vary by title',
+  scopeBody: 'A mechanic name describes a general feature only. The same label does not imply identical rules, RTP, volatility, hit frequency or win probability. Open each game profile and the linked provider source for the exact implementation.',
+  none: 'There are currently no games with this mechanic documented in the catalogue.',
+  count: 'game profiles',
+  method: 'Editorial note',
+  methodBody: 'This guide explains the mechanic using the publicly documented titles in our catalogue. Where the primary source does not state a detailed rule or figure, we do not fill the gap with an assumption.'
+};
+---
+<article class="slot-taxonomy-detail mechanic-detail">
+  <a class="slot-profile__back" href={localePath('/mechanics/', locale)}>← {copy.back}</a>
+  <header class="slot-taxonomy-detail__hero">
+    <p class="slot-eyebrow">{copy.eyebrow} / {guide.slug.toUpperCase()}</p>
+    <h1>{de ? guide.name.de : guide.name.en}</h1>
+    <p>{de ? guide.summary.de : guide.summary.en}</p>
+    <div class="slot-taxonomy-detail__actions">
+      <a class="slot-taxonomy-detail__primary" href={localePath('/slots/', locale) + '?mechanic=' + guide.slug}>{de ? 'Passende Spiele filtern' : 'Filter matching games'} ↗</a>
+      <a href={localePath('/slots/', locale)}>{de ? 'Zur Slot-Datenbank' : 'Open slot database'} ↗</a>
+    </div>
+  </header>
+  <section class="slot-taxonomy-detail__section mechanic-detail__explanation">
+    <p class="slot-eyebrow">{de ? '01 / FUNKTIONSWEISE' : '01 / HOW IT WORKS'}</p>
+    <h2>{de ? 'Wie diese Mechanik funktioniert' : 'How this mechanic works'}</h2>
+    {(de ? guide.explanation.de : guide.explanation.en).map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+  <section class="slot-taxonomy-detail__notes mechanic-detail__notes">
+    <div>
+      <h2>{copy.checks}</h2>
+      <ul>{(de ? guide.checks.de : guide.checks.en).map((item) => <li>{item}</li>)}</ul>
+    </div>
+    <div>
+      <h2>{copy.scope}</h2>
+      <p>{copy.scopeBody}</p>
+      <h3>{copy.method}</h3>
+      <p>{copy.methodBody}</p>
+    </div>
+  </section>
+  <section class="slot-taxonomy-detail__section">
+    <div class="slot-taxonomy-detail__section-heading">
+      <div><p class="slot-eyebrow">{de ? '02 / BEISPIELE' : '02 / EXAMPLES'}</p><h2>{copy.examples}</h2></div>
+      <p>{games.length} {copy.count}</p>
+    </div>
+    {games.length > 0 ? <div class="slot-card-grid">{games.map((slot) => <SlotCard slot={slot} locale={locale} />)}</div> : <p class="slot-directory__empty">{copy.none}</p>}
+  </section>
+</article>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import TaxonomyDirectory from '../../components/TaxonomyDirectory.astro';
+import '../../styles/slot-database.css';
+import { mechanics, slots } from '../../data/slots';
+---
+const canonicalUrl = new URL(Astro.url.pathname, 'https://slot-reviews.com').href;
+const activeMechanics = mechanics.filter((item) => slots.some((slot) => slot.mechanics.some((mechanic) => mechanic.slug === item.slug)));
+<BaseLayout title="Slot Mechanics Explained: Features, Cascades, Wilds & RTP | Slot Reviews" description="Browse documented slot mechanics and find games that use features such as cascades, multipliers, free spins, Wilds and cluster pays.">
+  <SiteHeader active="mechanics" />
+  <main class="slot-page"><div class="slot-page__wrap">
+    <header class="slot-page__intro"><p class="slot-eyebrow">GAME MECHANICS</p><h1>Understand how each feature works.</h1><p>Mechanics are described from provider documentation. Similar labels do not mean two games have identical rules, volatility or odds.</p><nav class="slot-page__subnav" aria-label="Slot database sections"><a href="/slots/">All slots</a><a href="/providers/">Providers</a><a href="/mechanics/">Mechanics</a></nav></header>
+    <TaxonomyDirectory kind="mechanics" locale="en" />
+  </div></main>
+  <SiteFooter />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Slot game mechanics',
+    url: canonicalUrl,
+    inLanguage: 'en',
+    mainEntity: { '@type': 'ItemList', numberOfItems: activeMechanics.length, itemListElement: activeMechanics.map((mechanic, index) => ({ '@type': 'ListItem', position: index + 1, name: mechanic.en, url: new URL('/mechanics/' + mechanic.slug + '/', 'https://slot-reviews.com').href })) }
+  })} />
+</BaseLayout>
