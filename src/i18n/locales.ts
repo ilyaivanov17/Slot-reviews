@@ -43,6 +43,7 @@ export const translatedRoutes = [
   '/mechanics/mystery-scatter/',
   '/mechanics/symbol-transform/',
   '/mechanics/re-triggers/',
+  '/mechanics/sticky-wilds/',
   '/slots/gates-of-olympus/',
   '/slots/sweet-bonanza/',
   '/slots/starburst/',

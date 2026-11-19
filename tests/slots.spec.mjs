@@ -99,7 +99,7 @@ test.describe('Bilingual slot database', () => {
 
       await page.goto(item.mechanics, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main h1')).toBeVisible();
-      await expect(page.locator('.slot-taxonomy-card')).toHaveCount(20);
+      await expect(page.locator('.slot-taxonomy-card')).toHaveCount(21);
       await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page.locator('link[rel="alternate"][hreflang="' + (item.code === 'de' ? 'en' : 'de') + '"]')).toHaveAttribute('href', new URL(item.code === 'de' ? '/mechanics/' : '/de/mechanics/', 'https://slot-reviews.com').toString());
       await expect(page.locator('.slot-taxonomy-card').filter({ hasText: /Multipliers|Multiplikatoren/ }).locator('h2 a')).toHaveAttribute('href', /mechanics\/multipliers/);
@@ -295,7 +295,7 @@ test.describe('Mechanic guide pages', () => {
       'tumble','multipliers','free-spins','pay-anywhere','wilds','respins','paylines',
       'avalanche','cascades','expanding-symbols','cluster-pays','scatter-pays',
       'feature-collectors','grid-expansion','symbol-upgrades','collectors',
-      'rainbow-feature','mystery-scatter','symbol-transform','re-triggers', 'sticky-wilds'
+      'rainbow-feature','mystery-scatter','symbol-transform','re-triggers','sticky-wilds', 'sticky-wilds'
     ]) {
       const route = locale === 'de' ? '/de/mechanics/' + mechanic + '/' : '/mechanics/' + mechanic + '/';
       test(route + ' explains the mechanic and links documented game examples', async ({ page }) => {

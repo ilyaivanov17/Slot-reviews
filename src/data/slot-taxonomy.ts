@@ -209,6 +209,19 @@ export const mechanicGuides: MechanicGuide[] = [
     },
     checks: { en: ['What event retriggers the feature?', 'How many additional spins are granted?', 'Is there a maximum number of retriggers?'], de: ['Welches Ereignis löst den Retrigger aus?', 'Wie viele zusätzliche Spins werden gewährt?', 'Gibt es eine maximale Anzahl von Retriggern?'] }
   }
+  {
+    slug: 'sticky-wilds',
+    name: { en: 'Sticky Wilds', de: 'Sticky Wilds' },
+    summary: { en: 'Wild symbols that remain in place for a defined part of a feature or sequence.', de: 'Wild-Symbole, die während eines festgelegten Teils einer Funktion oder Sequenz an ihrer Position bleiben.' },
+    explanation: {
+      en: ['Sticky Wilds are Wild symbols that stay in place across one or more feature events instead of disappearing immediately after a result. The exact duration and whether the symbol keeps its multiplier are game-specific.', 'In The Dog House, Pragmatic Play says the free-spins round uses a Sticky Wilds feature. Its official game page also states that Wilds carry multipliers on reels 2, 3 and 4. Those are separate details: the profile does not infer that every Sticky Wild in every game has a multiplier.'],
+      de: ['Sticky Wilds sind Wild-Symbole, die während eines oder mehrerer Feature-Ereignisse an ihrer Position bleiben, statt sofort nach einem Ergebnis zu verschwinden. Dauer und mögliche Multiplikatoren hängen vom jeweiligen Spiel ab.', 'Bei The Dog House nennt Pragmatic Play eine Sticky-Wild-Funktion während der Freispiele. Die offizielle Spieleseite gibt außerdem an, dass Wilds auf Walze 2, 3 und 4 Multiplikatoren tragen. Das sind konkrete Angaben zu diesem Spiel und keine allgemeine Regel für alle Sticky Wilds.']
+    },
+    checks: {
+      en: ['How many spins or feature steps does the Wild remain?', 'Does the Sticky Wild retain a multiplier or another modifier?', 'Can new Sticky Wilds stack, replace or extend existing ones?'],
+      de: ['Wie viele Spins oder Feature-Schritte bleibt das Wild stehen?', 'Behält das Sticky Wild einen Multiplikator oder eine andere Eigenschaft?', 'Können neue Sticky Wilds bestehende Symbole stapeln, ersetzen oder verlängern?']
+    }
+  },
 ];
 
 export function getMechanicGuide(slug: string): MechanicGuide | undefined {
