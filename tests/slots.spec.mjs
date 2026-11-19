@@ -90,7 +90,7 @@ test.describe('Bilingual slot database', () => {
 
       await page.goto(item.directory + '?provider=netent', { waitUntil: 'domcontentloaded' });
       await expect(page.locator('#slot-provider')).toHaveValue('netent');
-      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(2);
+      await expect(page.locator('[data-slot-card]:visible')).toHaveCount(3);
 
       await page.goto(item.directory + '?mechanic=multipliers', { waitUntil: 'domcontentloaded' });
       await expect(page.locator('#slot-mechanic')).toHaveValue('multipliers');
