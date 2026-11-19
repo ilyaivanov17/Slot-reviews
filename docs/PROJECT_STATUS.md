@@ -26,14 +26,14 @@
 
 ### Validation and release gate
 
-**Latest source checkpoint:** `38289750e86684b099c5bc3a8042c9dfe09f86c2`  
-**PR #76:** open, draft, unmerged; 65 commits ahead of `main`, 0 behind at last comparison.
+**Latest source checkpoint:** `5438cd31710a609b06c49294352d10303ae58899`  
+**PR #76:** open, draft, unmerged; 66 commits ahead of `main`, 0 behind at last comparison.
 
-- **Not run in this session:** `npm ci`, `npm test`, Astro Check, full Astro build, sitemap generation, SEO/editorial/CSS/slot-database audits, Playwright execution or screenshot-based visual QA. This session can edit repository files through GitHub but has no Codespaces terminal.
-- **New automated gate:** `npm run test:slots` is now part of `npm test`, after the site build and CSS audit. It checks 22 EN/DE game routes, seven studio pages, 23 mechanic guides, canonical/hreflang, JSON-LD, source links, evidence status, provider counts, mechanic examples and catalogue deep-link filter logic. It is authored, not yet run.
-- **GitHub Actions:** latest observed jobs are `135481186783` (failed before any steps; `steps=[]`, log download returns `BlobNotFound`) and `135481226331` (queued at the last check, with no steps reported yet). No successful application test result is available.
-- **Cloudflare:** the latest completed Worker build result observed on the immediately preceding source head was build ID `96fa63f4-63ee-42d4-8fea-fdc21346a44f`, conclusion `failure`, with no compiler output or Preview URL. No completed Cloudflare result for the current source head was available at this checkpoint.
-- The root cause of the runner startup and Cloudflare failures is not established by the available logs. Do not classify either as an application-code failure or as a passing build.
+- **Not run in this session:** `npm ci`, `npm test`, Astro Check, full Astro build, sitemap generation, SEO/editorial/CSS/slot-database audits, Playwright execution or screenshot-based visual QA. GitHub source editing is not a substitute for a Codespaces terminal.
+- **New automated gate:** `npm run test:slots` is part of `npm test`, after the site build and CSS audit. It checks the 22 EN/DE game routes, seven studio pages, 23 mechanic guides, canonical/hreflang, JSON-LD, source links, review-status evidence, provider/game counts, mechanic examples and catalogue filter logic. The audit and Playwright scenarios are authored but have not been executed in this session.
+- **GitHub Actions:** latest observed jobs `135482293688` and `135482245689` both failed before any step (`steps=[]`); both log downloads return `BlobNotFound`. No application commands ran. This repeats the runner-startup issue tracked in #52.
+- **Cloudflare:** latest completed Worker build for this source head is build ID `9f617216-94c7-4814-8f02-5007b6624958`, conclusion `failure`, with no compiler/build output or Preview URL.
+- The root cause of the runner startup and Cloudflare failures is not established by available output. Do not classify them as successful validation or assume they are application-code failures.
 - **No Production code has been merged or deployed from this PR.** Keep PR #76 in draft until owner-run tests, a successful latest-head Cloudflare Preview/build and desktop/mobile visual inspection are recorded.
 
 ## Current work — slot-first product shift (IN PROGRESS, 18 November 2026)
@@ -41,11 +41,11 @@
 **Branch:** `feat/slot-database-core-2026-11-18`  
 **Scope:** align the product with the `slot-reviews.com` name while preserving the existing casino/operator evidence desk as a secondary section.
 
-- Added an evidence-led EN/DE slot catalogue foundation: ten named game profiles from seven providers, provider and mechanics directories, bilingual detail routes and provider-filter deep links from each game profile.
+- Expanded the initial catalogue to 22 source-led EN/DE game profiles across seven providers, with bilingual provider and mechanic directories/detail routes, shareable filters and a dedicated post-build database-integrity audit.
 - The catalogue uses official provider pages/releases as primary sources. Game profiles now show a separate provider-maths panel when sources disclose hit frequency, paylines, min/max bets, bonus-spin counts or exposure; the panel is labelled as provider data, not an independent test. Provider-published RTP references are shown for Starburst (96.08%) and Gonzo's Quest (95.97%) from NetEnt, Jammin’ Jars (96.83% / 94.25%) from Push Gaming, and Pink Elephants (96.1%) from Thunderkick. Push Gaming explicitly says RTP may vary by casino; any named casino’s selected configuration still needs separate verification. Other profiles say when the provider source reviewed does not state RTP.
 - Provider-stated mechanics, game-maths data (including hit-frequency where published) and maximum-win / maximum-exposure figures are labelled as provider information, not independent gameplay tests. No star score, casino-specific configuration, payout result, or player-session outcome is invented.
 - EN and DE homepages, metadata, primary navigation and featured content are being shifted toward slots; casino research remains accessible. Casino profile statuses are being reframed as an evidence/review stage, not as a hollow rating field. EN/DE only; ES/FR remain planned.
-- **Validation not yet run in this session:** no Codespaces terminal is exposed. GitHub source/tree operations are not a substitute for `npm ci`, `npm test`, Astro Check, sitemap generation, or visual QA. GitHub Actions runner allocation remains separately blocked under #52.
+- **Validation not yet run in this session:** no Codespaces terminal is exposed. GitHub source/tree operations are not a substitute for `npm ci`, `npm test` (including `test:slots`), Astro Check, sitemap generation, or visual QA. GitHub Actions runner allocation remains separately blocked under #52.
 - **Preview / Production:** no Preview URL has been obtained and no Production change or deployment has been made. Keep the PR open until owner-run validation and a real Cloudflare Preview are available; do not merge or deploy on source inspection alone.
 
 
